@@ -1,0 +1,22 @@
+[
+  {
+    "question": "你的搜索策略是什么",
+    "required_snapshot_keys": ["retrieval_top_k", "hybrid_relevance_threshold"],
+    "pass_threshold": 0.5
+  },
+  {
+    "question": "你如何处理上下文",
+    "required_snapshot_keys": ["routing_modes", "memory_type"],
+    "pass_threshold": 0.5
+  },
+  {
+    "question": "你有哪些工具",
+    "required_snapshot_keys": ["available_skills", "local_skills", "mcp_enabled"],
+    "pass_threshold": 0.33
+  },
+  {
+    "question": "当前 embedding model 是什么",
+    "required_snapshot_keys": ["embedding_model", "embedding_device"],
+    "pass_threshold": 0.5
+  }
+]

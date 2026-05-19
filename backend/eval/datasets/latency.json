@@ -1,0 +1,7 @@
+[
+  {"query": "你好", "expected_route": "direct"},
+  {"query": "什么是 FastAPI", "expected_route": "direct"},
+  {"query": "总结知识库中的内容", "expected_route": "rag"},
+  {"query": "结合文档分析架构", "expected_route": "hybrid"},
+  {"query": "现在几点", "expected_route": "agent"}
+]

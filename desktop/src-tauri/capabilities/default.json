@@ -1,0 +1,12 @@
+{
+  "identifier": "default",
+  "description": "主窗口 + 托盘 + 全局快捷键（开发期权限偏宽，生产需收紧）",
+  "windows": ["main"],
+  "permissions": [
+    "core:default",
+    "core:window:default",
+    "core:event:default",
+    "core:tray:default",
+    "global-shortcut:default"
+  ]
+}

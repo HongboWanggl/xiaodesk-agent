@@ -1,0 +1,97 @@
+XiaoDesk 项目启动运行完整填充清单
+=====================================
+核心结论：
+后端 uvicorn 可启动，聊天/上传需配置 .env + 有效 OpenAI Key；
+优先用浏览器模式跑通，Tauri 桌面端缺图标，直接运行会报错。
+
+=====================================
+一、运行前置（必须完成）
+1. 环境要求
+   系统：Windows 10+
+   Python：3.10+
+   Node.js：18+（带npm）
+   工作目录：必须在 XiaoDesk 根目录启动后端
+
+2. 依赖安装命令
+   # 后端
+   cd 项目根目录
+   python -m venv .venv
+   .\.venv\Scripts\Activate.ps1
+   pip install -r backend/requirements.txt
+
+   # 前端
+   cd desktop
+   npm install
+
+3. 配置文件
+   从 .env.example 复制生成根目录 .env 文件
+   必须填写有效 OPENAI_API_KEY
+
+=====================================
+二、配置文件填充（根目录 .env 必填）
+最小可运行配置：
+OPENAI_API_KEY=你的真实密钥
+OPENAI_API_BASE=https://api.openai.com/v1
+EMBEDDING_MODEL=text-embedding-3-small
+LLM_MODEL=gpt-4o-mini
+CHROMA_DB_PATH=./chroma_db
+
+前端可选配置（desktop/.env）：
+VITE_API_BASE=http://127.0.0.1:8000
+
+端口固定：
+后端：8000  前端开发：1420
+
+=====================================
+三、必填接口清单（已实现，填配置即可用）
+1. /chat POST
+   功能：AI 聊天问答，需配置 OpenAI Key
+2. /upload POST
+   功能：文件上传（PDF/TXT），无 Key 返回 503
+3. /api/health GET
+   功能：服务探活，无需配置
+
+=====================================
+四、占位代码（不影响启动，功能受限）
+以下代码为占位，暂无需修改：
+backend/api/memory.py
+backend/memory/ 目录下所有文件
+backend/llm/ollama_provider.py
+desktop/src/store/index.ts
+
+Tauri 专属缺失：
+desktop/src-tauri/ 缺少 icons 图标文件夹
+
+=====================================
+五、模拟测试数据（必须添加）
+1. 新建测试文件：根目录/testdata/kb_sample.txt
+   内容：
+   XiaoDesk 是桌面 AI 助手示例项目。
+   技术栈：FastAPI + React + Tauri + LangChain + Chroma。
+   默认 API 地址：http://127.0.0.1:8000
+
+2. 接口测试命令
+   健康检查：Invoke-RestMethod http://127.0.0.1:8000/api/health
+   聊天测试：Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8000/chat -ContentType "application/json" -Body '{"message":"你好"}'
+
+=====================================
+六、常见报错修复
+1. 缺少 OPENAI_API_KEY：填写 .env 文件
+2. 前端请求失败：后端未启动/端口不是 8000
+3. 模型不存在错误：修改 .env 中模型名称
+4. 模块找不到：必须在项目根目录启动后端
+5. Tauri 报错：缺少图标，先用浏览器模式
+
+=====================================
+七、最简启动步骤（浏览器模式，推荐）
+1. 配置好根目录 .env
+2. 启动后端：uvicorn backend.main:app --reload --host 127.0.0.1 --port 8000
+3. 启动前端：cd desktop → npm run dev
+4. 访问 http://127.0.0.1:1420
+5. 上传测试文件，发送对话
+
+=====================================
+八、Tauri 桌面端启动（可选）
+1. 安装 Rust + Windows 构建工具
+2. 生成 Tauri 图标：npm run tauri icon
+3. 运行：npm run tauri dev

@@ -1,0 +1,18 @@
+[
+  {
+    "query": "请列出 workspace 目录下的文件",
+    "expect_tool_success": true
+  },
+  {
+    "query": "读取 workspace 目录中 README 文件的内容（若存在）",
+    "expect_tool_success": true
+  },
+  {
+    "query": "执行 shell 命令：echo xiaodesk_mcp_test",
+    "expect_tool_success": true
+  },
+  {
+    "query": "查看当前项目的 git status",
+    "expect_tool_success": true
+  }
+]

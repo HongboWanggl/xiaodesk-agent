@@ -1,0 +1,30 @@
+[package]
+name = "rag_desktop"
+version = "0.1.0"
+description = "RAG Desktop Assistant (Tauri shell)"
+authors = ["you"]
+edition = "2021"
+
+[lib]
+name = "rag_desktop"
+path = "src/lib.rs"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[[bin]]
+name = "rag_desktop"
+path = "src/main.rs"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon"] }
+tauri-plugin-global-shortcut = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+image = { version = "0.25", default-features = false, features = ["png"] }
+
+[profile.release]
+panic = "abort"
+codegen-units = 1
+lto = true

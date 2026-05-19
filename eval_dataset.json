@@ -1,0 +1,27 @@
+[
+  {
+    "question": "XiaoDesk 是什么？",
+    "expected_keywords": ["桌面", "AI", "助手", "RAG"],
+    "route": "RAG"
+  },
+  {
+    "question": "XiaoDesk 支持哪些文件格式上传？",
+    "expected_keywords": ["txt", "pdf"],
+    "route": "RAG"
+  },
+  {
+    "question": "如何使用 XiaoDesk 的知识库功能？",
+    "expected_keywords": ["上传", "文件", "知识库", "RAG"],
+    "route": "RAG"
+  },
+  {
+    "question": "今天天气怎么样？",
+    "expected_keywords": [],
+    "route": "DIRECT"
+  },
+  {
+    "question": "1+1等于几？",
+    "expected_keywords": ["2", "二"],
+    "route": "DIRECT"
+  }
+]

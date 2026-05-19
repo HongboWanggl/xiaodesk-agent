@@ -1,0 +1,31 @@
+# --- Web / API ---
+fastapi>=0.110,<1
+uvicorn[standard]>=0.27,<1
+pydantic>=2,<3
+pydantic-settings>=2,<3
+python-multipart>=0.0.9,<1
+python-dotenv>=1,<2
+requests>=2.31,<3
+
+
+# --- LangChain 栈（RAG 管线）---
+langchain>=0.3,<1
+langchain-core>=0.3,<1
+langchain-openai>=0.2,<1
+langchain-chroma>=0.1.2,<1
+langchain-community>=0.3,<1
+langchain-text-splitters>=0.3,<1
+langchain-experimental>=0.3,<1
+langchain-huggingface>=0.1,<1
+
+# --- 本地嵌入 ---
+sentence-transformers>=3,<4
+
+# --- 向量库 ---
+chromadb>=0.5,<1
+
+# --- PDF（PyPDFLoader）---
+pypdf>=4,<6
+
+# --- MCP（Model Context Protocol 工具调用）---
+mcp>=1.2,<2

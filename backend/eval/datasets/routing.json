@@ -1,0 +1,15 @@
+[
+  {"query": "你好", "expected_route": "direct"},
+  {"query": "什么是 Python 列表", "expected_route": "direct"},
+  {"query": "1+1等于几", "expected_route": "direct"},
+  {"query": "总结我上传的文档", "expected_route": "rag"},
+  {"query": "根据知识库解释RAG", "expected_route": "rag"},
+  {"query": "知识库里关于部署的内容是什么", "expected_route": "rag"},
+  {"query": "结合代码给优化建议", "expected_route": "hybrid"},
+  {"query": "这段代码如何改进性能", "expected_route": "hybrid"},
+  {"query": "帮我打开 https://www.baidu.com", "expected_route": "agent"},
+  {"query": "现在几点了", "expected_route": "agent"},
+  {"query": "列出backend目录", "expected_route": "mcp_tool"},
+  {"query": "执行命令 echo test", "expected_route": "mcp_tool"},
+  {"query": "查看 git status", "expected_route": "mcp_tool"}
+]

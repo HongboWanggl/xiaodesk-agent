@@ -1,0 +1,14 @@
+[
+  {"question": "你好", "expected_route": "direct"},
+  {"question": "什么是 Python 列表", "expected_route": "direct"},
+  {"question": "1+1等于几", "expected_route": "direct"},
+  {"question": "今天天气怎么样", "expected_route": "direct"},
+  {"question": "总结我上传的文档", "expected_route": "rag"},
+  {"question": "知识库里关于部署的内容是什么", "expected_route": "rag"},
+  {"question": "根据上传的资料概括要点", "expected_route": "rag"},
+  {"question": "结合代码给优化建议", "expected_route": "hybrid"},
+  {"question": "帮我分析这段架构有没有问题", "expected_route": "hybrid"},
+  {"question": "这段代码如何改进性能", "expected_route": "hybrid"},
+  {"question": "帮我打开 https://www.baidu.com", "expected_route": "agent"},
+  {"question": "现在几点了", "expected_route": "agent"}
+]

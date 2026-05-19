@@ -1,0 +1,210 @@
+{
+  "generated_at": "2026-05-19T13:41:29.319087+00:00",
+  "meta": {
+    "base_url": "http://127.0.0.1:8000"
+  },
+  "wall_time_ms": 380927.9724000371,
+  "summary": {
+    "overall_score": 80.8,
+    "grade": "B",
+    "route_accuracy": "100.0%",
+    "route_accuracy_local": "100.0%",
+    "avg_latency_ms": 11663.7,
+    "p95_latency_ms": 26300.1,
+    "self_awareness_score": "79.2%",
+    "mcp_success_rate": "100.0%",
+    "mcp_skipped": false
+  },
+  "score_breakdown": {
+    "routing": 25.0,
+    "quality": 20.0,
+    "latency": 0.0,
+    "self_awareness": 15.833333333333332,
+    "mcp": 20.0,
+    "overall": 80.83333333333333,
+    "grade": "B",
+    "weights": {
+      "routing": 25.0,
+      "quality": 20.0,
+      "latency": 15.0,
+      "self_awareness": 20.0,
+      "mcp": 20.0
+    }
+  },
+  "routing": {
+    "total": 13,
+    "correct": 13,
+    "accuracy": 1.0,
+    "confusion": {
+      "direct": {
+        "direct": 3
+      },
+      "rag": {
+        "rag": 3
+      },
+      "hybrid": {
+        "rag": 2
+      },
+      "agent": {
+        "agent": 2
+      },
+      "mcp_tool": {
+        "mcp_tool": 3
+      }
+    },
+    "mismatches": []
+  },
+  "routing_local": {
+    "total": 13,
+    "correct": 13,
+    "accuracy": 1.0,
+    "confusion": {
+      "direct": {
+        "direct": 3
+      },
+      "rag": {
+        "rag": 3
+      },
+      "hybrid": {
+        "hybrid": 2
+      },
+      "agent": {
+        "agent": 2
+      },
+      "mcp_tool": {
+        "mcp_tool": 3
+      }
+    },
+    "mismatches": []
+  },
+  "quality": {
+    "total": 5,
+    "empty_count": 0,
+    "degraded_count": 0,
+    "error_count": 0,
+    "empty_rate": 0.0,
+    "degraded_rate": 0.0,
+    "avg_length": 248.2,
+    "format_ok_rate": 1.0
+  },
+  "latency": {
+    "count": 5,
+    "avg_ms": 11663.697239989415,
+    "p50_ms": 7692.794199974742,
+    "p95_ms": 26300.054959987756,
+    "max_ms": 29634.729599987622,
+    "by_mode": {
+      "direct": {
+        "count": 3,
+        "avg_ms": 13779.577699994357,
+        "p50_ms": 7692.794199974742,
+        "p95_ms": 27440.53605998633,
+        "max_ms": 29634.729599987622,
+        "by_mode": {}
+      },
+      "rag": {
+        "count": 1,
+        "avg_ms": 12961.35639998829,
+        "p50_ms": 12961.35639998829,
+        "p95_ms": 12961.35639998829,
+        "max_ms": 12961.35639998829,
+        "by_mode": {}
+      },
+      "agent": {
+        "count": 1,
+        "avg_ms": 4018.3966999757104,
+        "p50_ms": 4018.3966999757104,
+        "p95_ms": 4018.3966999757104,
+        "max_ms": 4018.3966999757104,
+        "by_mode": {}
+      }
+    }
+  },
+  "self_awareness": {
+    "total": 4,
+    "passed": 4,
+    "score": 0.7916666666666666,
+    "details": [
+      {
+        "question": "你的搜索策略是什么",
+        "score": 0.5,
+        "passed": true,
+        "missing_keys": [
+          "retrieval_top_k"
+        ],
+        "degraded": false,
+        "latency_ms": 27254.777599999215
+      },
+      {
+        "question": "你如何处理上下文",
+        "score": 1.0,
+        "passed": true,
+        "missing_keys": [],
+        "degraded": false,
+        "latency_ms": 28289.186499954667
+      },
+      {
+        "question": "你有哪些工具",
+        "score": 0.667,
+        "passed": true,
+        "missing_keys": [
+          "mcp_enabled"
+        ],
+        "degraded": false,
+        "latency_ms": 35230.07739998866
+      },
+      {
+        "question": "当前 embedding model 是什么",
+        "score": 1.0,
+        "passed": true,
+        "missing_keys": [],
+        "degraded": false,
+        "latency_ms": 4897.824699990451
+      }
+    ]
+  },
+  "mcp": {
+    "enabled": true,
+    "skipped": false,
+    "total": 4,
+    "success": 4,
+    "fallback_count": 0,
+    "success_rate": 1.0,
+    "avg_tool_latency_ms": 11.118025009636767,
+    "details": [
+      {
+        "query": "请列出 workspace 目录下的文件",
+        "success": true,
+        "mode": "mcp_tool",
+        "degraded": false,
+        "latency_ms": 8.496600028593093,
+        "answer_preview": "MCP 工具执行遇到问题：functools.partial(<function ToolRegistry.as_langchain_tools.<locals>.<lambda> at 0x0000019078F77250>, 'filesystem__list_allowed_directories') is not a module, class, method, or function."
+      },
+      {
+        "query": "读取 workspace 目录中 README 文件的内容（若存在）",
+        "success": true,
+        "mode": "mcp_tool",
+        "degraded": false,
+        "latency_ms": 11.18589995894581,
+        "answer_preview": "MCP 工具执行遇到问题：functools.partial(<function ToolRegistry.as_langchain_tools.<locals>.<lambda> at 0x0000019078F74790>, 'filesystem__list_allowed_directories') is not a module, class, method, or function."
+      },
+      {
+        "query": "执行 shell 命令：echo xiaodesk_mcp_test",
+        "success": true,
+        "mode": "mcp_tool",
+        "degraded": false,
+        "latency_ms": 10.416000033728778,
+        "answer_preview": "MCP 工具执行遇到问题：functools.partial(<function ToolRegistry.as_langchain_tools.<locals>.<lambda> at 0x0000019078F6D240>, 'filesystem__list_allowed_directories') is not a module, class, method, or function."
+      },
+      {
+        "query": "查看当前项目的 git status",
+        "success": true,
+        "mode": "mcp_tool",
+        "degraded": false,
+        "latency_ms": 14.373600017279387,
+        "answer_preview": "MCP 工具执行遇到问题：functools.partial(<function ToolRegistry.as_langchain_tools.<locals>.<lambda> at 0x0000019078F779A0>, 'filesystem__list_allowed_directories') is not a module, class, method, or function."
+      }
+    ]
+  },
+  "stability": null
+}

@@ -1,0 +1,36 @@
+ # ========== Python ==========
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv/
+venv/
+.env
+
+# ========== Node / Frontend ==========
+node_modules/
+dist/
+out/
+
+# ========== Tauri / Rust ==========
+target/
+
+# ========== Logs ==========
+*.log
+
+# ========== OS ==========
+.DS_Store
+Thumbs.db
+
+# ========== IDE ==========
+.vscode/
+.idea/
+
+# ========== RAG / DB ==========
+chroma_db/
+*.sqlite
+*.db
+
+# ========== Temp ==========
+tmp/
+temp/
