@@ -1,7 +1,5 @@
 """
 MCP 工具调用执行器：bind_tools（MCP + 本地）→ 调用 → 二次生成。
-
-MCP 未就绪时返回 None，由 rag_gateway 降级为 direct。
 """
 
 from __future__ import annotations
@@ -12,7 +10,10 @@ from typing import Any
 from langchain_core.messages import AIMessage, BaseMessage, HumanMessage, SystemMessage, ToolMessage
 
 from backend.chat.conversation_invoke import history_to_messages
+from backend.chat.message_preservation import invoke_llm
 from backend.chat.memory_context import MemoryContext, format_warm_memory_block
+from backend.chat.response_contract import ToolCallRecord
+from backend.chat.tool_run_result import ToolRunResult
 from backend.mcp.manager import get_mcp_manager, mcp_invoke_for_langchain
 from backend.rag.config import RAGConfig
 from backend.rag.exceptions import RAGInitializationError
@@ -35,13 +36,13 @@ def run_mcp_tool(
     *,
     self_awareness: str = "",
     memory: MemoryContext | None = None,
-) -> str | None:
+) -> ToolRunResult | None:
     """
-    执行 MCP 工具链。返回 None 表示应 fallback 到 direct/rag。
+    执行 MCP 工具链。返回 None 表示应 fallback 到 direct。
     """
     q = (question or "").strip()
     if not q:
-        return "请输入有效问题。"
+        return ToolRunResult(answer="请输入有效问题。")
 
     mgr = get_mcp_manager()
     if not mgr.ready:
@@ -60,32 +61,33 @@ def run_mcp_tool(
         llm_with_tools = llm.bind_tools(tools)
         messages = _build_messages(q, self_awareness=self_awareness, memory=mem)
 
-        ai_msg = llm_with_tools.invoke(messages)
+        ai_msg = invoke_llm(llm_with_tools, messages, tag="mcp_tool_runner")
         if not getattr(ai_msg, "tool_calls", None):
-            return _content_to_str(ai_msg)
+            return ToolRunResult(answer=_content_to_str(ai_msg))
 
-        messages.append(ai_msg)
+        tool_records: list[ToolCallRecord] = []
+        messages.append(ai_msg)  # 原样保留 reasoning_content / additional_kwargs
         for tc in ai_msg.tool_calls:
-            tool_result = _run_single_tool_call(tc)
+            rec = _run_single_tool_call(tc)
+            tool_records.append(rec)
             messages.append(
                 ToolMessage(
-                    content=tool_result,
+                    content=str(rec.output),
                     tool_call_id=str(tc.get("id", "")),
                 )
             )
 
-        final = llm_with_tools.invoke(messages)
-        return _content_to_str(final)
+        final = invoke_llm(llm_with_tools, messages, tag="mcp_tool_runner_final")
+        return ToolRunResult(answer=_content_to_str(final), tool_calls=tool_records)
     except RAGInitializationError as exc:
         _logger.warning("mcp_tool_runner LLM unavailable: %s", exc)
         return None
     except Exception as exc:
         _logger.warning("mcp_tool_runner failed: %s", exc)
-        return f"MCP 工具执行遇到问题：{exc}"
+        return ToolRunResult(answer=f"MCP 工具执行遇到问题：{exc}")
 
 
 def _tools_for_mcp_mode() -> list[Any]:
-    """MCP 模式优先 MCP 工具，并保留本地桌面技能。"""
     mgr = get_mcp_manager()
     mcp_tools = mgr.registry.as_langchain_tools(mcp_invoke_for_langchain)
     local = get_local_tools()
@@ -115,13 +117,14 @@ def _build_messages(
     return messages
 
 
-def _run_single_tool_call(tool_call: dict[str, Any]) -> str:
+def _run_single_tool_call(tool_call: dict[str, Any]) -> ToolCallRecord:
     name = str(tool_call.get("name", "")).strip()
     args = tool_call.get("args") or {}
     if not isinstance(args, dict):
         args = {}
     _logger.info("[MCP] tool invoked (llm) name=%s args=%r", name, args)
-    return execute_tool(name, args)
+    output = execute_tool(name, args)
+    return ToolCallRecord(tool_name=name, input=args, output=output)
 
 
 def _content_to_str(message: BaseMessage) -> str:

@@ -17,6 +17,11 @@
 
 from __future__ import annotations
 
+# 任意 cwd 启动 uvicorn 时，先从仓库根加载 .env
+from backend.core.env_loader import ensure_project_env
+
+ensure_project_env()
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 

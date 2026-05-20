@@ -3,7 +3,9 @@
  */
 
 import { useState } from "react";
+
 import { ChatHeader } from "../components/ChatHeader";
+import { MarkdownMessage } from "../components/MarkdownMessage";
 import { MemoryPanel } from "../components/MemoryPanel";
 import { UI_COPY } from "../constants/copy";
 import { useChatPage } from "../hooks/useChatPage";
@@ -63,7 +65,7 @@ export default function ChatPage() {
               <div style={{ fontSize: 12, opacity: 0.65, marginBottom: 4 }}>
                 {m.role === "user" ? UI_COPY.you : UI_COPY.assistant}
               </div>
-              <div style={{ whiteSpace: "pre-wrap", lineHeight: 1.45 }}>{m.content}</div>
+              <MarkdownMessage content={m.content} />
             </div>
           ))
         )}

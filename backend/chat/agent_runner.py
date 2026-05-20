@@ -1,124 +1,263 @@
 """
-Agent 工具调用执行器：与 RAGPipeline 平级，专责 bind_tools + 工具闭环。
 
-流程：
-1. 组装 System（自我认知 + 温记忆 + 工具使用说明）+ 热记忆 + 用户问题
-2. llm.bind_tools → 首次 invoke
-3. 若有 tool_calls → 本地执行 → ToolMessage → 二次 invoke 生成自然语言回答
+Agent 工具调用执行器：多轮 ReAct tool loop（最多 3 轮），支持 web_search 与本地/MCP 技能。
+
 """
+
+
 
 from __future__ import annotations
 
-import logging
-from typing import Any
 
-from langchain_core.language_models.chat_models import BaseChatModel
-from langchain_core.messages import AIMessage, BaseMessage, HumanMessage, SystemMessage, ToolMessage
+
+import logging
+
+
+
+from backend.chat.agent_tool_loop import run_tool_loop
+
+from backend.chat.memory_context import MemoryContext, format_warm_memory_block
+
+from backend.chat.tool_run_result import ToolRunResult
 
 from backend.chat.conversation_invoke import history_to_messages
-from backend.chat.memory_context import MemoryContext, format_warm_memory_block
+
+from backend.chat.tool_parser import sanitize_agent_answer
+
+from langchain_core.messages import BaseMessage, HumanMessage, SystemMessage
+
+
+
 from backend.rag.config import RAGConfig
+
 from backend.rag.exceptions import RAGInitializationError
+
 from backend.rag.llm_setup import LLMFactory
-from backend.skills.base import execute_tool, get_all_tools
+
+from backend.skills.base import get_all_tools
+
+
 
 _logger = logging.getLogger(__name__)
 
-_AGENT_SYSTEM_PREFIX = """你是 XiaoDesk 桌面智能助手，当前处于 **Agent（本地工具）模式**。
-你可以调用已注册的本地 Python 工具完成用户请求（如打开浏览器、查询本机状态）。
-规则：
-- 仅在确有需要时调用工具；纯聊天或知识问答无需强行调用。
-- 调用工具后，根据工具返回结果用中文向用户简洁汇报。
-- 工具执行在本机进行，不要编造未返回的数据。
+
+
+MAX_AGENT_TOOL_ROUNDS = 3
+
+
+
+_AGENT_SYSTEM_PREFIX = """你是 XiaoDesk 桌面智能助手，当前处于 **Agent 模式**（可多轮调用工具）。
+
+
+
+## 可用能力
+
+- **search_web**：在互联网检索最新信息（新闻、价格、产品对比、发布动态等）。
+
+- **open_url_in_browser** / **get_system_status**：本地浏览器与本机状态。
+
+
+
+## 搜索策略（Level 2 Web Search Agent）
+
+- 当问题涉及时事、新闻、「搜索/查一下」、实时价格、产品对比、可能过时的版本信息时，**必须**调用 `search_web`，不要仅靠训练记忆回答。
+
+- 自动生成简洁搜索词（可多次调用不同 query 补全信息，最多 {max_rounds} 轮工具）。
+
+- 若不确定事实是否过时，优先搜索核实。
+
+- **禁止编造**未出现在工具返回中的「最新」事实、价格或日期。
+
+
+
+## 工具调用协议
+
+- 使用模型提供的 **标准 function / tool_calls 接口** 调用工具，不要在正文中输出 `<local>`、`<tool_call>` 或裸 JSON 代替工具调用。
+
+- 收到工具结果后，必须再推理一次，输出面向用户的最终中文回答。
+
+
+
+## 本地工具
+
+- 打开网页、查本机时间/系统状态时使用对应工具，无需 search_web。
+
+
+
+## 最终回答格式（使用 search_web 后必须遵守）
+
+请用 Markdown 输出以下三节：
+
+
+
+### Summary
+
+（一两句话概括结论）
+
+
+
+### Evidence
+
+（基于搜索摘要列要点，可标注来源序号）
+
+
+
+### Final Answer
+
+（面向用户的完整中文回答）
+
 """
 
 
+
+_AGENT_FINAL_NUDGE = (
+
+    "请根据上文工具返回的信息，按 Summary / Evidence / Final Answer 三节输出最终中文回答。"
+
+    "若搜索无结果，如实说明信息不足，勿编造。不要输出任何工具调用标记。"
+
+)
+
+
+
+
+
 def run_agent(
+
     question: str,
+
     *,
+
     self_awareness: str = "",
+
     memory: MemoryContext | None = None,
-) -> str:
-    """
-    同步执行 Agent 工具链；由 rag_gateway 在线程池中调用。
-    """
+
+    max_tool_rounds: int = MAX_AGENT_TOOL_ROUNDS,
+
+) -> ToolRunResult:
+
+    """同步执行 Agent 多轮工具链。"""
+
     q = (question or "").strip()
+
     if not q:
-        return "请输入有效问题。"
+
+        return ToolRunResult(answer="请输入有效问题。")
+
+
 
     mem = memory or MemoryContext()
+
+    rounds = max(1, min(max_tool_rounds, MAX_AGENT_TOOL_ROUNDS))
+
+
+
     try:
+
         config = RAGConfig()
+
         llm = LLMFactory().create(config)
+
         tools = get_all_tools()
+
         if not tools:
-            return "当前未注册任何本地技能，无法执行 Agent 模式。"
+
+            return ToolRunResult(answer="当前未注册任何技能，无法执行 Agent 模式。")
+
+
+
         llm_with_tools = llm.bind_tools(tools)
-        messages = _build_messages(q, self_awareness=self_awareness, memory=mem)
 
-        ai_msg = llm_with_tools.invoke(messages)
-        if not getattr(ai_msg, "tool_calls", None):
-            return _content_to_str(ai_msg)
+        messages = _build_messages(q, self_awareness=self_awareness, memory=mem, max_rounds=rounds)
 
-        messages.append(ai_msg)
-        for tc in ai_msg.tool_calls:
-            tool_result = _run_single_tool_call(tc)
-            messages.append(
-                ToolMessage(
-                    content=tool_result,
-                    tool_call_id=str(tc.get("id", "")),
-                )
-            )
 
-        final = llm_with_tools.invoke(messages)
-        return _content_to_str(final)
+
+        answer, tool_records = run_tool_loop(
+
+            llm_with_tools,
+
+            messages,
+
+            tools,
+
+            max_rounds=rounds,
+
+            final_nudge=_AGENT_FINAL_NUDGE,
+
+        )
+
+        answer = sanitize_agent_answer(answer) or answer
+
+
+
+        return ToolRunResult(answer=answer, tool_calls=tool_records)
+
+
+
     except RAGInitializationError as exc:
+
         _logger.warning("agent_runner LLM unavailable: %s", exc)
-        return "Agent 模式需要配置有效的对话 API Key，当前无法调用大模型。"
+
+        hint = (
+            "Agent 模式无法调用大模型。请确认项目根目录 `.env` 中 "
+            "`OPENAI_API_KEY` 为 DeepSeek 控制台生成的有效密钥，保存后重启后端。"
+        )
+        err = str(exc)
+        if "401" in err or "invalid" in err.lower():
+            hint += (
+                " 若 .env 已正确仍报 401，请检查 Windows 用户/系统环境变量是否残留旧的 "
+                "`OPENAI_API_KEY`（会覆盖 .env）。"
+            )
+        return ToolRunResult(answer=f"{hint}（{exc}）")
+
     except Exception as exc:
+
         _logger.warning("agent_runner failed: %s", exc)
-        return f"本地技能执行遇到问题，请稍后重试。（{exc}）"
+
+        return ToolRunResult(answer=f"Agent 执行遇到问题，请稍后重试。（{exc}）")
+
+
+
 
 
 def _build_messages(
+
     question: str,
+
     *,
+
     self_awareness: str,
+
     memory: MemoryContext,
+
+    max_rounds: int,
+
 ) -> list[BaseMessage]:
+
     warm_block = format_warm_memory_block(memory.warm_facts)
-    parts = [_AGENT_SYSTEM_PREFIX.strip()]
+
+    prefix = _AGENT_SYSTEM_PREFIX.format(max_rounds=max_rounds).strip()
+
+    parts = [prefix]
+
     if self_awareness.strip():
+
         parts.append(self_awareness.strip())
+
     if warm_block:
+
         parts.append(warm_block)
+
     system = "\n\n".join(parts)
 
+
+
     messages: list[BaseMessage] = [SystemMessage(content=system)]
+
     messages.extend(history_to_messages(memory.hot_history))
+
     messages.append(HumanMessage(content=question))
+
     return messages
 
 
-def _run_single_tool_call(tool_call: dict[str, Any]) -> str:
-    name = str(tool_call.get("name", "")).strip()
-    args = tool_call.get("args") or {}
-    if not isinstance(args, dict):
-        args = {}
-    _logger.info("agent tool_call name=%s args=%r", name, args)
-    return execute_tool(name, args)
-
-
-def _content_to_str(message: BaseMessage) -> str:
-    content = getattr(message, "content", message)
-    if isinstance(content, str):
-        return content.strip() or "（模型未返回文本）"
-    if isinstance(content, list):
-        texts = []
-        for block in content:
-            if isinstance(block, dict) and block.get("type") == "text":
-                texts.append(str(block.get("text", "")))
-            else:
-                texts.append(str(block))
-        return "\n".join(t for t in texts if t).strip() or "（模型未返回文本）"
-    return str(content)

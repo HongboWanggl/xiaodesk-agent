@@ -1,253 +1,435 @@
 # XiaoDesk 架构说明
 
-本文描述 **系统模块**、**请求流**、**选择性 RAG**、**Self-Awareness** 与 **前后端边界**，与当前代码目录一致。
+本文档依据仓库**当前实现**编写，描述模块边界、数据流与扩展点。主要入口：`backend/main.py`、`backend/chat/`、`backend/rag/`、`desktop/src-tauri/`。
 
 ---
 
-## 1. 逻辑模块图
+## 1. 总体架构
 
-```
-                    ┌─────────────────┐
-                    │  Tauri (Rust)   │
-                    │ tray · hotkey   │
-                    │ backend_process │
-                    └────────┬────────┘
-                             │ WebView / events
-┌──────────────┐    ┌────────▼────────┐    ┌─────────────────┐
-│ services/api │◄───│ hooks/useChat   │◄───│ pages/ChatPage  │
-└──────┬───────┘    └─────────────────┘    └─────────────────┘
-       │ HTTP
-       ▼
-┌──────────────────────────────────────────────────────────────┐
-│ FastAPI  backend/main.py                                      │
-│  POST /chat · POST /upload                                    │
-│  GET  /api/health · /api/memory · /api/self                   │
-│  POST /api/self/refresh                                       │
-└───────┬──────────────────────────────┬───────────────────────┘
-        │                              │
-        ▼                              ▼
-┌───────────────────┐         ┌────────────────────────┐
-│ ChatService       │         │ SelfAwarenessService │
-│ QueryRouter       │         │ scanner / extractor  │
-│ rag_gateway       │         │ snapshot.json        │
-└─────────┬─────────┘         └────────────────────────┘
-          │
-          ▼
-┌───────────────────┐         ┌────────────────────────┐
-│ MemoryStore       │         │ RAGPipeline (pipeline) │
-│ NullMemoryStore   │         │ Chroma · LCEL · LLM    │
-└───────────────────┘         └────────────────────────┘
+```mermaid
+flowchart TB
+  User[User]
+  Tauri[Tauri 2\n托盘 + 全局快捷键]
+  React[React + Vite\ndesktop/src]
+  API[api.ts]
+  FastAPI[FastAPI backend.main]
+  CS[ChatService]
+  QR[QueryRouter]
+  GW[rag_gateway.execute]
+  Direct[Direct LLM]
+  RAG[RAGPipeline]
+  Hybrid[selective_hybrid]
+  Agent[agent_runner\nagent_tool_loop]
+  MCP[mcp_tool_runner]
+  Resp[AgentResponse v1]
+
+  User --> Tauri --> React --> API --> FastAPI --> CS
+  CS --> QR --> GW
+  GW --> Direct & RAG & Hybrid & Agent & MCP
+  Direct & RAG & Hybrid & Agent & MCP --> Resp
 ```
 
-**依赖原则**
+**横切能力（每条对话路径均可能注入）**
 
-- HTTP 层（`backend/api`）只编排，不含 RAG 细节。
-- `rag_gateway` 是聊天与 `RAGPipeline` 的唯一编排入口（上传走 `api/upload` 直接调 pipeline）。
-- `get_rag_pipeline()` 单例：上传与问答共享同一 Chroma 集合与链缓存。
+| 能力 | 机制 | 路径 |
+|------|------|------|
+| 自我认知 | 启动/刷新快照；自省问句 → `DIRECT` + `format_architect_system_block()` | `backend/self_awareness/` |
+| 温记忆 | `warm_facts` → XML `<memory-context>` | `memory_context.py`, `prompt.py` |
+| 热记忆 | `chat_history` → `history_to_messages` | `sqlite_store.py`, `conversation_invoke.py` |
+| MCP 生命周期 | `lifespan` → `mcp_startup` / `mcp_shutdown` | `core/startup.py` |
+| 配置加载 | 仅项目根 `.env` | `core/env_loader.py`, `rag/config.py` |
 
 ---
 
-## 2. 聊天请求流（POST `/chat`）
+## 2. 后端主流程
+
+### 2.1 `POST /chat` 生命周期
 
 ```mermaid
 sequenceDiagram
-  participant UI as ChatPage
-  participant API as FastAPI
-  participant CS as ChatService
+  participant FE as React api.ts
+  participant API as POST /chat
+  participant CS as ChatService.ask
+  participant SA as SelfAwarenessService
+  participant MEM as SQLiteMemoryStore
   participant QR as QueryRouter
-  participant SA as SelfAwareness
   participant GW as rag_gateway
-  participant RP as RAGPipeline
+  participant LLM as StatelessChatModel
 
-  UI->>API: POST /chat {message}
+  FE->>API: {"message"}
   API->>CS: ask(message)
+  CS->>MEM: get_recent_history / get_all_facts
   CS->>SA: format_for_system_prompt()
   CS->>QR: classify(message)
-  CS->>GW: execute(message, route, self_awareness)
-  alt direct
-    GW->>GW: build_direct_prompt + LLM
-  else rag
-    GW->>RP: query_with_chunks
-  else hybrid
-    GW->>RP: query_selective_hybrid
-    Note over RP: top1 相关度 < 阈值 → direct<br/>否则 RAG 链
+  alt is_self_awareness_question
+    CS->>CS: route := RAG
   end
-  GW-->>CS: answer, mode, chunks, latency
+  CS->>GW: execute(route, self_awareness, memory)
+  GW->>LLM: 按路由 invoke / tool loop
+  GW-->>CS: GatewayResult(AgentResponse)
+  CS->>MEM: append user + assistant
   CS-->>API: ChatResult
-  API-->>UI: JSON
+  API-->>FE: AgentResponse v1
+  Note over CS: asyncio.create_task memory_extractor
 ```
 
-**步骤说明**
+| 步骤 | 文件 | 说明 |
+|------|------|------|
+| HTTP | `backend/api/chat.py` | 入参 `ChatInbound`；出参 `AgentResponse` |
+| 编排 | `backend/chat/chat_service.py` | `asyncio.to_thread(rag_gateway.execute)` |
+| 路由 | `backend/chat/query_router.py` | 纯规则，无 LLM 分类器 |
+| 执行 | `backend/chat/rag_gateway.py` | 分支 + `build_*_response` |
+| 出站协议 | `backend/chat/response_contract.py` | v1 统一 JSON |
+| 温记忆提取 | `backend/chat/memory_extractor.py` | 每轮结束后异步 LLM 提取 |
 
-1. `ChatService.ask` 将自我认知摘要写入 `self_awareness` 字符串，追加到各模式 **system prompt**。
-2. `QueryRouter.classify` 得到初始路由：`direct` | `rag` | `hybrid`。
-3. 若识别为「询问自身能力」类问题，强制 `direct`，便于依据快照准确自述。
-4. `asyncio.to_thread(rag_gateway.execute, ...)` 避免同步 LLM/Chroma 阻塞事件循环。
-5. 响应除 `answer` 外包含：`mode`（实际执行路径）、`latency_ms`、`retrieved_chunks`（带相关度前缀的预览）。
-
-**失败降级**
-
-- `RAGInitializationError` 或未知异常 → 统一文案 `RAG_QUERY_FALLBACK_MESSAGE`（见 `backend/constants.py`）。
-
----
-
-## 3. 查询路由（Selective RAG Routing）
-
-| 路由 | 触发场景（规则） | 执行 |
-|------|------------------|------|
-| `direct` | 问候、通用事实、编程概念问句 | 不检索，直接 LLM |
-| `rag` | 明确提及上传文档 / 知识库 / 检索 | 完整 RAG 链 + top_k 检索 |
-| `hybrid` | 工程分析、代码优化等模糊场景 | 先 `similarity_search`，top1 归一化相关度 ≥ `HYBRID_RELEVANCE_THRESHOLD` 则走 RAG，否则降级 `direct` |
-
-实现位置：
-
-- 分类：`backend/chat/query_router.py`
-- 执行：`backend/chat/rag_gateway.py` → `backend/rag/pipeline.py`
-
-相关度分数：Chroma 距离经 `1/(1+distance)` 映射为 0~1（见 `vector_store._distance_to_relevance`）。
+**自我认知问句覆盖**：`is_self_awareness_question()` 为真时，`ChatService` 将 `route` **强制设为 `DIRECT`**，并注入 `generate_architect_document` 生成的 Architect 蓝图（不触发 Chroma 检索）；普通对话不注入该文档。
 
 ---
 
-## 4. RAG 管线（入库与查询）
+### 2.2 查询路由决策树
 
-### 4.1 入库
+`classify()` 顺序（`backend/chat/query_router.py`）：
 
-**路径 A：HTTP 上传**
+```
+输入 message
+  ├─ 空 → direct
+  ├─ 匹配 _RAG_PATTERNS → rag
+  ├─ 匹配 _HYBRID_PATTERNS → hybrid
+  ├─ _needs_web_search_agent() → agent   # 新闻、搜索、查一下、价格、对比等
+  ├─ 匹配 _AGENT_PATTERNS → agent        # 打开 URL、几点、系统状态
+  ├─ MCP_ENABLED 且 _MCP_PATTERNS → mcp_tool
+  ├─ _is_direct_intent → direct
+  ├─ _HYBRID_FUZZY_ENGINEERING 且无 _KB_HINT → hybrid
+  └─ 默认 → direct
+```
 
-1. `POST /upload` multipart `file` → 临时文件。
-2. `get_rag_pipeline().ingest(path)`。
+| 路由 | 执行模块 | HTTP `mode` 典型值 |
+|------|----------|-------------------|
+| `rag` | `RAGPipeline.query_with_chunks` | `rag` |
+| `hybrid` | `query_selective_hybrid` | `rag` 或 `direct` |
+| `agent` | `run_agent` → `run_tool_loop` | `agent` |
+| `mcp_tool` | `run_mcp_tool` | `mcp_tool`（MCP 未就绪 → direct 降级） |
+| `direct` | `build_direct_prompt` / `invoke_with_memory` | `direct` |
 
-**路径 B：程序化**
-
-- `backend/chat/kb_ingest.py` 等同调用 `ingest`。
-
-**ingest 内部**
-
-1. `DocumentLoaderService`：单文件 `.txt` / `.pdf`；目录递归 `.txt`。
-2. `TextSplitterService` + `RuleBasedChunkRouter`：按文档结构选择 recursive / hierarchical / semantic。
-3. `EmbeddingFactory`（HuggingFace）+ `VectorStoreService`（Chroma）写入。
-4. `_invalidate_query_chain()` 使查询链缓存失效。
-
-### 4.2 查询
-
-- **RAG 链（LCEL）**：`assign(context = question | retriever | format_docs) | prompt | llm | StrOutputParser`
-- **提示词**：优先参考检索上下文；弱相关或为空时可结合通用知识（`backend/rag/prompt.py`）。
-- **链缓存**：按 `(temperature, streaming, top_k, self_awareness_hash)` 缓存 Runnable。
-
-详见 **[backend/rag/README.md](../backend/rag/README.md)**。
+Web Search 相关规则（`_WEB_SEARCH_PATTERNS`）示例：新闻、最新/最近、搜索/查一下、价格、产品对比等；排除纯「几点/系统状态」类（走 `_AGENT_PATTERNS`）。
 
 ---
 
-## 5. Self-Awareness（自我认知）
+### 2.3 RAG 入库与问答
 
-**目标**：Agent 能准确回答自身检索策略、上下文处理、知识库结构、记忆机制等。
+```mermaid
+flowchart LR
+  UP[POST /upload] --> TMP[tempfile]
+  TMP --> ING[RAGPipeline.ingest]
+  ING --> LD[DocumentLoaderService]
+  LD --> SP[TextSplitterService]
+  SP --> VS[VectorStoreService Chroma]
+```
 
-| 组件 | 职责 |
+| 阶段 | 模块 |
 |------|------|
-| `scanner.py` | 扫描 `backend/rag|chat|memory`、`.env`、`desktop/src`、Tauri 快捷键/端口 |
-| `extractor.py` | 合并扫描结果 + `RAGConfig` 运行时值 |
-| `service.py` | `get_snapshot` / `refresh_snapshot` / `explain_capability` |
-| `snapshot.json` | 持久化快照（启动与手动刷新时更新） |
+| 上传 | `backend/api/upload.py` |
+| 单例 | `get_rag_pipeline()`（`threading.Lock`） |
+| 嵌入 | `EmbeddingFactory` → HuggingFace |
+| 问答链 | LCEL：`retriever → format_docs → build_rag_prompt → LLM` |
 
-**刷新策略（轻量）**
+**选择性 HYBRID**（`query_selective_hybrid`）：
 
-- **启动**：`lifespan` 内执行一次 `refresh_snapshot()`。
-- **开发**：配合 `uvicorn --reload`，重启即重新扫描。
-- **手动**：`POST /api/self/refresh`。
-- **不**使用文件系统 watchdog，避免重复监听开销。
+1. `similarity_search_with_relevance_scores`，top1 分数 `1/(1+distance)`
+2. 若 `< HYBRID_RELEVANCE_THRESHOLD` → `_query_direct_locked`（`rag_hit=false`）
+3. 否则完整 RAG → `effective_mode=rag`
 
-**对话注入**
-
-- 每次 `ChatService.ask` 调用 `format_for_system_prompt()`，经 `rag_gateway` 传入 `build_*_prompt(self_awareness=...)`。
-
-**结构化解释 API**
-
-```http
-GET /api/self?question=你的搜索策略是什么
-```
-
-返回 `explain` 字段：
-
-```json
-{
-  "capability": "search_strategy",
-  "implementation_source": "backend/rag/pipeline.py, ...",
-  "current_runtime_value": 4
-}
-```
+**「总结我上传的文档」失败常见原因**：未命中 RAG 规则、Chroma 无数据、ingest 0 chunks、HYBRID 降级、嵌入模型与既有集合不兼容、或 LLM 在空 context 下仍通用发挥（prompt 允许弱相关补充）。
 
 ---
 
-## 6. Memory 流（当前与规划）
+### 2.4 Agent 工具链（多轮 ReAct）
 
-**当前**
+```mermaid
+flowchart TD
+  AR[run_agent] --> BIND[llm.bind_tools get_all_tools]
+  BIND --> LOOP[run_tool_loop max 3 rounds]
+  LOOP --> INV[StatelessChatModel.invoke]
+  INV --> PARSE[extract_tool_calls\ntool_parser + native tool_calls]
+  PARSE -->|有工具| EXEC[execute_tool / ToolMessage]
+  EXEC --> INV
+  PARSE -->|无工具| OUT[sanitize_agent_answer → answer]
+```
 
-- `MemoryStore` 为 `Protocol`；默认 `NullMemoryStore`。
-- `ChatService` 在问答前后 `append`；失败仅 debug，不阻断主路径。
-- **未**将历史消息注入 RAG prompt（单轮检索问答为主）。
-- `GET /api/memory/` 返回占位 JSON。
-
-**Phase-2**
-
-- `SqliteMemoryStore` + 会话 ID；检索前拼接近期对话摘要。
+| 组件 | 路径 | 职责 |
+|------|------|------|
+| 本地工具 | `skills/desktop_skills.py` | `search_web`, `open_url_in_browser`, `get_system_status` |
+| 搜索实现 | `skills/search_engine.py` | Tavily / Brave / DuckDuckGo |
+| 注册 | `skills/base.py` | `get_all_tools()` 合并 MCP LangChain tools |
+| 解析 | `chat/tool_parser.py` | 兼容正文中的 `<tool_call>` 等伪格式 |
+| 消息保留 | `chat/message_preservation.py` | thinking 模式 `reasoning_content` 原样回传 |
+| 出站 | `build_tool_response` | **不向前端暴露** `tool_calls` |
 
 ---
 
-## 7. 前后端交互
+### 2.5 MCP 执行
 
+> 仅 `MCP_ENABLED=true` 时激活（`backend/mcp/config.py`）。
+
+```mermaid
+flowchart TD
+  LIFE[lifespan mcp_startup] --> MGR[MCPManager]
+  MGR --> REG[ToolRegistry]
+  ROUTE[mcp_tool] --> RUN[mcp_tool_runner]
+  RUN --> TC[tool_calls → execute_tool]
+  TC --> FIN[二次 invoke]
+  FAIL[未就绪] --> FB[rag_gateway → direct]
 ```
-[ChatPage] Send
-    → useChatPage.handleSend
-    → api.sendMessage
-    → POST /chat
-    ← { answer, mode, latency_ms, retrieved_chunks }
 
-[ChatPage] Upload
-    → api.uploadFile (multipart)
-    → POST /upload
-    ← { status: "indexed" }
-```
-
-环境变量 `VITE_API_BASE` 默认 `http://127.0.0.1:8000`；与 Tauri `BACKEND_PORT=8000` 对齐。
+同步调用从工作线程委托到 asyncio 循环：`asyncio.run_coroutine_threadsafe`（`manager.py`）。  
+发现接口：`GET /api/tools`。
 
 ---
 
-## 8. 评测子系统
+### 2.6 对话 LLM 层
 
-| 入口 | 作用 |
+主链路**不使用** `langchain_openai.ChatOpenAI`：
+
+| 组件 | 路径 | 说明 |
+|------|------|------|
+| HTTP 客户端 | `rag/llm_client.py` | `POST {base}/chat/completions`，无状态 |
+| LangChain 适配 | `rag/stateless_chat_model.py` | `StatelessChatModel(BaseChatModel)`，`bind_tools` |
+| 工厂 | `rag/llm_setup.py` | `LLMFactory.create()` |
+
+出站消息剥离 `reasoning_content`；`reasoner` 类模型名会规范为 `deepseek-v4-pro`（避免 thinking 模式 400）。
+
+---
+
+### 2.7 Self-awareness 刷新
+
+```mermaid
+flowchart TD
+  START[lifespan / POST /api/self/refresh] --> REF[refresh_snapshot]
+  REF --> SCAN[scanner.scan]
+  SCAN --> EXT[extractor.build_snapshot]
+  EXT --> JSON[snapshot.json + 内存 _snapshot]
+  CHAT[自省 /chat] --> FMT[format_architect_system_block → DIRECT only]
+  API[GET /api/self?question=] --> EXPLAIN[explain_capability 规则匹配]
+```
+
+- **非请求级运行时**：快照在刷新时固定；本轮 `route` / `rag_hit` **不**写回自我认知块
+- **配置源**：`build_snapshot` 读 `RAGConfig`、MCP `ToolRegistry`、`get_skills_metadata()`、SQLite 统计
+- **扫描**：`backend/rag|chat|memory|skills` 文件列表、`.env` 键名、Tauri 快捷键等
+
+`explain_capability()` 仅用于 `GET /api/self?question=`，不注入 `/chat` 主路径。
+
+---
+
+### 2.8 Evaluation
+
+```mermaid
+flowchart LR
+  BENCH[benchmark.py] --> CLIENT[AgentEvalClient]
+  CLIENT --> CHAT & SELF & TOOLS
+  RUNNER[runner.py] --> METRICS --> REPORT[JSON+MD]
+  OFFLINE[run_eval.py] --> QR[仅 QueryRouter]
+```
+
+| 套件 | 数据集 | 说明 |
+|------|--------|------|
+| Routing | `eval/datasets/routing.json` | HTTP + 本地规则对照 |
+| Quality | `quality.json` | 空答 / 降级率 |
+| Latency | `latency.json` | 分位延迟 |
+| Self-awareness | `self_awareness.json` | 回答 vs 快照字段 |
+| MCP | `mcp.json` | 成功率 / fallback |
+| Stability | CLI `--stability` | 压力与漂移 |
+
+---
+
+## 3. AgentResponse v1（出站协议）
+
+定义：`backend/chat/response_contract.py`；前端：`desktop/src/types/agent-response.ts`。
+
+| 字段 | 含义 |
 |------|------|
-| `python -m backend.eval.run_eval` | 路由准确率、hybrid RAG 命中率、可选 `--live` 延迟 |
-| `eval_agent.py` | 对 `POST /chat` 做关键词或 LLM-as-judge 评分 |
+| `mode` | `direct` \| `rag` \| `hybrid` \| `agent` \| `mcp_tool` |
+| `answer` | 面向用户的 Markdown 正文（记忆持久化也用此字段） |
+| `format` | `markdown` / `text` / `structured` |
+| `sections` | RAG 时含「检索上下文」；direct 通常无 |
+| `tool_calls` | 协议保留；agent/mcp **当前实现为 null**（不泄露工具过程） |
+| `metadata` | `latency_ms`, `route`, `retrieved_chunks`, `rag_hit` |
 
-数据集：`backend/eval/routing_dataset.json`、`eval_dataset.json`（根目录）。
+工厂函数：`build_direct_response` / `build_rag_response` / `build_tool_response` / `build_fallback_response`。
 
 ---
 
-## 9. 设计决策（答辩参考）
+## 4. 模块职责索引
 
-| 决策 | 原因 |
+### `backend/api/`
+
+| 文件 | 职责 |
 |------|------|
-| `get_rag_pipeline()` 单例 | 上传与聊天共享 Chroma，避免双写同一目录 |
-| `asyncio.to_thread` | 同步向量检索 + HTTP LLM 不阻塞 asyncio |
-| 规则路由 + hybrid 阈值 | 无额外 LLM 分类成本；开放问题默认不走强制 RAG |
-| 本地 HuggingFace 嵌入 | 入库与检索可不依赖 OpenAI；仅对话需 API Key |
-| 启动时刷新 Self-Awareness | 简单可靠；`--reload` 覆盖开发态「热更新」 |
-| `/chat`、`/upload` 在根路径 | 与前端 `VITE_API_BASE` 拼接简单 |
-| `backend/constants.py` | 降级文案、上传后缀等集中管理 |
+| `chat.py` | `POST /chat` → `AgentResponse` |
+| `upload.py` | `POST /upload` → ingest |
+| `health.py` | 健康检查 + LLM 配置摘要 |
+| `memory.py` | 温记忆 CRUD、`/api/memory/status` |
+| `self.py` | 快照与 `explain_capability` |
+| `tools.py` | MCP / 本地工具列表 |
+
+### `backend/chat/`
+
+| 文件 | 职责 |
+|------|------|
+| `chat_service.py` | 编排、记忆、自我认知、网关 |
+| `query_router.py` | 五类路由 + Web Search 规则 |
+| `rag_gateway.py` | 统一执行与降级 |
+| `agent_runner.py` | Agent system + `run_tool_loop` |
+| `agent_tool_loop.py` | 多轮 tool ReAct |
+| `mcp_tool_runner.py` | MCP 单轮 tool + 终稿 |
+| `tool_parser.py` | 工具调用正文解析 |
+| `message_preservation.py` | LLM 消息完整性与 debug 日志 |
+| `response_contract.py` | AgentResponse v1 |
+| `memory_context.py` | 热/温记忆格式化 |
+| `memory_extractor.py` | 异步温记忆 LLM 提取 |
+| `conversation_invoke.py` | 多轮 messages 调用 |
+
+### `backend/rag/`
+
+| 文件 | 职责 |
+|------|------|
+| `pipeline.py` | ingest / query / selective hybrid 单例 |
+| `config.py` | `.env` 只读配置 |
+| `llm_client.py` | DeepSeek/OpenAI 兼容 HTTP |
+| `stateless_chat_model.py` | LangChain 适配 + `bind_tools` |
+| `llm_setup.py` | `LLMFactory` |
+| `vector_store.py` | Chroma + 相关度分数 |
+| `retriever.py` | top-k 检索 |
+| `text_splitter.py` | 递归 / 层级 / 语义分块 |
+| `prompt.py` | RAG / direct 模板 + 自我认知/温记忆追加 |
+| `embeddings_setup.py` | HuggingFace 嵌入 |
+
+### `backend/memory/`
+
+| 文件 | 职责 |
+|------|------|
+| `sqlite_store.py` | `chat_history` + `warm_facts` |
+| `conversation.py` | `MemoryStore` 协议 |
+| `vector_memory.py` | 占位 |
+
+### `backend/mcp/`
+
+| 文件 | 职责 |
+|------|------|
+| `manager.py` | 生命周期、同步 invoke |
+| `client.py` | stdio MCP |
+| `registry.py` | 工具注册、LangChain 适配、`summary_for_self_awareness` |
+| `router.py` | tool → server |
+| `servers/shell_server.py`, `git_server.py` | 内置 Server |
+
+### `backend/self_awareness/`
+
+| 文件 | 职责 |
+|------|------|
+| `scanner.py` | 仓库静态扫描 |
+| `extractor.py` | `build_snapshot` |
+| `service.py` | 缓存、prompt 格式化、问句识别 |
+| `snapshot.json` | 持久化快照 |
+
+### `backend/skills/`
+
+| 文件 | 职责 |
+|------|------|
+| `desktop_skills.py` | `@tool` 定义（含 `search_web`） |
+| `search_engine.py` | 联网搜索实现 |
+| `base.py` | 加载、执行、与 MCP 合并 |
+| `web_search.py` | `web_search` 别名（兼容） |
+
+### `backend/core/`
+
+| 文件 | 职责 |
+|------|------|
+| `env_loader.py` | 定位根目录 `.env`；`get_dotenv_value` |
+| `startup.py` | `lifespan`：MCP + `refresh_snapshot` |
+| `config.py` | `Settings.api_title` |
+
+### `desktop/`
+
+| 路径 | 职责 |
+|------|------|
+| `src/pages/ChatPage.tsx` | 主聊天 UI |
+| `src/hooks/useChatPage.ts` | 发送消息、上传；使用 `response.answer` |
+| `src/components/MarkdownMessage.tsx` | Markdown 渲染 |
+| `src/components/MemoryPanel.tsx` | 温记忆 |
+| `src/services/api.ts` | HTTP 封装 |
+| `src-tauri/src/lib.rs` | 托盘、`Ctrl+Shift+Space` |
+| `src-tauri/src/backend_process.rs` | 自动 uvicorn |
 
 ---
 
-## 10. 目录索引（backend）
+## 5. 运行时生命周期
+
+### 5.1 FastAPI 启动
+
+1. `backend/main.py` → `ensure_project_env()`
+2. `lifespan`：`mcp_startup`（可选）→ `refresh_snapshot()`
+3. 监听 `8000`
+
+### 5.2 Tauri 启动
+
+1. `BackendProcessManager::ensure_running`
+2. 托盘 + 全局快捷键
+3. WebView 加载前端
+
+### 5.3 关闭
+
+- `mcp_shutdown()` 结束 MCP 子进程
+- Tauri Exit：仅终止本应用拉起的 uvicorn
+
+---
+
+## 6. 性能与瓶颈
+
+| 瓶颈 | 原因 | 位置 |
+|------|------|------|
+| 同步 LLM | 每请求完整 `invoke`，无 SSE | `llm_client`, `chat_service` |
+| 嵌入冷启动 | 首次加载 sentence-transformers | `embeddings_setup.py` |
+| Pipeline 锁 | `RAGPipeline` `RLock` 串行 ingest/query | `pipeline.py` |
+| Agent 多轮 | 最多 3 轮 tool + 终稿 | `agent_tool_loop.py` |
+| MCP stdio | 子进程 + 线程桥接 | `mcp/manager.py` |
+| 温记忆提取 | 每轮额外 LLM（异步） | `memory_extractor.py` |
+
+---
+
+## 7. 扩展点
+
+| 扩展 | 做法 |
+|------|------|
+| 新 MCP Server | `.env` `MCP_SERVERS` 或 `mcp/servers/*` |
+| 新本地技能 | `skills/desktop_skills.py` `@tool` + `base._load_tools` |
+| 新搜索源 | 扩展 `search_engine.py` |
+| 新向量库 | 替换 `VectorStoreService` |
+| 流式输出 | HTTP SSE + `llm_client` 流式解析 |
+| 统一 RuntimeState | 见下文「演进方向」 |
+| 新评测集 | `eval/datasets/*.json` + `runner.py` |
+
+---
+
+## 8. 架构演进方向（Self-awareness / 可观测性）
+
+当前自我认知是**静态快照 + system 附录**，与**本轮** `route` / `rag_hit` / 实际 `tool_calls` 可能不一致。工业级演进可参考：
 
 ```
-backend/
-├── main.py              # FastAPI app
-├── api/                 # HTTP 路由
-├── chat/                # ChatService, QueryRouter, rag_gateway
-├── rag/                 # RAGPipeline, 配置, 向量库
-├── self_awareness/      # 能力快照
-├── memory/              # MemoryStore 协议
-├── eval/                # 路由评测
-├── core/                # Settings, lifespan
-└── constants.py
+backend/runtime/
+  state.py              # RuntimeState（route, rag_hit, tools, …）
+  awareness_builder.py  # 配置快照 + 本轮执行合并
+  route_explainer.py    # classify 命中规则说明
 ```
+
+目标能力：
+
+- **Route explainability**：`metadata.route_reason`
+- **Retrieval explainability**：chunk score、来源（部分已在 `sections`）
+- **Tool introspection**：刷新快照 vs `GET /api/tools` 实时列表
+- **配置 vs 本轮**：避免 LLM 仅宣读过时 `snapshot.json`
+
+---
+
+## 9. 相关文档
+
+- [README.md](../README.md) — 快速启动、配置、评测
+- [backend/rag/README.md](../backend/rag/README.md) — RAG 管线细节

@@ -1,11 +1,8 @@
 /**
- * 模块职责：与 FastAPI 后端通信的薄封装（JSON + multipart）。
- *
- * 上下游依赖：
- *   - 被 `hooks/useChatPage` 调用；
- *   - 环境变量 `VITE_API_BASE` 可覆盖默认 `http://127.0.0.1:8000`。
+ * 与 FastAPI 后端通信（JSON + multipart）
  */
 
+import type { AgentResponse } from "../types/agent-response";
 import type { MemoryStatus, WarmFactInput } from "../types/memory";
 
 export type { MemoryStatus, WarmFactInput };
@@ -16,23 +13,13 @@ const API_BASE =
     "",
   ) ?? "http://127.0.0.1:8000";
 
-export type ChatApiResponse = {
-  answer: string;
-  mode?: string;
-  latency_ms?: number;
-  retrieved_chunks?: string[];
-};
+/** POST /chat 返回 AgentResponse v1 */
+export type ChatApiResponse = AgentResponse;
 
 export type UploadResponse = {
   status: "indexed";
 };
 
-/**
- * POST `/chat`，发送用户消息。
- *
- * @param message 用户输入纯文本
- * @returns `{ answer }`
- */
 export async function sendMessage(message: string): Promise<ChatApiResponse> {
   const res = await fetch(`${API_BASE}/chat`, {
     method: "POST",
@@ -46,9 +33,6 @@ export async function sendMessage(message: string): Promise<ChatApiResponse> {
   return (await res.json()) as ChatApiResponse;
 }
 
-/**
- * POST `/upload`，multipart 字段名 `file`。
- */
 export async function uploadFile(file: File): Promise<UploadResponse> {
   const fd = new FormData();
   fd.append("file", file);
@@ -63,9 +47,6 @@ export async function uploadFile(file: File): Promise<UploadResponse> {
   return (await res.json()) as UploadResponse;
 }
 
-/**
- * GET `/api/memory/status`
- */
 export async function fetchMemoryStatus(): Promise<MemoryStatus> {
   const res = await fetch(`${API_BASE}/api/memory/status`);
   if (!res.ok) {
@@ -75,9 +56,6 @@ export async function fetchMemoryStatus(): Promise<MemoryStatus> {
   return (await res.json()) as MemoryStatus;
 }
 
-/**
- * PUT `/api/memory/facts`
- */
 export async function upsertWarmFact(body: WarmFactInput): Promise<void> {
   const res = await fetch(`${API_BASE}/api/memory/facts`, {
     method: "PUT",
@@ -90,9 +68,6 @@ export async function upsertWarmFact(body: WarmFactInput): Promise<void> {
   }
 }
 
-/**
- * DELETE `/api/memory/facts/{key}`
- */
 export async function deleteWarmFact(key: string): Promise<void> {
   const encoded = encodeURIComponent(key);
   const res = await fetch(`${API_BASE}/api/memory/facts/${encoded}`, {

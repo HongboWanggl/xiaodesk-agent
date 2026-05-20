@@ -11,5 +11,9 @@
   {"query": "现在几点了", "expected_route": "agent"},
   {"query": "列出backend目录", "expected_route": "mcp_tool"},
   {"query": "执行命令 echo test", "expected_route": "mcp_tool"},
-  {"query": "查看 git status", "expected_route": "mcp_tool"}
+  {"query": "查看 git status", "expected_route": "mcp_tool"},
+  {"query": "今天OpenAI有什么新闻", "expected_route": "agent"},
+  {"query": "Claude 3.5 和 GPT-4o 对比", "expected_route": "agent"},
+  {"query": "现在的比特币价格", "expected_route": "agent"},
+  {"query": "React 19 新特性", "expected_route": "agent"}
 ]

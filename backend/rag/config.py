@@ -1,11 +1,9 @@
 """
-RAG 全局配置：集中从环境变量 / `.env` 读取，供各 Factory 与 Service 注入。
+RAG 全局配置：从项目根目录 `.env` 文件读取（不读系统/用户环境变量）。
 
 说明：
-- 使用 `pydantic-settings` 的 `BaseSettings`，与 FastAPI / 其他服务共享同一套 `.env` 文件习惯；
-- `extra="ignore"`：允许 `.env` 中存在与本模块无关的键（如数据库 URL），避免启动失败；
-- 路径类字段以字符串形式存储，由 `VectorStoreService` 等在使用时解析为 `Path`，
-  避免在 import 阶段因当前工作目录变化导致意外解析。
+- `OPENAI_API_KEY` / `LLM_MODEL` 等仅来自仓库根 `.env`，避免 Windows 全局环境变量覆盖；
+- `extra="ignore"`：允许 `.env` 中存在无关键，避免启动失败。
 """
 
 from __future__ import annotations
@@ -16,16 +14,22 @@ from typing import Any
 from pydantic import Field, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict, PydanticBaseSettingsSource
 
+from backend.core.env_loader import ensure_project_env, env_file_path
+
+ensure_project_env()
+
+_ENV_FILE = env_file_path()
+
 
 class RAGConfig(BaseSettings):
     """
-    RAG 管线运行时配置（全部可通过环境变量覆盖）。
+    RAG 管线运行时配置（仅读取项目根 `.env` 文件）。
 
     环境变量名与字段名一致（大写），例如：`OPENAI_API_KEY`、`CHROMA_DB_PATH`。
     """
 
     model_config = SettingsConfigDict(
-        env_file=".env",
+        env_file=str(_ENV_FILE) if _ENV_FILE.is_file() else ".env",
         env_file_encoding="utf-8",
         extra="ignore",
     )
@@ -34,6 +38,13 @@ class RAGConfig(BaseSettings):
         default=None,
         description="OpenAI 或兼容服务的 API Key；仅对话 LLM 需要，本地嵌入不依赖此项。",
     )
+
+    @field_validator("OPENAI_API_KEY", mode="before")
+    @classmethod
+    def _strip_api_key(cls, v: Any) -> Any:
+        if v is None:
+            return None
+        return str(v).strip().strip('"').strip("'")
     OPENAI_API_BASE: str | None = Field(
         default=None,
         description="OpenAI 兼容网关 Base URL（如 Azure/OpenRouter/自建 vLLM）；留空则走官方默认。",
@@ -47,8 +58,8 @@ class RAGConfig(BaseSettings):
         description="嵌入推理设备，例如 cpu / cuda / mps。",
     )
     LLM_MODEL: str = Field(
-        default="gpt-4o-mini",
-        description="对话模型名；与 ChatOpenAI 对齐。",
+        default="deepseek-v4-pro",
+        description="对话模型名（DeepSeek OpenAI 兼容 API，如 deepseek-v4-pro / deepseek-chat）。",
     )
     CHROMA_DB_PATH: str = Field(
         default="./chroma_db",
@@ -118,7 +129,6 @@ class RAGConfig(BaseSettings):
         dotenv_settings,
         file_secret_settings,
     ):
-        return (
-            dotenv_settings,
-            init_settings,
-        )
+        # 只读 .env 文件，不读 os.environ / Windows 用户环境变量里的 OPENAI_API_KEY
+        del env_settings, file_secret_settings
+        return (init_settings, dotenv_settings)

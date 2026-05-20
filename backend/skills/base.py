@@ -18,9 +18,9 @@ def _load_tools() -> list[BaseTool]:
     global _TOOLS
     if _TOOLS is not None:
         return _TOOLS
-    from backend.skills.desktop_skills import get_system_status, open_url_in_browser
+    from backend.skills.desktop_skills import get_system_status, open_url_in_browser, search_web
 
-    _TOOLS = [open_url_in_browser, get_system_status]
+    _TOOLS = [open_url_in_browser, get_system_status, search_web]
     return _TOOLS
 
 

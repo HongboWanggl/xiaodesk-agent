@@ -159,3 +159,170 @@ def build_snapshot(scan_result: ScanResult | None = None) -> dict[str, Any]:
         **mcp_summary,
     }
     return snapshot
+
+
+def merge_live_runtime_config(snapshot_data: dict[str, Any]) -> dict[str, Any]:
+    """在缓存快照上覆盖当前进程内的激活配置与工具清单（无需全量 rescan）。"""
+    merged = dict(snapshot_data or {})
+    try:
+        config = RAGConfig()
+        merged.update(
+            {
+                "llm_model": config.LLM_MODEL,
+                "llm_temperature": config.LLM_TEMPERATURE,
+                "openai_api_base": config.OPENAI_API_BASE or "default",
+                "chroma_db_path": str(config.chroma_persist_path()),
+                "vector_store": f"Chroma ({config.CHROMA_COLLECTION_NAME})",
+                "embedding_model": config.EMBEDDING_MODEL,
+                "embedding_device": config.EMBEDDING_DEVICE,
+                "retrieval_top_k": config.RETRIEVER_TOP_K,
+                "hybrid_relevance_threshold": config.HYBRID_RELEVANCE_THRESHOLD,
+                "chunk_size": config.CHUNK_SIZE,
+                "chunk_overlap": config.CHUNK_OVERLAP,
+            }
+        )
+    except Exception:
+        pass
+
+    try:
+        from backend.skills.base import get_skills_metadata
+
+        skills = get_skills_metadata()
+        merged["local_skills"] = skills
+        merged["local_skills_count"] = len(skills)
+    except Exception:
+        pass
+
+    try:
+        from backend.mcp.config import MCPConfig
+        from backend.mcp.registry import get_tool_registry
+
+        cfg = MCPConfig()
+        reg = get_tool_registry()
+        mcp_summary = reg.summary_for_self_awareness()
+        mcp_summary["mcp_enabled"] = bool(cfg.MCP_ENABLED and reg.enabled)
+        merged.update(mcp_summary)
+        combined = list(merged.get("local_skills") or [])
+        for s in mcp_summary.get("available_skills") or []:
+            if s.get("source") == "mcp":
+                combined.append(s)
+        merged["available_skills"] = combined
+    except Exception:
+        pass
+
+    merged["memory_type"] = _memory_type_label()
+    merged["memory_stats"] = _memory_stats()
+    return merged
+
+
+def generate_architect_document(snapshot_data: dict[str, Any]) -> str:
+    """
+    将运行时快照拼装为 Architect 蓝图 Markdown（自省问句专用上下文）。
+    """
+    snap = snapshot_data or {}
+    impl = snap.get("implementation_map") or {}
+    modules = snap.get("modules") or {}
+
+    def _bullet_files(key: str, label: str) -> list[str]:
+        files = modules.get(key) or []
+        if not files:
+            return [f"- *{label}*: （扫描列表为空）"]
+        lines = [f"- *{label}* (`{len(files)}` 个模块文件):"]
+        for f in files[:24]:
+            lines.append(f"  - `{f}`")
+        if len(files) > 24:
+            lines.append(f"  - … 另有 `{len(files) - 24}` 个文件")
+        return lines
+
+    topology_lines: list[str] = []
+    for cap, path in impl.items():
+        topology_lines.append(f"- **{cap}**: `{path}`")
+    topology_lines.extend(_bullet_files("backend_rag", "RAG 子系统"))
+    topology_lines.extend(_bullet_files("backend_chat", "对话编排"))
+    topology_lines.extend(_bullet_files("backend_memory", "记忆层"))
+    topology_lines.extend(_bullet_files("backend_skills", "本地技能"))
+
+    routing = snap.get("routing_modes") or []
+    chunking = snap.get("chunking_strategy") or []
+    if isinstance(chunking, list):
+        chunking_s = " → ".join(str(c) for c in chunking)
+    else:
+        chunking_s = str(chunking)
+
+    config_lines = [
+        f"- **LLM 模型**: `{snap.get('llm_model', 'unknown')}` "
+        f"（provider: {snap.get('llm_provider', 'unknown')}）",
+        f"- **API Base**: `{snap.get('openai_api_base', 'default')}`",
+        f"- **Temperature**: `{snap.get('llm_temperature', 'N/A')}`",
+        f"- **Chroma 持久化路径**: `{snap.get('chroma_db_path', 'N/A')}`",
+        f"- **向量集合**: `{snap.get('vector_store', 'N/A')}`",
+        f"- **嵌入模型**: `{snap.get('embedding_model', 'N/A')}` "
+        f"（device: `{snap.get('embedding_device', 'N/A')}`）",
+        f"- **retrieval_top_k**: `{snap.get('retrieval_top_k', 'N/A')}`",
+        f"- **hybrid_relevance_threshold**: `{snap.get('hybrid_relevance_threshold', 'N/A')}`",
+        f"- **分块策略**: {chunking_s}",
+        f"- **chunk_size / overlap**: `{snap.get('chunk_size')}` / `{snap.get('chunk_overlap')}`",
+        f"- **Query 路由模式**: {', '.join(f'`{m}`' for m in routing) or 'N/A'}",
+        f"- **记忆**: {snap.get('memory_type', 'N/A')}",
+        f"- **MCP 已启用**: `{snap.get('mcp_enabled', False)}`",
+        f"- **后端端口 / 快捷键**: `{snap.get('backend_port')}` / `{snap.get('hotkey')}`",
+        f"- **快照时间 (UTC)**: `{snap.get('scanned_at', 'N/A')}`",
+    ]
+
+    tool_lines: list[str] = []
+    local = snap.get("local_skills") or []
+    if local:
+        tool_lines.append("### 本地 Skills（LangChain `@tool`）")
+        for s in local:
+            name = s.get("name", "?")
+            desc = (s.get("description") or "").strip()
+            tool_lines.append(f"- `{name}`: {desc[:200] or '（无描述）'}")
+    else:
+        tool_lines.append("### 本地 Skills\n- （当前快照未登记本地技能）")
+
+    mcp_ready = snap.get("loaded_tools") or []
+    mcp_skills = [
+        s for s in (snap.get("available_skills") or []) if s.get("source") == "mcp"
+    ]
+    tool_lines.append(
+        f"\n### MCP Tools（就绪: `{len(mcp_ready)}` / enabled=`{snap.get('mcp_enabled', False)}`）"
+    )
+    if mcp_ready:
+        for name in mcp_ready:
+            tool_lines.append(f"- `{name}`")
+    elif mcp_skills:
+        for s in mcp_skills:
+            tool_lines.append(
+                f"- `{s.get('name', '?')}` "
+                f"[server: `{s.get('server', '')}`]: "
+                f"{(s.get('description') or '')[:160]}"
+            )
+    else:
+        tool_lines.append("- （MCP 未启用或无已加载工具）")
+
+    return "\n".join(
+        [
+            "# XiaoDesk 运行时架构自省文档",
+            "",
+            "> 本文档由 `build_snapshot` + `generate_architect_document` 在运行时生成，"
+            "反映当前进程内的激活配置与代码拓扑。",
+            "",
+            "## 1. 核心代码拓扑",
+            "",
+            "### 实现映射（capability → 源码路径）",
+            *topology_lines,
+            "",
+            "### 编排入口",
+            "- `backend/chat/chat_service.py` → `QueryRouter` → `rag_gateway.execute`",
+            "- 对话 LLM: `backend/rag/llm_client.py` + `stateless_chat_model.py`",
+            "- 自省问句: **强制 `DIRECT` 路由**，注入本 Architect 文档（不触发 Chroma 检索）",
+            "",
+            "## 2. 激活的系统配置",
+            "",
+            *config_lines,
+            "",
+            "## 3. 当前可调用的工具箱清单",
+            "",
+            *tool_lines,
+        ]
+    )

@@ -1,8 +1,33 @@
 # XiaoDesk
 
-XiaoDesk 是一个 **桌面端 AI 助手** 工程：**Tauri 2** 承载 **React + TypeScript** 前端，**FastAPI** 提供本地后端，内置 **选择性 RAG**（检索增强生成）、**查询路由** 与 **Agent 自我认知（Self-Awareness）**。
+XiaoDesk 是运行在本地桌面的 AI 助手：**Tauri 2** 承载 **React + TypeScript** 前端，**FastAPI** 提供后端服务。核心能力包括多路由对话、Chroma 知识库 RAG、SQLite 双层记忆、规则型 Query 路由、本地 Agent 工具（含联网搜索）、可选 MCP 工具链、启动时自我认知快照，以及 HTTP Agent 评测套件。
 
-适合作为面试 / 课程展示项目：前后端解耦、RAG 可替换、文档与目录边界清晰。
+前端通过 `fetch` 调用后端；Tauri 负责系统托盘、全局快捷键，并可在端口未占用时自动拉起 `uvicorn`（默认 `http://127.0.0.1:8000`）。
+
+更细的模块边界与调用链见 **[docs/architecture.md](docs/architecture.md)**；RAG 子系统专篇见 **[backend/rag/README.md](backend/rag/README.md)**。
+
+---
+
+## 核心能力
+
+| 能力 | 说明 | 主要路径 |
+|------|------|----------|
+| **多路由对话** | 规则型 `QueryRouter`：`direct` / `rag` / `hybrid` / `agent` / `mcp_tool` | `backend/chat/query_router.py` |
+| **RAG 知识库** | 上传 `.txt` / `.pdf` → 分块嵌入 → Chroma；检索增强问答 | `backend/rag/pipeline.py`, `POST /upload` |
+| **选择性 HYBRID** | 先检索，top1 相关度低于阈值则降级 `direct` | `RAGPipeline.query_selective_hybrid` |
+| **Agent 工具链** | 多轮 ReAct：`search_web`、打开浏览器、本机状态 | `backend/chat/agent_tool_loop.py`, `backend/skills/` |
+| **联网搜索** | Tavily → Brave → DuckDuckGo；失败返回明确错误（非模拟降级） | `backend/skills/search_engine.py` |
+| **MCP 工具** | `MCP_ENABLED=true` 时 stdio 连接 Server，LLM tool call → 二次生成 | `backend/mcp/`, `backend/chat/mcp_tool_runner.py` |
+| **自我认知** | 启动扫描 `snapshot.json`；自省问句走 `DIRECT` + Architect 蓝图注入 | `backend/self_awareness/` |
+| **双层记忆** | 热记忆（会话历史）+ 温记忆（SQLite `warm_facts`） | `backend/memory/sqlite_store.py` |
+| **统一响应协议** | `POST /chat` 返回 `AgentResponse` v1（`mode` / `answer` / `metadata` / `sections`） | `backend/chat/response_contract.py` |
+| **评测** | 路由、质量、延迟、自我认知、MCP 等维度 | `python -m backend.eval.benchmark` |
+
+**实验性 / 未接线**
+
+- `backend/llm/ollama_provider.py`：Provider 骨架，未接入主链路
+- `backend/memory/vector_memory.py`：向量长期记忆占位
+- 根目录 `eval_agent.py`：早期 HTTP 关键词评测（与 `backend/eval/benchmark.py` 并存）
 
 ---
 
@@ -10,90 +35,100 @@ XiaoDesk 是一个 **桌面端 AI 助手** 工程：**Tauri 2** 承载 **React +
 
 | 层级 | 技术 |
 |------|------|
-| 桌面壳 | Tauri 2（Rust）、系统托盘、全局快捷键 |
-| 前端 | React、Vite、TypeScript |
-| 后端 | FastAPI、Pydantic Settings |
-| RAG | LangChain LCEL、Chroma、HuggingFace 本地嵌入、OpenAI 兼容 Chat |
-| 评测 | `backend/eval/run_eval.py`、根目录 `eval_agent.py` |
+| **前端** | React 18、TypeScript、Vite 5、`react-markdown` |
+| **桌面** | Tauri 2（Rust）、系统托盘、`tauri-plugin-global-shortcut` |
+| **后端** | FastAPI、Pydantic Settings |
+| **RAG** | LangChain LCEL、Chroma、`langchain-huggingface` 本地嵌入 |
+| **对话 LLM** | 直连 HTTP OpenAI 兼容 API（`LLMClient` + `StatelessChatModel`），默认 DeepSeek |
+| **记忆** | SQLite（`chroma_db/xiaodesk_memory.db`） |
+| **MCP** | `mcp` Python SDK；内置 shell / git stdio Server + 可选 npx filesystem |
+| **配置** | 项目根 `.env`（`RAGConfig` **仅读该文件**，不读系统环境变量覆盖） |
 
 ---
 
-## 架构概览
+## HTTP API
 
+| 方法 | 路径 | 说明 |
+|------|------|------|
+| `POST` | `/chat` | 请求 `{"message":"..."}` → **AgentResponse v1**（见下） |
+| `POST` | `/upload` | multipart `file`（`.txt` / `.pdf`）→ `{"status":"indexed"}` |
+| `GET` | `/api/health` | 健康检查、`llm_configured`、`config_source`、`api_key_suffix` |
+| `GET` | `/api/self` | 能力快照；可选 `?question=` 结构化解释 |
+| `POST` | `/api/self/refresh` | 手动刷新快照 |
+| `GET` | `/api/tools` | MCP / 本地工具元数据 |
+| `GET` | `/api/memory/status` | 热 / 温记忆状态 |
+| `PUT` | `/api/memory/facts` | 更新温记忆 |
+| `DELETE` | `/api/memory/facts/{key}` | 删除温记忆 |
+
+### `POST /chat` 响应（AgentResponse v1）
+
+```json
+{
+  "mode": "rag",
+  "answer": "……",
+  "format": "markdown",
+  "sections": [{ "title": "检索上下文", "content": "…", "items": ["…"] }],
+  "metadata": {
+    "latency_ms": 1234.5,
+    "route": "rag",
+    "retrieved_chunks": 4,
+    "rag_hit": true
+  }
+}
 ```
-┌──────────────────────────────────────────────────────────────┐
-│  Tauri (desktop/src-tauri)                                    │
-│  托盘 · Ctrl+Shift+Space · 可选自动拉起 uvicorn (8000)        │
-└────────────────────────────┬─────────────────────────────────┘
-                             │ WebView
-                             ▼
-┌──────────────────────────────────────────────────────────────┐
-│  React  desktop/src                                           │
-│  ChatPage → useChatPage → services/api.ts                     │
-└────────────────────────────┬─────────────────────────────────┘
-                      HTTP JSON / multipart
-                             ▼
-┌──────────────────────────────────────────────────────────────┐
-│  FastAPI  backend/main.py                                     │
-│  /chat · /upload · /api/health · /api/memory · /api/self      │
-└────────────────────────────┬─────────────────────────────────┘
-                             │
-         ┌───────────────────┼───────────────────┐
-         ▼                   ▼                   ▼
-  chat/ (路由+网关)    self_awareness/      rag/ (pipeline)
-  QueryRouter          快照+注入 prompt     ingest/query
-```
 
-更细的模块图与请求流见 **[docs/architecture.md](docs/architecture.md)**；RAG 子系统见 **[backend/rag/README.md](backend/rag/README.md)**。
+- `mode`：实际执行模式（`hybrid` 路由后可能为 `rag` 或 `direct`）
+- Agent / MCP 路由的 `tool_calls` **不暴露给前端**（仅 `answer` 为终稿）
+- 前端类型：`desktop/src/types/agent-response.ts`，渲染：`MarkdownMessage`
 
 ---
 
-## 项目结构
+## 快速启动
 
-| 路径 | 说明 |
-|------|------|
-| `backend/main.py` | FastAPI 入口、CORS、路由注册 |
-| `backend/api/` | HTTP：`chat`、`upload`、`health`、`memory`、`self` |
-| `backend/chat/` | `ChatService`、`QueryRouter`、`rag_gateway` |
-| `backend/rag/` | RAG 管线（`pipeline.py`）、配置、分块、向量库 |
-| `backend/self_awareness/` | 能力扫描、快照、`snapshot.json` |
-| `backend/memory/` | `MemoryStore` 协议与 `NullMemoryStore` |
-| `backend/eval/` | 路由准确率 / RAG 命中率评测 |
-| `backend/core/` | 应用配置、`lifespan`（启动时刷新自我认知） |
-| `desktop/src/` | 前端页面、hooks、API 封装 |
-| `desktop/src-tauri/` | Rust 托盘、快捷键、后端进程管理 |
-| `scripts/dev-start.js` | `npm run dev:full` 一键启动脚本 |
-| `eval_agent.py` | 基于 HTTP 的问答质量评测（可选 LLM judge） |
-| `docs/architecture.md` | 架构与数据流详解 |
+### 环境要求
 
----
+- Python 3.10+
+- Node.js 18+（含 npm）
+- （可选 MCP filesystem）Node.js + `npx`
+- （Tauri 桌面）Rust toolchain
 
-## 快速开始
-
-### 1. 环境准备
+### 1. 后端
 
 ```bash
 cd XiaoDesk
 python -m venv .venv
-# Windows: .venv\Scripts\activate
-# macOS/Linux: source .venv/bin/activate
+# Windows
+.\.venv\Scripts\Activate.ps1
+# macOS / Linux
+# source .venv/bin/activate
+
 pip install -r backend/requirements.txt
-cp .env.example .env   # 填写 OPENAI_API_KEY（聊天 LLM 必填）
 ```
 
-- **嵌入**：默认本地 `sentence-transformers/all-MiniLM-L6-v2`，**无需** OpenAI Key。
-- **对话**：需要 `OPENAI_API_KEY`（或 DeepSeek 等兼容网关，见 `.env` 中 `OPENAI_API_BASE`）。
+复制并编辑项目根目录 `.env`（可参考 `.env.example`）：
 
-### 2. 启动后端
+```env
+OPENAI_API_KEY=sk-your-deepseek-key
+OPENAI_API_BASE=https://api.deepseek.com/v1
+LLM_MODEL=deepseek-v4-pro
+
+# 联网搜索（至少一项，推荐 Tavily）
+# TAVILY_API_KEY=tvly-...
+# BRAVE_API_KEY=BSA...
+
+# MCP（可选）
+# MCP_ENABLED=true
+```
+
+启动（建议在**仓库根目录**执行，以便正确加载 `.env`）：
 
 ```bash
-# 在仓库根目录
-uvicorn backend.main:app --reload --host 127.0.0.1 --port 8000
+uvicorn backend.main:app --host 127.0.0.1 --port 8000 --reload
 ```
 
-开发态使用 `--reload` 时，代码变更会重启进程，并自动重新执行自我认知快照刷新。
+验证：`GET http://127.0.0.1:8000/api/health`
 
-### 3. 启动前端（浏览器）
+### 2. 前端（仅 Web）
 
 ```bash
 cd desktop
@@ -101,114 +136,170 @@ npm install
 npm run dev
 ```
 
-默认 API：`http://127.0.0.1:8000`（可通过 `VITE_API_BASE` 覆盖）。
+API 默认 `http://127.0.0.1:8000`；可在 `desktop/.env` 设置 `VITE_API_BASE`。
 
-### 4. 推荐：一键开发（后端就绪后再开 Tauri）
-
-```bash
-cd desktop
-npm run dev:full
-```
-
-顺序：检测/启动 uvicorn → 轮询 `GET /api/health` → `tauri dev`。
-
-### 5. 仅 Tauri 桌面壳
+### 3. 桌面端（Tauri）
 
 ```bash
 cd desktop
+npm install
 npm run tauri dev
 ```
 
-需先手动启动后端，或依赖 Tauri `setup` 中在 8000 空闲时自动拉起 Python 进程。
+Tauri 在 `setup` 时检测 `8000`；若未监听则用项目根 `.venv` 启动 `uvicorn`（`desktop/src-tauri/src/backend_process.rs`）。
 
----
-
-## HTTP API 摘要
-
-| 方法 | 路径 | 说明 |
-|------|------|------|
-| `POST` | `/chat` | 问答；返回 `answer`、`mode`、`latency_ms`、`retrieved_chunks` |
-| `POST` | `/upload` | 上传 `.txt` / `.pdf` 入库 |
-| `GET` | `/api/health` | 健康检查 |
-| `GET` | `/api/memory/` | 记忆占位接口 |
-| `GET` | `/api/self` | Agent 能力快照；`?question=` 可获结构化解释 |
-| `POST` | `/api/self/refresh` | 手动刷新能力快照 |
-
-**聊天示例**
+### 4. 一键开发（Backend → Health → Tauri）
 
 ```bash
-curl -X POST http://127.0.0.1:8000/chat \
-  -H "Content-Type: application/json" \
-  -d "{\"message\":\"你好\"}"
+cd desktop
+npm install
+npm run dev:full
 ```
 
-**刷新自我认知**
-
-```bash
-curl -X POST http://127.0.0.1:8000/api/self/refresh
-```
-
----
-
-## 核心能力
-
-| 能力 | 说明 |
-|------|------|
-| **选择性 RAG 路由** | `direct` / `rag` / `hybrid`；hybrid 先检索，top1 相关度低于阈值则降级 direct |
-| **自适应分块** | `RuleBasedChunkRouter`：recursive / hierarchical / semantic |
-| **本地嵌入 + Chroma** | HuggingFace 嵌入持久化到 `./chroma_db` |
-| **Self-Awareness** | 启动时 `refresh_snapshot()`；对话 system 注入能力摘要 |
-| **记忆** | `NullMemoryStore`（写入不持久化，未注入 RAG 上下文） |
-| **桌面交互** | 托盘、`Ctrl+Shift+Space` 显隐窗口 |
+脚本：`scripts/dev-start.js`（轮询 `/api/health`，最长 20s，再启动 `tauri dev`）。
 
 ---
 
 ## 配置说明
 
-主要环境变量见 **`.env.example`**：
+配置由项目根 **`.env` 文件** 加载（`backend/rag/config.py` 的 `RAGConfig` **不读取** Windows 用户环境变量中的 `OPENAI_API_KEY`，避免与 `.env` 冲突）。启动时 `backend/main.py` 会调用 `ensure_project_env()` 定位该文件。
 
-| 变量 | 用途 |
+| 变量 | 作用 |
 |------|------|
-| `OPENAI_API_KEY` | 对话 LLM（必填才能真实回答） |
-| `OPENAI_API_BASE` | 兼容网关（如 DeepSeek） |
-| `LLM_MODEL` | 对话模型名 |
-| `EMBEDDING_MODEL` | 本地嵌入模型 ID |
-| `CHROMA_DB_PATH` | 向量库目录 |
-| `RETRIEVER_TOP_K` | 检索条数 |
-| `HYBRID_RELEVANCE_THRESHOLD` | hybrid 选择性路由阈值（默认 0.35） |
-| `VITE_API_BASE` | 前端 API 根地址 |
+| `OPENAI_API_KEY` | 对话 LLM、温记忆提取（必需） |
+| `OPENAI_API_BASE` | OpenAI 兼容网关，默认 DeepSeek |
+| `LLM_MODEL` | 对话模型，默认 `deepseek-v4-pro` |
+| `LLM_TEMPERATURE` | 生成温度，默认 `0.2` |
+| `EMBEDDING_MODEL` | 本地嵌入，默认 `sentence-transformers/all-MiniLM-L6-v2` |
+| `EMBEDDING_DEVICE` | `cpu` / `cuda` / `mps` |
+| `CHROMA_DB_PATH` | Chroma 目录；SQLite 记忆库为同目录下 `xiaodesk_memory.db` |
+| `CHROMA_COLLECTION_NAME` | 默认 `xiaodesk_kb` |
+| `RETRIEVER_TOP_K` | 检索条数，默认 `4` |
+| `HYBRID_RELEVANCE_THRESHOLD` | HYBRID 降级阈值，默认 `0.35` |
+| `CHUNK_SIZE` / `CHUNK_OVERLAP` | 分块参数 |
+| `TAVILY_API_KEY` | `search_web` 优先搜索源 |
+| `BRAVE_API_KEY` | `search_web` 备选搜索源 |
+| `WEB_SEARCH_MAX_RESULTS` | 搜索条数上限，默认 `5` |
+| `WEB_SEARCH_MOCK` | `true` 时仅开发联调用模拟数据 |
+| `MCP_ENABLED` | 是否启动 MCP，默认 `false` |
+| `MCP_SERVERS` | JSON 数组；空则内置 filesystem + shell + git |
+| `MCP_WORKSPACE` | filesystem Server 工作目录 |
+| `MCP_TOOL_TIMEOUT_SEC` | MCP 调用超时 |
 
-更换嵌入模型后请删除 `chroma_db` 或修改 `CHROMA_COLLECTION_NAME`，避免维度不一致。
+前端：`VITE_API_BASE`（`desktop/src/services/api.ts`）。
 
 ---
 
-## 评测
+## 项目目录
 
-**路由与选择性 RAG（进程内，无需 LLM）**
+```
+XiaoDesk/
+├── backend/
+│   ├── main.py                 # FastAPI；启动时加载根目录 .env
+│   ├── api/                    # chat, upload, health, memory, self, tools
+│   ├── chat/                   # ChatService, 路由, rag_gateway, agent/MCP runners
+│   ├── rag/                    # pipeline, Chroma, LLMClient, prompts
+│   ├── memory/                 # sqlite_store, conversation 协议
+│   ├── mcp/                    # client, registry, router, servers/
+│   ├── self_awareness/         # scanner, extractor, snapshot.json
+│   ├── skills/                 # search_web, desktop_skills, search_engine
+│   ├── eval/                   # benchmark, datasets/, results/
+│   ├── core/                   # startup lifespan, env_loader
+│   └── requirements.txt
+├── desktop/
+│   ├── src/                    # ChatPage, MarkdownMessage, api.ts, MemoryPanel
+│   └── src-tauri/              # 托盘、快捷键、backend_process
+├── scripts/dev-start.js
+├── docs/architecture.md
+├── .env.example
+├── eval_agent.py
+└── README.md
+```
+
+---
+
+## 路由一览（规则摘要）
+
+| 路由 | 典型触发 | 执行 |
+|------|----------|------|
+| `rag` | 知识库、上传文档、总结资料 | `RAGPipeline.query_with_chunks` |
+| `hybrid` | 结合代码/文档分析优化 | `query_selective_hybrid`（可能降为 `direct`） |
+| `agent` | 打开网页、本机时间、**新闻/搜索/查一下** | `agent_runner` + 多轮 `search_web` 等 |
+| `mcp_tool` | 列目录、执行命令、git | `mcp_tool_runner`（失败可降级 `direct`） |
+| `direct` | 问候、通识技术题等 | 直接 LLM |
+
+**ChatService 特例**：`is_self_awareness_question()` 命中时**强制 `direct`**，并注入 `generate_architect_document` 生成的 Architect 蓝图（不触发 Chroma 检索）。
+
+分类顺序见 `docs/architecture.md` §3。
+
+---
+
+## Evaluation
+
+评测前需启动后端（仓库根、已激活 `.venv`）。
+
+### 离线路由（不经过 HTTP）
 
 ```bash
 python -m backend.eval.run_eval
-python -m backend.eval.run_eval --live   # 抽样测端到端延迟
+python -m backend.eval.run_eval --live
 ```
 
-**问答质量（HTTP，需后端已启动）**
+数据集：`backend/eval/routing_dataset.json`（12 条）。
+
+### HTTP 全量评测
 
 ```bash
-python eval_agent.py
-python eval_agent.py --dataset eval_dataset.json --output report.json
+python -m backend.eval.benchmark --routing
+python -m backend.eval.benchmark --latency
+python -m backend.eval.benchmark --self
+python -m backend.eval.benchmark --mcp
+python -m backend.eval.benchmark --full
+python -m backend.eval.benchmark --full --stability
+```
+
+报告：`backend/eval/results/report_<timestamp>.json` 与 `.md`。  
+数据集：`backend/eval/datasets/`（`routing.json` 等，含联网搜索用例）。
+
+### 根目录简易脚本
+
+```bash
+python eval_agent.py --dataset eval_dataset.json
 ```
 
 ---
 
-## Phase-2 规划
+## 参考指标
 
-- 会话 Memory 持久化（SQLite）并注入多轮上下文
-- 流式输出（SSE）与 citations 回传前端
-- `OllamaProvider`、FAISS 等可插拔向量库
-- 快捷键与后端端口配置化
+来自 `backend/eval/results/report_20260520_180011.json`（本机环境，仅供参考）：
+
+| 指标 | 结果 |
+|------|------|
+| Routing accuracy (live) | **94.1%** |
+| Routing accuracy (local rules) | **100.0%** |
+| Avg latency | **~3,035 ms** |
+| P95 latency | **~5,441 ms** |
+| Self-awareness score | **66.7%** |
+| Overall score | **88.8**（等级 **A**） |
+
+更早全量报告（含 MCP 100%）：`report_20260519_134129.json`。请以自有硬件复测。
 
 ---
 
-## 许可证
+## Roadmap（由代码缺口推导）
 
-未指定；展示用途请自行补充 `LICENSE`。
+| 方向 | 状态 |
+|------|------|
+| **流式回复** | LLM 层未实现 SSE；`/chat` 仍为同步 |
+| **统一 RuntimeState** | 无请求级「配置 vs 本轮执行」自省 |
+| **引用 UI** | RAG `sections` 已有检索块，前端未做引用展示 |
+| **自省运行时状态** | 可将本轮 `route` / `rag_hit` 合并进 Architect 文档（见 architecture.md §8） |
+| **Ollama / 多 Provider** | `backend/llm/` 占位 |
+| **向量长期记忆** | `vector_memory.py` 占位 |
+| **可配置全局快捷键** | 当前 `ctrl+shift+space`（`lib.rs`） |
+
+---
+
+## License
+
+见仓库根目录（若未单独声明，以项目作者约定为准）。

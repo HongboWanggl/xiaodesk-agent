@@ -1,7 +1,7 @@
 {
   "agent_name": "XiaoDesk Assistant",
   "llm_provider": "openai_compatible (DeepSeek)",
-  "llm_model": "deepseek-v4-pro",
+  "llm_model": "deepseek-chat",
   "vector_store": "Chroma (xiaodesk_kb)",
   "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
   "embedding_device": "cpu",
@@ -32,14 +32,19 @@
       "name": "get_system_status",
       "description": "查询本机基础运行状态（本地 Python 进程视角，非远程服务器）。  适用场景：用户询问「现在几点」「当前时间」「什么系统」「系统状态」等。 返回本地时间（含时区）、操作系统名称与版本、机器类型等，不访问知识库。",
       "source": "local"
+    },
+    {
+      "name": "search_web",
+      "description": "在互联网上搜索实时信息，返回标题、摘要与 URL 列表。  必须在以下场景优先使用本工具（不要凭记忆编造）： - 今日/最近新闻、行业动态、热搜、头条 - 用户说「搜索 XX」「查一下 XX」「帮我找 XX」 - 实时价格、汇率、行情、产品发布与版本更新 - 对比推荐、外部事实核实（训练数据可能过时）  参数 query：简洁搜索词（中英文均可，建议 3～12 字，不要粘贴整段对话）。 返回：每条含「标题 / URL / 摘要」；失败时返回以「错误：」开头的说明（非模拟...",
+      "source": "local"
     }
   ],
-  "local_skills_count": 2,
-  "memory_type": "SQLiteMemoryStore (hot=87, warm=18)",
+  "local_skills_count": 3,
+  "memory_type": "SQLiteMemoryStore (hot=331, warm=30)",
   "memory_stats": {
     "type": "SQLiteMemoryStore",
-    "hot_messages": 87,
-    "warm_facts": 18,
+    "hot_messages": 331,
+    "warm_facts": 30,
     "db_path": "C:\\Users\\19367\\Desktop\\XiaoDesk\\chroma_db\\xiaodesk_memory.db"
   },
   "hotkey": "ctrl+shift+space",
@@ -47,13 +52,14 @@
   "chroma_db_path": "C:\\Users\\19367\\Desktop\\XiaoDesk\\chroma_db",
   "openai_api_base": "https://api.deepseek.com/v1",
   "llm_temperature": 0.2,
-  "scanned_at": "2026-05-19T14:51:58.463633+00:00",
+  "scanned_at": "2026-05-20T22:53:05.071503+00:00",
   "repo_root": "C:\\Users\\19367\\Desktop\\XiaoDesk",
   "env_keys": [
     "LLM_MODEL",
     "MCP_ENABLED",
     "OPENAI_API_BASE",
-    "OPENAI_API_KEY"
+    "OPENAI_API_KEY",
+    "TAVILY_API_KEY"
   ],
   "modules": {
     "backend_rag": [
@@ -62,26 +68,33 @@
       "document_loader.py",
       "embeddings_setup.py",
       "exceptions.py",
+      "llm_client.py",
       "llm_setup.py",
       "pipeline.py",
       "prompt.py",
       "rag_chain.py",
       "retriever.py",
+      "stateless_chat_model.py",
       "text_splitter.py",
       "vector_store.py"
     ],
     "backend_chat": [
       "__init__.py",
       "agent_runner.py",
+      "agent_tool_loop.py",
       "chat_service.py",
       "conversation_invoke.py",
       "kb_ingest.py",
       "mcp_tool_runner.py",
       "memory_context.py",
       "memory_extractor.py",
+      "message_preservation.py",
       "query_router.py",
       "rag_gateway.py",
-      "schemas.py"
+      "response_contract.py",
+      "schemas.py",
+      "tool_parser.py",
+      "tool_run_result.py"
     ],
     "backend_memory": [
       "__init__.py",
@@ -93,7 +106,9 @@
     "backend_skills": [
       "__init__.py",
       "base.py",
-      "desktop_skills.py"
+      "desktop_skills.py",
+      "search_engine.py",
+      "web_search.py"
     ],
     "desktop_src_ts": [
       "constants/copy.ts",
@@ -103,6 +118,7 @@
       "hooks/useTauriWindowShortcut.ts",
       "services/api.ts",
       "store/index.ts",
+      "types/agent-response.ts",
       "types/chat.ts",
       "types/index.ts",
       "types/memory.ts",
@@ -119,9 +135,27 @@
     "local_skills": "backend/skills/ + backend/chat/agent_runner.py",
     "mcp_tools": "backend/mcp/ + backend/chat/mcp_tool_runner.py"
   },
-  "mcp_enabled": false,
-  "loaded_tools": [],
-  "tool_count": 0,
+  "mcp_enabled": true,
+  "loaded_tools": [
+    "filesystem__read_file",
+    "filesystem__read_text_file",
+    "filesystem__read_media_file",
+    "filesystem__read_multiple_files",
+    "filesystem__write_file",
+    "filesystem__edit_file",
+    "filesystem__create_directory",
+    "filesystem__list_directory",
+    "filesystem__list_directory_with_sizes",
+    "filesystem__directory_tree",
+    "filesystem__move_file",
+    "filesystem__search_files",
+    "filesystem__get_file_info",
+    "filesystem__list_allowed_directories",
+    "shell__run_shell_command",
+    "git__git_status",
+    "git__git_log"
+  ],
+  "tool_count": 17,
   "available_skills": [
     {
       "name": "open_url_in_browser",
@@ -132,6 +166,96 @@
       "name": "get_system_status",
       "description": "查询本机基础运行状态（本地 Python 进程视角，非远程服务器）。  适用场景：用户询问「现在几点」「当前时间」「什么系统」「系统状态」等。 返回本地时间（含时区）、操作系统名称与版本、机器类型等，不访问知识库。",
       "source": "local"
+    },
+    {
+      "name": "search_web",
+      "description": "在互联网上搜索实时信息，返回标题、摘要与 URL 列表。  必须在以下场景优先使用本工具（不要凭记忆编造）： - 今日/最近新闻、行业动态、热搜、头条 - 用户说「搜索 XX」「查一下 XX」「帮我找 XX」 - 实时价格、汇率、行情、产品发布与版本更新 - 对比推荐、外部事实核实（训练数据可能过时）  参数 query：简洁搜索词（中英文均可，建议 3～12 字，不要粘贴整段对话）。 返回：每条含「标题 / URL / 摘要」；失败时返回以「错误：」开头的说明（非模拟...",
+      "source": "local"
+    },
+    {
+      "name": "filesystem__read_file",
+      "description": "[filesystem] Read the complete contents of a file as text. DEPRECATED: Use read_text_file instead.",
+      "source": "mcp"
+    },
+    {
+      "name": "filesystem__read_text_file",
+      "description": "[filesystem] Read the complete contents of a file from the file system as text. Handles various text encodings and provides detailed error messages if the file cannot be read. Use this tool when you n",
+      "source": "mcp"
+    },
+    {
+      "name": "filesystem__read_media_file",
+      "description": "[filesystem] Read an image or audio file. Returns the base64 encoded data and MIME type. Only works within allowed directories.",
+      "source": "mcp"
+    },
+    {
+      "name": "filesystem__read_multiple_files",
+      "description": "[filesystem] Read the contents of multiple files simultaneously. This is more efficient than reading files one by one when you need to analyze or compare multiple files. Each file's content is returne",
+      "source": "mcp"
+    },
+    {
+      "name": "filesystem__write_file",
+      "description": "[filesystem] Create a new file or completely overwrite an existing file with new content. Use with caution as it will overwrite existing files without warning. Handles text content with proper encodin",
+      "source": "mcp"
+    },
+    {
+      "name": "filesystem__edit_file",
+      "description": "[filesystem] Make line-based edits to a text file. Each edit replaces exact line sequences with new content. Returns a git-style diff showing the changes made. Only works within allowed directories.",
+      "source": "mcp"
+    },
+    {
+      "name": "filesystem__create_directory",
+      "description": "[filesystem] Create a new directory or ensure a directory exists. Can create multiple nested directories in one operation. If the directory already exists, this operation will succeed silently. Perfec",
+      "source": "mcp"
+    },
+    {
+      "name": "filesystem__list_directory",
+      "description": "[filesystem] Get a detailed listing of all files and directories in a specified path. Results clearly distinguish between files and directories with [FILE] and [DIR] prefixes. This tool is essential f",
+      "source": "mcp"
+    },
+    {
+      "name": "filesystem__list_directory_with_sizes",
+      "description": "[filesystem] Get a detailed listing of all files and directories in a specified path, including sizes. Results clearly distinguish between files and directories with [FILE] and [DIR] prefixes. This to",
+      "source": "mcp"
+    },
+    {
+      "name": "filesystem__directory_tree",
+      "description": "[filesystem] Get a recursive tree view of files and directories as a JSON structure. Each entry includes 'name', 'type' (file/directory), and 'children' for directories. Files have no children array, ",
+      "source": "mcp"
+    },
+    {
+      "name": "filesystem__move_file",
+      "description": "[filesystem] Move or rename files and directories. Can move files between directories and rename them in a single operation. If the destination exists, the operation will fail. Works across different ",
+      "source": "mcp"
+    },
+    {
+      "name": "filesystem__search_files",
+      "description": "[filesystem] Recursively search for files and directories matching a pattern. The patterns should be glob-style patterns that match paths relative to the working directory. Use pattern like '*.ext' to",
+      "source": "mcp"
+    },
+    {
+      "name": "filesystem__get_file_info",
+      "description": "[filesystem] Retrieve detailed metadata about a file or directory. Returns comprehensive information including size, creation time, last modified time, permissions, and type. This tool is perfect for ",
+      "source": "mcp"
+    },
+    {
+      "name": "filesystem__list_allowed_directories",
+      "description": "[filesystem] Returns the list of directories that this server is allowed to access. Subdirectories within these allowed directories are also accessible. Use this to understand which directories and th",
+      "source": "mcp"
+    },
+    {
+      "name": "shell__run_shell_command",
+      "description": "[shell] 在本地 shell 执行命令并返回 stdout/stderr（超时 30s）",
+      "source": "mcp"
+    },
+    {
+      "name": "git__git_status",
+      "description": "[git] 查看 git 仓库状态 (git status -sb)",
+      "source": "mcp"
+    },
+    {
+      "name": "git__git_log",
+      "description": "[git] 查看最近提交 (git log --oneline)",
+      "source": "mcp"
     }
   ]
 }

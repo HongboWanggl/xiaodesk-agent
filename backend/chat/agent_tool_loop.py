@@ -1,0 +1,197 @@
+"""
+Agent ReAct 工具循环：LLM → 解析/执行 tool → observation → 再次 LLM → final answer。
+
+Thinking 模式：assistant 消息必须原样保留（含 reasoning_content），禁止重建 AIMessage。
+"""
+
+from __future__ import annotations
+
+import logging
+from typing import Any
+
+from langchain_core.language_models.chat_models import BaseChatModel
+from langchain_core.messages import AIMessage, BaseMessage, HumanMessage, ToolMessage
+
+from backend.chat.message_preservation import append_assistant_as_is, invoke_llm
+from backend.chat.response_contract import ToolCallRecord
+from backend.chat.tool_parser import (
+    ParsedToolCall,
+    content_implies_tool_use,
+    extract_tool_calls,
+    known_tool_names_from_tools,
+    sanitize_agent_answer,
+)
+from backend.skills.base import execute_tool
+
+_logger = logging.getLogger(__name__)
+
+_FINAL_NUDGE = (
+    "请仅根据上文工具返回的信息，用中文输出面向用户的最终回答。"
+    "不要输出任何工具调用标记、JSON 或 <local> 标签。"
+)
+
+
+def run_tool_loop(
+    llm_with_tools: BaseChatModel,
+    messages: list[BaseMessage],
+    tools: list[Any],
+    *,
+    max_rounds: int = 3,
+    final_nudge: str = _FINAL_NUDGE,
+) -> tuple[str, list[ToolCallRecord]]:
+    """
+    执行完整 tool use → observation → reasoning 闭环。
+
+    返回 (final_answer, tool_records)。仅对返回给前端的字符串做 sanitize。
+    """
+    tool_records: list[ToolCallRecord] = []
+    known = known_tool_names_from_tools(tools)
+    rounds = max(1, max_rounds)
+
+    for round_idx in range(rounds):
+        ai_msg = invoke_llm(llm_with_tools, messages, tag=f"agent_tool_loop_r{round_idx + 1}")
+        native_calls = list(getattr(ai_msg, "tool_calls", None) or [])
+        parsed_calls = (
+            extract_tool_calls(ai_msg, known_tool_names=known) if not native_calls else []
+        )
+
+        if native_calls or parsed_calls:
+            append_assistant_as_is(messages, ai_msg)
+
+            if native_calls:
+                _append_tool_results_from_native(messages, ai_msg, native_calls, tool_records)
+            else:
+                _append_tool_results_from_parsed(messages, parsed_calls, tool_records)
+
+            _logger.info(
+                "[agent] tool round %d/%d native=%d parsed=%d",
+                round_idx + 1,
+                rounds,
+                len(native_calls),
+                len(parsed_calls),
+            )
+            continue
+
+        raw_answer = _content_to_str(ai_msg)
+        if content_implies_tool_use(raw_answer):
+            parsed_calls = extract_tool_calls(ai_msg, known_tool_names=known)
+            if parsed_calls:
+                append_assistant_as_is(messages, ai_msg)
+                _append_tool_results_from_parsed(messages, parsed_calls, tool_records)
+                _logger.info("[agent] recovered tool calls from text round=%d", round_idx + 1)
+                continue
+
+        clean = sanitize_agent_answer(raw_answer)
+        if clean:
+            return clean, tool_records
+
+        if tool_records:
+            messages.append(HumanMessage(content=final_nudge))
+            continue
+
+        return raw_answer or "（模型未返回文本）", tool_records
+
+    messages.append(HumanMessage(content=final_nudge))
+    final_msg = invoke_llm(llm_with_tools, messages, tag="agent_tool_loop_final")
+    native_final = list(getattr(final_msg, "tool_calls", None) or [])
+    parsed_final = (
+        extract_tool_calls(final_msg, known_tool_names=known) if not native_final else []
+    )
+
+    if native_final or parsed_final:
+        append_assistant_as_is(messages, final_msg)
+        if native_final:
+            _append_tool_results_from_native(messages, final_msg, native_final, tool_records)
+        else:
+            _append_tool_results_from_parsed(messages, parsed_final, tool_records)
+        final_msg = invoke_llm(llm_with_tools, messages, tag="agent_tool_loop_final_after_tools")
+
+    clean = sanitize_agent_answer(_content_to_str(final_msg))
+    if clean:
+        return clean, tool_records
+    if tool_records:
+        return _fallback_from_tool_outputs(tool_records), tool_records
+    return "未能根据检索结果生成回答，请稍后重试。", tool_records
+
+
+def _append_tool_results_from_native(
+    messages: list[BaseMessage],
+    ai_msg: AIMessage,
+    native_calls: list[dict[str, Any]],
+    tool_records: list[ToolCallRecord],
+) -> None:
+    """使用模型原生 tool_calls（id 与 assistant 消息一致）。"""
+    for tc in native_calls:
+        rec = _run_tool_call_dict(tc)
+        tool_records.append(rec)
+        call_id = str(tc.get("id", "")).strip()
+        if not call_id:
+            _logger.warning("[agent] native tool_call missing id name=%s", tc.get("name"))
+            call_id = str(getattr(ai_msg, "id", "") or "")
+        messages.append(
+            ToolMessage(
+                content=str(rec.output),
+                tool_call_id=call_id,
+            )
+        )
+
+
+def _append_tool_results_from_parsed(
+    messages: list[BaseMessage],
+    parsed_calls: list[ParsedToolCall],
+    tool_records: list[ToolCallRecord],
+) -> None:
+    """正文解析出的工具调用（无原生 tool_calls 时的兜底；assistant 已 as-is 追加）。"""
+    for p in parsed_calls:
+        rec = _execute_parsed(p)
+        tool_records.append(rec)
+        messages.append(
+            ToolMessage(
+                content=str(rec.output),
+                tool_call_id=p.id,
+            )
+        )
+
+
+def _run_tool_call_dict(tc: dict[str, Any]) -> ToolCallRecord:
+    name = str(tc.get("name", "")).strip()
+    args = tc.get("args") or {}
+    if not isinstance(args, dict):
+        args = {}
+    _logger.info("[agent] tool_call name=%s args=%r", name, args)
+    output = execute_tool(name, args)
+    return ToolCallRecord(tool_name=name, input=args, output=output)
+
+
+def _execute_parsed(call: ParsedToolCall) -> ToolCallRecord:
+    _logger.info("[agent] tool_call name=%s args=%r", call.name, call.args)
+    output = execute_tool(call.name, call.args if isinstance(call.args, dict) else {})
+    return ToolCallRecord(
+        tool_name=call.name,
+        input=call.args,
+        output=output,
+    )
+
+
+def _fallback_from_tool_outputs(records: list[ToolCallRecord]) -> str:
+    parts = ["根据检索结果，摘要如下：", ""]
+    for i, rec in enumerate(records, 1):
+        preview = str(rec.output)[:1200]
+        parts.append(f"### 工具 {rec.tool_name}（{i}）\n{preview}\n")
+    parts.append("（模型未返回终稿，以上为工具原始输出。）")
+    return "\n".join(parts)
+
+
+def _content_to_str(message: BaseMessage) -> str:
+    content = getattr(message, "content", message)
+    if isinstance(content, str):
+        return content.strip() or ""
+    if isinstance(content, list):
+        texts = []
+        for block in content:
+            if isinstance(block, dict) and block.get("type") == "text":
+                texts.append(str(block.get("text", "")))
+            else:
+                texts.append(str(block))
+        return "\n".join(t for t in texts if t).strip()
+    return str(content).strip()

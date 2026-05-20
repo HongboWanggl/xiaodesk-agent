@@ -4,7 +4,7 @@
 - DIRECT：问候、通用知识、编程概念；
 - RAG：明确指向文档/知识库/上传内容；
 - HYBRID：模糊工程分析（先检索再按相关度决定是否走 RAG）；
-- AGENT：本地操控（打开网页、查询本机状态等），走本地 Python 工具；
+- AGENT：本地操控 + Web Search（打开网页、联网检索、本机状态等）；
 - MCP_TOOL：文件 / Shell / Git 等，走 MCP 工具调用（需 MCP_ENABLED）。
 """
 
@@ -56,6 +56,33 @@ _MCP_PATTERNS: tuple[re.Pattern[str], ...] = (
     re.compile(r"run.{0,12}(command|shell|script)", re.I),
     re.compile(r"git\s+(status|log|diff|branch)|仓库.{0,8}(状态|提交|日志)", re.I),
     re.compile(r"(查看|显示).{0,8}git", re.I),
+)
+
+# --- AGENT（Web Search）：时事 / 外部事实 / 对比推荐 -----------------------------
+_WEB_SEARCH_PATTERNS: tuple[re.Pattern[str], ...] = (
+    re.compile(r"(新闻|头条|热搜|快讯|资讯)"),
+    re.compile(r"(搜索|搜一下|搜下|查一下|查查|帮我查|帮我搜|查询一下|lookup)", re.I),
+    re.compile(r"(最新|最近).{0,24}(发生|动态|进展|发布|消息|新闻)"),
+    re.compile(r"(今天|昨日|本周|本月).{0,20}(新闻|消息|有什么|发生了什么|发生什么)"),
+    re.compile(r"(最近|近来).{0,12}(发生|新闻|消息)"),
+    re.compile(r"(行业|市场).{0,12}(发生|动态|新闻)"),
+    re.compile(r"(价格|股价|汇率|行情|市值).{0,16}(多少|现在|今日|当前)?"),
+    re.compile(r"(比特币|btc|以太坊|eth).{0,16}(价格|行情)?", re.I),
+    re.compile(r"(对比|比较|哪个好|哪家好|推荐).{0,40}(还是|和|vs|VS|或)", re.I),
+    re.compile(
+        r"(openai|gpt-?\d*|claude|anthropic|react\s*\d+|vue\s*\d+).{0,24}"
+        r"(新特性|新功能|发布|上线|新闻|对比|怎么样)",
+        re.I,
+    ),
+    re.compile(r"(什么是|是什么|介绍一下).{0,20}(公司|产品|平台|模型).{0,12}(最新)?", re.I),
+    re.compile(r"latest\s+(news|update|price)", re.I),
+    re.compile(r"what\s+happened", re.I),
+)
+
+# 排除：仅需本机时间/系统状态（走下方 _AGENT_PATTERNS）
+_WEB_SEARCH_EXCLUDE = re.compile(
+    r"(几点|什么时间|什么时候|几号|星期几|系统状态|本机状态|操作系统是什么)",
+    re.I,
 )
 
 # --- AGENT：本地工具 / 操控类 -----------------------------------------------
@@ -110,7 +137,7 @@ def classify(message: str) -> QueryRoute:
     """
     对用户消息做规则路由。
 
-    顺序：RAG → HYBRID → AGENT → MCP_TOOL → DIRECT 意图 → 模糊工程 → 默认 DIRECT。
+    顺序：RAG → HYBRID → WebSearch→AGENT → 本地 AGENT → MCP_TOOL → DIRECT → 默认 DIRECT。
     """
     text = (message or "").strip()
     if not text:
@@ -123,6 +150,9 @@ def classify(message: str) -> QueryRoute:
 
     if _matches_any(_HYBRID_PATTERNS, text, lowered):
         return QueryRoute.HYBRID
+
+    if _needs_web_search_agent(text, lowered):
+        return QueryRoute.AGENT
 
     if _matches_any(_AGENT_PATTERNS, text, lowered):
         return QueryRoute.AGENT
@@ -141,6 +171,13 @@ def classify(message: str) -> QueryRoute:
 
 def _matches_any(patterns: tuple[re.Pattern[str], ...], text: str, lowered: str) -> bool:
     return any(p.search(text) or p.search(lowered) for p in patterns)
+
+
+def _needs_web_search_agent(text: str, lowered: str) -> bool:
+    """需要联网检索的外部事实类问题 → AGENT（含 search_web）。"""
+    if _WEB_SEARCH_EXCLUDE.search(text) or _WEB_SEARCH_EXCLUDE.search(lowered):
+        return False
+    return _matches_any(_WEB_SEARCH_PATTERNS, text, lowered)
 
 
 def _mcp_enabled() -> bool:

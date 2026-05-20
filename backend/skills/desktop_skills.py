@@ -61,3 +61,23 @@ def get_system_status() -> str:
     except Exception as exc:
         _logger.warning("get_system_status failed: %s", exc)
         return f"获取系统状态失败：{exc}"
+
+
+@tool
+def search_web(query: str) -> str:
+    """
+    在互联网上搜索实时信息，返回标题、摘要与 URL 列表。
+
+    必须在以下场景优先使用本工具（不要凭记忆编造）：
+    - 今日/最近新闻、行业动态、热搜、头条
+    - 用户说「搜索 XX」「查一下 XX」「帮我找 XX」
+    - 实时价格、汇率、行情、产品发布与版本更新
+    - 对比推荐、外部事实核实（训练数据可能过时）
+
+    参数 query：简洁搜索词（中英文均可，建议 3～12 字，不要粘贴整段对话）。
+    返回：每条含「标题 / URL / 摘要」；失败时返回以「错误：」开头的说明（非模拟数据）。
+    """
+    from backend.skills.search_engine import run_search_web
+
+    _logger.info("[search_web] tool invoked query=%r", (query or "")[:120])
+    return run_search_web(query)

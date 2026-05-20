@@ -33,10 +33,15 @@ export function useChatPage() {
     setMessages((prev) => [...prev, userLine]);
 
     try {
-      const { answer } = await sendMessage(text);
+      const response = await sendMessage(text);
       setMessages((prev) => [
         ...prev,
-        { id: crypto.randomUUID(), role: "assistant", content: answer },
+        {
+          id: crypto.randomUUID(),
+          role: "assistant",
+          content: response.answer,
+          response,
+        },
       ]);
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));

@@ -1,5 +1,5 @@
 """
-RAG / 对话网关：按路由执行，注入自我认知与双层记忆。
+RAG / 对话网关：按路由执行，注入自我认知与双层记忆，输出 AgentResponse v1。
 """
 
 from __future__ import annotations
@@ -11,11 +11,18 @@ from dataclasses import dataclass
 from langchain_core.output_parsers import StrOutputParser
 
 from backend.chat.agent_runner import run_agent
-from backend.chat.mcp_tool_runner import run_mcp_tool
 from backend.chat.conversation_invoke import invoke_with_memory
 from backend.chat.memory_context import MemoryContext, format_warm_memory_block
-from backend.constants import RAG_QUERY_FALLBACK_MESSAGE
+from backend.chat.mcp_tool_runner import run_mcp_tool
 from backend.chat.query_router import QueryRoute
+from backend.chat.response_contract import (
+    AgentResponse,
+    build_direct_response,
+    build_fallback_response,
+    build_rag_response,
+    build_tool_response,
+)
+from backend.constants import RAG_QUERY_FALLBACK_MESSAGE
 from backend.rag.config import RAGConfig
 from backend.rag.exceptions import RAGInitializationError
 from backend.rag.llm_setup import LLMFactory
@@ -27,14 +34,33 @@ _logger = logging.getLogger(__name__)
 
 @dataclass(frozen=True)
 class GatewayResult:
-    """单次问答网关结果。"""
+    """单次问答网关结果（统一协议）。"""
 
-    answer: str
-    mode: str
-    latency_ms: float
-    retrieved_chunks: list[str]
-    route: str
+    response: AgentResponse
     rag_hit: bool | None = None
+
+    @property
+    def answer(self) -> str:
+        return self.response.answer
+
+    @property
+    def mode(self) -> str:
+        return self.response.mode
+
+    @property
+    def latency_ms(self) -> float:
+        if self.response.metadata:
+            return self.response.metadata.latency_ms
+        return 0.0
+
+    @property
+    def retrieved_chunks(self) -> list[str]:
+        if not self.response.sections:
+            return []
+        for sec in self.response.sections:
+            if sec.title == "检索上下文" and sec.items:
+                return list(sec.items)
+        return []
 
 
 def execute(
@@ -50,58 +76,67 @@ def execute(
     warm_block = format_warm_memory_block(mem.warm_facts)
 
     if not q:
-        return GatewayResult(
-            answer=RAG_QUERY_FALLBACK_MESSAGE,
-            mode="direct",
-            latency_ms=0.0,
-            retrieved_chunks=[],
+        resp = build_fallback_response(
+            RAG_QUERY_FALLBACK_MESSAGE,
             route=route.value,
-            rag_hit=None,
+            mode="direct",
         )
+        return GatewayResult(response=resp, rag_hit=None)
 
     t0 = time.perf_counter()
+
+    def _elapsed() -> float:
+        return (time.perf_counter() - t0) * 1000
+
     try:
         if route is QueryRoute.AGENT:
-            result = _run_agent(q, self_awareness=self_awareness, memory=mem)
+            result = _run_agent(q, self_awareness=self_awareness, memory=mem, latency_ms=_elapsed())
         elif route is QueryRoute.MCP_TOOL:
-            result = _run_mcp_tool(q, self_awareness=self_awareness, memory=mem)
+            result = _run_mcp_tool(q, self_awareness=self_awareness, memory=mem, latency_ms=_elapsed())
         elif route is QueryRoute.DIRECT:
-            result = _run_direct(q, self_awareness=self_awareness, warm_block=warm_block, memory=mem)
+            result = _run_direct(
+                q,
+                self_awareness=self_awareness,
+                warm_block=warm_block,
+                memory=mem,
+                latency_ms=_elapsed(),
+            )
         elif route is QueryRoute.RAG:
-            result = _run_rag(q, self_awareness=self_awareness, warm_block=warm_block, memory=mem)
+            result = _run_rag(
+                q,
+                self_awareness=self_awareness,
+                warm_block=warm_block,
+                memory=mem,
+                latency_ms=_elapsed(),
+            )
         else:
             result = _run_selective_hybrid(
-                q, self_awareness=self_awareness, warm_block=warm_block, memory=mem
+                q,
+                self_awareness=self_awareness,
+                warm_block=warm_block,
+                memory=mem,
+                latency_ms=_elapsed(),
             )
     except RAGInitializationError as exc:
         _logger.warning("网关 RAG/LLM 未就绪: %s", exc)
-        return GatewayResult(
-            answer=RAG_QUERY_FALLBACK_MESSAGE,
-            mode="direct",
-            latency_ms=(time.perf_counter() - t0) * 1000,
-            retrieved_chunks=[],
+        resp = build_fallback_response(
+            RAG_QUERY_FALLBACK_MESSAGE,
             route=route.value,
-            rag_hit=False,
+            latency_ms=_elapsed(),
         )
+        return GatewayResult(response=resp, rag_hit=False)
     except Exception as exc:
         _logger.warning("execute failed route=%s: %s", route.value, exc)
-        return GatewayResult(
-            answer=RAG_QUERY_FALLBACK_MESSAGE,
-            mode="direct",
-            latency_ms=(time.perf_counter() - t0) * 1000,
-            retrieved_chunks=[],
+        resp = build_fallback_response(
+            RAG_QUERY_FALLBACK_MESSAGE,
             route=route.value,
-            rag_hit=False,
+            latency_ms=_elapsed(),
         )
+        return GatewayResult(response=resp, rag_hit=False)
 
-    return GatewayResult(
-        answer=result.answer,
-        mode=result.mode,
-        latency_ms=(time.perf_counter() - t0) * 1000,
-        retrieved_chunks=result.retrieved_chunks,
-        route=route.value,
-        rag_hit=result.rag_hit,
-    )
+    if result.response.metadata:
+        result.response.metadata.latency_ms = _elapsed()
+    return result
 
 
 def _run_mcp_tool(
@@ -109,27 +144,34 @@ def _run_mcp_tool(
     *,
     self_awareness: str,
     memory: MemoryContext,
+    latency_ms: float,
 ) -> GatewayResult:
-    answer = run_mcp_tool(q, self_awareness=self_awareness, memory=memory)
-    if answer is None:
+    run = run_mcp_tool(q, self_awareness=self_awareness, memory=memory)
+    if run is None:
         _logger.info("[MCP] fallback triggered route=mcp_tool → direct")
-        direct = _run_direct(q, self_awareness=self_awareness, warm_block=format_warm_memory_block(memory.warm_facts), memory=memory)
-        return GatewayResult(
-            answer=direct.answer + "\n\n（提示：MCP 工具服务未就绪，已改为普通对话回答。）",
-            mode="direct",
+        direct = _run_direct(
+            q,
+            self_awareness=self_awareness,
+            warm_block=format_warm_memory_block(memory.warm_facts),
+            memory=memory,
             latency_ms=0.0,
-            retrieved_chunks=[],
-            route=QueryRoute.MCP_TOOL.value,
-            rag_hit=None,
         )
-    return GatewayResult(
-        answer=answer,
+        note = direct.response.answer + "\n\n（提示：MCP 工具服务未就绪，已改为普通对话回答。）"
+        resp = build_direct_response(
+            note,
+            route=QueryRoute.MCP_TOOL.value,
+            latency_ms=latency_ms,
+        )
+        return GatewayResult(response=resp, rag_hit=None)
+
+    resp = build_tool_response(
+        run.answer,
         mode="mcp_tool",
-        latency_ms=0.0,
-        retrieved_chunks=[],
         route=QueryRoute.MCP_TOOL.value,
-        rag_hit=None,
+        tool_calls=run.tool_calls,
+        latency_ms=latency_ms,
     )
+    return GatewayResult(response=resp, rag_hit=None)
 
 
 def _run_agent(
@@ -137,16 +179,17 @@ def _run_agent(
     *,
     self_awareness: str,
     memory: MemoryContext,
+    latency_ms: float,
 ) -> GatewayResult:
-    answer = run_agent(q, self_awareness=self_awareness, memory=memory)
-    return GatewayResult(
-        answer=answer,
+    run = run_agent(q, self_awareness=self_awareness, memory=memory)
+    resp = build_tool_response(
+        run.answer,
         mode="agent",
-        latency_ms=0.0,
-        retrieved_chunks=[],
         route=QueryRoute.AGENT.value,
-        rag_hit=None,
+        tool_calls=run.tool_calls,
+        latency_ms=latency_ms,
     )
+    return GatewayResult(response=resp, rag_hit=None)
 
 
 def _run_direct(
@@ -155,6 +198,7 @@ def _run_direct(
     self_awareness: str,
     warm_block: str,
     memory: MemoryContext,
+    latency_ms: float,
 ) -> GatewayResult:
     config = RAGConfig()
     llm = LLMFactory().create(config)
@@ -174,14 +218,12 @@ def _run_direct(
         chain = prompt | llm | StrOutputParser()
         answer = str(chain.invoke({"question": q}))
 
-    return GatewayResult(
-        answer=answer,
-        mode="direct",
-        latency_ms=0.0,
-        retrieved_chunks=[],
+    resp = build_direct_response(
+        answer,
         route=QueryRoute.DIRECT.value,
-        rag_hit=None,
+        latency_ms=latency_ms,
     )
+    return GatewayResult(response=resp, rag_hit=None)
 
 
 def _run_rag(
@@ -190,6 +232,7 @@ def _run_rag(
     self_awareness: str,
     warm_block: str,
     memory: MemoryContext,
+    latency_ms: float,
 ) -> GatewayResult:
     pipeline = get_rag_pipeline()
     answer, chunks = pipeline.query_with_chunks(
@@ -198,14 +241,15 @@ def _run_rag(
         warm_memory_block=warm_block,
         hot_history=memory.hot_history if memory.has_hot else None,
     )
-    return GatewayResult(
-        answer=answer,
-        mode="rag",
-        latency_ms=0.0,
-        retrieved_chunks=chunks,
+    resp = build_rag_response(
+        answer,
         route=QueryRoute.RAG.value,
+        mode="rag",
+        retrieved_chunks=chunks,
+        latency_ms=latency_ms,
         rag_hit=True,
     )
+    return GatewayResult(response=resp, rag_hit=True)
 
 
 def _run_selective_hybrid(
@@ -214,6 +258,7 @@ def _run_selective_hybrid(
     self_awareness: str,
     warm_block: str,
     memory: MemoryContext,
+    latency_ms: float,
 ) -> GatewayResult:
     pipeline = get_rag_pipeline()
     selective = pipeline.query_selective_hybrid(
@@ -222,14 +267,24 @@ def _run_selective_hybrid(
         warm_memory_block=warm_block,
         hot_history=memory.hot_history if memory.has_hot else None,
     )
-    return GatewayResult(
-        answer=selective.answer,
-        mode=selective.effective_mode,
-        latency_ms=0.0,
-        retrieved_chunks=selective.retrieved_chunks,
-        route=QueryRoute.HYBRID.value,
-        rag_hit=selective.rag_hit,
-    )
+    if selective.rag_hit and selective.retrieved_chunks:
+        resp = build_rag_response(
+            selective.answer,
+            route=QueryRoute.HYBRID.value,
+            mode="hybrid",
+            retrieved_chunks=selective.retrieved_chunks,
+            latency_ms=latency_ms,
+            rag_hit=selective.rag_hit,
+        )
+    else:
+        resp = build_direct_response(
+            selective.answer,
+            route=QueryRoute.HYBRID.value,
+            mode="hybrid",
+            latency_ms=latency_ms,
+            rag_hit=selective.rag_hit,
+        )
+    return GatewayResult(response=resp, rag_hit=selective.rag_hit)
 
 
 def query_direct(query: str) -> str:

@@ -12,7 +12,11 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-from backend.self_awareness.extractor import build_snapshot
+from backend.self_awareness.extractor import (
+    build_snapshot,
+    generate_architect_document,
+    merge_live_runtime_config,
+)
 from backend.self_awareness.scanner import scan
 
 _logger = logging.getLogger(__name__)
@@ -175,8 +179,22 @@ class SelfAwarenessService:
             },
         )
 
+    def format_architect_system_block(self) -> str:
+        """
+        Architect 蓝图全文 + 作答约束（仅自省问句经 ChatService 注入）。
+        """
+        snap = merge_live_runtime_config(self.get_snapshot())
+        doc = generate_architect_document(snap)
+        return (
+            "【XiaoDesk Architect 蓝图 — 自省模式】\n"
+            "你必须严格依据下列实时代码拓扑、激活配置与工具清单作答；"
+            "不得编造未列出的模块、路径、参数、工具或服务。\n"
+            "若问题超出文档范围，应说明「当前运行时快照未包含该信息」，禁止猜测。\n\n"
+            f"{doc}"
+        )
+
     def format_for_system_prompt(self) -> str:
-        """压缩快照为 system prompt 附录（供 ChatService 注入）。"""
+        """压缩快照为 system prompt 附录（遗留 API / GET /api/self 等，非主对话默认注入）。"""
         snap = self.get_snapshot()
         lines = [
             "【XiaoDesk 运行时自我认知 — 回答「自身能力」类问题时必须依据以下内容，勿编造未列出的实现】",

@@ -137,17 +137,19 @@ class AgentEvalClient:
 
         answer = str(data.get("answer", ""))
         mode = str(data.get("mode", ""))
-        chunks = data.get("retrieved_chunks") or []
-        if not isinstance(chunks, list):
-            chunks = []
+        meta = data.get("metadata") or {}
+        latency_ms = float(
+            meta.get("latency_ms", data.get("latency_ms", latency))
+        )
+        chunks = _chunks_from_agent_response(data)
         degraded = _detect_degraded(answer, mode)
 
         return ChatResponse(
             ok=True,
             answer=answer,
             mode=mode,
-            latency_ms=float(data.get("latency_ms", latency)),
-            retrieved_chunks=[str(c) for c in chunks],
+            latency_ms=latency_ms,
+            retrieved_chunks=chunks,
             http_status=status,
             degraded=degraded,
             raw=data,
@@ -251,6 +253,24 @@ class AgentEvalClient:
                 time.sleep(self.retry_backoff_sec * attempt)
 
         return None, status, latency, self.retries + 1, last_err
+
+
+def _chunks_from_agent_response(data: dict[str, Any]) -> list[str]:
+    """从 v1 sections 或旧版 retrieved_chunks 提取检索片段。"""
+    legacy = data.get("retrieved_chunks")
+    if isinstance(legacy, list) and legacy:
+        return [str(c) for c in legacy]
+    sections = data.get("sections") or []
+    if not isinstance(sections, list):
+        return []
+    for sec in sections:
+        if not isinstance(sec, dict):
+            continue
+        if sec.get("title") == "检索上下文":
+            items = sec.get("items") or []
+            if isinstance(items, list):
+                return [str(i) for i in items]
+    return []
 
 
 def _detect_degraded(answer: str, mode: str) -> bool:
