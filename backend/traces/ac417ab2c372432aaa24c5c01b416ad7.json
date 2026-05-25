@@ -1,0 +1,27 @@
+{
+  "trace_id": "ac417ab2c372432aaa24c5c01b416ad7",
+  "created_at": "2026-05-25T04:33:41.506561+00:00",
+  "status": "success",
+  "query": "Explain the concept of recursion in programming",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T04:33:45.369835+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "Recursion is a programming technique where a function calls itself to solve a problem by breaking it down into smaller, similar subproblems.\n\n**Key components:**\n1. **Base case** — stops the recursion (prevents infinite loop)\n2. **Recursive case** — function calls itself with a smaller input\n\n**Example (factorial):**\n```rust\nfn factorial(n: u32) -> u32 {\n    if n <= 1 {  // base case\n        1\n    } else {     // recursive case\n        n * factorial(n - 1)\n    }\n}\n\nfn main() {\n    println!(\"{}\", factorial(5)); // 120\n}\n```\n\n**How it works for `factorial(3)`:**\n```\nfactorial(3) → 3 * factorial(2)\n                    → 2 * factorial(1)\n                        → 1 (base case)\n                    → 2 * 1 = 2\n             → 3 * 2 = 6\n```\n\n**When to use:**\n- Tree/graph traversal\n- Divide-and-conquer algorithms (merge sort, quicksort)\n- Problems with recursive structure (file system, JSON parsing)\n\n**Caution:** Each call adds to the call stack — deep recursion can cause stack overflow. Iteration is often more efficient for simple loops.",
+    "mode": "direct",
+    "latency_ms": 2818.459099999018,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T04:33:48.189598+00:00"
+  }
+}

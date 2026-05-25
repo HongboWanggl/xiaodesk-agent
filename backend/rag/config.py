@@ -58,8 +58,12 @@ class RAGConfig(BaseSettings):
         description="嵌入推理设备，例如 cpu / cuda / mps。",
     )
     LLM_MODEL: str = Field(
-        default="deepseek-v4-pro",
-        description="对话模型名（DeepSeek OpenAI 兼容 API，如 deepseek-v4-pro / deepseek-chat）。",
+        default="deepseek-chat",
+        description="对话模型名（DeepSeek OpenAI 兼容 API）。",
+    )
+    LLM_MODEL_FAST: str | None = Field(
+        default=None,
+        description="Agent 工具决策轮次使用的快速模型（留空则复用 LLM_MODEL）。",
     )
     CHROMA_DB_PATH: str = Field(
         default="./chroma_db",

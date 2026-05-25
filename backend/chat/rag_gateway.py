@@ -28,7 +28,7 @@ from backend.rag.exceptions import RAGInitializationError
 from backend.rag.llm_setup import LLMFactory
 from backend.rag.pipeline import get_rag_pipeline
 from backend.rag.prompt import build_direct_prompt
-
+from backend.trace.collector import TraceCollector
 _logger = logging.getLogger(__name__)
 
 
@@ -69,6 +69,7 @@ def execute(
     *,
     self_awareness: str = "",
     memory: MemoryContext | None = None,
+    collector: TraceCollector | None = None,
 ) -> GatewayResult:
     """按初始路由执行并计时。"""
     q = (query or "").strip()
@@ -90,9 +91,9 @@ def execute(
 
     try:
         if route is QueryRoute.AGENT:
-            result = _run_agent(q, self_awareness=self_awareness, memory=mem, latency_ms=_elapsed())
+            result = _run_agent(q, self_awareness=self_awareness, memory=mem, latency_ms=_elapsed(), collector=collector)
         elif route is QueryRoute.MCP_TOOL:
-            result = _run_mcp_tool(q, self_awareness=self_awareness, memory=mem, latency_ms=_elapsed())
+            result = _run_mcp_tool(q, self_awareness=self_awareness, memory=mem, latency_ms=_elapsed(), collector=collector)
         elif route is QueryRoute.DIRECT:
             result = _run_direct(
                 q,
@@ -145,8 +146,9 @@ def _run_mcp_tool(
     self_awareness: str,
     memory: MemoryContext,
     latency_ms: float,
+    collector: TraceCollector | None = None,
 ) -> GatewayResult:
-    run = run_mcp_tool(q, self_awareness=self_awareness, memory=memory)
+    run = run_mcp_tool(q, self_awareness=self_awareness, memory=memory, collector=collector)
     if run is None:
         _logger.info("[MCP] fallback triggered route=mcp_tool → direct")
         direct = _run_direct(
@@ -180,8 +182,9 @@ def _run_agent(
     self_awareness: str,
     memory: MemoryContext,
     latency_ms: float,
+    collector: TraceCollector | None = None,
 ) -> GatewayResult:
-    run = run_agent(q, self_awareness=self_awareness, memory=memory)
+    run = run_agent(q, self_awareness=self_awareness, memory=memory, collector=collector)
     resp = build_tool_response(
         run.answer,
         mode="agent",

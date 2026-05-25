@@ -1,0 +1,41 @@
+{
+  "trace_id": "92f1a16786ea4d53bc39acac0d984159",
+  "created_at": "2026-05-25T03:01:14.665839+00:00",
+  "status": "success",
+  "query": "执行命令 echo hello",
+  "session_id": "default",
+  "route": {
+    "decision": "mcp_tool",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T03:01:15.963060+00:00"
+  },
+  "tools": {
+    "calls": [
+      {
+        "tool_name": "shell__run_shell_command",
+        "input": {
+          "command": "echo hello",
+          "cwd": "C:\\Users\\19367\\Desktop\\XiaoDesk\\workspace"
+        },
+        "output": "hello"
+      }
+    ],
+    "total_rounds": 0,
+    "started_at": "2026-05-25T03:01:17.363091+00:00",
+    "finished_at": "2026-05-25T03:01:23.131795+00:00"
+  },
+  "response": {
+    "answer": "MCP tools are unavailable — I can't run `echo hello` for you right now. You can just type it yourself:\n\n```bash\necho hello\n```\n\n（提示：MCP 工具服务未就绪，已改为普通对话回答。）\n\n（提示：MCP 工具服务未就绪，已改为普通对话回答。）",
+    "mode": "direct",
+    "latency_ms": 7167.494900000747,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T03:01:23.131795+00:00"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "trace_id": "743dbd3aeea441e9bd1149cab4ff70ce",
+  "created_at": "2026-05-23T14:50:40.298423+00:00",
+  "status": "success",
+  "query": "帮我随便创建一个文件， 写点内容",
+  "session_id": "default",
+  "route": {
+    "decision": "mcp_tool",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-23T14:50:40.302422+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "好的，我在工作目录下创建一个示例文件。",
+    "mode": "mcp_tool",
+    "latency_ms": 5647.598800000196,
+    "rag_hit": null,
+    "error": null,
+    "timestamp": "2026-05-23T14:50:45.951341+00:00"
+  }
+}

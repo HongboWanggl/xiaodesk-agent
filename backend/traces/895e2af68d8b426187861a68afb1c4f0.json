@@ -1,0 +1,27 @@
+{
+  "trace_id": "895e2af68d8b426187861a68afb1c4f0",
+  "created_at": "2026-05-25T02:09:02.872084+00:00",
+  "status": "success",
+  "query": "这段代码如何改进性能",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T02:09:04.084278+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "根据你之前的 R 绘图代码（`pivot_longer` + `facet_wrap` 批量绘制箱型图），针对 **数据量大（如百万行）** 或 **需要频繁重复生成** 的场景，以下是性能改进建议：\n\n---\n\n## ⚡ 性能改进方向\n\n### 1. 数据处理层面：用 `data.table` 替代 `dplyr` 进行长宽转换\n`pivot_longer` 在大型数据上可能较慢，改用 `data.table::melt` 可提速数倍：\n\n```r\nlibrary(data.table)\ndt <- as.data.table(df)\ndt_long <- melt(dt, \n                id.vars = \"Y\",\n                measure.vars = c(\"X15占比\", \"X23占比\", \"X28占比\", \"X36占比\"),\n                variable.name = \"变量\",\n                value.name = \"占比\")\n```\n\n然后直接用 `ggplot(dt_long, aes(...))` 绘图。`data.table` 的列操作更底层，内存效率高。\n\n---\n\n### 2. 预计算统计量，避免 `stat_summary` 实时运算\n`stat_summary(fun = mean)` 每次渲染都会重新计算均值。若数据量大且分组多，可以预先算出各组均值：\n\n```r\nlibrary(data.table)\nmean_dt <- dt_long[, .(mean_val = mean(占比)), by = .(Y, 变量)]\n```\n\n绘图时用 `geom_point` 替代 `stat_summary`：\n\n```r\ngeom_point(data = mean_dt, aes(y = mean_val), shape = 18, size = 3, color = \"red\")\n```\n\n这样避免了面向绘图设备的重复聚合。\n\n---\n\n### 3. 分面数据量超大时，考虑拆分绘图对象\n`facet_wrap` 会一次性渲染所有分面，占用大量内存。若 k 值很大（例如 20+ 变量），可用 `lapply` 生成单张图的列表，再通过 `patchwork` 拼接，避免图形引擎同时处理过多数据。\n\n---\n\n### 4. 减少图层渲染开销\n- 关闭不需要的美学抖动：`position = \"dodge\"` 可能增加计算量，确保仅在必要时使用。\n- 若只需箱型图轮廓，使用 `geom_boxplot(outlier.shape = NA)` 可减少异常值点的绘制数量（尤其当异常值非常多时）。\n- 避免使用自动计算 stat（如 `stat_boxplot`），直接使用 `geom_boxplot` 更高效。\n\n---\n\n### 5. 输出设备优化：使用 `ragg` 或 `Cairo` 渲染\n`ggsave` 默认以基础设备生成图形，`ragg` 是更快的抗锯齿设备，适合生成 PNG/JPEG：\n\n```r\nlibrary(ragg)\nggsave(\"plot.png\", plot = p, device = \"agg_png\", width = 8, height = 6)\n```\n\n对于矢量格式，`Cairo` 设备比默认 `cairo_pdf` 更快。\n\n---\n\n### 6. 并行化批量生成多个图表\n如果需要生成 100 张不同分组维度的箱型图，可以用 `future` + `furrr` 并行执行 `ggplot` 构建和保存：\n\n```r\nlibrary(future)\nplan(multisession, workers = 4)\nfurrr::future_map(list_of_plots, ggsave, ...)\n```\n\n---\n\n### 7. 使用 `ggplot2` 内部的性能分析\n开启 `ggplot2` 的性能报告，定位瓶颈：\n\n```r\noptions(ggplot2.use_profiler = TRUE)\n```\n\n然后运行绘图，控制台会打印各步骤耗时。\n\n---\n\n### 8. 采样绘图，用于探索阶段\n探索分析时不必使用全部数据，随机抽样可以快速迭代图形：\n\n```r\ndt_sample <- dt_long[sample(.N, 50000)]  # data.table 语法\n```\n\n---\n\n## 📊 改进前后对比\n\n| 环节            | 原方案                     | 优化后                      | 预期提速       |\n|-----------------|----------------------------|-----------------------------|----------------|\n| 长宽转换        | `pivot_longer`             | `data.table::melt`          | 2~5×           |\n| 均值计算        | `stat_summary` 实时算      | 预计算后用 `geom_point`     | 1.5~3×         |\n| 图形输出        | 默认设备                   | `ragg` / `Cairo`            | 1.2~2×         |\n| 分面大数据渲染  | 一次性 `facet_wrap`        | 拆分 + `patchwork`          | 降低内存峰值   |\n\n---\n\n> 以上建议基于你的箱型图场景，实际效果取决于数据规模和硬件。建议先从**预计算 + data.table**入手，这两项改动成本低、收益明显。如有具体的运行时间或数据量，可以给出更量化的方案。",
+    "mode": "direct",
+    "latency_ms": 35816.120800001954,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T02:09:39.901825+00:00"
+  }
+}

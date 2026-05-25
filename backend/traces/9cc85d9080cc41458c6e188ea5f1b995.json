@@ -1,0 +1,22 @@
+{
+  "trace_id": "9cc85d9080cc41458c6e188ea5f1b995",
+  "created_at": "2026-05-23T17:28:56.783624+00:00",
+  "status": "success",
+  "query": "如何在 FastAPI 中处理 CORS",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-23T17:28:56.787623+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "在 FastAPI 中处理跨域（CORS）非常简单，框架内置了 `CORSMiddleware` 中间件。\n\n**1. 理解 CORS**\n浏览器出于安全，会阻止前端 JavaScript 向不同源（协议 + 域名 + 端口）发送请求，除非目标服务器明确允许。你的 React 前端（比如 `http://localhost:3000`）请求后端 API（`http://localhost:8000`）就需要配置 CORS。\n\n**2. 基本用法**\n在创建 FastAPI 实例后，挂载 `CORSMiddleware`：\n\n```python\nfrom fastapi import FastAPI\nfrom fastapi.middleware.cors import CORSMiddleware\n\napp = FastAPI()\n\napp.add_middleware(\n    CORSMiddleware,\n    allow_origins=[\"http://localhost:3000\"],   # 允许的前端源\n    allow_credentials=True,                    # 允许发送 Cookie/鉴权头\n    allow_methods=[\"*\"],                       # 允许所有 HTTP 方法\n    allow_headers=[\"*\"],                       # 允许所有请求头\n)\n```\n\n**3. 常用参数说明**\n- `allow_origins`：白名单，列出允许的源。`[\"*\"]` 表示允许所有源（当需要携带凭证时不能使用通配符，须明确列出）。\n- `allow_credentials`：是否允许携带凭证（如 Cookie、Authorization 头）。如果设为 `True`，`allow_origins` 必须指定具体源，不能是 `\"*\"`。\n- `allow_methods`：允许的 HTTP 方法列表，如 `[\"GET\", \"POST\"]`，或者 `[\"*\"]`。\n- `allow_headers`：允许的请求头列表，常用 `[\"*\"]` 或 `[\"Content-Type\", \"Authorization\"]`。\n\n**4. 实际开发建议**\n- **开发环境**：直接允许所有源 `allow_origins=[\"*\"]`（但要注意 credential 限制），方便调试。\n- **生产环境**：从环境变量或配置文件读取具体的前端域名。\n- 结合当前项目，你可以在 `backend/app/core/config.py` 里添加允许的源列表，然后在 `app.add_middleware` 时引用配置。\n\n**5. 完整配置示例（支持凭证）**\n```python\norigins = [\n    \"http://localhost:3000\",\n    \"https://your-frontend-domain.com\",\n]\n\napp.add_middleware(\n    CORSMiddleware,\n    allow_origins=origins,\n    allow_credentials=True,\n    allow_methods=[\"GET\", \"POST\", \"PUT\", \"DELETE\", \"OPTIONS\"],\n    allow_headers=[\"*\"],\n)\n```\n\n**6. 注意事项**\n- 中间件顺序很重要，通常要放在最前面，以便提前处理预检请求（OPTIONS）。\n- 如果使用了反向代理（如 Nginx），还可以在代理层处理 CORS，但应用层配置依然有效。\n\n如果需要针对特定路由更细粒度的控制，也可以使用 `@app.options` 手动处理预检，不过绝大多数场景用中间件就足够了。",
+    "mode": "direct",
+    "latency_ms": 19759.311499998148,
+    "rag_hit": null,
+    "error": null,
+    "timestamp": "2026-05-23T17:29:16.547613+00:00"
+  }
+}

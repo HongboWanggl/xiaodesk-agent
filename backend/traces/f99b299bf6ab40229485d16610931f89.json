@@ -1,0 +1,27 @@
+{
+  "trace_id": "f99b299bf6ab40229485d16610931f89",
+  "created_at": "2026-05-25T04:34:46.131993+00:00",
+  "status": "success",
+  "query": "知识库里关于部署的内容是什么",
+  "session_id": "default",
+  "route": {
+    "decision": "rag",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T04:34:50.685921+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "根据知识库检索，没有找到关于**部署**的具体内容。当前知识库主要包含：\n\n- RAG 检索配置（top_k=4、阈值0.35、分块策略等）\n- 嵌入模型（sentence-transformers/all-MiniLM-L6-v2）\n- 向量数据库（Chroma）\n- 记忆系统架构（热记忆/温记忆、SQLite存储）\n- 工具路由模式（direct/rag/hybrid/agent/mcp_tool）\n\n**部署相关的内容为空。** 如果你需要部署说明（如 Docker、环境配置、启动步骤等），我可以根据 XiaoDesk 项目结构为你提供一般性指导。",
+    "mode": "rag",
+    "latency_ms": 1990.5691999992996,
+    "rag_hit": true,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T04:34:52.677229+00:00"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "trace_id": "f8ea7af371e24ceda0bfeaa0928dd9cb",
+  "created_at": "2026-05-25T02:20:28.950454+00:00",
+  "status": "success",
+  "query": "什么是 REST API",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T02:20:30.167187+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "REST API（Representational State Transfer，表述性状态转移）是一种基于 HTTP 协议的 Web API 设计风格，核心思想是将服务端的所有内容都抽象为**资源**，并对这些资源使用标准的 HTTP 方法进行操作：\n\n- **以资源为中心**：每个资源用唯一的 URL（如 `/users/123`）标识  \n- **统一接口**：使用 HTTP 动词表达动作：\n  - `GET` — 获取资源  \n  - `POST` — 新建资源  \n  - `PUT` / `PATCH` — 更新资源  \n  - `DELETE` — 删除资源  \n- **无状态**：每次请求必须包含服务器理解该请求所需的全部信息，服务器不保存客户端会话状态  \n- **数据格式灵活**：通常用 JSON（也支持 XML 等），HTTP 头通过 `Content-Type` 和 `Accept` 协商格式  \n- **响应码语义化**：使用标准 HTTP 状态码返回结果（200 成功、201 创建成功、400 错误请求、404 未找到、500 服务器错误等）\n\n**实践建议**\n- 资源名用名词复数（`/users` 而非 `/getUsers`）  \n- 对关联资源用 URL 嵌套（`/users/123/orders`）  \n- 做好版本控制（如 `/api/v1/users`）  \n- 分页、过滤、排序通过查询参数实现（`?page=2&limit=10`）  \n- 需要认证时使用 Bearer Token 等机制，放在请求头 `Authorization` 中  \n\nREST API 因其简单、轻量、跨平台友好，已成为目前 Web 服务接口的主流设计方式，适合微服务、前后端分离等场景。",
+    "mode": "direct",
+    "latency_ms": 15808.64659999861,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T02:20:45.976759+00:00"
+  }
+}

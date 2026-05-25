@@ -1,0 +1,27 @@
+{
+  "trace_id": "4ffadd39184f4591a16febe7c2b45f1d",
+  "created_at": "2026-05-25T02:23:21.077859+00:00",
+  "status": "success",
+  "query": "How would you debug a 500 internal server error in FastAPI",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T02:23:22.334264+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "Debugging a 500 error in FastAPI usually involves catching the unhandled exception and inspecting the traceback. Here's a systematic approach:\n\n### 1. Enable Detailed Logs\nIn development, run with `--reload` to see console traces:\n```bash\nuvicorn main:app --reload --log-level debug\n```\nOr set up logging explicitly:\n```python\nimport logging\nlogging.basicConfig(level=logging.DEBUG)\n```\n\n### 2. Use FastAPI’s Exception Handlers to Capture the Traceback\nAdd a global exception handler that returns the traceback in the response (development only!):\n```python\nfrom fastapi import Request\nfrom fastapi.responses import JSONResponse\nimport traceback\n\n@app.exception_handler(Exception)\nasync def debug_exception_handler(request: Request, exc: Exception):\n    return JSONResponse(\n        status_code=500,\n        content={\"detail\": \"Internal Server Error\", \"traceback\": traceback.format_exc()},\n    )\n```\nThis will show the exact error in the JSON response.\n\n### 3. Check the Server Console\nThe traceback is printed to the terminal where `uvicorn` runs. Look for the line starting with `ERROR:    Exception in ASGI application`.\n\n### 4. Use a Debugger\n- Set a breakpoint in the route function and run with `uvicorn main:app --reload` and attach `pdb` or your IDE’s remote debugger.\n- Alternatively, insert `raise` calls or `print` statements to narrow down the failing line.\n\n### 5. Verify with Minimal Example\nIsolate the failing endpoint by returning a static response first:\n```python\n@app.get(\"/test\")\ndef test():\n    return {\"ok\": True}\n```\nGradually add back logic until it breaks.\n\n### 6. Check Dependencies and Environment\n- Database connection issues (timeouts, auth)\n- Missing environment variables\n- Incorrect Pydantic schema leading to validation errors (though that usually gives a 422, not 500)\n- Asynchronous code that doesn’t `await` properly\n\n### 7. External Tools\nUse `curl` or `httpie` with verbose output to see the raw response and headers:\n```bash\ncurl -v http://localhost:8000/problem-endpoint\n```\n\nOnce you identify the exception (e.g., `KeyError`, `AttributeError`, `IntegrityError`), fix the root cause or add proper error handling to return a meaningful HTTP status (e.g., 404, 400) instead of a 500.",
+    "mode": "direct",
+    "latency_ms": 18117.11600000126,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T02:23:40.452996+00:00"
+  }
+}

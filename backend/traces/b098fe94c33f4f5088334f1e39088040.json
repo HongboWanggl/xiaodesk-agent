@@ -1,0 +1,27 @@
+{
+  "trace_id": "b098fe94c33f4f5088334f1e39088040",
+  "created_at": "2026-05-25T02:20:16.225438+00:00",
+  "status": "success",
+  "query": "你好，请用一句话介绍你自己",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T02:20:17.615200+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "我是 XiaoDesk 桌面智能助手，集成了本地知识库、记忆系统与多种工具（文件操作、网页搜索、系统状态查询等），随时帮您处理信息、执行任务。",
+    "mode": "direct",
+    "latency_ms": 5318.218800002796,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T02:20:22.935301+00:00"
+  }
+}

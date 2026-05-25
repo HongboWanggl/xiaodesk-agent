@@ -1,0 +1,27 @@
+{
+  "trace_id": "c228815812d144a2b105093c54d64b1c",
+  "created_at": "2026-05-25T02:28:15.201741+00:00",
+  "status": "success",
+  "query": "Describe your memory architecture",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T02:28:16.746443+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "Based on the current runtime snapshot, here is my memory architecture:\n\n## Overview\n\nThe memory layer resides in `backend/memory/` and consists of **5 modules**:\n\n| Module | Responsibility |\n|--------|---------------|\n| `sqlite_store.py` | Underlying storage engine (SQLite) |\n| `conversation.py` | Conversation memory management |\n| `preferences.py` | User preference extraction & storage |\n| `vector_memory.py` | Vector-based memory retrieval |\n| `memory_context.py` | Memory injection context assembly |\n\n## Core Strategy\n\n### 1. Two-Tier Storage\n- **Hot memory** (currently 251 entries): Recent and important facts — **injected directly into the conversation context**\n- **Warm memory** (currently 24 entries): Secondary or older facts — **placed into the system message**\n\n### 2. Automatic Extraction\nAfter each conversation turn, the system automatically extracts structured facts (e.g., user preferences, key information) from the dialogue and stores them in SQLite.\n\n### 3. Layered Injection\nOn the next conversation turn:\n- Hot memory → prepended before the `user` message\n- Warm memory → placed into the `system` message\n\n### 4. Demotion & Pruning\n- When hot memory reaches its capacity limit (251 entries), a batch demotion is triggered: entries with **low reference frequency + high time decay + low importance score** are moved to warm memory\n- When context exceeds the token limit, **recent turns are preserved first**, and the earliest turns are pruned\n\n### 5. Independent Storage\n- **Conversation memory** → SQLite (structured facts)\n- **Uploaded files** → Chroma vector database (chunked & embedded)\n- The two are stored independently and managed separately\n\n## Current State\n- Hot memory: 251 entries\n- Warm memory: 24 entries\n- Underlying store: SQLiteMemoryStore",
+    "mode": "direct",
+    "latency_ms": 3552.448300000833,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T02:28:20.299812+00:00"
+  }
+}

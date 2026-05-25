@@ -1,0 +1,27 @@
+{
+  "trace_id": "8db5d2fd6365426e90559361cb4e3e7e",
+  "created_at": "2026-05-25T02:06:57.333714+00:00",
+  "status": "success",
+  "query": "知识库里关于部署的内容是什么",
+  "session_id": "default",
+  "route": {
+    "decision": "rag",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T02:06:58.383601+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "根据当前知识库的检索结果，**没有找到专门的部署文档或部署指南**。\n\n检索到的上下文仅涉及：\n- `.env` 配置示例（嵌入模型、API Key 等）\n- 删除旧向量库的提醒\n- 一段与问题无关的代码片段\n\n不过，从长期记忆中提取的系统配置信息可间接反映部署要点：\n- **后端**：FastAPI，监听端口 **8000**\n- **前端**：React\n- **工作目录限制**：MCP 文件系统工具限定在 `C:\\Users\\19367\\Desktop\\XiaoDesk\\workspace`\n- **依赖**：需要 Python 环境、Chroma 向量数据库、HuggingFace 模型下载（首次运行需联网）\n\n> 以上属于从记忆层综合推断，并非来自知识库中的部署专章。如果你需要完整的部署步骤，建议补充相关文档，我可以帮你梳理。",
+    "mode": "rag",
+    "latency_ms": 10109.567700001207,
+    "rag_hit": true,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T02:07:08.493985+00:00"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "trace_id": "f8aadce937e0459ebd079c68ea7c7684",
+  "created_at": "2026-05-24T23:55:31.540938+00:00",
+  "status": "success",
+  "query": "你好",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-24T23:55:31.562198+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "数吉同学，你好～  \n我注意到咱们已经互相“你好”了好几轮啦 😄  \n如果是在测试我的响应，没问题！  \n如果有实际任务想交给我，比如看看桌面 workspace 里有什么文件、跑个命令、或者打开网页，直接说就好，我马上行动。",
+    "mode": "direct",
+    "latency_ms": 4138.91589999912,
+    "rag_hit": null,
+    "error": null,
+    "timestamp": "2026-05-24T23:55:35.702862+00:00"
+  }
+}

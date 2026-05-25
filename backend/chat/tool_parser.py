@@ -15,6 +15,7 @@ from langchain_core.messages import AIMessage, BaseMessage
 # 模型在正文中输出的工具标记（不应进入最终 answer）
 _TOOL_MARKERS = re.compile(
     r"<local>|</local>|<tool_call>|</tool_call>|"
+    r"<function_calls>|</function_calls>|<invoke\s|</invoke>|"
     r'"tool_calls"\s*:|"function_call"\s*:|"name"\s*:\s*"(?:search_web|web_search)"',
     re.IGNORECASE,
 )
@@ -40,10 +41,23 @@ _INVOKE_CALL = re.compile(
     r"\b(search_web|web_search|open_url_in_browser|get_system_status|[\w]+__[\w]+)\s*\(\s*(\{.*?\})\s*\)",
     re.IGNORECASE | re.DOTALL,
 )
+_FUNCTION_CALLS_BLOCK = re.compile(
+    r"<function_calls>\s*(.*?)\s*</function_calls>",
+    re.IGNORECASE | re.DOTALL,
+)
+_INVOKE_XML = re.compile(
+    r"<invoke\s+name\s*=\s*[\"']([^\"']+)[\"']\s*>(.*?)</invoke>",
+    re.IGNORECASE | re.DOTALL,
+)
+_PARAM_XML = re.compile(
+    r"<parameter\s+name\s*=\s*[\"']([^\"']+)[\"']\s*>(.*?)</parameter>",
+    re.IGNORECASE | re.DOTALL,
+)
 
 _STRIP_PATTERNS = (
     _LOCAL_TAG,
     _TOOL_CALL_BLOCK,
+    _FUNCTION_CALLS_BLOCK,
     re.compile(r"<tool_call>.*?</tool_call>", re.IGNORECASE | re.DOTALL),
     re.compile(r"\{[^{}]*\"name\"\s*:\s*\"(?:search_web|web_search|[\w]+__[\w]+)\"[^{}]*\}", re.DOTALL),
 )
@@ -286,6 +300,27 @@ def _parse_text_tool_calls(
             if qm:
                 args = {"query": qm.group(1)}
         _add(name, args)
+
+    # <function_calls><invoke name="X">[...]</invoke></function_calls> (Anthropic XML fallback)
+    for m in _FUNCTION_CALLS_BLOCK.finditer(t):
+        block = m.group(1)
+        for im in _INVOKE_XML.finditer(block):
+            name = im.group(1).strip()
+            body = im.group(2).strip()
+            args: dict[str, Any] = {}
+            if body:
+                try:
+                    parsed = json.loads(body)
+                    if isinstance(parsed, dict):
+                        args = parsed
+                except json.JSONDecodeError:
+                    pass
+                if not args:
+                    for pm in _PARAM_XML.finditer(body):
+                        key = pm.group(1).strip()
+                        val = pm.group(2).strip()
+                        args[key] = val
+            _add(name, args)
 
     return out
 

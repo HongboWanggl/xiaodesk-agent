@@ -1,0 +1,27 @@
+{
+  "trace_id": "b3153e86b1c641799e6e1c62fbcf99a0",
+  "created_at": "2026-05-25T22:08:26.850399+00:00",
+  "status": "success",
+  "query": "你的 embedding 用的是 CPU 还是 GPU",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T22:08:35.393366+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "当前嵌入模型运行在 **CPU** 上。\n\n模型：`sentence-transformers/all-MiniLM-L6-v2`，设备为 CPU。",
+    "mode": "direct",
+    "latency_ms": 727.8955000074347,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T22:08:36.124292+00:00"
+  }
+}

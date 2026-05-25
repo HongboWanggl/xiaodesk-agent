@@ -1,0 +1,40 @@
+{
+  "trace_id": "27fb5e2b9a5d44e08f030e7ad8fb2832",
+  "created_at": "2026-05-25T02:18:03.044041+00:00",
+  "status": "success",
+  "query": "List all files in the current directory",
+  "session_id": "default",
+  "route": {
+    "decision": "mcp_tool",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T02:18:04.414366+00:00"
+  },
+  "tools": {
+    "calls": [
+      {
+        "tool_name": "filesystem__list_directory",
+        "input": {
+          "path": "C:\\Users\\19367\\Desktop\\XiaoDesk\\workspace"
+        },
+        "output": "(工具无文本输出)"
+      }
+    ],
+    "total_rounds": 0,
+    "started_at": "2026-05-25T02:18:05.967120+00:00",
+    "finished_at": "2026-05-25T02:18:12.910611+00:00"
+  },
+  "response": {
+    "answer": "目前无法直接列出目录中的文件，因为文件系统访问工具未就绪。如果您需要查看特定目录（比如项目文件夹 `XiaoDesk` 根目录）下的文件，可以告诉我具体路径，我可以尝试通过可用工具获取目录内容，或者您可以手动确认文件的访问情况。\n\n如果需要，也可以直接在终端使用 `dir` 或 `ls` 命令查看。\n\n（提示：MCP 工具服务未就绪，已改为普通对话回答。）",
+    "mode": "direct",
+    "latency_ms": 8495.254800000112,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T02:18:12.910611+00:00"
+  }
+}

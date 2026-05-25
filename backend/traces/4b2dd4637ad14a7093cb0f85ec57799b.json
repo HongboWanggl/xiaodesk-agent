@@ -1,0 +1,40 @@
+{
+  "trace_id": "4b2dd4637ad14a7093cb0f85ec57799b",
+  "created_at": "2026-05-25T02:52:36.474806+00:00",
+  "status": "success",
+  "query": "列出 workspace 目录",
+  "session_id": "default",
+  "route": {
+    "decision": "mcp_tool",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T02:52:37.505436+00:00"
+  },
+  "tools": {
+    "calls": [
+      {
+        "tool_name": "filesystem__list_directory",
+        "input": {
+          "path": "C:\\Users\\19367\\Desktop\\XiaoDesk\\workspace"
+        },
+        "output": "[FILE] test_hello.txt"
+      }
+    ],
+    "total_rounds": 0,
+    "started_at": "2026-05-25T02:52:39.070067+00:00",
+    "finished_at": "2026-05-25T02:52:42.333634+00:00"
+  },
+  "response": {
+    "answer": "<serpina-mcp-tool name=\"filesystem__list_directory\" serpina_mode=\"mcp_tool\">\n<path>C:\\Users\\19367\\Desktop\\XiaoDesk\\workspace</path>\n</serpina-mcp-tool>\n\n（提示：MCP 工具服务未就绪，已改为普通对话回答。）",
+    "mode": "direct",
+    "latency_ms": 4826.494100001582,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T02:52:42.333634+00:00"
+  }
+}

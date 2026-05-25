@@ -1,0 +1,22 @@
+{
+  "trace_id": "0de9deab40544b8a8fc5ac655cd21e08",
+  "created_at": "2026-05-23T17:43:25.216176+00:00",
+  "status": "success",
+  "query": "查看 git status",
+  "session_id": "default",
+  "route": {
+    "decision": "mcp_tool",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-23T17:43:25.221769+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "Git 状态工具返回了降级结果，让我用 shell 命令直接执行。",
+    "mode": "mcp_tool",
+    "latency_ms": 95094.42549999949,
+    "rag_hit": null,
+    "error": null,
+    "timestamp": "2026-05-23T17:45:00.318970+00:00"
+  }
+}

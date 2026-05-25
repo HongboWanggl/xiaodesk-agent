@@ -1,0 +1,22 @@
+{
+  "trace_id": "8652f0d2b0e2447383d7692fc51fbd94",
+  "created_at": "2026-05-23T17:29:38.193536+00:00",
+  "status": "success",
+  "query": "Who are you and what can you do",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-23T17:29:38.196074+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "我是 **XiaoDesk 桌面智能助手**，一款集成了多种工具和记忆系统的人工智能助手，运行在你的本地环境中。\n\n## 🤖 我能做什么\n\n- **知识问答**：回答各类问题，包括编程、技术、数学、概念解释等。\n- **文件操作**：读写、复制、移动、删除文件，浏览目录结构（基于MCP协议的文件系统工具）。\n- **Shell 命令执行**：在你的工作目录（`/home/ubuntu/chatbot_project`）中运行命令，如编译代码、查看日志等。\n- **Git 操作**：查看仓库状态、提交历史等。\n- **网页搜索**：通过 `search_web` 工具搜索互联网，获取最新信息摘要。\n- **打开网页**：在你的浏览器中直接打开指定 URL。\n- **系统状态查看**：查看CPU、内存、磁盘等运行信息。\n- **记忆功能**：我会记住我们对话中的重要信息，长期保留，让交流更连贯。\n\n## 🧠 我的工作模式\n\n- **直接回答**：基础问答，不使用外部工具。\n- **RAG 检索增强**：结合你的文档和知识库进行精准回答。\n- **Agent 模式**：灵活调用上述所有工具，完成复杂任务。\n\n## 📂 当前环境\n\n- 工作目录：`/home/ubuntu/chatbot_project`\n- 后端：FastAPI（端口 8000）\n- 模型：DeepSeek-V4-Flash\n- 前端快捷键：`Ctrl+Shift+Space` 呼出界面\n\n有什么需要我帮忙的吗？可以直接吩咐～",
+    "mode": "direct",
+    "latency_ms": 9270.59559999907,
+    "rag_hit": null,
+    "error": null,
+    "timestamp": "2026-05-23T17:29:47.467056+00:00"
+  }
+}

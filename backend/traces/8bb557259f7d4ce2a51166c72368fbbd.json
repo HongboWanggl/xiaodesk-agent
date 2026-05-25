@@ -1,0 +1,27 @@
+{
+  "trace_id": "8bb557259f7d4ce2a51166c72368fbbd",
+  "created_at": "2026-05-25T02:51:42.817560+00:00",
+  "status": "success",
+  "query": "知识库里有什么",
+  "session_id": "default",
+  "route": {
+    "decision": "rag",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T02:51:44.137747+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "Based on what you've uploaded and retrieved so far, your knowledge base contains:\n\n- **R script** – ggplot2 boxplots of `Y` vs `X15/X23/X28/X36` proportions (incomplete).\n- **`.env` setup** – local embeddings config with `all-MiniLM-L6-v2` on CPU, API key only for chat.\n- **Graph algorithm snippet** – a garbled two‑DFS SCC check.\n\n*(This is from your previous uploads; I don't have a full index listing at the moment.)*",
+    "mode": "rag",
+    "latency_ms": 15355.056199998216,
+    "rag_hit": true,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T02:51:59.494312+00:00"
+  }
+}

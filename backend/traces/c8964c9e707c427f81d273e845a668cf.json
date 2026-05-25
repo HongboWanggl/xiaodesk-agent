@@ -1,0 +1,54 @@
+{
+  "trace_id": "c8964c9e707c427f81d273e845a668cf",
+  "created_at": "2026-05-25T04:56:30.590676+00:00",
+  "status": "success",
+  "query": "现在的比特币价格",
+  "session_id": "default",
+  "route": {
+    "decision": "agent",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T04:56:33.791313+00:00"
+  },
+  "tools": {
+    "calls": [
+      {
+        "tool_name": "search_web",
+        "input": {
+          "query": "Bitcoin price today 2025"
+        },
+        "output": "共 5 条结果：\n\n[1] 标题: Bitcoin Price Prediction 2025: $200K, $300K… or $1M? - YouTube\nURL: https://www.youtube.com/watch?v=QjH-wvXpz-4\n摘要: Bitcoin Price Prediction 2025: $200K, $300K… or $1M? · Comments.\n\n[2] 标题: What price will Bitcoin hit in 2025? - Polymarket\nURL: https://polymarket.com/event/what-price-will-bitcoin-hit-in-2025\n摘要: As of today, \"What price will Bitcoin hit in 2025?\" has generated $188.8 ... What are the current odds for \"What price will Bitcoin hit in 2025?\"? The\n\n[3] 标题: Bitcoin Price Prediction 2026, 2027, 2030, 2040 and 2050 - Flitpay\nURL: https://www.flitpay.com/blog/bitcoin-btc-price-prediction\n摘要: As per our Bitcoin price prediction for 2025, it can go as high as $178.2k ... List of Best Cryptos to Buy Today (2025) for the Long-Term. Tags. Bitcoin\n\n[4] 标题: Bitcoin (BTC) Price USD Today, News, Charts, Market Cap | Coinbase\nURL: https://www.coinbase.com/price/bitcoin\n摘要: Since then, its price has experienced significant rises and declines, reaching multiple all‑time highs, including above $122,000 in July 2025. The Bitcoin price\n\n[5] 标题: Bitcoin Price: BTC/USD Live Price Chart, Market Cap & News Today\nURL: https://www.coingecko.com/en/coins/bitcoin\n摘要: BTC Historical Price ; $76,053.09 – $77,303.50 · $74,501.45 – $77,998.92 · $126,080 38.9%. Oct 06, 2025 (8 months) · $67.81 113.55K%. Jul 06,"
+      },
+      {
+        "tool_name": "search_web",
+        "input": {
+          "query": "BTC USD price now June 2026"
+        },
+        "output": "共 5 条结果：\n\n[1] 标题: Bitcoin Price Prediction 2026, 2027, 2030 & Beyond: Yearly Forecast\nURL: https://www.binance.com/en/price-prediction/bitcoin\n摘要: Based on the compiled data, the Bitcoin forecast for June shows predicted values spanning from $77,655.3 to $115,252.47, with an average level around $96,453.88\n\n[2] 标题: Bitcoin USD PRICE (BTC-USD) - Yahoo Finance\nURL: https://finance.yahoo.com/quote/BTC-USD/history\n摘要: Bitcoin USD PRICE (BTC-USD) ; May 17, 2026, 78,133.59, 78,539.40 ; May 16, 2026, 79,066.00, 79,173.50 ; May 15, 2026, 81,046.87, 81,634.84 ; May 14, 2026, 79,276.95\n\n[3] 标题: Bitcoin (BTC) Price Prediction 2026 2027 2028 - 2040 - Changelly\nURL: https://changelly.com/blog/bitcoin-price-prediction\n摘要: Our most recent Bitcoin price forecast indicates that its value will increase by 5.94% and reach $79,400.02 by May 26, 2026. Our technical indicators signal\n\n[4] 标题: Bitcoin (BTC) price predictions for 2026 - CNBC\nURL: https://www.cnbc.com/2026/01/08/bitcoin-btc-price-predictions-for-2026.html\n摘要: Industry executives and investors forecast a wide range of prices for bitcoin in 2026, dropping as low as $75,000 and rising as high as $225,000\n\n[5] 标题: Bitcoin Price Prediction | Forecast BTC price in 2026, 2027 ... - Kraken\nURL: https://www.kraken.com/price-prediction/bitcoin\n摘要: Based on your prediction that Bitcoin will change at a rate of 5% every year, the price of Bitcoin would be $80,446.80 in 2027, $97,783.59 in 2031, $124,799.39"
+      },
+      {
+        "tool_name": "search_web",
+        "input": {
+          "query": "Bitcoin price live today"
+        },
+        "output": "共 5 条结果：\n\n[1] 标题: Bitcoin Price: BTC/USD Live Price Chart, Market Cap & News Today\nURL: https://www.coingecko.com/en/coins/bitcoin\n摘要: The price of Bitcoin (BTC) is $77,047.36 today with a 24-hour trading volume of $23,737,214,487. This represents a 0.47% price increase in\n\n[2] 标题: Bitcoin price today, BTC to USD live price, marketcap and chart\nURL: https://www.coindesk.com/price/bitcoin\n摘要: The price of Bitcoin (BTC) is $77129.01 today as of May 24, 2026, 10:06 pm EDT, with a 24-hour trading volume of $12.96B.\n\n[3] 标题: Bitcoin price today, BTC to USD live price, marketcap and chart\nURL: https://coinmarketcap.com/currencies/bitcoin\n摘要: The live Bitcoin price today is $77052.52 USD with a 24-hour trading volume of $20531715389.83 USD. We update our BTC to USD price in real-time.\n\n[4] 标题: Bitcoin Price Today in United States | BTC to USD Live Price & Chart\nURL: https://www.binance.com/en/price/bitcoin\n摘要: The live price of Bitcoin is $77,026.74 per (BTC / USD) with a current market cap of $1.5T USD. 24-hour trading volume is $20.9B USD. BTC to USD price is\n\n[5] 标题: Bitcoin (BTC) Price Today | BTC Live Price Charts - Revolut\nURL: https://www.revolut.com/crypto/price/btc\n摘要: The Bitcoin price today is £56926.85 with a 24-hour trading volume of £18484337398.55. Get BTC price charts & market cap from Revolut."
+      }
+    ],
+    "total_rounds": 0,
+    "started_at": "2026-05-25T04:56:38.303867+00:00",
+    "finished_at": "2026-05-25T04:56:57.617114+00:00"
+  },
+  "response": {
+    "answer": "### Summary\n\n比特币当前价格约 **$77,000–$77,130 USD**（2026年5月下旬）。\n\n---\n\n### Evidence\n\n| 来源 | 报价 (BTC/USD) | 时间 |\n|------|---------------|------|\n| CoinGecko [1] | **$77,047.36** | 实时 |\n| CoinDesk [2] | **$77,129.01** | May 24, 2026 10:06 PM EDT |\n| CoinMarketCap [3] | **$77,052.52** | 实时 |\n| Binance [4] | **$77,026.74** | 实时 |\n\n24h 交易量约 **$20–24B**，市值约 **$1.5T**。\n\n---\n\n### Final Answer\n\n比特币现在大约 **$77,050 USD**，24小时涨幅约 +0.5%，市值约 1.5 万亿美元。相比 2025 年 7 月的历史高点 $122,000+ 回调明显，目前处于 $75K–$78K 区间震荡。",
+    "mode": "agent",
+    "latency_ms": 23824.770400002308,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T04:56:57.617114+00:00"
+  }
+}

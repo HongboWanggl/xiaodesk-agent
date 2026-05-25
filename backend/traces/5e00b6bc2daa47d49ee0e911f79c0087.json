@@ -1,0 +1,27 @@
+{
+  "trace_id": "5e00b6bc2daa47d49ee0e911f79c0087",
+  "created_at": "2026-05-25T22:00:35.412348+00:00",
+  "status": "success",
+  "query": "帮我设计一个简单的用户认证系统架构",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T22:00:39.742490+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "## 用户认证系统架构设计\n\n### 技术栈\n- **FastAPI** — 后端框架\n- **JWT** — 无状态令牌\n- **bcrypt** — 密码哈希\n- **SQLite/PostgreSQL** — 用户存储\n\n### 核心模块\n\n```\n┌─────────────────┐\n│   Client        │  ← 发送用户名/密码或 JWT\n└────────┬────────┘\n         │\n┌────────▼────────┐\n│  Auth Router    │  /auth/login, /auth/register, /auth/refresh\n└────────┬────────┘\n         │\n┌────────▼────────┐\n│  Auth Service   │  密码验证、令牌生成/刷新\n└────────┬────────┘\n         │\n┌────────▼────────┐\n│  User Model     │  id, username, hashed_password, role\n└────────┬────────┘\n         │\n┌────────▼────────┐\n│  Database       │  SQLite / PostgreSQL\n└─────────────────┘\n```\n\n### 关键代码示例\n\n**密码哈希与验证**\n```python\nfrom passlib.context import CryptContext\n\npwd_context = CryptContext(schemes=[\"bcrypt\"], deprecated=\"auto\")\n\ndef hash_password(password: str) -> str:\n    return pwd_context.hash(password)\n\ndef verify_password(plain: str, hashed: str) -> bool:\n    return pwd_context.verify(plain, hashed)\n```\n\n**JWT 令牌**\n```python\nfrom datetime import datetime, timedelta\nfrom jose import JWTError, jwt\n\nSECRET_KEY = \"your-secret-key\"\nALGORITHM = \"HS256\"\nACCESS_TOKEN_EXPIRE_MINUTES = 30\n\ndef create_access_token(data: dict) -> str:\n    to_encode = data.copy()\n    expire = datetime.utcnow() + timedelta(minutes=ACCESS_TOKEN_EXPIRE_MINUTES)\n    to_encode.update({\"exp\": expire})\n    return jwt.encode(to_encode, SECRET_KEY, algorithm=ALGORITHM)\n```\n\n**依赖注入 — 获取当前用户**\n```python\nfrom fastapi import Depends, HTTPException, status\nfrom fastapi.security import OAuth2PasswordBearer\n\noauth2_scheme = OAuth2PasswordBearer(tokenUrl=\"/auth/login\")\n\nasync def get_current_user(token: str = Depends(oauth2_scheme)) -> User:\n    try:\n        payload = jwt.decode(token, SECRET_KEY, algorithms=[ALGORITHM])\n        username: str = payload.get(\"sub\")\n        if username is None:\n            raise HTTPException(status_code=401)\n    except JWTError:\n        raise HTTPException(status_code=401)\n    \n    user = await get_user_by_username(username)\n    if user is None:\n        raise HTTPException(status_code=401)\n    return user\n```\n\n### 路由示例\n\n```python\n@router.post(\"/register\")\nasync def register(username: str, password: str):\n    if await get_user_by_username(username):\n        raise HTTPException(400, \"Username already exists\")\n    user = User(username=username, hashed_password=hash_password(password))\n    await save_user(user)\n    return {\"message\": \"User created\"}\n\n@router.post(\"/login\")\nasync def login(username: str, password: str):\n    user = await get_user_by_username(username)\n    if not user or not verify_password(password, user.hashed_password):\n        raise HTTPException(401, \"Invalid credentials\")\n    token = create_access_token({\"sub\": user.username})\n    return {\"access_token\": token, \"token_type\": \"bearer\"}\n\n@router.get(\"/me\")\nasync def read_users_me(current_user: User = Depends(get_current_user)):\n    return current_user\n```\n\n### 安全建议\n- 密钥用环境变量存储，不要硬编码\n- 使用 HTTPS\n- 添加速率限制防止暴力破解\n- 考虑 refresh token 机制\n- 密码至少 8 位，包含大小写字母和数字",
+    "mode": "direct",
+    "latency_ms": 5518.606200013892,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T22:00:45.266260+00:00"
+  }
+}

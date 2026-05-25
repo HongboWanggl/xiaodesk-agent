@@ -3,7 +3,6 @@
 
 设计目标：
 - 每次 invoke 独立请求，不保存 reasoning / session / tool state
-- 出站消息剥离 reasoning_content，避免 DeepSeek thinking 模式 400
 - 默认 DeepSeek: POST {base}/chat/completions
 """
 
@@ -11,6 +10,7 @@ from __future__ import annotations
 
 import json
 import logging
+import threading
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -20,18 +20,46 @@ from backend.rag.exceptions import RAGInitializationError
 
 _logger = logging.getLogger(__name__)
 
+# ---------------------------------------------------------------------------
+# 线程级 token 累加器（每个请求积累其所有 LLM 调用的 token 消耗）
+# ---------------------------------------------------------------------------
+_token_local = threading.local()
+
+
+def reset_token_accumulator() -> None:
+    _token_local.prompt_tokens = 0
+    _token_local.completion_tokens = 0
+    _token_local.total_tokens = 0
+
+
+def _accumulate_tokens(usage: dict[str, int]) -> None:
+    for k in ("prompt_tokens", "completion_tokens", "total_tokens"):
+        v = usage.get(k, 0)
+        if v:
+            setattr(_token_local, k, getattr(_token_local, k, 0) + v)
+
+
+def get_cumulative_tokens() -> dict[str, int]:
+    return {
+        "prompt_tokens": getattr(_token_local, "prompt_tokens", 0),
+        "completion_tokens": getattr(_token_local, "completion_tokens", 0),
+        "total_tokens": getattr(_token_local, "total_tokens", 0),
+    }
+
 DEFAULT_API_BASE = "https://api.deepseek.com/v1"
-DEFAULT_CHAT_MODEL = "deepseek-v4-pro"
+DEFAULT_CHAT_MODEL = "deepseek-chat"
 # 会触发 reasoning_content 回传要求的模型名片段
 _REASONING_MODEL_MARKERS = ("reasoner", "r1", "thinking")
 
 
 @dataclass(frozen=True)
 class ChatCompletionResult:
-    """单次 completion 解析结果（不含 reasoning_content）。"""
+    """单次 completion 解析结果。"""
 
     content: str
     tool_calls: list[dict[str, Any]] = field(default_factory=list)
+    reasoning_content: str | None = None
+    token_usage: dict[str, int] = field(default_factory=dict)  # prompt_tokens, completion_tokens, total_tokens
 
 
 class LLMClient:
@@ -79,15 +107,30 @@ class LLMClient:
         tools: list[dict[str, Any]] | None = None,
     ) -> ChatCompletionResult:
         """调用 chat/completions，解析 content 与 tool_calls。"""
+        cleaned = strip_reasoning_from_messages(messages)
         payload: dict[str, Any] = {
             "model": self._model,
-            "messages": strip_reasoning_from_messages(messages),
+            "messages": cleaned,
             "temperature": self._temperature,
             "stream": False,
         }
         if tools:
             payload["tools"] = tools
             payload["tool_choice"] = "auto"
+
+        # ---- 诊断日志 ----
+        rc_msgs = []
+        for i, m in enumerate(cleaned):
+            if m.get("reasoning_content"):
+                rc_msgs.append(f"  [{i}] role={m.get('role')} has_reasoning=True "
+                               f"rc_len={len(str(m.get('reasoning_content', '')))}")
+        if rc_msgs:
+            _logger.warning(
+                "[diag] model=%s tools=%s messages=%d reasoning_in=%d:\n%s",
+                self._model, bool(tools), len(cleaned), len(rc_msgs),
+                "\n".join(rc_msgs),
+            )
+        # ---- 诊断日志结束 ----
 
         url = f"{self._base_url}/chat/completions"
         headers = {
@@ -133,18 +176,20 @@ def normalize_chat_model(model: str) -> str:
     return name
 
 
-def strip_reasoning_from_messages(messages: list[dict[str, Any]]) -> list[dict[str, Any]]:
+def strip_reasoning_from_messages(messages: list[dict[str, Any]], *, preserve_reasoning: bool = True) -> list[dict[str, Any]]:
     """从出站 API 消息中移除 reasoning_content 等 thinking 字段。"""
     cleaned: list[dict[str, Any]] = []
     for msg in messages:
         if not isinstance(msg, dict):
             continue
         m = dict(msg)
-        m.pop("reasoning_content", None)
+        if not preserve_reasoning:
+            m.pop("reasoning_content", None)
         extra = m.get("additional_kwargs")
         if isinstance(extra, dict):
             extra = dict(extra)
-            extra.pop("reasoning_content", None)
+            if not preserve_reasoning:
+                extra.pop("reasoning_content", None)
             if extra:
                 m["additional_kwargs"] = extra
             else:
@@ -170,8 +215,32 @@ def _parse_completion_response(data: dict[str, Any]) -> ChatCompletionResult:
     else:
         text = str(content)
 
+    reasoning = message.get("reasoning_content")
+    if reasoning is None:
+        reasoning = None
+    elif isinstance(reasoning, str):
+        reasoning = reasoning.strip() or None
+    else:
+        reasoning = str(reasoning)
+
     tool_calls = _parse_api_tool_calls(message.get("tool_calls"))
-    return ChatCompletionResult(content=text.strip(), tool_calls=tool_calls)
+
+    usage = data.get("usage") or {}
+    token_usage: dict[str, int] = {}
+    if isinstance(usage, dict):
+        for k in ("prompt_tokens", "completion_tokens", "total_tokens"):
+            v = usage.get(k)
+            if isinstance(v, (int, float)):
+                token_usage[k] = int(v)
+    if token_usage:
+        _accumulate_tokens(token_usage)
+
+    return ChatCompletionResult(
+        content=text.strip(),
+        tool_calls=tool_calls,
+        reasoning_content=reasoning,
+        token_usage=token_usage,
+    )
 
 
 def _parse_api_tool_calls(raw: Any) -> list[dict[str, Any]]:

@@ -1,0 +1,22 @@
+{
+  "trace_id": "2b981b1cd25e43a1a72c04a32dbf0fa1",
+  "created_at": "2026-05-23T17:52:06.125448+00:00",
+  "status": "success",
+  "query": "现在几点",
+  "session_id": "default",
+  "route": {
+    "decision": "agent",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-23T17:52:06.131453+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "现在是 **2026 年 5 月 24 日（周日）凌晨 1:52**，时区为中国标准时间（UTC+8）。🌙 这么晚了还在忙，注意休息哦！",
+    "mode": "agent",
+    "latency_ms": 7186.650300001929,
+    "rag_hit": null,
+    "error": null,
+    "timestamp": "2026-05-23T17:52:13.319172+00:00"
+  }
+}

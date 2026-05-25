@@ -1,0 +1,27 @@
+{
+  "trace_id": "2e32b36f1b914c648272cc7824cbe44a",
+  "created_at": "2026-05-25T04:33:26.696379+00:00",
+  "status": "success",
+  "query": "Hello, how are you",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T04:33:30.312455+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "I'm doing well, thank you! How can I help you today?",
+    "mode": "direct",
+    "latency_ms": 749.2091999993136,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T04:33:31.063361+00:00"
+  }
+}

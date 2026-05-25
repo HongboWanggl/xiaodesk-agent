@@ -1,0 +1,22 @@
+{
+  "trace_id": "372e7261959248dea0641ce04d076d9a",
+  "created_at": "2026-05-23T17:45:23.250190+00:00",
+  "status": "success",
+  "query": "帮我看下 workspace 下面有什么文件",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-23T17:45:23.257194+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "让我查看 workspace 目录的内容：",
+    "mode": "direct",
+    "latency_ms": 2485.1735000011104,
+    "rag_hit": null,
+    "error": null,
+    "timestamp": "2026-05-23T17:45:25.742907+00:00"
+  }
+}

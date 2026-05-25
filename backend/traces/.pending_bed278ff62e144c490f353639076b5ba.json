@@ -1,0 +1,15 @@
+{
+  "trace_id": "bed278ff62e144c490f353639076b5ba",
+  "created_at": "2026-05-25T00:09:51.923641+00:00",
+  "status": "running",
+  "query": "搜索Python最新版本",
+  "session_id": "default",
+  "route": {
+    "decision": "agent",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T00:09:51.935068+00:00"
+  },
+  "tools": null,
+  "response": null
+}

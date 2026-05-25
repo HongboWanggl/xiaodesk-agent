@@ -1,0 +1,27 @@
+{
+  "trace_id": "5b3313e28c8543a49cc15ffa68a28408",
+  "created_at": "2026-05-25T02:35:18.038601+00:00",
+  "status": "success",
+  "query": "什么是 Python",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T02:35:19.171261+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "Python is a high-level, interpreted programming language known for its readability and versatility. It supports multiple paradigms (procedural, object-oriented, functional) and has a vast ecosystem of libraries, making it popular for web development, data science, automation, and more. The latest stable release is Python 3.14.5 (May 2026), with Python 3.15 in beta.",
+    "mode": "direct",
+    "latency_ms": 4278.386599999067,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T02:35:23.452315+00:00"
+  }
+}

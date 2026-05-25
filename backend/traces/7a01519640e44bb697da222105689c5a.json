@@ -1,0 +1,27 @@
+{
+  "trace_id": "7a01519640e44bb697da222105689c5a",
+  "created_at": "2026-05-25T21:59:19.379684+00:00",
+  "status": "success",
+  "query": "Explain what a REST API is and give an example",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T21:59:23.187590+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "A **REST API** (Representational State Transfer) is an architectural style for designing networked applications. It uses standard HTTP methods (GET, POST, PUT, DELETE) to perform CRUD operations on resources identified by URLs, typically exchanging data in JSON format. It is stateless, meaning each request contains all necessary information.\n\n**Example** — A simple user management API:\n\n| Method | Endpoint          | Description          |\n|--------|-------------------|----------------------|\n| GET    | `/users`          | List all users       |\n| GET    | `/users/{id}`     | Get a specific user  |\n| POST   | `/users`          | Create a new user    |\n| PUT    | `/users/{id}`     | Update a user        |\n| DELETE | `/users/{id}`     | Delete a user        |\n\n**Request example** (GET `/users/1`):\n\n```json\n// Response\n{\n  \"id\": 1,\n  \"name\": \"Alice\",\n  \"email\": \"alice@example.com\"\n}\n```\n\n**Request example** (POST `/users`):\n\n```json\n// Request body\n{\n  \"name\": \"Bob\",\n  \"email\": \"bob@example.com\"\n}\n\n// Response (201 Created)\n{\n  \"id\": 2,\n  \"name\": \"Bob\",\n  \"email\": \"bob@example.com\"\n}\n```",
+    "mode": "direct",
+    "latency_ms": 2124.8571000032825,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T21:59:25.313626+00:00"
+  }
+}

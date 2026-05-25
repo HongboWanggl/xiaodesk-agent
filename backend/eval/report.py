@@ -50,6 +50,9 @@ def build_report_payload(
             ),
             "mcp_success_rate": _pct(result.mcp.success_rate if result.mcp and not mcp_skipped else None),
             "mcp_skipped": mcp_skipped,
+            "preference_f1": round(result.preferences.f1, 3) if result.preferences and result.preferences.total else None,
+            "avg_tokens_per_request": round(result.tokens.avg_tokens_per_request, 1) if result.tokens and result.tokens.request_count else None,
+            "total_tokens": result.tokens.total_tokens if result.tokens else None,
         },
         "score_breakdown": _serialize(score),
         "routing": _serialize(result.routing),
@@ -58,6 +61,8 @@ def build_report_payload(
         "latency": _serialize(result.latency),
         "self_awareness": _serialize(result.self_awareness),
         "mcp": _serialize(result.mcp),
+        "preferences": _serialize(result.preferences),
+        "tokens": _serialize(result.tokens),
         "stability": _serialize(result.stability),
     }
 
@@ -127,6 +132,9 @@ def _render_markdown(
         f"| P95 Latency | {s['p95_latency_ms'] or 'N/A'} ms |",
         f"| Self-awareness | {s['self_awareness_score'] or 'N/A'} |",
         f"| MCP Success | {s['mcp_success_rate'] or ('skipped' if s['mcp_skipped'] else 'N/A')} |",
+        f"| Preference F1 | {s.get('preference_f1') or 'N/A'} |",
+        f"| Avg Tokens/Req | {s.get('avg_tokens_per_request') or 'N/A'} |",
+        f"| Total Tokens | {s.get('total_tokens') or 'N/A'} |",
         "",
         "### Score Breakdown (100 pts)",
         "",

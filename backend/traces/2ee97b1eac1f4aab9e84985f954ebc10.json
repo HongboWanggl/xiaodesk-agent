@@ -1,0 +1,22 @@
+{
+  "trace_id": "2ee97b1eac1f4aab9e84985f954ebc10",
+  "created_at": "2026-05-23T17:43:05.887896+00:00",
+  "status": "success",
+  "query": "列出backend目录",
+  "session_id": "default",
+  "route": {
+    "decision": "mcp_tool",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-23T17:43:05.890894+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "看起来路径映射和记忆中的 Linux 路径不一致，让我先确认实际可访问的目录和 backend 的位置。",
+    "mode": "mcp_tool",
+    "latency_ms": 6748.793000002479,
+    "rag_hit": null,
+    "error": null,
+    "timestamp": "2026-05-23T17:43:12.643371+00:00"
+  }
+}

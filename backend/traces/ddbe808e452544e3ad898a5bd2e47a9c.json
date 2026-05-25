@@ -1,0 +1,22 @@
+{
+  "trace_id": "ddbe808e452544e3ad898a5bd2e47a9c",
+  "created_at": "2026-05-23T17:14:12.801099+00:00",
+  "status": "success",
+  "query": "你的上一个问题被分配到什么路由了",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-23T17:14:12.803100+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "关于上一个问题「今天发生的最大的事情是什么」，从我的处理方式来看：我调用了 **`search_web` 搜索引擎工具** 来获取实时新闻，这个工具属于我加载的 **3 个本地内置技能** 之一（另外两个是 `open_url_in_browser` 和 `get_system_status`）。\n\n在系统的五种路由模式中（`direct`、`rag`、`hybrid`、`agent`、`mcp_tool`），能够调用本地内置技能的只有 **`agent`** 模式，因为 `agent` 模式可以调用全部 20 个工具（本地技能 + MCP 工具）。其他模式要么不调用任何工具（`direct`），要么仅限知识库检索（`rag`/`hybrid`），要么仅限 MCP 工具（`mcp_tool`）。\n\n所以可以推断，上一个问题被分配到了 **`agent`（智能体）路由模式**。\n\n如果你需要精确确认，可以查看后端运行日志，里面会有类似 `Router matched: agent` 的记录。",
+    "mode": "direct",
+    "latency_ms": 16799.814099998912,
+    "rag_hit": null,
+    "error": null,
+    "timestamp": "2026-05-23T17:14:29.603827+00:00"
+  }
+}

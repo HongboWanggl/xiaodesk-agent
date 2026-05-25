@@ -1,0 +1,27 @@
+{
+  "trace_id": "24a71717162f4bd5bebaea1192144975",
+  "created_at": "2026-05-25T02:49:55.907102+00:00",
+  "status": "success",
+  "query": "知识库里有什么",
+  "session_id": "default",
+  "route": {
+    "decision": "rag",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T02:49:57.631481+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "Your knowledge base currently contains:\n\n- **`.env` notes** — local embedding setup (`all-MiniLM-L6-v2`, CPU), API key only needed for chat, and a ChromaDB dimension mismatch warning.\n- **Incomplete R script** — `ggplot2` boxplots of categorical `Y` vs proportions `X15`, `X23`, `X28`, `X36` (the last plot is unfinished).\n\n*(Based on the retrieved document chunks.)*",
+    "mode": "rag",
+    "latency_ms": 11512.503599999036,
+    "rag_hit": true,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T02:50:09.145499+00:00"
+  }
+}

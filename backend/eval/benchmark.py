@@ -40,17 +40,25 @@ def _print_banner(score: ScoreBreakdown, result: EvalRunResult) -> None:
     mcp_line = "N/A (skipped)"
     if result.mcp and not result.mcp.skipped:
         mcp_line = f"{result.mcp.success_rate:.0%}"
+    pref_line = "N/A"
+    if result.preferences and result.preferences.total:
+        pref_line = f"P={result.preferences.precision:.0%} R={result.preferences.recall:.0%} F1={result.preferences.f1:.0%}"
+    token_line = "N/A"
+    if result.tokens and result.tokens.request_count:
+        token_line = f"{result.tokens.total_tokens} tokens ({result.tokens.avg_tokens_per_request:.0f}/req)"
 
     print()
-    print("=" * 50)
+    print("=" * 55)
     print("XiaoDesk Agent Evaluation Report")
-    print("=" * 50)
-    print(f"Routing Accuracy: {route_acc:.1%}")
-    print(f"Avg Latency: {avg_lat:.0f}ms")
-    print(f"Self-awareness: {self_sc:.0%}")
-    print(f"MCP Success: {mcp_line}")
-    print(f"Overall Score: {score.overall:.1f} ({score.grade})")
-    print("=" * 50)
+    print("=" * 55)
+    print(f"Routing Accuracy:  {route_acc:.1%}")
+    print(f"Avg Latency:       {avg_lat:.0f}ms")
+    print(f"Self-awareness:    {self_sc:.0%}")
+    print(f"MCP Success:       {mcp_line}")
+    print(f"Preference Extract: {pref_line}")
+    print(f"Token Usage:       {token_line}")
+    print(f"Overall Score:     {score.overall:.1f} ({score.grade})")
+    print("=" * 55)
     print()
 
 

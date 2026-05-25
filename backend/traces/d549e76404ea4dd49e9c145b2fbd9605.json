@@ -1,0 +1,40 @@
+{
+  "trace_id": "d549e76404ea4dd49e9c145b2fbd9605",
+  "created_at": "2026-05-25T22:08:58.964145+00:00",
+  "status": "success",
+  "query": "执行 shell 命令：echo xiaodesk_mcp_test",
+  "session_id": "default",
+  "route": {
+    "decision": "mcp_tool",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T22:09:02.623883+00:00"
+  },
+  "tools": {
+    "calls": [
+      {
+        "tool_name": "shell__run_shell_command",
+        "input": {
+          "command": "echo xiaodesk_mcp_test"
+        },
+        "output": "xiaodesk_mcp_test\n'DOSKEY' �����ڲ����ⲿ���Ҳ���ǿ����еĳ���\n���������ļ���"
+      }
+    ],
+    "total_rounds": 0,
+    "started_at": "2026-05-25T22:09:05.938587+00:00",
+    "finished_at": "2026-05-25T22:09:07.140641+00:00"
+  },
+  "response": {
+    "answer": "I'll execute the shell command.\n\n<shell_command>\n<command>echo xiaodesk_mcp_test</command>\n</shell_command>\n\n（提示：MCP 工具服务未就绪，已改为普通对话回答。）",
+    "mode": "direct",
+    "latency_ms": 4514.362000001711,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T22:09:07.140641+00:00"
+  }
+}

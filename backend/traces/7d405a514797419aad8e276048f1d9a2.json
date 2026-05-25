@@ -1,0 +1,22 @@
+{
+  "trace_id": "7d405a514797419aad8e276048f1d9a2",
+  "created_at": "2026-05-23T17:55:32.194388+00:00",
+  "status": "success",
+  "query": "当前 embedding model 是什么",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-23T17:55:32.199053+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "当前使用的嵌入模型是 **`sentence-transformers/all-MiniLM-L6-v2`**，在 **CPU** 上运行，用于将文档块和用户查询转换为向量，供 Chroma 向量库进行语义检索。",
+    "mode": "direct",
+    "latency_ms": 3293.1502999999793,
+    "rag_hit": null,
+    "error": null,
+    "timestamp": "2026-05-23T17:55:35.492997+00:00"
+  }
+}

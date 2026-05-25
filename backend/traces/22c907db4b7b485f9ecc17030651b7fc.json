@@ -1,0 +1,27 @@
+{
+  "trace_id": "22c907db4b7b485f9ecc17030651b7fc",
+  "created_at": "2026-05-25T02:49:43.381131+00:00",
+  "status": "success",
+  "query": "总结我上传的文档",
+  "session_id": "default",
+  "route": {
+    "decision": "rag",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T02:49:44.548290+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "Your uploaded documents contain:\n\n1. **R script (incomplete)** – `ggplot2` boxplots for categorical `Y` vs four proportion variables (`X15`, `X23`, `X28`, `X36`), with mean points added. The last plot (`X36`) is unfinished.\n\n2. **`.env` / embedding setup notes** – Local HuggingFace embeddings (`all-MiniLM-L6-v2`, CPU); OpenAI key only required for chat, not indexing. Warns about ChromaDB dimension mismatch when switching from OpenAI embeddings.\n\n*(Summarized from memory and retrieved chunks.)*",
+    "mode": "rag",
+    "latency_ms": 11340.888699996867,
+    "rag_hit": true,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T02:49:55.889875+00:00"
+  }
+}

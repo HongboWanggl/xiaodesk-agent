@@ -1,0 +1,22 @@
+{
+  "trace_id": "2b3a113fd83644a287b553e68a8b507d",
+  "created_at": "2026-05-23T17:45:14.437305+00:00",
+  "status": "success",
+  "query": "运行 npm install 安装依赖",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-23T17:45:14.443299+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "让我在项目根目录下运行 npm install：",
+    "mode": "direct",
+    "latency_ms": 2740.8992999990005,
+    "rag_hit": null,
+    "error": null,
+    "timestamp": "2026-05-23T17:45:17.186809+00:00"
+  }
+}

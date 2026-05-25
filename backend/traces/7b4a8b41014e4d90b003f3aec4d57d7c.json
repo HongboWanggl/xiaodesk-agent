@@ -1,0 +1,27 @@
+{
+  "trace_id": "7b4a8b41014e4d90b003f3aec4d57d7c",
+  "created_at": "2026-05-25T02:50:16.062929+00:00",
+  "status": "success",
+  "query": "总结我上传的文档",
+  "session_id": "default",
+  "route": {
+    "decision": "rag",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T02:50:17.238256+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "Your uploaded documents:\n\n1. **R script (incomplete)** – ggplot2 boxplots of categorical `Y` vs four proportions (`X15`, `X23`, `X28`, `X36`), with mean points overlaid; last plot unfinished.\n2. **`.env` setup** – local embeddings via `all-MiniLM-L6-v2` (CPU), API key only needed for chat, warning about ChromaDB dimension mismatch after switching from OpenAI embeddings.\n\n*(Based on retrieved context and memory.)*",
+    "mode": "rag",
+    "latency_ms": 11884.416899996722,
+    "rag_hit": true,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T02:50:29.123337+00:00"
+  }
+}

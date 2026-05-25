@@ -1,0 +1,22 @@
+{
+  "trace_id": "82b5d572e4e14eac8bf9b18046c6ed06",
+  "created_at": "2026-05-24T23:42:56.749992+00:00",
+  "status": "success",
+  "query": "你好",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-24T23:42:56.752993+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "你好，数吉！😊 看起来今天心情不错呀～  \n需要我帮你处理文件、执行命令、查看 Git 状态，还是想随便聊聊？",
+    "mode": "direct",
+    "latency_ms": 7486.4150000003065,
+    "rag_hit": null,
+    "error": null,
+    "timestamp": "2026-05-24T23:43:04.240444+00:00"
+  }
+}

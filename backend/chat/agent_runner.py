@@ -36,7 +36,7 @@ from backend.rag.llm_setup import LLMFactory
 
 from backend.skills.base import get_all_tools
 
-
+from backend.trace.collector import TraceCollector
 
 _logger = logging.getLogger(__name__)
 
@@ -134,6 +134,8 @@ def run_agent(
 
     max_tool_rounds: int = MAX_AGENT_TOOL_ROUNDS,
 
+    collector: TraceCollector | None = None,
+
 ) -> ToolRunResult:
 
     """同步执行 Agent 多轮工具链。"""
@@ -168,6 +170,20 @@ def run_agent(
 
         llm_with_tools = llm.bind_tools(tools)
 
+        fast_model = config.LLM_MODEL_FAST
+        llm_fast = (
+            LLMFactory().create(config, model=fast_model).bind_tools(tools)
+            if fast_model
+            else None
+        )
+        _logger.warning(
+            "[diag] agent models: main=%s fast=%s (config_fast=%s) tool_maker=%s",
+            getattr(getattr(llm_with_tools, 'client', None), 'model', '?'),
+            getattr(getattr(llm_fast, 'client', None), 'model', None) if llm_fast else 'None',
+            fast_model or 'None',
+            'llm_fast' if llm_fast else 'llm_main',
+        )
+
         messages = _build_messages(q, self_awareness=self_awareness, memory=mem, max_rounds=rounds)
 
 
@@ -183,6 +199,10 @@ def run_agent(
             max_rounds=rounds,
 
             final_nudge=_AGENT_FINAL_NUDGE,
+
+            collector=collector,
+
+            llm_fast=llm_fast,
 
         )
 

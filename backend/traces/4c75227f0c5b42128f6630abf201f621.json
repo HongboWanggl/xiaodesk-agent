@@ -1,0 +1,22 @@
+{
+  "trace_id": "4c75227f0c5b42128f6630abf201f621",
+  "created_at": "2026-05-24T23:55:31.538940+00:00",
+  "status": "success",
+  "query": "你好",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-24T23:55:31.547937+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "你好呀，数吉！😊  \n\n看起来今天你只是想和我打个招呼～这完全没问题。  \n如果你之后需要：  \n- 操作工作目录里的文件 (`workspace/`)  \n- 运行一个 Shell 命令  \n- 查看 Git 仓库状态  \n- 打开某个网页  \n\n随时告诉我具体要做什么，我马上开工。",
+    "mode": "direct",
+    "latency_ms": 3790.7059999997728,
+    "rag_hit": null,
+    "error": null,
+    "timestamp": "2026-05-24T23:55:35.340257+00:00"
+  }
+}

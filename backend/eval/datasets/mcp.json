@@ -14,5 +14,49 @@
   {
     "query": "查看当前项目的 git status",
     "expect_tool_success": true
+  },
+  {
+    "query": "List all files and directories under the workspace folder",
+    "expect_tool_success": true
+  },
+  {
+    "query": "帮我看看当前目录下有哪些 JSON 文件",
+    "expect_tool_success": true
+  },
+  {
+    "query": "Run the command: dir /s /b *.py",
+    "expect_tool_success": true
+  },
+  {
+    "query": "Show me the last 5 git commits in this repo",
+    "expect_tool_success": true
+  },
+  {
+    "query": "读取 backend/main.py 文件内容",
+    "expect_tool_success": true
+  },
+  {
+    "query": "Read the content of .gitignore file",
+    "expect_tool_success": true
+  },
+  {
+    "query": "帮我创建一个测试文件 workspace/test_hello.txt 内容为 Hello",
+    "expect_tool_success": true
+  },
+  {
+    "query": "列出 backend/chat 目录下的所有 Python 文件",
+    "expect_tool_success": true
+  },
+  {
+    "query": "Search for all .json files recursively in the project",
+    "expect_tool_success": true
+  },
+  {
+    "query": "What's the file size of backend/main.py",
+    "expect_tool_success": true
+  },
+  {
+    "query": "执行 python --version 查看 Python 版本",
+    "expect_tool_success": true
   }
 ]

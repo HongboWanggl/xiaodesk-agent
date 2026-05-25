@@ -1,0 +1,22 @@
+{
+  "trace_id": "ce3a109d01c049c48fb4582dc89aaeae",
+  "created_at": "2026-05-23T17:29:24.974827+00:00",
+  "status": "success",
+  "query": "给我解释一下二叉树的遍历方式",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-23T17:29:24.978310+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "二叉树的遍历是指按照某种规则访问树中所有节点，且每个节点只访问一次。主要有两种策略：**深度优先遍历（DFS）** 和 **广度优先遍历（BFS）**。\n\n## 一、深度优先遍历（DFS）\n沿着树的深度方向遍历，直到无法继续再回溯。根据访问“根节点”的时机不同，分为前序、中序、后序三种。\n\n假设下面一棵简单二叉树为例：\n```\n     A\n    / \\\n   B   C\n  / \\\n D   E\n```\n\n### 1. 前序遍历（Pre-order）\n**顺序：根 → 左子树 → 右子树**  \n- 过程：先访问根节点，然后递归前序遍历左子树，最后递归前序遍历右子树。  \n- 结果：`A B D E C`\n\n### 2. 中序遍历（In-order）\n**顺序：左子树 → 根 → 右子树**  \n- 过程：递归中序遍历左子树，然后访问根节点，最后递归中序遍历右子树。  \n- 结果：`D B E A C`  \n- 特点：**对于二叉搜索树（BST），中序遍历可得到有序序列**。\n\n### 3. 后序遍历（Post-order）\n**顺序：左子树 → 右子树 → 根**  \n- 过程：递归后序遍历左子树，再递归后序遍历右子树，最后访问根节点。  \n- 结果：`D E B C A`  \n- 常见用途：删除或释放一棵树（先删子树再删根），计算目录大小等。\n\n---\n\n## 二、广度优先遍历（BFS）—— 层序遍历\n按照树的层级，从上到下、从左到右逐层访问。\n\n### 层序遍历（Level-order）\n- 借助队列实现：根节点入队 → 出队时访问出队节点的值，并将其左右子节点依次入队 → 重复直到队列为空。  \n- 结果：`A B C D E`\n\n---\n\n## 三种 DFS 的直观记忆\n- **前序**：`我 - 左 - 右`  \n- **中序**：`左 - 我 - 右`  \n- **后序**：`左 - 右 - 我`\n\n## 代码示例（Python，递归实现）\n```python\nclass TreeNode:\n    def __init__(self, val=0, left=None, right=None):\n        self.val = val\n        self.left = left\n        self.right = right\n\ndef preorder(root):\n    if root:\n        print(root.val, end=' ')\n        preorder(root.left)\n        preorder(root.right)\n\ndef inorder(root):\n    if root:\n        inorder(root.left)\n        print(root.val, end=' ')\n        inorder(root.right)\n\ndef postorder(root):\n    if root:\n        postorder(root.left)\n        postorder(root.right)\n        print(root.val, end=' ')\n```\n\n非递归实现可用**栈模拟**（DFS），BFS 用**队列**。\n\n如果需要进一步了解堆栈/迭代实现细节或应用场景，欢迎继续提问。",
+    "mode": "direct",
+    "latency_ms": 13197.90219999777,
+    "rag_hit": null,
+    "error": null,
+    "timestamp": "2026-05-23T17:29:38.176925+00:00"
+  }
+}

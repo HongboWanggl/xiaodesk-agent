@@ -1,0 +1,59 @@
+{
+  "trace_id": "e6cc6e3b70b549f487a440555670928c",
+  "created_at": "2026-05-25T07:13:47.837884+00:00",
+  "status": "success",
+  "query": "今天发生的最大的新闻是什么",
+  "session_id": "default",
+  "route": {
+    "decision": "agent",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T07:13:51.523222+00:00"
+  },
+  "tools": {
+    "calls": [
+      {
+        "tool_name": "get_system_status",
+        "input": {},
+        "output": "本地时间: 2026-05-25 15:13:55 中国标准时间\n操作系统: Windows 10 (10.0.26200)\n机器类型: AMD64\nPython: 3.10.11\n主机名: Hambobo"
+      },
+      {
+        "tool_name": "search_web",
+        "input": {
+          "query": "今日头条新闻 2026年5月"
+        },
+        "output": "共 5 条结果：\n\n[1] 标题: 今日头条\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Fwww.toutiao.com%2F&amp;rut=8bcfaca9cce08aa8edeea840e22c6a5745c534a49bfb5a2246597e879a1680db\n摘要: 缅北&quot;四大家族&quot;多人被执行死刑，魏家骇人犯罪细节披露：有金主想与魏怀仁外甥陈大卫结拜，陈为有仪式感，让手下随便找陌生人，杀人祭天 2026年5月19日至22日，福建省泉州市中级人民法院一审公开开庭审理了被告人魏怀仁、廖景芳、康敏诈骗、故意杀人 ...\n\n[2] 标题: Voa今日焦点 (2026年5月23日)\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Fwww.voachinese.com%2Fa%2Fvoatoday%2D20260522%2F8152858.html&amp;rut=3c1f4cff33ee1f6aa65660590257342b5d2e052d80ba61274967d942a5981493\n摘要: 2026年5月23日《VOA今日焦点》重点新闻内容包括：特朗普总统称伊朗非常渴望达成协议 重申伊朗绝对不能拥有核武器；美国国务卿卢比奥在瑞典出席 ...\n\n[3] 标题: 2026年5月21日全网热点新闻速览：科技民生双发力 多地迎来小满民生新政\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Fwww.sohu.com%2Fa%2F1025652948_122640920&amp;rut=bd8b0729737a1e500e4c8caff8231315c584b4bec05a0141a24e0843830fc354\n摘要: 2026年5月21日，小满节气如期而至，国内科技、民生、医疗、生态等多个领域迎来全新政策落地与重磅突破，同时全球多地发布最新经济与灾害预警资讯，多条热点话题刷屏全网，牵动社会各界关注。相较于今日国际外交动态，本土普惠新政与硬核科技成果成为大众聚焦的核心热点。 科技领域迎来 ...\n\n[4] 标题: 今天不能错过的重要新闻（2026年5月21日）_哔哩哔哩_bilibili\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Fwww.bilibili.com%2Fvideo%2FBV1PZLx6WEzQ%2F&amp;rut=4184f9d7c47a5c709d66e6ec17fbd95d9042ceacc8545cbd446ca010049e9677\n摘要: 今日新闻 | 2026年5月21日 1、中东局势缓和预期推动国际油价下跌 美国方面释放&quot;与伊朗谈判取得进展&quot;的信号后，国际原油市场明显回落，布兰特原油与WTI原油期货双双下跌超过2%。市场认为，美国暂缓对伊朗采取军事行动，是油价回调的重要原因。 霍尔木兹海峡局势也出现变化。此前因地区冲突 ...\n\n[5] 标题: 今日环球_CCTV节目官网\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Ftv.cctv.com%2Flm%2Fjrhq%2Findex.shtml&amp;rut=f212dd34dda910032d9067b55d5e4aaa0bf71e318044556717fa8d2074197a54\n摘要: 完整版 《今日环球》 20260524 [今日环球]2026年5月24日天气预报 [今日环球]澳大利亚：&quot;缤纷悉尼&quot;灯光音乐节举行 [今日环球]山东济南：月牙泉持续喷涌259天 刷新纪录 [今日环球]长江口十年来生态保护成效显著 [今日环球]中国首艘百吨级无人艇完成自主远航 [今日环球]中国万米深海材料腐蚀试验再破 ..."
+      },
+      {
+        "tool_name": "search_web",
+        "input": {
+          "query": "2026年5月25日 新闻头条"
+        },
+        "output": "共 5 条结果：\n\n[1] 标题: 按 2026年5月25日新闻和主要事件的档案 - 俄罗斯卫星通讯社\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Fsputniknews.cn%2F20260525%2F&amp;rut=350235c541a46434adaa751ba36322f7a1d812867a67457ac57b7454ce3ff61f\n摘要: 2026年5月25日每日新闻速览，新闻TOP20，国际国内权威汇总。美伊和谈、俄乌冲突、神舟二十三号发射、多国元首访华，一文速览今日热点。【素材来源】新华社、央视新闻、路透社、美联社【时效性】2026.5.24 00:00-2026.5.25 07:00#每日新闻 #时事热点 #国际新闻 #国内新闻, 视频播放量 20、弹幕量 0、点赞数 ...\n\n[2] 标题: 2026年5月25日每日新闻速览_哔哩哔哩_bilibili\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Fwww.bilibili.com%2Fvideo%2FBV1XhGW6pEQT%2F&amp;rut=ed41eba9d95f1ffaceeab157482e0574335c9ca0ada655830914872c43ace526\n摘要: 祝贺!神舟二十三号载人飞船发射取得圆满成功 据中国载人航天工程办公室消息，北京时间2026年5月24日23时08分，搭载神舟二十三号载人飞船的长征二号F遥二十三运载火箭在酒泉卫星发射中...\n\n[3] 标题: 5月25日新闻早知道丨昨夜今晨·热点不容错过_京报网\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Fnews.bjd.com.cn%2F2026%2F05%2F25%2F11764214.shtml&amp;rut=c7283fbce9d6d3d91937fb2b9a61ae98829b0ac5fe3662bd37bac0cedfe22982\n摘要: 中新社 北京5月22日电 (陶思阅)中国央行22日发布公告称，为保持银行体系流动性充裕，将于2026年5月25日，以固定数量、利率招标、多重价位中标方式开展6000亿元 (人民币，下同)MLF (中期借贷便利)操作，期限为1年期。\n\n[4] 标题: 中国央行将开展6000亿元mlf操作-中新网 - 中国新闻网\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Fwww.chinanews.com.cn%2Fcj%2F2026%2F05%2D22%2F10626885.shtml&amp;rut=a36a71a34b0ba334866e5d3b554104bff30f9720f3f68ad92717b2996612a058\n摘要: 5月25日（星期一），今日报刊头条主要内容精华如下： 中国证券报 事关核武器 伊朗最新表态 伊朗总统：准备向世界保证，伊朗不寻求拥有核武器新华社德黑兰5月24日电据伊朗学生新闻网24日报道，伊朗总统佩泽希齐扬当天接受采访时表示，伊朗不寻求拥有核武器。 A股走势分化 机构研判速看 经历 ...\n\n[5] 标题: 网易_新闻搜索\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Fnews.163.com%2Fnews%2Fsearch%3Fkeyword%3D2026%25E5%25B9%25B45%25E6%259C%258825%25E6%2597%25A5%2B%25E4%25BB%258A%25E6%2597%25A5%25E8%25A6%2581%25E9%2597%25BB%2B%25E6%2597%25B6%25E6%2594%25BF%25E6%2596%25B0%25E9%2597%25BB&amp;rut=b99530f373d26f816f6e739effebdb3c414df3df1a3e87e65bc70c99b77455a0\n摘要: 5月19日财经及社会新闻热点众多。国产存储芯片龙头长存集团启动IPO辅导，其全资子公司长江存储估值1600亿元。京能电力尾盘炸板与5连板失之交臂 ..."
+      },
+      {
+        "tool_name": "search_web",
+        "input": {
+          "query": "May 25 2026 breaking news"
+        },
+        "output": "共 5 条结果：\n\n[1] 标题: Donald Trump Makes Big Iran Deal Announcement\nURL: https://www.youtube.com/watch?v=XboQQ_ioE6o\n摘要: Donald Trump Makes Big Iran Deal Announcement | 6 AM Headlines Geo News (25 May 2026). 69K views · 3 hours ago.\n\n[2] 标题: 7AM Headlines | 25th May 2026 | Odisha TV | OTV\nURL: https://www.youtube.com/watch?v=bioquJtAnag\n摘要: 7AM Headlines | 25th May 2026 | Odisha TV | OTV For latest news updates follow us on WhatsApp: https://whatsapp.com/c.\n\n[3] 标题: Day 1: Best moments by Emirates\nURL: https://www.rolandgarros.com/en-us/video/2026-edition-day-1-best-moments-by-emirates\n摘要: Day 1: Best moments by Emirates. Monday 25 May 2026. Re-live some magical moments from the opening day of main draw tennis in Paris.\n\n[4] 标题: Top 10 Plays of the Week | 05/25/2026\nURL: https://www.mlb.com/video/top-10-plays-of-the-week-x6736\n摘要: Aaron Judge's walk-off home run, Nico Hoerner's between-the-legs-flip and more make the Top 10 Plays of the Week. MLB Network · Apple News\n\n[5] 标题: Inside Sources - May 21st, 2026\nURL: https://www.youtube.com/watch?v=PHOOuhqg_NU\n摘要: The Rachel Maddow Show 5_23_2026 _ MSNBC Breaking News Today may 23_ 2026(720P_HD). Silver ScreenVibes · 204K views ; JUDGE GOES SAVAGE! Supreme"
+      }
+    ],
+    "total_rounds": 0,
+    "started_at": "2026-05-25T07:13:55.491553+00:00",
+    "finished_at": "2026-05-25T10:23:17.740361+00:00"
+  },
+  "response": {
+    "answer": "Agent 模式无法调用大模型。请确认项目根目录 `.env` 中 `OPENAI_API_KEY` 为 DeepSeek 控制台生成的有效密钥，保存后重启后端。（LLM HTTP 请求失败: HTTPSConnectionPool(host='api.deepseek.com', port=443): Read timed out.）",
+    "mode": "agent",
+    "latency_ms": 11366215.557400007,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T10:23:17.740361+00:00"
+  }
+}

@@ -28,6 +28,7 @@ class LLMFactory:
         *,
         temperature: float | None = None,
         streaming: bool = False,
+        model: str | None = None,
     ) -> BaseChatModel:
         """
         构造可 `invoke` / `bind_tools` 的 Chat 模型。
@@ -40,6 +41,8 @@ class LLMFactory:
             覆盖 `config.LLM_TEMPERATURE`。
         streaming:
             当前未实现流式；传 True 时记录警告并仍用同步请求。
+        model:
+            覆盖 `config.LLM_MODEL`（例如 LLM_MODEL_FAST 用于工具决策轮次）。
         """
         if not (config.OPENAI_API_KEY or "").strip():
             raise RAGInitializationError("OPENAI_API_KEY 为空，无法创建 LLM。")
@@ -53,7 +56,8 @@ class LLMFactory:
 
         temp = config.LLM_TEMPERATURE if temperature is None else temperature
         base_url = (config.OPENAI_API_BASE or DEFAULT_API_BASE).strip() or DEFAULT_API_BASE
-        model = normalize_chat_model(config.LLM_MODEL)
+        model_name = model or config.LLM_MODEL
+        model = normalize_chat_model(model_name)
 
         try:
             client = LLMClient(

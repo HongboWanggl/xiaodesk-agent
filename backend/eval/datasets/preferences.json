@@ -1,0 +1,37 @@
+[
+  {
+    "conversation": [
+      {"role": "user", "content": "我喜欢用中文回答，代码示例用 Python"},
+      {"role": "assistant", "content": "好的，我会用中文回答，代码示例使用 Python。"}
+    ],
+    "expected_prefs": {"pref:language": "中文", "pref:code_style": "Python"}
+  },
+  {
+    "conversation": [
+      {"role": "user", "content": "以后尽量给我简短的回答，不要长篇大论"},
+      {"role": "assistant", "content": "明白，以后回答尽量简洁。"}
+    ],
+    "expected_prefs": {"pref:answer_style": "简短"}
+  },
+  {
+    "conversation": [
+      {"role": "user", "content": "我用的是 TypeScript + React，后端是 Go"},
+      {"role": "assistant", "content": "了解了，你的技术栈是 TypeScript + React 前端，Go 后端。"}
+    ],
+    "expected_prefs": {}
+  },
+  {
+    "conversation": [
+      {"role": "user", "content": "I prefer answers in English from now on, and use Rust for code examples"},
+      {"role": "assistant", "content": "Got it. I'll answer in English and use Rust for code examples."}
+    ],
+    "expected_prefs": {"pref:language": "English", "pref:code_style": "Rust"}
+  },
+  {
+    "conversation": [
+      {"role": "user", "content": "记住我喜欢用 pydantic v2 的风格，不要用 v1"},
+      {"role": "assistant", "content": "好的，我会用 pydantic v2 风格。"}
+    ],
+    "expected_prefs": {"pref:code_convention": "pydantic v2 风格"}
+  }
+]

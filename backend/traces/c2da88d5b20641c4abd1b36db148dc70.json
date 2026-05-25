@@ -1,0 +1,27 @@
+{
+  "trace_id": "c2da88d5b20641c4abd1b36db148dc70",
+  "created_at": "2026-05-25T02:06:05.173297+00:00",
+  "status": "success",
+  "query": "Who are you and what can you do",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T02:06:06.192037+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "我是 **XiaoDesk**，你的桌面智能助手。我由大语言模型驱动，运行在你的本地环境下，专注于高效、简洁地处理你的问题。\n\n### 我能做什么\n\n| 能力 | 说明 |\n|------|------|\n| **对话问答** | 回答各类知识性问题，提供解释、建议和分析。 |\n| **知识库检索** | 你上传的文档知识已存入本地向量数据库，我可以从你的材料中检索答案。 |\n| **网页搜索** | 通过联网搜索获取实时信息、新闻、行情等。 |\n| **文件系统操作** | 读、写、编辑、移动、搜索你工作目录下的文件（需授权）。 |\n| **命令行执行** | 运行 shell 命令、Git 操作等。 |\n| **打开浏览器** | 在你的默认浏览器中打开指定网址。 |\n| **系统状态查询** | 查看当前时间、操作系统等本地信息。 |\n\n如果你有具体任务（写代码、查资料、处理文件等），直接告诉我就行。 😊",
+    "mode": "direct",
+    "latency_ms": 6888.680199999726,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T02:06:13.081852+00:00"
+  }
+}

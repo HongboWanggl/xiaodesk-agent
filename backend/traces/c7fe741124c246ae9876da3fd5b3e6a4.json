@@ -1,0 +1,27 @@
+{
+  "trace_id": "c7fe741124c246ae9876da3fd5b3e6a4",
+  "created_at": "2026-05-25T02:21:59.815114+00:00",
+  "status": "success",
+  "query": "How do you handle context and memory in conversations",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T02:22:01.146293+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "Here's how I handle **context** and **memory** across conversations:\n\n---\n\n## 1. Short‑term context (current conversation)\n- The entire conversation history is maintained as a message list (user ↔ assistant turns).\n- When the token budget for the LLM is exceeded, I **prune the oldest turns first**, always preserving the most recent exchanges.\n- This ensures the model stays focused on your latest questions while keeping the session alive longer.\n\n---\n\n## 2. Long‑term memory (persistent, across sessions)\nAfter each conversation, key facts about **you and our interactions** are automatically extracted and stored in a **SQLite** database – completely separate from document knowledge (which lives in Chroma).  \nThe memory system uses a **hot/warm layering** strategy:\n\n- **Hot memories** (most important, frequently referenced, or recent)  \n  → injected **directly into the conversation context** for immediate recall.\n- **Warm memories** (less critical, older, or lower significance)  \n  → placed into the **system message**, available but taking a backseat to hot memories.\n\nThis hierarchy prevents overload while keeping persistent information accessible.\n\n> Right now I’m holding **251 hot** and **24 warm** memory entries about you, based on automatic extraction of structured facts.  \n\n---\n\n## 3. Document‑retrieval context (RAG)\nWhen I need to consult your uploaded documents (or the general knowledge base), the system:\n\n1. Runs a **hybrid semantic + keyword search** against the Chroma vector store.\n2. Pulls the **top‑k=4** most relevant chunks (1000‑char segments with 200‑char overlap).\n3. Injects them into the prompt with explicit **source filename and chunk ID** for traceability.\n4. If the highest relevance score is **below 0.35**, the retrieval is **skipped entirely** – I’ll just answer directly to avoid polluting the response with irrelevant fragments.\n\n---\n\n## 4. Key design principles\n- **Conversation memory (SQLite)** and **file knowledge (Chroma)** are stored independently, each optimized for its job.\n- **Token‑aware pruning** keeps the immediate dialogue crisp.\n- **Hierarchical memory** balances recall of personal facts with the need for fresh, on‑point answers.\n\nIn short: I remember **who you are** (long‑term facts), **what we just discussed** (short‑term history), and **what your documents say** (retrieved chunks) – each handled with its own strategy to avoid confusion.",
+    "mode": "direct",
+    "latency_ms": 28896.945399999822,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T02:22:30.045073+00:00"
+  }
+}

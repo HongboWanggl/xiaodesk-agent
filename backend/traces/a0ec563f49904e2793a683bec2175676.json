@@ -1,0 +1,27 @@
+{
+  "trace_id": "a0ec563f49904e2793a683bec2175676",
+  "created_at": "2026-05-25T04:34:12.917045+00:00",
+  "status": "success",
+  "query": "Who are you and what can you do",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T04:34:16.864507+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "I'm **XiaoDesk**, your desktop smart assistant. Here's what I can do:\n\n## Core Capabilities\n\n- **💬 Chat & Q&A** — Answer questions using my knowledge or your uploaded documents (RAG)\n- **🔍 Web Search** — Search the internet for real-time information\n- **🌐 Open URLs** — Open websites in your default browser\n- **💻 System Info** — Check local time, OS version, system status\n- **📁 File Operations** — Read, write, edit, search files in the workspace directory\n- **🖥️ Shell Commands** — Run shell commands in the workspace\n- **🔧 Git Operations** — Check git status and logs\n\n## How to Use\n\n- **Direct chat** — Just ask me anything\n- **Upload documents** — I'll index them for knowledge retrieval\n- **Shortcut** — Press `Ctrl+Shift+Space` to open me anytime\n\nWhat can I help you with?",
+    "mode": "direct",
+    "latency_ms": 2642.3653999991075,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T04:34:19.507375+00:00"
+  }
+}

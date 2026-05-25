@@ -1,0 +1,22 @@
+{
+  "trace_id": "78b893b84b02415fa104ad6d7da77851",
+  "created_at": "2026-05-23T15:44:16.475385+00:00",
+  "status": "success",
+  "query": "你的agent有哪些功能",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-23T15:44:16.478387+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "我的 agent 模式共加载了 **20 个工具**，分为以下几类：\n\n### 1️⃣ 本地内置技能（3个）\n| 工具 | 功能 |\n|------|------|\n| `open_url_in_browser` | 在桌面浏览器中打开指定网址 |\n| `get_system_status` | 查看系统运行状态（CPU、内存等） |\n| `search_web` | 搜索互联网并获取摘要信息 |\n\n### 2️⃣ MCP 协议工具（17个）\n| 类别 | 工具 | 功能 |\n|------|------|------|\n| **文件系统**（14个） | `read_file`、`write_file`、`edit_file`、`create_directory`、`list_directory`、`move_file`、`search_files`、`get_file_info` 等 | 在工作目录内读写、编辑、搜索、管理文件 |\n| **Shell 命令**（1个） | `execute_command` | 执行命令行操作（如 `ls`、`grep`、`python` 等） |\n| **Git 操作**（2个） | `git_status`、`git_diff` | 查看 Git 仓库状态和文件差异 |\n\n### 使用方式\n在对话中直接提出需求，我会自动判断调用哪个工具。例如：\n- *\"帮我创建一个 Python 文件\"* → 调用文件系统工具\n- *\"运行这个脚本\"* → 调用 Shell 命令工具\n- *\"查看当前 Git 状态\"* → 调用 Git 工具\n\n有什么需要我帮你做的吗？",
+    "mode": "direct",
+    "latency_ms": 4073.952200000349,
+    "rag_hit": null,
+    "error": null,
+    "timestamp": "2026-05-23T15:44:20.553993+00:00"
+  }
+}

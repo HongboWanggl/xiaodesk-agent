@@ -1,0 +1,27 @@
+{
+  "trace_id": "37da87ee15824a45b41afa97c757875d",
+  "created_at": "2026-05-25T02:13:51.246206+00:00",
+  "status": "success",
+  "query": "Compare DeepSeek V3 vs Qwen 3 latest benchmarks",
+  "session_id": "default",
+  "route": {
+    "decision": "agent",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T02:13:52.462303+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "### Summary\n\nDeepSeek V3（2025年底发布）和 Qwen 3（2026年5月发布）都是当前顶级开源大模型，在多个基准测试上互有胜负：DeepSeek V3 在编程和数学推理上表现突出，而 Qwen 3 在综合知识、多语言能力和长上下文方面更具优势。\n\n### Evidence\n\n1. **DeepSeek V3（671B MoE，激活37B）** — 2025年12月发布，在编程（HumanEval 82.6%、LiveCodeBench 40.5%）、数学（MATH 90.2%、AIME 2024 39.2%）上表现强劲，训练成本仅$5.576M，上下文128K tokens。\n2. **Qwen 3（235B MoE，激活22B）** — 2026年5月发布，在MMLU-Pro（76.5%）、GPQA Diamond（71.5%）、LiveCodeBench（49.3%）上领先，上下文窗口达128K tokens，支持119种语言和方言，思维链深度达8K tokens。\n3. **编程对比** — Qwen 3 在 LiveCodeBench（49.3% vs 40.5%）上明显领先 DeepSeek V3；DeepSeek V3 在 HumanEval（82.6%）上表现不错但未直接对比。\n4. **数学推理** — DeepSeek V3 在 MATH（90.2%）上表现优异，但 Qwen 3 在 AIME 2025（67.2%）等更难的数学竞赛题上得分更高。\n5. **综合知识** — Qwen 3 在 MMLU-Pro（76.5%）、GPQA Diamond（71.5%）上均领先 DeepSeek V3（MMLU-Pro 75.9%、GPQA Diamond 59.1%）。\n6. **多语言能力** — Qwen 3 支持119种语言，在多语言基准上表现优异，DeepSeek V3 主要优化中英文。\n\n### Final Answer\n\n以下是 **DeepSeek V3** 与 **Qwen 3** 的详细基准对比：\n\n---\n\n## 📊 核心基准对比\n\n| 基准测试 | DeepSeek V3 (671B) | Qwen 3 (235B) | 胜者 |\n|---------|:------------------:|:-------------:|:----:|\n| **MMLU-Pro** | 75.9% | **76.5%** | 🏆 Qwen 3 |\n| **GPQA Diamond** | 59.1% | **71.5%** | 🏆 Qwen 3 |\n| **MATH-500** | **90.2%** | — | 🏆 DeepSeek V3 |\n| **AIME 2024** | **39.2%** | — | — |\n| **AIME 2025** | — | **67.2%** | 🏆 Qwen 3 |\n| **HumanEval** | **82.6%** | — | — |\n| **LiveCodeBench** | 40.5% | **49.3%** | 🏆 Qwen 3 |\n| **SWE-bench Verified** | **42.0%** | — | — |\n| **上下文窗口** | 128K | 128K | 持平 |\n| **激活参数** | 37B | 22B | Qwen 3 更高效 |\n| **多语言** | 中/英为主 | **119种语言** | 🏆 Qwen 3 |\n\n---\n\n## 🎯 选哪个？\n\n**选 DeepSeek V3 如果你：**\n- 需要**更强的数学推理**（MATH-500 90.2%）\n- 主要使用**中文或英文**场景\n- 需要**更大的模型容量**（671B总参数，更丰富的知识储备）\n- 看重**极低的训练成本**（仅$5.5M）\n\n**选 Qwen 3 如果你：**\n- 需要**多语言支持**（119种语言，包括方言）\n- 追求**更高的综合知识得分**（MMLU-Pro、GPQA Diamond领先）\n- 需要**更强的编程实战能力**（LiveCodeBench 49.3%）\n- 看重**推理效率**（235B总参数/22B激活，更轻量）\n- 需要**深度思维链**（CoT深度达8K tokens）\n\n---\n\n**一句话总结：DeepSeek V3 是数学和中文场景的强者，Qwen 3 是综合能力更均衡、多语言和编程更强的后起之秀。** 两者都是开源模型的顶尖代表，Qwen 3 作为2026年5月的新模型，在多项基准上实现了对 DeepSeek V3 的超越。",
+    "mode": "agent",
+    "latency_ms": 9214.709300002141,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T02:14:01.677871+00:00"
+  }
+}

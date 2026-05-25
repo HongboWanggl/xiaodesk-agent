@@ -1,0 +1,49 @@
+{
+  "trace_id": "6fb43c9af43c4081a0c6433f0bccb8a1",
+  "created_at": "2026-05-25T00:08:00.391484+00:00",
+  "status": "success",
+  "query": "搜索Python最新版本",
+  "session_id": "default",
+  "route": {
+    "decision": "agent",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T00:08:00.420483+00:00"
+  },
+  "tools": {
+    "calls": [
+      {
+        "tool_name": "search_web",
+        "input": {
+          "query": "Python latest version 2026"
+        },
+        "output": "共 5 条结果：\n\n[1] 标题: Latest Python upgrade (3.13 -> 3.14) on Jan, 3 2026 (!!) : r/archlinux\nURL: https://www.reddit.com/r/archlinux/comments/1q3o9ri/latest_python_upgrade_313_314_on_jan_3_2026\n摘要: Weekly crate updates: PyO3 adds Python 3.14 support and major FromPyObject trait rework, litrs, bigdecimal and COBS crates reviews · Python 3.14.\n\n[2] 标题: Download and Install Python 3 Latest Version - GeeksforGeeks\nURL: https://www.geeksforgeeks.org/python/download-and-install-python-3-latest-version\n摘要: Download and Install Python 3 Latest Version. Last Updated : 21 Apr, 2026 ... Select the latest Python 3 version, such as Python 3.13.1 (or whichever is the\n\n[3] 标题: Status of Python versions - Python Developer's Guide\nURL: https://devguide.python.org/versions\n摘要: The latest release for each Python version can be found on the download page. ... Last updated on Mar 31, 2026. On this page. Status of\n\n[4] 标题: Download Python - Python.org\nURL: https://www.python.org/downloads\n摘要: Download the latest version of Python ... Join us at PyCon US 2026 in Long Beach, CA starting May 13! Grab your ticket today before they're gone. PYCON US: TICKET\n\n[5] 标题: How to Install Python on Windows 11 (2026) - YouTube\nURL: https://www.youtube.com/watch?v=8mO6QXOcpqU\n摘要: ... Python version and running your first Python command. You'll also ... latest stable Python releases. No prior programming experience is"
+      },
+      {
+        "tool_name": "search_web",
+        "input": {
+          "query": "Python 3.14 latest release 2026"
+        },
+        "output": "共 5 条结果：\n\n[1] 标题: Python Release Python 3.14.3\nURL: https://www.python.org/downloads/release/python-3143\n摘要: Note: Python 3.14.3 has been superseded by Python 3.14.5. Release date: Feb. 3, 2026. Two snakes enjoying a pie with 3.14 on\n\n[2] 标题: Python Source Releases\nURL: https://www.python.org/downloads/source\n摘要: Python 3.14.5 - May 10, 2026 · Python 3.13.13 - April 7, 2026 · Python 3.14.4 - April 7, 2026 · Python 3.12.13 - March 3, 2026 · Python 3.10.20 - March 3, 2026.\n\n[3] 标题: Python 3.14 Released and Other Python News for November 2025\nURL: https://realpython.com/python-news-november-2025\n摘要: Python 3.15 is scheduled for final release in October 2026. The alpha period, which will run through April 2026, is when new features land.\n\n[4] 标题: Latest Python upgrade (3.13 -> 3.14) on Jan, 3 2026 (!!) : r/archlinux\nURL: https://www.reddit.com/r/archlinux/comments/1q3o9ri/latest_python_upgrade_313_314_on_jan_3_2026\n摘要: Latest Python upgrade (3.13 -> 3.14) on Jan, 3 2026 (!!) How did it go for you? (my system got severely crippled; had to downgrade by reverting\n\n[5] 标题: Download Python - Python.org\nURL: https://www.python.org/downloads\n摘要: Python 3.14.5 May 10, 2026 Download Release notes · Python 3.14.4 April 7, 2026 Download Release notes · Python 3.14.3 Feb. 3, 2026 Download Release notes · Python"
+      },
+      {
+        "tool_name": "search_web",
+        "input": {
+          "query": "Python 3.15 release date 2026"
+        },
+        "output": "共 5 条结果：\n\n[1] 标题: Python 3.15.0 (2026-10-01)\nURL: https://gdevops.frama.io/python/versions/3.15.0/3.15.0.html\n摘要: # **Python 3.15.0** (2026-10-01) ¶. (Python 3.15 Release Schedule). ## Summary ¶. ## New features ¶. ## Removals ¶. ## lifespan ¶. Python 3.15 will receive bugfix updates approximately every second. Around the time of the release of 3.18.0 final, the final 3.15 bugfix. After that, it is expected that security updates (source only) will. be released for the next three years, until five years after the. release of 3.15.0 final, so until approximately October 2031.\n\n[2] 标题: Changes/Python3.15 - Fedora Project Wiki\nURL: https://fedoraproject.org/wiki/Changes/Python3.15\n摘要: # Python 3.15. Update the Python stack in Fedora from Python 3.14 to Python 3.15, the newest major release of the Python programming language. We would like to upgrade Python to 3.15 in Fedora 45 thus we are proposing this plan early. See the upstream notes at What's new in 3.15. * 2026-05-05: Python 3.15.0 beta 1. + If the Koji side-tag is not merged yet at this point, we defer the change to Fedora 46. + If rebuild with 3.15.0rc1 is needed, we should strive to do it before the freeze - there is a window of 4 weeks. * 2026-10-01: Python 3.15.0 final. + If the 3.15.0 final release is delayed, we'll update it using a freeze exception. (From Python 3.15 Release Schedule and Fedora 45 Release Schedule.). There's also a benefit to the larger Python ecosystem: by building Fedora's packages again\n\n[3] 标题: PEP 790 – Python 3.15 Release Schedule - Reddit\nURL: https://www.reddit.com/r/Python/comments/1kbvpr4/pep_790_python_315_release_schedule\n摘要: 3.15.0 beta 1: Tuesday, 2026-05-05 (No new features beyond this point.) 3.15.0 beta 2: Tuesday\n\n[4] 标题: peps/peps/pep-2026.rst at main · python/peps - GitHub\nURL: https://github.com/python/peps/blob/main/peps/pep-2026.rst?plain=1\n摘要: You signed in with another tab or window. * Notifications  You must be signed in to change notification settings. Title: Calendar versioning for Python. Discussions-To: https://discuss.python.org/t/pep-2026-calendar-versioning-for-python/55782. Resolution: https://discuss.python.org/t/pep-2026-calendar-versioning-for-python/55782/126. This PEP proposes updating the versioning scheme for Python to include. making it easy to see when a version was first released. \\* It's easier to work out when a version will reach end of life (EOL). \\* It's easier to reason about which versions of Python to support. the version is 3.YY.micro where YY is the year of initial release:. \\* Python 3.26 will be released in 2026 instead of Python 3.15. \\* Python 3.27 will be released in 2027, and so on. versioning\n\n[5] 标题: Python 3.14 Released and Other Python News for November 2025\nURL: https://realpython.com/python-news-november-2025\n摘要: *   [Learn Python](https://realpython.com/python-news-november-2025#)###### Start Learning. *   [Python Releases](https://realpython.com/python-news-november-2025#python-releases). *   [Python 3.14 Final Released](https://realpython.com/python-news-november-2025#python-314-final-released). *   [Python 3.15 Alpha 1 Released](https://realpython.com/python-news-november-2025#python-315-alpha-1-released). *   [Django 6.0 Beta 1 Released](https://realpython.com/python-news-november-2025#django-60-beta-1-released). *   [PEP Highlights](https://realpython.com/python-news-november-2025#pep-highlights). *   [PEP 679 Rejected: New Assert Syntax](https://realpython.com/python-news-november-2025#pep-679-rejected-new-assert-syntax). *   [Python Releases](https://realpython.com/python-news-november-2025"
+      }
+    ],
+    "total_rounds": 0,
+    "started_at": "2026-05-25T00:08:06.099034+00:00",
+    "finished_at": "2026-05-25T00:08:27.663658+00:00"
+  },
+  "response": {
+    "answer": "### Summary\n\n截至 **2026 年 5 月 25 日**，Python 最新稳定版为 **3.14.5**（2026-05-10 发布），下一大版本 **3.15** 已进入 Beta 阶段，正式版定于 **2026 年 10 月 1 日** 发布。\n\n---\n\n### Evidence\n\n| # | 来源 | 关键要点 |\n|---|------|----------|\n| [1] | python.org/downloads/release/python-3143 | 3.14.3 已被 3.14.5 取代 |\n| [2] | python.org/downloads/source | **3.14.5** — 2026-05-10；3.13.13 — 2026-04-07；3.12.13 — 2026-03-03；3.10.20 — 2026-03-03 |\n| [3] | Real Python (2025-11) | 3.15 正式版计划 2026 年 10 月，alpha 阶段持续至 2026 年 4 月 |\n| [4] | Fedora Wiki / PEP 790 | **3.15.0 beta 1**：2026-05-05；**3.15.0 final**：2026-10-01；Fedora 45 将搭载 3.15 |\n| [5] | PEP 2026 (GitHub) | 社区提案将 3.15 改为日历版本号 **Python 3.26**，EOL 为发布后 5 年（~2031），尚在讨论中 |\n\n---\n\n### Final Answer\n\n数吉，截至今天（2026 年 5 月 25 日），Python 版本格局如下：\n\n| 版本线 | 最新版 | 发布日期 | 状态 |\n|--------|--------|----------|------|\n| 🟢 **3.14.x** | **3.14.5** | 2026-05-10 | ✅ **最新稳定版，推荐使用** |\n| 🔵 3.15.x | 3.15.0b1 | 2026-05-05 | 🔬 Beta 预览（10 月 1 日 GA） |\n| 🟡 3.13.x | 3.13.13 | 2026-04-07 | 🛡️ 安全维护 |\n| 🟡 3.12.x | 3.12.13 | 2026-03-03 | 🛡️ 安全维护 |\n| 🟡 3.10.x | 3.10.20 | 2026-03-03 | 🛡️ 安全维护 |\n\n**主要看点：**\n\n- **3.14** 是首个完全支持自由线程（无 GIL）的正式版，是目前生产环境的最佳选择。\n- **3.15** 已进入 Beta，新特性冻结，正式版还有约 4 个月。Fedora 45 已计划搭载它。\n- 社区还在讨论 **PEP 2026**，可能把 3.15 改名为 **Python 3.26**（日历年版本号），但尚未定论。\n\n> ⚠️ 你本机还在用 **Python 3.10.11**，建议升级到 3.14.5。要我帮你打开 [python.org/downloads](https://www.python.org/downloads) 吗？",
+    "mode": "agent",
+    "latency_ms": 27225.815700001476,
+    "rag_hit": null,
+    "error": null,
+    "timestamp": "2026-05-25T00:08:27.663658+00:00"
+  }
+}

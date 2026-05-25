@@ -1,0 +1,27 @@
+{
+  "trace_id": "4f67661d87664532a32639de4fdd0f6c",
+  "created_at": "2026-05-25T02:28:40.021899+00:00",
+  "status": "success",
+  "query": "你的 embedding 用的是 CPU 还是 GPU",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T02:28:41.127791+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "根据当前运行时快照，嵌入模型运行在 **CPU** 上。\n\n具体配置：\n- **模型**: `sentence-transformers/all-MiniLM-L6-v2`\n- **设备**: `cpu`\n- **架构**: 本地 HuggingFace 嵌入，无需 API 调用",
+    "mode": "direct",
+    "latency_ms": 1123.0525000028138,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T02:28:42.251490+00:00"
+  }
+}

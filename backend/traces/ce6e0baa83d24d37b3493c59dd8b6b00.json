@@ -1,0 +1,41 @@
+{
+  "trace_id": "ce6e0baa83d24d37b3493c59dd8b6b00",
+  "created_at": "2026-05-25T22:15:50.418209+00:00",
+  "status": "success",
+  "query": "帮我创建一个测试文件 workspace/test_hello.txt 内容为 Hello",
+  "session_id": "default",
+  "route": {
+    "decision": "mcp_tool",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T22:15:53.888657+00:00"
+  },
+  "tools": {
+    "calls": [
+      {
+        "tool_name": "filesystem__write_file",
+        "input": {
+          "path": "workspace/test_hello.txt",
+          "content": "Hello"
+        },
+        "output": "Successfully wrote to workspace/test_hello.txt"
+      }
+    ],
+    "total_rounds": 0,
+    "started_at": "2026-05-25T22:15:56.520238+00:00",
+    "finished_at": "2026-05-25T22:15:57.607783+00:00"
+  },
+  "response": {
+    "answer": "I'll create the test file for you.\n\n<shell_command>\n<command>echo Hello > \"C:\\Users\\19367\\Desktop\\XiaoDesk\\workspace\\test_hello.txt\"</command>\n</shell_command>\n\n（提示：MCP 工具服务未就绪，已改为普通对话回答。）\n\n（提示：MCP 工具服务未就绪，已改为普通对话回答。）",
+    "mode": "direct",
+    "latency_ms": 3716.34769999946,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T22:15:57.607783+00:00"
+  }
+}

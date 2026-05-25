@@ -1,0 +1,22 @@
+{
+  "trace_id": "4f17d3d5edb4459db8cdc5f4c0bd351d",
+  "created_at": "2026-05-23T17:47:22.417028+00:00",
+  "status": "success",
+  "query": "Explain what a REST API is and give an example",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-23T17:47:22.425576+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "A REST API (Representational State Transfer Application Programming Interface) is a way for two software applications to communicate over HTTP, following REST principles. It treats data as resources, each identified by a URL, and uses standard HTTP methods like GET (read), POST (create), PUT/PATCH (update), and DELETE (remove). Responses are typically in JSON or XML. It's stateless, meaning each request from a client contains all the information the server needs, and nothing is stored on the server about the client session.\n\n**Example:**\nImagine a simple user management API:\n\n- `GET /users` — retrieves a list of all users.\n- `GET /users/42` — retrieves the user with ID 42.\n- `POST /users` — creates a new user (send user data in JSON in the request body).\n- `PUT /users/42` — updates user 42 entirely.\n- `DELETE /users/42` — deletes user 42.\n\nA response might look like:\n```json\n{\n  \"id\": 42,\n  \"name\": \"Alice\",\n  \"email\": \"alice@example.com\"\n}\n```",
+    "mode": "direct",
+    "latency_ms": 5685.97029999728,
+    "rag_hit": null,
+    "error": null,
+    "timestamp": "2026-05-23T17:47:28.115942+00:00"
+  }
+}

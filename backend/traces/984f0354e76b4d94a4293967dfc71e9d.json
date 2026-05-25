@@ -1,0 +1,22 @@
+{
+  "trace_id": "984f0354e76b4d94a4293967dfc71e9d",
+  "created_at": "2026-05-24T23:55:31.543938+00:00",
+  "status": "success",
+  "query": "你好",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-24T23:55:31.574107+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "你好，数吉。有什么我可以帮你的？",
+    "mode": "direct",
+    "latency_ms": 2285.1273999986006,
+    "rag_hit": null,
+    "error": null,
+    "timestamp": "2026-05-24T23:55:33.864833+00:00"
+  }
+}

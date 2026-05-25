@@ -21,9 +21,14 @@ _logger = logging.getLogger(__name__)
 _EXTRACT_SYSTEM = """你是 XiaoDesk 的记忆整理助手。根据「最新一轮」用户与助手对话，判断是否含有值得长期记住的事实。
 
 仅提取以下类型（必须对未来多轮对话仍有价值）：
-- 用户偏好（语言、风格、工具选择）
+- 用户偏好（语言、风格、工具选择）→ 键名**必须**以 `pref:` 开头
 - 稳定技术栈 / 运行环境
 - 项目约定、角色设定、重复出现的约束
+
+键名规范：
+- 用户偏好：`pref:language`、`pref:answer_style`、`pref:code_style`、`pref:tool_choice`
+- 技术栈：`tech_stack`、`python_version`、`os`
+- 项目约定：`project_name`、`code_convention`
 
 不要提取：
 - 寒暄、感谢、一次性问题
@@ -32,7 +37,7 @@ _EXTRACT_SYSTEM = """你是 XiaoDesk 的记忆整理助手。根据「最新一�
 
 若无可提取内容，只输出：{"facts": {}}
 若有，输出严格 JSON（不要 markdown 代码块）：
-{"facts": {"简短键名": "简洁事实描述", ...}}
+{"facts": {"pref:language": "用户偏好中文", "tech_stack": "Python 3.12 + FastAPI", ...}}
 键名使用中文或英文短语，每条 value 不超过 120 字。"""
 
 

@@ -1,0 +1,22 @@
+{
+  "trace_id": "d46d082bbfd5407c8e89f720a4b5c706",
+  "created_at": "2026-05-23T17:55:40.433003+00:00",
+  "status": "success",
+  "query": "What LLM are you running on right now",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-23T17:55:40.438084+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "我目前运行的是 **DeepSeek-V4-Flash**，通过 OpenAI 兼容接口调用，temperature 设为 0.2。",
+    "mode": "direct",
+    "latency_ms": 3150.0230000019656,
+    "rag_hit": null,
+    "error": null,
+    "timestamp": "2026-05-23T17:55:43.588660+00:00"
+  }
+}

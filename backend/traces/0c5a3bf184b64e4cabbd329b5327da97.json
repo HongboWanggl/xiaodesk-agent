@@ -1,0 +1,27 @@
+{
+  "trace_id": "0c5a3bf184b64e4cabbd329b5327da97",
+  "created_at": "2026-05-25T02:35:10.478012+00:00",
+  "status": "success",
+  "query": "1+1等于几",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T02:35:11.887891+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "1 + 1 equals 2.",
+    "mode": "direct",
+    "latency_ms": 1947.6838000009593,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T02:35:13.836845+00:00"
+  }
+}

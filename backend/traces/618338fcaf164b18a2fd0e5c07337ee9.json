@@ -1,0 +1,27 @@
+{
+  "trace_id": "618338fcaf164b18a2fd0e5c07337ee9",
+  "created_at": "2026-05-25T02:45:01.005412+00:00",
+  "status": "success",
+  "query": "知识库里有什么",
+  "session_id": "default",
+  "route": {
+    "decision": "rag",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T02:45:02.186663+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "Your knowledge base currently contains **one document**: an incomplete R script that uses `ggplot2` to draw boxplots of categorical variable `Y` against four proportion variables (`X15`, `X23`, `X28`, `X36`), with mean points overlaid.",
+    "mode": "rag",
+    "latency_ms": 9038.453299999674,
+    "rag_hit": true,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T02:45:11.226826+00:00"
+  }
+}

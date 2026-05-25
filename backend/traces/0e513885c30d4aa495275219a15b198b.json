@@ -1,0 +1,40 @@
+{
+  "trace_id": "0e513885c30d4aa495275219a15b198b",
+  "created_at": "2026-05-25T02:34:09.261093+00:00",
+  "status": "success",
+  "query": "执行 python --version 查看 Python 版本",
+  "session_id": "default",
+  "route": {
+    "decision": "mcp_tool",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T02:34:10.387864+00:00"
+  },
+  "tools": {
+    "calls": [
+      {
+        "tool_name": "shell__run_shell_command",
+        "input": {
+          "command": "python --version"
+        },
+        "output": "Input validation error: None is not of type 'string'"
+      }
+    ],
+    "total_rounds": 0,
+    "started_at": "2026-05-25T02:34:11.574894+00:00",
+    "finished_at": "2026-05-25T02:34:20.775153+00:00"
+  },
+  "response": {
+    "answer": "<tool_call name=\"shell__run_shell_command\">\n{\"command\": \"python --version\", \"working_directory\": \"C:\\\\Users\\\\19367\\\\Desktop\\\\XiaoDesk\\\\workspace\"}\n</tool_call>\n\n（提示：MCP 工具服务未就绪，已改为普通对话回答。）",
+    "mode": "direct",
+    "latency_ms": 10386.899600001925,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T02:34:20.775153+00:00"
+  }
+}

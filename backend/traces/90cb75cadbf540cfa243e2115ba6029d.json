@@ -1,0 +1,40 @@
+{
+  "trace_id": "90cb75cadbf540cfa243e2115ba6029d",
+  "created_at": "2026-05-25T02:27:42.323081+00:00",
+  "status": "success",
+  "query": "帮我创建目录 test/data",
+  "session_id": "default",
+  "route": {
+    "decision": "mcp_tool",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T02:27:43.635063+00:00"
+  },
+  "tools": {
+    "calls": [
+      {
+        "tool_name": "filesystem__create_directory",
+        "input": {
+          "path": "C:\\Users\\19367\\Desktop\\XiaoDesk\\workspace\\test\\data"
+        },
+        "output": "Parent directory does not exist: C:\\Users\\19367\\Desktop\\XiaoDesk\\workspace\\test"
+      }
+    ],
+    "total_rounds": 0,
+    "started_at": "2026-05-25T02:27:44.875016+00:00",
+    "finished_at": "2026-05-25T02:27:45.989791+00:00"
+  },
+  "response": {
+    "answer": "需要先创建 `test` 目录，再创建 `data` 子目录。",
+    "mode": "mcp_tool",
+    "latency_ms": 2354.5011000023806,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T02:27:45.989791+00:00"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "trace_id": "ad52bce4c3914ba7af09d2132c0577cc",
+  "created_at": "2026-05-25T22:00:28.762650+00:00",
+  "status": "success",
+  "query": "How would you debug a 500 internal server error in FastAPI",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T22:00:32.140960+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "Here's a systematic approach:\n\n## 1. Enable Debug Mode\n\n```python\nuvicorn app.main:app --reload --log-level debug\n```\n\n## 2. Add Exception Handlers\n\n```python\nfrom fastapi import FastAPI, Request\nfrom fastapi.responses import JSONResponse\n\napp = FastAPI()\n\n@app.exception_handler(Exception)\nasync def global_exception_handler(request: Request, exc: Exception):\n    return JSONResponse(\n        status_code=500,\n        content={\"detail\": str(exc), \"path\": str(request.url)}\n    )\n```\n\n## 3. Check Logs\n\n```bash\n# Run with traceback\nuvicorn app.main:app --reload --log-level trace\n\n# Or pipe to file\nuvicorn app.main:app 2>&1 | tee server.log\n```\n\n## 4. Common Causes & Fixes\n\n| Cause | Symptom | Fix |\n|-------|---------|-----|\n| Unhandled exception | No traceback in response | Add `@app.exception_handler` |\n| Pydantic validation error | Wrong request/response model | Check type hints & `response_model` |\n| Database connection failure | Timeout or connection refused | Verify DB URL & network |\n| Missing env variable | `KeyError` at startup | Check `.env` or `os.getenv()` defaults |\n| Circular import | `ImportError` at module load | Restructure imports |\n\n## 5. Quick Test with curl\n\n```bash\ncurl -v http://localhost:8000/your-endpoint 2>&1 | grep -i \"error\\|traceback\\|500\"\n```\n\nThe most effective first step: **check the server console output** — FastAPI prints full tracebacks to stderr by default.",
+    "mode": "direct",
+    "latency_ms": 3235.8861999964574,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T22:00:35.380259+00:00"
+  }
+}

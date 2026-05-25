@@ -1,0 +1,27 @@
+{
+  "trace_id": "55f4d3405f8441aa9ac71b4b622764a9",
+  "created_at": "2026-05-25T02:04:59.084200+00:00",
+  "status": "success",
+  "query": "Explain the concept of recursion in programming",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T02:05:00.591115+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "在编程里，**递归**（Recursion）就是指一个函数**自己调用自己**的编程技巧。它通常用来把一个大问题分解成更小的、同类型的子问题，直到问题简单到可以直接求解。\n\n### 递归的两个关键部分\n\n1. **基本情况（Base Case）**  \n   终止递归的条件，防止函数无限地调用下去。每个递归函数必须有至少一个基本情况。\n2. **递归步骤（Recursive Case）**  \n   函数调用自身，并且每一次调用都会让问题向基本情况靠近。\n\n### 举个经典例子：计算阶乘\n\n阶乘定义：  \nn! = n × (n-1)!  \n0! = 1  \n\n转成 Python 代码：\n\n```python\ndef factorial(n):\n    # 基本情况\n    if n == 0:\n        return 1\n    # 递归步骤\n    else:\n        return n * factorial(n - 1)\n```\n\n运行 `factorial(4)` 的执行过程：\n```\nfactorial(4)\n= 4 * factorial(3)\n= 4 * 3 * factorial(2)\n= 4 * 3 * 2 * factorial(1)\n= 4 * 3 * 2 * 1 * factorial(0)\n= 4 * 3 * 2 * 1 * 1   ← 遇到基本情况返回1\n= 24\n```\n\n### 递归的优缺点\n\n- **优点**：代码简洁、逻辑清晰，特别适合解决树/图遍历、分治算法等自然递归结构的问题。\n- **缺点**：每次函数调用都要消耗额外的栈内存，如果递归深度过大可能导致**栈溢出**（比如 Python 有递归深度限制，默认 1000 左右）。同时性能可能不如循环，因为存在重复计算（例如斐波那契数列的普通递归）。\n\n### 递归与循环\n\n很多递归都可以改用循环实现，反过来循环也能写成递归。选择取决于问题的表达是否更自然。例如遍历文件夹树、汉诺塔等问题，用递归写会更直观。\n\n如果有需要，我可以再给你举几个实际应用场景，比如树形遍历、二分搜索等。",
+    "mode": "direct",
+    "latency_ms": 13823.174399998607,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T02:05:14.415243+00:00"
+  }
+}

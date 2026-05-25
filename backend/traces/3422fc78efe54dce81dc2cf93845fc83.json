@@ -1,0 +1,22 @@
+{
+  "trace_id": "3422fc78efe54dce81dc2cf93845fc83",
+  "created_at": "2026-05-23T17:43:00.331428+00:00",
+  "status": "success",
+  "query": "2026世界杯预选赛最新结果",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-23T17:43:00.342944+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "# ⚽ 2026 世界杯预选赛最新结果 — 2026 年 5 月\n\n由于今天是周日（5月24日），各大洲预选赛大多数已经结束，但剩余名额的附加赛可能仍在进行。让我为你搜索最新的赛果。\n\n<search_web query=\"2026 World Cup qualifiers latest results May 2026\">\n<search_web query=\"2026世界杯预选赛 最新结果 2026年5月\">\n<search_web query=\"2026 World Cup qualifying playoffs intercontinental results\">\n<search_web query=\"2026世界杯 附加赛 最新战报 2026年5月\">",
+    "mode": "direct",
+    "latency_ms": 5530.154899999616,
+    "rag_hit": null,
+    "error": null,
+    "timestamp": "2026-05-23T17:43:05.873882+00:00"
+  }
+}

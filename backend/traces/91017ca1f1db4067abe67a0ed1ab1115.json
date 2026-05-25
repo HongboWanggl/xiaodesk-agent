@@ -1,0 +1,27 @@
+{
+  "trace_id": "91017ca1f1db4067abe67a0ed1ab1115",
+  "created_at": "2026-05-25T04:35:12.350961+00:00",
+  "status": "success",
+  "query": "帮我把索引里的内容总结一下",
+  "session_id": "default",
+  "route": {
+    "decision": "rag",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T04:35:20.890107+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "根据知识库索引，主要内容总结如下：\n\n## 1. RAG 检索系统\n- **嵌入模型：** `sentence-transformers/all-MiniLM-L6-v2`，本地 CPU 运行\n- **向量数据库：** Chroma\n- **检索策略：** 混合检索（语义 + 关键词），top_k=4，相关性阈值 0.35\n- **分块策略：** 递归分块为主，chunk_size=1000，chunk_overlap=200\n\n## 2. 记忆系统\n- **存储：** SQLite\n- **分层：** 热记忆（251条，直接注入对话上下文）+ 温记忆（24条，放入 system 消息）\n- **提取：** 自动提取结构化事实，独立于文件存储\n\n## 3. 系统配置\n- **技术栈：** FastAPI + React（前端 TypeScript + React，后端 Go）\n- **LLM：** DeepSeek-V4-Flash，temperature 0.2\n- **工具集：** 20 个工具（文件系统、shell、Git、内置技能）\n- **路由模式：** direct / rag / hybrid / agent / mcp_tool\n\n## 4. 上传文档\n- **内容：** R 语言数据分析代码（ggplot2 箱型图、逐步回归、AUC 计算）\n- **分析目标：** 分类变量 Y 与多个占比变量的关系\n\n## 5. 其他\n- **用户偏好：** 英文回答、简短风格、Rust 代码示例、pydantic v2\n- **环境：** Windows 10，AMD64，Python 3.10.11",
+    "mode": "rag",
+    "latency_ms": 3379.619499999535,
+    "rag_hit": true,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T04:35:24.270746+00:00"
+  }
+}

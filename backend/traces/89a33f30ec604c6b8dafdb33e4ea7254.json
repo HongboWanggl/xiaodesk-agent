@@ -1,0 +1,27 @@
+{
+  "trace_id": "89a33f30ec604c6b8dafdb33e4ea7254",
+  "created_at": "2026-05-25T04:33:48.202994+00:00",
+  "status": "success",
+  "query": "如何在 FastAPI 中处理 CORS",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T04:33:51.980426+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "在 FastAPI 中处理 CORS 使用 `CORSMiddleware`：\n\n```python\nfrom fastapi import FastAPI\nfrom fastapi.middleware.cors import CORSMiddleware\n\napp = FastAPI()\n\n# 配置 CORS\napp.add_middleware(\n    CORSMiddleware,\n    allow_origins=[\"http://localhost:3000\", \"https://yourdomain.com\"],  # 允许的源\n    allow_credentials=True,\n    allow_methods=[\"*\"],  # 允许所有 HTTP 方法\n    allow_headers=[\"*\"],  # 允许所有请求头\n)\n\n@app.get(\"/\")\nasync def root():\n    return {\"message\": \"Hello World\"}\n```\n\n**常用配置：**\n\n- **开发环境**：`allow_origins=[\"*\"]`（允许所有源）\n- **生产环境**：指定具体域名，如 `[\"https://app.example.com\"]`\n- **允许凭证**：`allow_credentials=True`（携带 cookies/认证头）\n\n**注意**：`allow_origins=[\"*\"]` 与 `allow_credentials=True` 不能同时使用，需明确列出源。",
+    "mode": "direct",
+    "latency_ms": 2319.6691000011924,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T04:33:54.301313+00:00"
+  }
+}

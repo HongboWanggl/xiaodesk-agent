@@ -1,0 +1,22 @@
+{
+  "trace_id": "19e73cb2ff9b42f79ef28545736e2c21",
+  "created_at": "2026-05-23T17:48:09.134671+00:00",
+  "status": "success",
+  "query": "How do you handle context and memory in conversations",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-23T17:48:09.143670+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "I use a **layered memory architecture** to maintain conversational context beyond the current chat window.\n\n**1. Structured memory storage**\n- **SQLite database** stores all long‑term factual memories extracted from our conversations.\n- The memory store is independent of document/knowledge‑base storage (which uses Chroma for uploaded file chunks).\n\n**2. Hot vs. Warm memory tiers**\n- **Hot memories** – recent, highly relevant facts extracted automatically from the current and recent exchanges. These are injected directly into the conversation context (as part of the current prompt), making them immediately available.\n- **Warm memories** – older or less critical facts (currently 24 entries). These go into the system message, so they gently influence responses without overwhelming the context.\n\n**3. Automatic extraction and decay**\n- After each exchange, a memory extraction process identifies new facts (preferences, decisions, technical facts like “hostname: Hambobo”).\n- Memory items have an importance score, and a decay mechanism (based on recency, citation frequency, and capacity pressure) moves “hot” entries to “warm” when the hot store nears its limit (251 entries).\n\n**4. Context trimming strategy**\n- When the total context (system message, memories, conversation history, search results) exceeds the model’s token limit, I trim the **earliest conversation turns** first, preserving the most recent interactions so the dialogue stays coherent.\n\n**5. Separation of concerns**\n- Document retrieval results (RAG) are fetched from Chroma separately and injected only when a hybrid search scores above the threshold – they do not pollute the conversational memory.\n- Memory is always about **you and our interactions**, while knowledge‑base lookups are about external documents.\n\nThis design lets me carry over important facts across sessions, remember your preferences (like your name, tech stack, hostname), and still have room to handle new, detailed queries.",
+    "mode": "direct",
+    "latency_ms": 14184.603800000332,
+    "rag_hit": null,
+    "error": null,
+    "timestamp": "2026-05-23T17:48:23.330197+00:00"
+  }
+}

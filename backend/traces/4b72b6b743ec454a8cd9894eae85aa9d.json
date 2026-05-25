@@ -1,0 +1,27 @@
+{
+  "trace_id": "4b72b6b743ec454a8cd9894eae85aa9d",
+  "created_at": "2026-05-25T02:24:51.412561+00:00",
+  "status": "success",
+  "query": "什么是 FastAPI",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T02:24:52.676287+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "FastAPI 是一个现代、高性能的 Python Web 框架，用于构建 API，基于标准 Python 类型提示，支持异步编程，并自动生成 OpenAPI 文档。\n\n---\n\n## 核心特点\n\n- **自动交互式文档**：自动生成 Swagger UI 和 ReDoc，只需定义类型提示即可。\n- **基于标准**：完全兼容 OpenAPI 和 JSON Schema。\n- **极致性能**：异步支持（基于 Starlette 和 Pydantic），性能可与 Node.js 和 Go 比肩。\n- **类型安全**：利用 Python 类型提示，提供编辑器自动补全、参数校验和序列化。\n- **依赖注入**：内置简单而强大的依赖注入系统，便于代码复用和测试。\n\n---\n\n## 为什么适合你的项目\n\n你当前的 XiaoDesk 后端正是用 FastAPI 构建的，它能：\n\n- 快速定义 RESTful 路由和 WebSocket 端点。\n- 通过 Pydantic 模型自动校验请求体和查询参数。\n- 方便地集成认证（如 JWT）、数据库（SQLAlchemy）和中间件。\n- 异步非阻塞，适合处理高并发文件操作、长时间轮询等场景。\n\n---\n\n简单说，FastAPI 让你用最少量的代码获得生产就绪的 API，且天然适合微服务和前后端分离架构。",
+    "mode": "direct",
+    "latency_ms": 10670.098999999027,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T02:25:03.347116+00:00"
+  }
+}

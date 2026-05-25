@@ -1,0 +1,22 @@
+{
+  "trace_id": "c85556c0b91a4500840dc4060fbff334",
+  "created_at": "2026-05-23T17:45:35.760830+00:00",
+  "status": "success",
+  "query": "查看当前项目的 git diff",
+  "session_id": "default",
+  "route": {
+    "decision": "mcp_tool",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-23T17:45:35.767830+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "Shell 命令暂时不可用，让我换用 Git 工具来查看状态：",
+    "mode": "mcp_tool",
+    "latency_ms": 97826.08529999925,
+    "rag_hit": null,
+    "error": null,
+    "timestamp": "2026-05-23T17:47:13.594896+00:00"
+  }
+}

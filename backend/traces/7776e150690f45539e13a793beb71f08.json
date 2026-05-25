@@ -1,0 +1,27 @@
+{
+  "trace_id": "7776e150690f45539e13a793beb71f08",
+  "created_at": "2026-05-25T07:01:10.555728+00:00",
+  "status": "success",
+  "query": "帮我把索引里的内容总结一下",
+  "session_id": "default",
+  "route": {
+    "decision": "rag",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T07:01:21.194684+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "根据检索到的上下文，当前知识库索引中的内容可总结为以下三类：\n\n---\n\n### 1. RAG 系统配置\n- **嵌入模型**：`sentence-transformers/all-MiniLM-L6-v2`，CPU 运行\n- **分块策略**：chunk_size=1000，chunk_overlap=200，使用递归/层次/语义分块器\n- **检索参数**：top_k=4，相关性阈值 0.35，低于阈值降级为直接回答\n- **向量数据库**：Chroma\n- **注意**：若之前用 OpenAI 嵌入建过 `chroma_db`，需删除或改 collection name 后重新上传文档\n\n### 2. `.env` 配置示例\n- `OPENAI_API_KEY` — 仅聊天需要，上传/索引可不配\n- `EMBEDDING_MODEL` — 可选覆盖，默认 `sentence-transformers/all-MiniLM-L6-v2`\n- `EMBEDDING_DEVICE` — 可选覆盖，默认 `cpu`\n- 首次运行需从 HuggingFace 下载模型，需联网\n\n### 3. R 语言数据分析脚本\n- **箱线图**：分析分类变量 Y 与 X15、X23、X28、X36 等占比变量的关系，标记均值点\n- **GLM + 逐步回归**：使用 AIC 和 BIC 准则进行变量选择\n- **模型评估**：计算 AUC\n\n---\n\n**总结**：知识库目前主要包含 RAG 系统配置说明和一个 R 语言数据分析脚本，**没有用户认证相关内容**。",
+    "mode": "rag",
+    "latency_ms": 4367.671600004542,
+    "rag_hit": true,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T07:01:25.563422+00:00"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "trace_id": "0f73e1235ecc469f9bc90cf7da5bb967",
+  "created_at": "2026-05-25T00:09:51.927078+00:00",
+  "status": "running",
+  "query": "搜索Python最新版本",
+  "session_id": "default",
+  "route": {
+    "decision": "agent",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T00:09:51.939062+00:00"
+  },
+  "tools": {
+    "calls": [
+      {
+        "tool_name": "search_web",
+        "input": {
+          "query": "Python latest version 2026"
+        },
+        "output": "共 5 条结果：\n\n[1] 标题: Latest Python upgrade (3.13 -> 3.14) on Jan, 3 2026 (!!) : r/archlinux\nURL: https://www.reddit.com/r/archlinux/comments/1q3o9ri/latest_python_upgrade_313_314_on_jan_3_2026\n摘要: Weekly crate updates: PyO3 adds Python 3.14 support and major FromPyObject trait rework, litrs, bigdecimal and COBS crates reviews · Python 3.14.\n\n[2] 标题: Download and Install Python 3 Latest Version - GeeksforGeeks\nURL: https://www.geeksforgeeks.org/python/download-and-install-python-3-latest-version\n摘要: Download and Install Python 3 Latest Version. Last Updated : 21 Apr, 2026 ... Select the latest Python 3 version, such as Python 3.13.1 (or whichever is the\n\n[3] 标题: Status of Python versions - Python Developer's Guide\nURL: https://devguide.python.org/versions\n摘要: The latest release for each Python version can be found on the download page. ... Last updated on Mar 31, 2026. On this page. Status of\n\n[4] 标题: Download Python - Python.org\nURL: https://www.python.org/downloads\n摘要: Download the latest version of Python ... Join us at PyCon US 2026 in Long Beach, CA starting May 13! Grab your ticket today before they're gone. PYCON US: TICKET\n\n[5] 标题: How to Install Python on Windows 11 (2026) - YouTube\nURL: https://www.youtube.com/watch?v=8mO6QXOcpqU\n摘要: ... Python version and running your first Python command. You'll also ... latest stable Python releases. No prior programming experience is"
+      }
+    ],
+    "total_rounds": 0,
+    "started_at": "2026-05-25T00:09:56.611152+00:00",
+    "finished_at": ""
+  },
+  "response": null
+}

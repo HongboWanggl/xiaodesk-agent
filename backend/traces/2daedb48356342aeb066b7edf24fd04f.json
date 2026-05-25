@@ -1,0 +1,27 @@
+{
+  "trace_id": "2daedb48356342aeb066b7edf24fd04f",
+  "created_at": "2026-05-25T02:14:39.685737+00:00",
+  "status": "success",
+  "query": "React 19 新特性",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T02:14:40.827398+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "React 19 于 **2024 年 12 月 5 日** 正式发布，带来了许多提升开发体验和性能的重大更新。以下是核心新特性：\n\n---\n\n## 1. 🎯 Actions API（表单 / 异步操作增强）\n\n无需手动管理 `pending` / `error` 状态，React 会自动处理。\n\n```jsx\nasync function updateName(name) {\n  'use server' // 服务端操作\n  await db.update(name)\n}\n\nfunction App() {\n  return (\n    <form action={updateName}>\n      <input name=\"name\" />\n      <button type=\"submit\">提交</button>\n    </form>\n  )\n}\n```\n\n## 2. 🪝 全新 Hooks\n\n- **`useActionState`**：管理 Action 的状态（pending、data、error）\n- **`useFormStatus`**：获取表单提交状态（如 loading）\n- **`useOptimistic`**：在异步操作完成前，立即更新 UI\n\n```jsx\nimport { useOptimistic } from 'react'\n\nfunction TodoList({ todos }) {\n  const [optimisticTodos, addOptimistic] = useOptimistic(todos)\n  // ...\n}\n```\n\n## 3. ⚡ `use()` Hook（读取 Promise / Context）\n\n可以在 **条件** 或 **循环** 中调用，打破了 Hooks 必须在顶层的限制，支持 `Suspense` 自动等待。\n\n```jsx\nimport { use } from 'react'\n\nfunction User({ userPromise }) {\n  const user = use(userPromise) // 自动挂起\n  return <div>{user.name}</div>\n}\n```\n\n## 4. 🔄 `ref` 成为普通 prop\n\n不再需要 `forwardRef`，直接通过 `ref` prop 传递 ref。\n\n```jsx\n// React 18\nconst Input = forwardRef((props, ref) => <input ref={ref} />)\n\n// React 19\nfunction Input({ ref }) {\n  return <input ref={ref} />\n}\n```\n\n## 5. 📄 内置文档元数据组件\n\n原生支持 `<title>`、`<meta>`、`<link>`，在任何组件中声明，自动插入 `<head>`，无需 `react-helmet`。\n\n```jsx\nfunction Page() {\n  return (\n    <>\n      <title>我的页面</title>\n      <meta name=\"description\" content=\"React 19 新特性\" />\n      {/* 其他内容 */}\n    </>\n  )\n}\n```\n\n## 6. 🌐 服务端组件（RSC）稳定\n\nReact Server Components 正式稳定，可与客户端组件深度集成，减小客户端包体积。\n\n## 7. 🎁 其他改进\n\n- **`<Context>` 直接作为 Provider**：`<Theme value=\"dark\">` 代替 `<Theme.Provider>`\n- **`useDeferredValue` 支持初始值**\n- **资源预加载 API**：`preload`、`prefetchDNS`、`preconnect` 等\n- **更好的错误报告**：改进错误边界和堆栈跟踪\n\n---\n\n### 迁移建议\n\n- React 19 的升级过程很平滑，大部分 API 向后兼容。\n- 如果项目中还有 `forwardRef`、手动管理表单状态等模式，可以逐步替换为新 API 来简化代码。\n\n> 📘 详细参考：[React 19 官方博客](https://react.dev/blog/2024/12/05/react-19)",
+    "mode": "direct",
+    "latency_ms": 29594.175399997766,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T02:15:10.422140+00:00"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "trace_id": "228cc739e2c74b4f83d07e7642e5359e",
+  "created_at": "2026-05-23T17:37:38.280745+00:00",
+  "status": "success",
+  "query": "Compare DeepSeek V3 vs Qwen 3 latest benchmarks",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-23T17:37:38.289429+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "<search_web query=\"DeepSeek V3 vs Qwen 3 benchmark 2026\"></search_web>\n<search_web query=\"DeepSeek V3 benchmark latest 2026\"></search_web>\n<search_web query=\"Qwen 3 benchmark latest 2026\"></search_web>",
+    "mode": "direct",
+    "latency_ms": 4936.799400002201,
+    "rag_hit": null,
+    "error": null,
+    "timestamp": "2026-05-23T17:37:43.227414+00:00"
+  }
+}

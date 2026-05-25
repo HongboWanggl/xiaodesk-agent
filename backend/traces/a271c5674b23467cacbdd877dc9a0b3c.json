@@ -1,0 +1,27 @@
+{
+  "trace_id": "a271c5674b23467cacbdd877dc9a0b3c",
+  "created_at": "2026-05-25T04:33:35.345139+00:00",
+  "status": "success",
+  "query": "什么是 Python 列表",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T04:33:39.398493+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "Python 列表（list）是一种有序、可变、可重复的数据结构，用方括号 `[]` 表示，元素用逗号分隔。\n\n示例：\n```python\nfruits = [\"apple\", \"banana\", \"cherry\"]\nnumbers = [1, 2, 3, 4, 5]\nmixed = [1, \"hello\", 3.14, True]\n```\n\n**主要特性：**\n- **有序**：元素按插入顺序排列\n- **可变**：可增删改元素\n- **可重复**：允许重复值\n- **异构**：可包含不同类型元素\n\n**常用操作：**\n```python\n# 访问\nprint(fruits[0])  # apple\n\n# 添加\nfruits.append(\"orange\")\n\n# 删除\nfruits.remove(\"banana\")\n\n# 长度\nlen(fruits)  # 3\n\n# 切片\nnumbers[1:3]  # [2, 3]\n```\n\n需要更详细的用法吗？",
+    "mode": "direct",
+    "latency_ms": 2093.196400001034,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T04:33:41.492534+00:00"
+  }
+}

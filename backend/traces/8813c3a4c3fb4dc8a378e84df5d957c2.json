@@ -1,0 +1,22 @@
+{
+  "trace_id": "8813c3a4c3fb4dc8a378e84df5d957c2",
+  "created_at": "2026-05-23T17:34:45.056996+00:00",
+  "status": "success",
+  "query": "What time is it right now",
+  "session_id": "default",
+  "route": {
+    "decision": "agent",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-23T17:34:45.063003+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "It's currently **Sunday, May 24, 2026, 1:34 AM** China Standard Time (CST). Quite late — make sure you get some rest!",
+    "mode": "agent",
+    "latency_ms": 4611.427399999229,
+    "rag_hit": null,
+    "error": null,
+    "timestamp": "2026-05-23T17:34:49.675428+00:00"
+  }
+}

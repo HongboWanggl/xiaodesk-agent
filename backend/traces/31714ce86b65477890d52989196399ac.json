@@ -1,0 +1,22 @@
+{
+  "trace_id": "31714ce86b65477890d52989196399ac",
+  "created_at": "2026-05-23T17:55:19.690203+00:00",
+  "status": "success",
+  "query": "你有哪些工具",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-23T17:55:19.698042+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "根据当前运行时快照，我共加载了 **20 个工具**，分为本地技能和 MCP 协议工具两类：\n\n---\n\n### 本地技能（3 个）\n- **`open_url_in_browser`**：在默认浏览器中打开指定网址，需提供完整 URL\n- **`get_system_status`**：获取本机时间、操作系统版本、机器架构等基础状态\n- **`search_web`**：在互联网搜索实时信息，返回标题、摘要和链接，适合查新闻、价格、对比等\n\n---\n\n### MCP 工具（17 个）\n#### 文件系统（14 个）\n- `filesystem__read_file` – 读取文件（自动识别文本/媒体）\n- `filesystem__read_text_file` – 读取纯文本文件\n- `filesystem__read_media_file` – 读取媒体文件\n- `filesystem__read_multiple_files` – 同时读取多个文件\n- `filesystem__write_file` – 写入文件\n- `filesystem__edit_file` – 编辑现有文件（基于 diff）\n- `filesystem__create_directory` – 创建目录\n- `filesystem__list_directory` – 列出目录内容\n- `filesystem__list_directory_with_sizes` – 列出目录内容含文件大小\n- `filesystem__directory_tree` – 获取目录树\n- `filesystem__move_file` – 移动或重命名文件\n- `filesystem__search_files` – 按模式搜索文件\n- `filesystem__get_file_info` – 获取文件详细信息\n- `filesystem__list_allowed_directories` – 列出可访问的目录范围\n\n#### 命令行（1 个）\n- `shell__run_shell_command` – 在工作区内执行 shell 命令\n\n#### Git（2 个）\n- `git__git_status` – 查看工作区 Git 状态\n- `git__git_log` – 查看 Git 提交日志\n\n---\n\n> 所有工具均在 **agent 模式**下全量可用，工作目录限定在 `C:\\Users\\19367\\Desktop\\XiaoDesk\\workspace` 内。",
+    "mode": "direct",
+    "latency_ms": 12484.1196999987,
+    "rag_hit": null,
+    "error": null,
+    "timestamp": "2026-05-23T17:55:32.182360+00:00"
+  }
+}

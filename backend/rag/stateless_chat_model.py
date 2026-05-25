@@ -70,9 +70,14 @@ class StatelessChatModel(BaseChatModel):
             else None
         )
         result = self.client.complete(api_messages, tools=openai_tools)
+
+        extra_kwargs: dict[str, Any] = {}
+        if result.reasoning_content:
+            extra_kwargs["reasoning_content"] = result.reasoning_content
         ai = AIMessage(
             content=result.content or "",
             tool_calls=result.tool_calls or [],
+            additional_kwargs=extra_kwargs,
         )
         return ChatResult(generations=[ChatGeneration(message=ai)])
 
@@ -80,22 +85,32 @@ class StatelessChatModel(BaseChatModel):
         """显式返回 AIMessage（Agent / memory_extractor 依赖 .content / .tool_calls）。"""
         out = super().invoke(input, config=config, **kwargs)
         if isinstance(out, AIMessage):
-            return _strip_reasoning_from_ai_message(out)
+            return out
         if isinstance(out, BaseMessage):
-            return _strip_reasoning_from_ai_message(
-                AIMessage(content=str(getattr(out, "content", out)))
-            )
+            return AIMessage(content=str(getattr(out, "content", out)))
         return AIMessage(content=str(out))
 
 
 def messages_to_api_dicts(messages: list[BaseMessage]) -> list[dict[str, Any]]:
-    """LangChain Message → OpenAI Chat API 字典（不含 reasoning_content）。"""
+    """LangChain Message → OpenAI Chat API 字典（含 reasoning_content）。"""
     out: list[dict[str, Any]] = []
+    preserve_reasoning = False
+    for msg in messages:
+        if isinstance(msg, AIMessage):
+            # 检查 msg 是否有 reasoning_content 属性或 additional_kwargs 中包含
+            if hasattr(msg, "reasoning_content") and msg.reasoning_content:
+                preserve_reasoning = True
+                break
+            # 如果使用 additional_kwargs
+            kwargs = getattr(msg, "additional_kwargs", {})
+            if kwargs.get("reasoning_content"):
+                preserve_reasoning = True
+                break
     for msg in messages:
         converted = _message_to_api_dict(msg)
         if converted:
             out.append(converted)
-    return strip_reasoning_from_messages(out)
+    return strip_reasoning_from_messages(out, preserve_reasoning=preserve_reasoning)
 
 
 def _message_to_api_dict(msg: BaseMessage) -> dict[str, Any] | None:
@@ -114,6 +129,10 @@ def _message_to_api_dict(msg: BaseMessage) -> dict[str, Any] | None:
             "role": "assistant",
             "content": _content_to_str(msg.content) or None,
         }
+        extra = getattr(msg, "additional_kwargs", None) or {}
+        rc = extra.get("reasoning_content") or getattr(msg, "reasoning_content", None)
+        if rc:
+            payload["reasoning_content"] = str(rc)
         tool_calls = getattr(msg, "tool_calls", None) or []
         if tool_calls:
             payload["tool_calls"] = [_lc_tool_call_to_api(tc) for tc in tool_calls]
@@ -197,13 +216,3 @@ def _content_to_str(content: Any) -> str:
     return str(content)
 
 
-def _strip_reasoning_from_ai_message(msg: AIMessage) -> AIMessage:
-    extra = dict(getattr(msg, "additional_kwargs", None) or {})
-    extra.pop("reasoning_content", None)
-    return AIMessage(
-        content=msg.content,
-        tool_calls=list(getattr(msg, "tool_calls", None) or []),
-        additional_kwargs=extra,
-        response_metadata=dict(getattr(msg, "response_metadata", None) or {}),
-        id=getattr(msg, "id", None),
-    )

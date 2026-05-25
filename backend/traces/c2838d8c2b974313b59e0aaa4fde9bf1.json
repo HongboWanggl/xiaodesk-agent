@@ -1,0 +1,27 @@
+{
+  "trace_id": "c2838d8c2b974313b59e0aaa4fde9bf1",
+  "created_at": "2026-05-25T02:55:52.456465+00:00",
+  "status": "success",
+  "query": "查看 git status",
+  "session_id": "default",
+  "route": {
+    "decision": "mcp_tool",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T02:55:53.602932+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "MCP 工具服务仍未就绪，无法通过工具查看 git status。\n\n请在终端中手动运行：\n\n```bash\ncd C:\\Users\\19367\\Desktop\\XiaoDesk\\workspace\ngit status\n```",
+    "mode": "mcp_tool",
+    "latency_ms": 1537.0077999978093,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T02:55:55.141812+00:00"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "trace_id": "d454832f4fc64a2dbeaec0359fa63903",
+  "created_at": "2026-05-25T22:07:37.443511+00:00",
+  "status": "success",
+  "query": "Describe your memory architecture",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T22:07:40.799827+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "My memory architecture is a **two-tier SQLite-based system** with automatic extraction and hierarchical injection:\n\n### Storage Layers\n- **Hot Memory** (currently 251 entries): Recent, frequently referenced facts — injected directly into conversation context\n- **Warm Memory** (currently 61 entries): Less important or older facts — placed into the system message\n\n### Workflow\n1. **Auto-extraction**: After each turn, structured facts are extracted from the conversation\n2. **Scoring & tiering**: Facts are ranked by recency, frequency, importance, and decay\n3. **Hierarchical injection**: Hot memory → conversation context; warm memory → system prompt\n4. **Eviction**: When hot memory hits its cap (251), lowest-scored entries are demoted to warm memory\n\n### Separation of Concerns\n- **Conversation memory** → SQLite store\n- **Uploaded documents** → Chroma vector DB (chunked & embedded)\n\nThey are stored independently and never mixed.",
+    "mode": "direct",
+    "latency_ms": 1910.5877000110922,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T22:07:42.713184+00:00"
+  }
+}

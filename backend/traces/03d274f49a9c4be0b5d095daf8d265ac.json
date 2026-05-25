@@ -1,0 +1,27 @@
+{
+  "trace_id": "03d274f49a9c4be0b5d095daf8d265ac",
+  "created_at": "2026-05-25T07:01:03.910967+00:00",
+  "status": "success",
+  "query": "从知识库里检索关于用户认证的内容",
+  "session_id": "default",
+  "route": {
+    "decision": "rag",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T07:01:07.385491+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "根据检索到的上下文，**没有找到关于用户认证的内容**。\n\n当前知识库中检索到的信息主要涉及：\n\n- `.env` 配置（API Key、嵌入模型等）\n- RAG 机制（分块、嵌入、检索流程）\n- R 语言数据分析脚本（箱线图、GLM、逐步回归）\n\n**没有检索到**关于用户注册、登录、JWT、OAuth、权限管理、会话管理等用户认证相关的内容。\n\n建议你上传用户认证相关的文档到知识库，或直接告诉我你想了解哪方面的认证信息（如 JWT 实现、OAuth2 流程、密码加密等），我可以基于通用知识为你说明。",
+    "mode": "rag",
+    "latency_ms": 3154.4414999953005,
+    "rag_hit": true,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T07:01:10.540887+00:00"
+  }
+}

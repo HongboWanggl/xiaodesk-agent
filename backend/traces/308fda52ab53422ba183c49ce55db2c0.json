@@ -1,0 +1,40 @@
+{
+  "trace_id": "308fda52ab53422ba183c49ce55db2c0",
+  "created_at": "2026-05-25T02:18:41.767994+00:00",
+  "status": "success",
+  "query": "Read the content of config.json file",
+  "session_id": "default",
+  "route": {
+    "decision": "mcp_tool",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T02:18:42.909413+00:00"
+  },
+  "tools": {
+    "calls": [
+      {
+        "tool_name": "filesystem__read_text_file",
+        "input": {
+          "path": "C:\\Users\\19367\\Desktop\\XiaoDesk\\workspace\\config.json"
+        },
+        "output": "MCP error -32602: Input validation error: Invalid arguments for tool read_text_file: [\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"tail\"\n    ],\n    \"message\": \"Invalid input: expected number, received null\"\n  },\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"head\"\n    ],\n    \"message\": \"Invalid input: expected number, received null\"\n  }\n]"
+      }
+    ],
+    "total_rounds": 0,
+    "started_at": "2026-05-25T02:18:44.147982+00:00",
+    "finished_at": "2026-05-25T02:18:47.520109+00:00"
+  },
+  "response": {
+    "answer": "目前无法读取 `config.json` 文件，因为 MCP 工具服务未就绪，文件系统工具暂时不可用。\n\n您可以尝试：\n- 确认 MCP 服务是否已连接并重启客户端。\n- 直接在文件管理器中打开 `C:\\Users\\19367\\Desktop\\XiaoDesk\\workspace\\config.json` 查看内容。\n\n（提示：MCP 工具服务未就绪，已改为普通对话回答。）\n\n（提示：MCP 工具服务未就绪，已改为普通对话回答。）",
+    "mode": "direct",
+    "latency_ms": 4609.901499999978,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T02:18:47.520109+00:00"
+  }
+}

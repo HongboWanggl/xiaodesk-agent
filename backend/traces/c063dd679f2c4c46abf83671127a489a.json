@@ -1,0 +1,41 @@
+{
+  "trace_id": "c063dd679f2c4c46abf83671127a489a",
+  "created_at": "2026-05-25T20:04:21.732011+00:00",
+  "status": "success",
+  "query": "Read the content of config.json file",
+  "session_id": "default",
+  "route": {
+    "decision": "mcp_tool",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T20:04:25.903677+00:00"
+  },
+  "tools": {
+    "calls": [
+      {
+        "tool_name": "filesystem__search_files",
+        "input": {
+          "path": "C:\\Users\\19367\\Desktop\\XiaoDesk\\workspace",
+          "pattern": "config.json"
+        },
+        "output": "No matches found"
+      }
+    ],
+    "total_rounds": 0,
+    "started_at": "2026-05-25T20:04:28.487454+00:00",
+    "finished_at": "2026-05-25T20:04:29.739040+00:00"
+  },
+  "response": {
+    "answer": "<｜｜DSML｜｜tool_calls>\n<｜｜DSML｜｜invoke name=\"shell__run_shell_command\">\n<｜｜DSML｜｜parameter name=\"command\" string=\"true\">type \"C:\\Users\\19367\\Desktop\\XiaoDesk\\workspace\\config.json\"</｜｜DSML｜｜parameter>\n</｜｜DSML｜｜invoke>\n</｜｜DSML｜｜tool_calls>\n\n（提示：MCP 工具服务未就绪，已改为普通对话回答。）\n\n（提示：MCP 工具服务未就绪，已改为普通对话回答。）",
+    "mode": "direct",
+    "latency_ms": 3833.8552999921376,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T20:04:29.739040+00:00"
+  }
+}

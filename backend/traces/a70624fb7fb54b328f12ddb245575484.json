@@ -1,0 +1,27 @@
+{
+  "trace_id": "a70624fb7fb54b328f12ddb245575484",
+  "created_at": "2026-05-25T22:06:24.777258+00:00",
+  "status": "success",
+  "query": "你的搜索策略是什么",
+  "session_id": "default",
+  "route": {
+    "decision": "agent",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T22:06:39.949703+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "### Summary\n\n我的搜索策略是 **Level 2 Web Search Agent**，核心原则：涉及实时信息时必须调用 `search_web` 工具，禁止凭训练记忆编造答案。\n\n### Evidence\n\n- **触发条件**：时事新闻、价格、产品对比、版本更新、用户明确说\"搜索/查一下\"、或训练数据可能过时的任何事实。\n- **查询生成**：自动提炼 3–12 字的简洁搜索词，可多轮调用不同 query（最多 3 轮）补全信息。\n- **硬约束**：绝不编造未出现在工具返回中的\"最新\"事实、价格或日期。\n\n### Final Answer\n\n| 维度 | 策略 |\n|------|------|\n| **判断是否搜索** | 涉及时事/价格/版本/用户要求搜索 → 必须 `search_web` |\n| **查询词** | 自动生成 3–12 字简洁关键词 |\n| **多轮补全** | 最多 3 轮，不同角度 query |\n| **硬底线** | 不编造未在搜索结果中出现的事实 |\n\n简单说：**能搜就搜，不确定就搜，搜不到就说没找到，绝不瞎编。**",
+    "mode": "agent",
+    "latency_ms": 6730.234100003145,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T22:06:46.683219+00:00"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "trace_id": "da033086ae71461ca1bbe1cf9f3b4fe2",
+  "created_at": "2026-05-25T22:16:14.431121+00:00",
+  "status": "success",
+  "query": "What's the file size of backend/main.py",
+  "session_id": "default",
+  "route": {
+    "decision": "mcp_tool",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T22:16:19.139365+00:00"
+  },
+  "tools": {
+    "calls": [
+      {
+        "tool_name": "filesystem__get_file_info",
+        "input": {
+          "path": "backend/main.py"
+        },
+        "output": "Access denied - path outside allowed directories: C:\\Users\\19367\\Desktop\\XiaoDesk\\backend\\main.py not in C:\\Users\\19367\\Desktop\\XiaoDesk\\workspace"
+      }
+    ],
+    "total_rounds": 0,
+    "started_at": "2026-05-25T22:16:21.727081+00:00",
+    "finished_at": "2026-05-25T22:16:22.927282+00:00"
+  },
+  "response": {
+    "answer": "I'll check the file size of `backend/main.py`.\n\n<shell_command>\n<command>for %F in (\"C:\\Users\\19367\\Desktop\\XiaoDesk\\workspace\\backend\\main.py\") do @echo %~zF</command>\n</shell_command>\n\n（提示：MCP 工具服务未就绪，已改为普通对话回答。）\n\n（提示：MCP 工具服务未就绪，已改为普通对话回答。）\n\n（提示：MCP 工具服务未就绪，已改为普通对话回答。）",
+    "mode": "direct",
+    "latency_ms": 3785.8364999992773,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T22:16:22.928165+00:00"
+  }
+}

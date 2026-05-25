@@ -1,0 +1,22 @@
+{
+  "trace_id": "cb0ccdc1366b4ff0ba5dc4d8323f84b9",
+  "created_at": "2026-05-23T17:52:24.139221+00:00",
+  "status": "success",
+  "query": "搜一下今天的科技新闻",
+  "session_id": "default",
+  "route": {
+    "decision": "agent",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-23T17:52:24.142220+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "### Summary\n\n2026 年 5 月是全球 AI 大模型\"超级更新月\"，科技圈热点包括 GPT-5.5、Claude 4.7、DeepSeek V4 发布、谷歌向 Anthropic 投资 400 亿美元、MediaTek 铜锣 AI 数据中心启用、以及神舟二十三号发射准备等。\n\n---\n\n### Evidence\n\n**1. 大模型「超级更新月」— AI 军备竞赛白热化** [2][5]\n- GPT-5.5 Instant、Claude 4.7、DeepSeek V4、通义千问等密集发布，4-5 月被称为\"超级更新月\"。\n- DeepSeek 两天两次降价，百万 Token 仅 2 分钱，并启动首轮融资估值 450 亿美元。\n- 谷歌宣布向 Anthropic 投资最高 400 亿美元（100 亿即刻到账），以 3800 亿美元估值入股。\n\n**2. MediaTek 铜锣研发数据中心启用** [3]\n- 5 月 7 日，联发科启用全台首座 NVIDIA DGX B200 SuperPOD 运算集群，采用浸没式冷却技术。\n- MediaTek 还发布「主动式 AI 智慧座舱」方案，推动汽车行业进入「AI 定义汽车」时代。\n\n**3. 神舟二十三号载人飞船发射合练** [5]\n- 5 月 22 日新闻联播报道，神舟二十三号发射任务组织全区合练，发射在即。\n\n**4. OpenAI 与 Anthropic 动态** [3]\n- OpenAI CEO Sam Altman 面临内部审判，涉嫌误导性陈述；Codex 推广至移动端。\n- Anthropic 年化收入 ARR 达 300 亿美元，同比暴涨 30 倍，并与马斯克 xAI 达成战略合作。\n\n**5. 其他科技亮点**\n- Kimi（月之暗面）融资 20 亿美元进入收尾阶段 [2]。\n- 中国 AI 融资 2026 年前三月超 200 亿元 [2]。\n- 苹果计划在 iOS 27 中让用户自由选择第三方 AI 模型 [2]。\n- 国务院印发「常住地提供基本公共服务」实施意见，将出台「六张网」规划 [5]。\n\n---\n\n### Final Answer\n\n数吉你好！以下是近期科技新闻速览：\n\n🔥 **AI 大模型超级更新月**\n2026 年 4-5 月全球大模型迎来密集发布潮——GPT-5.5 Instant、Claude 4.7、DeepSeek V4 等接连亮相。DeepSeek 发起价格战，百万 Token 仅 2 分钱，同时启动首轮融资，估值高达 450 亿美元。\n\n💰 **谷歌 400 亿美元押注 Anthropic**\n谷歌以 3800 亿美元估值入股 Anthropic，首批 100 亿美元即刻到账，被解读为\"放弃 Gemini 正面对垒，让 Claude 成为 TPU 最大买家\"的战略转折。\n\n🏗️ **联发科铜锣 AI 数据中心启用**\n5 月 7 日，全台首座 NVIDIA DGX B200 SuperPOD 在苗栗铜锣科学园区启用，采用浸没式冷却技术；同时发布「主动式 AI 智慧座舱」进军汽车 AI。\n\n🚀 **神舟二十三号即将发射**\n5 月 22 日已完成全区合练，发射已进入倒计时。\n\n📱 其他看点：苹果 iOS 27 将开放第三方 AI 模型选择、Kimi 融资 20 亿美元收尾、中国 Q1 AI 融资超 200 亿。\n\n整体来看，AI 领域\"烧钱换市场\"的格局已成，商业化变现压力与技术创新正在激烈博弈！",
+    "mode": "agent",
+    "latency_ms": 28732.041999999637,
+    "rag_hit": null,
+    "error": null,
+    "timestamp": "2026-05-23T17:52:52.875959+00:00"
+  }
+}

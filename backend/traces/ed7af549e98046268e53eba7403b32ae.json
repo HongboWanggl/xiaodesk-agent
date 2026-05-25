@@ -1,0 +1,27 @@
+{
+  "trace_id": "ed7af549e98046268e53eba7403b32ae",
+  "created_at": "2026-05-25T02:28:33.575372+00:00",
+  "status": "success",
+  "query": "你的 chunk 分块策略是怎样的",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T02:28:34.889272+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "根据当前运行时快照，分块策略采用 **RuleBasedChunkRouter**，按优先级依次尝试以下分块器：\n\n## 分块器链\n\n```\nRuleBasedChunkRouter\n  ├─ 1. recursive（递归字符分块器）\n  ├─ 2. hierarchical（层级分块器）\n  └─ 3. semantic（语义分块器）\n```\n\n## 参数配置\n\n| 参数 | 值 |\n|------|-----|\n| `chunk_size` | 1000 字符 |\n| `chunk_overlap` | 200 字符 |\n\n## 工作流程\n\n1. **recursive** 优先尝试按分隔符（如 `\\n\\n`、`\\n`、句号、空格）递归切分\n2. 若 recursive 无法满足分块要求，降级为 **hierarchical** 分块\n3. 若仍不满足，最终使用 **semantic** 语义分块\n\n## 注入格式\n\n检索到的文档块在注入提示时包含来源文件名和 `chunk_id`，以追踪依据。",
+    "mode": "direct",
+    "latency_ms": 2644.8266000006697,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T02:28:37.535880+00:00"
+  }
+}

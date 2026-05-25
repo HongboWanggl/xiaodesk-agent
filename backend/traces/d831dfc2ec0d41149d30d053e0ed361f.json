@@ -1,0 +1,27 @@
+{
+  "trace_id": "d831dfc2ec0d41149d30d053e0ed361f",
+  "created_at": "2026-05-25T07:12:46.587239+00:00",
+  "status": "success",
+  "query": "React 19 新特性",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T07:12:56.786762+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "### Summary\n\nReact 19 已于 2024 年 12 月 5 日正式发布，核心新特性包括：**Actions、useActionState、useOptimistic、use、Server Components、Server Actions、ref 作为 prop、Context 作为 Provider** 等。\n\n---\n\n### Key New Features\n\n| 特性 | 说明 |\n|------|------|\n| **Actions** | 原生支持异步过渡，自动管理 pending 状态、错误处理、乐观更新 |\n| **useActionState** | 替代 useReducer + 手动 loading 状态，简化表单提交逻辑 |\n| **useOptimistic** | 乐观更新 Hook，立即显示预期结果，后台异步确认 |\n| **use** | 在 render 中直接读取 Promise 或 Context，无需 useEffect |\n| **Server Components** | 服务端渲染组件，减少客户端 JS 体积 |\n| **Server Actions** | 客户端直接调用服务端函数，简化数据变更流程 |\n| **ref as prop** | 函数组件可直接接收 ref，不再需要 forwardRef |\n| **Context as Provider** | `<Context>` 直接替代 `<Context.Provider>` |\n| **ref cleanup** | ref 回调支持返回清理函数 |\n| **useDeferredValue** | 初始值可配置，改善首次渲染体验 |\n| **文档元数据** | 原生支持 `<title>`、`<meta>` 等标签，无需第三方库 |\n| **样式表优先级** | 支持 `precedence` 属性控制样式加载顺序 |\n| **支持 preload APIs** | `preload`、`preinit` 等 API 优化资源加载 |\n\n---\n\n### Final Answer\n\nReact 19 是近年来变化最大的版本，核心方向是 **简化异步状态管理** 和 **服务端渲染集成**。Actions 体系（useActionState + useOptimistic）让表单和数据变更代码大幅简化；`use` Hook 消除了 render 中处理 Promise 的样板代码；Server Components 和 Server Actions 则进一步模糊了前后端边界。如果你还在用 React 18，升级到 19 的 breaking changes 较少，值得尽快迁移。",
+    "mode": "direct",
+    "latency_ms": 7754.1230999995605,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T07:13:04.543176+00:00"
+  }
+}

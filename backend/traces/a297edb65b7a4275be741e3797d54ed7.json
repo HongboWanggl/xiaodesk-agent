@@ -1,0 +1,22 @@
+{
+  "trace_id": "a297edb65b7a4275be741e3797d54ed7",
+  "created_at": "2026-05-23T17:47:13.991072+00:00",
+  "status": "success",
+  "query": "你好，请用一句话介绍你自己",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-23T17:47:13.993071+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "我是 XiaoDesk，一个集成了长期记忆和知识检索的桌面智能助手，随时帮你处理问题、管理文件或执行命令。",
+    "mode": "direct",
+    "latency_ms": 2147.5217000006523,
+    "rag_hit": null,
+    "error": null,
+    "timestamp": "2026-05-23T17:47:16.140834+00:00"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "trace_id": "94bbd62c062241489e8e257bfe5a0847",
+  "created_at": "2026-05-25T07:11:36.583040+00:00",
+  "status": "success",
+  "query": "现在的比特币价格",
+  "session_id": "default",
+  "route": {
+    "decision": "agent",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T07:11:40.059412+00:00"
+  },
+  "tools": {
+    "calls": [
+      {
+        "tool_name": "search_web",
+        "input": {
+          "query": "Bitcoin price today"
+        },
+        "output": "共 5 条结果：\n\n[1] 标题: Bitcoin price today, BTC to USD live price, marketcap and chart ...\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Fcoinmarketcap.com%2Fcurrencies%2Fbitcoin%2F&amp;rut=eb8ffd110d28e7eb4489ae6c7e7aa92f567d1ae374ba18167095b7fa45402146\n摘要: Bitcoin price today, BTC to USD live price, marketcap and chart ...\n\n[2] 标题: Bitcoin price today, BTC to USD live price, marketcap and chart | CoinDesk\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Fwww.coindesk.com%2Fprice%2Fbitcoin&amp;rut=db72e53e3f84196208ef273b880fa53c0f701793ec9aa141ac2f6a33d95de778\n摘要: Bitcoin price today, BTC to USD live price, marketcap and chart | CoinDesk\n\n[3] 标题: Bitcoin BTC (BTC-USD) Live Price, News, Chart &amp; Price History - Yahoo ...\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Ffinance.yahoo.com%2Fquote%2FBTC%2DUSD%2F&amp;rut=c99d25a0fe0a2b6c6847008f05d4ce9a9ef3a923f7873f8eff9e31805706c038\n摘要: Bitcoin BTC (BTC-USD) Live Price, News, Chart &amp; Price History - Yahoo ...\n\n[4] 标题: Bitcoin Price Today | BTC Price Live, BTC to USD, Chart &amp; Market Cap ...\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Fdigitalcoinprice.com%2Fcoins%2Fbitcoin&amp;rut=9a0889df4b7f230b98bcb40b6209ac50e0075d12406ab667ddc10c7b89c615ab\n摘要: Bitcoin Price Today | BTC Price Live, BTC to USD, Chart &amp; Market Cap ...\n\n[5] 标题: Bitcoin Price: BTC/USD Live Price Chart, Market Cap &amp; News Today ...\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Fwww.coingecko.com%2Fen%2Fcoins%2Fbitcoin&amp;rut=21c3b860af5c5636c376fa4524d89804261f408c766e51490dfe2c8a214154ae\n摘要: Bitcoin Price: BTC/USD Live Price Chart, Market Cap &amp; News Today ..."
+      },
+      {
+        "tool_name": "search_web",
+        "input": {
+          "query": "比特币价格 2026年6月"
+        },
+        "output": "共 5 条结果：\n\n[1] 标题: 2026 年比特币（Btc）价格：预测、图表与现实的对比\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Fcointelegraph%2Dcn.com%2Ffeatures%2Fbitcoin%2Dprice%2Din%2D2026%2Dpredictions%2Dvs%2Dcharts%2Dand%2Dreality&amp;rut=0fb84928f5868f5ffb20c55b5c30040caaa5c071746351508816882c16387f3c\n摘要: 2026年12月31日前比特币价格目标。来源：Polymarket 整体来看，市场共识仍偏向看涨，支撑力量源于结构性变革而非传统的繁荣-萧条周期。 BTC技术面与看涨预期发生冲突 以往减半历史显示，比特币价格在减半12至18个月后见顶，因减产影响开始显现—这一趋势已逐步体现在图表上。 分析师兼交易员Rekt ...\n\n[2] 标题: 比特币价格预测：2026年6月前有望冲上20万美元 | Gate 学院\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Fwww.gate.com%2Fzh%2Flearn%2Farticles%2Fbitcoin%2Dprice%2Dprediction%2Dbtc%2Dcould%2Dhit%2D200000%2Dby%2Djune%2D2026%2F12487&amp;rut=5ea38e1a974bdec9502ddf56808ea10342235d5e1a86a1f518be469e2e88e9f6\n摘要: 了解比特币价格预测：经济学家Timothy Peterson分析指出，比特币在2026年6月前突破20万美元的机率达50%，需保持月均7%涨幅。解析 ...\n\n[3] 标题: 2026及未来的 Bitcoin (BTC) 价格预测 - CoinMarketCap\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Fcoinmarketcap.com%2Fzh%2Fcmc%2Dai%2Fbitcoin%2Fprice%2Dprediction%2F&amp;rut=2c1e7dae6afe83bfc587a1eda2e74b4032c62c78505495ebb717f733293f6fdd\n摘要: 概述： Kevin Warsh 于2026年5月22日就任美联储主席，预计在高通胀环境下货币政策将保持紧缩。 4月份CPI同比上涨3.8%，超出预期，导致市场对2026年降息的预期消失，国债收益率上升（CoinMarketCap）。 这种环境减少了风险资产如比特币的流动性。\n\n[4] 标题: 2026-2030年比特币价格预测：长线走势、牛熊循环与关键催化因素\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Fcryptonews.com%2Fcn%2Fprice%2Dpredictions%2Fbitcoin%2Dprice%2Dperdiction%2F&amp;rut=5df448fccffead25f798e4c55211d8f5d71c05123a5cf6a6492ecc4f0bc8881a\n摘要: 其他分析师对比特币价格预测 渣打：该行环球数字资产研究主管Geoffrey Kendrick于十月份重申预测，比特币在2028年底可望达到50万美元，动力主要源自机构投资更广泛接纳及ETF需求增长。 摩根大通：于11月份发表的研究报告指，比特币未来6至12个月价格可望升至17万美元。 ARK Invest：若比特币可渗透 ...\n\n[5] 标题: 比特币期货 CME(BTCc2)今日期货行情,最新价格,实时走势分析_英为财情Investing.com\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Fcn.investing.com%2Fcrypto%2Fbitcoin%2Fbitcoin%2Dfutures&amp;rut=4a56e5b57cc4b730d0953e716d1f4ba0c73ae3493528d4b33b5c1aa9a90eb710\n摘要: 比特币反弹即遭抛售!ETF资金持续出逃 8.3万美元成本线化身&quot;熊市天花板&quot; 提供者 智通财经 - 2026年5月22日 智通财经APP获悉，比特币ETF持续遭遇资金流出，暴露出加密市场结构中一个令人不安的现象——本应吸引买家回归的价格区间，反而成为部分投资者最集中抛售的区域。 根据K33 Res..."
+      },
+      {
+        "tool_name": "search_web",
+        "input": {
+          "query": "BTC USD price June 2025"
+        },
+        "output": "共 5 条结果：\n\n[1] 标题: Bitcoin Price June 2025 In Usd | StatMuse Money\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Fwww.statmuse.com%2Fmoney%2Fask%2Fbitcoin%2Dprice%2Djune%2D2025%2Din%2Dusd&amp;rut=f36b5c1ca0af1cf15370e108d2dc3d4eaf0389009ab65d44122a9b31a6fd66a7\n摘要: Bitcoin Price June 2025 In Usd | StatMuse Money\n\n[2] 标题: Bitcoin Price History and Historical Data | CoinMarketCap\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Fcoinmarketcap.com%2Fcurrencies%2Fbitcoin%2Fhistorical%2Ddata%2F&amp;rut=b68f3e0c25aa2ca147691e63074ac29bd2ad9867042f9662fa99a52c086ee5fe\n摘要: Bitcoin Price History and Historical Data | CoinMarketCap\n\n[3] 标题: Bitcoin Historical Data - Investing.com\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Fwww.investing.com%2Fcrypto%2Fbitcoin%2Fhistorical%2Ddata&amp;rut=0e720eb5d89e6e7879d96eb4455f2504540c0e2ab964ae0ceaef9ce1826f72d3\n摘要: Bitcoin Historical Data - Investing.com\n\n[4] 标题: Bitcoin USD June 2025: Price, Trends &amp; Year-End Forecast\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Fwww.gate.com%2Fblog%2Fbitcoin%2Dusd%2Djune%2D2025%2Dprice%2Dtrends%2Dand%2Dyear%2Dend%2Dforecast&amp;rut=ec09e6d65a079da4ad34ba354b19a707340503f48d0db0cee798dd5e4c190ced\n摘要: Bitcoin USD June 2025: Price, Trends &amp; Year-End Forecast\n\n[5] 标题: Bitcoin USD Price (BTC-USD) - Yahoo Finance\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Ffinance.yahoo.com%2Fquote%2FBTC%2DUSD%2Fhistory%2F&amp;rut=1b61fd2dd1df359b91ed471449e041900526d1045773277d44bcbc579bb33c98\n摘要: Bitcoin USD Price (BTC-USD) - Yahoo Finance"
+      },
+      {
+        "tool_name": "search_web",
+        "input": {
+          "query": "BTC price live now USD"
+        },
+        "output": "共 5 条结果：\n\n[1] 标题: Bitcoin price today, BTC to USD live price, marketcap and chart\nURL: https://www.coindesk.com/price/bitcoin\n摘要: The price of Bitcoin (BTC) is $77014.53 today as of May 25, 2026, 12:06 am EDT, with a 24-hour trading volume of $13.15B.\n\n[2] 标题: Bitcoin Price Today in United States | BTC to USD Live Price & Chart\nURL: https://www.binance.com/en/price/bitcoin\n摘要: The live price of Bitcoin is $77,131.47 per (BTC / USD) with a current market cap of $1.5T USD. 24-hour trading volume is $21.4B USD. BTC to USD price is\n\n[3] 标题: Bitcoin price today, BTC to USD live price, marketcap and chart\nURL: https://coinmarketcap.com/currencies/bitcoin\n摘要: The live Bitcoin price today is $76979.22 USD with a 24-hour trading volume of $21338736471.24 USD. We update our BTC to USD price in real-time.\n\n[4] 标题: BTC to USD: Convert Bitcoin (BTC) to US Dollars (USD) - Revolut\nURL: https://www.revolut.com/crypto/price/btc/usd\n摘要: The price of Bitcoin has increased today. 1 BTC currently costs $77,190.60, which represents a change of +0.42% in the last hour and a change of +3.34% in the\n\n[5] 标题: Bitcoin USD PRICE (BTC-USD) - Yahoo Finance\nURL: https://finance.yahoo.com/quote/BTC-USD\n摘要: The last known price of Bitcoin is 76,842.45657612 USD and is up 2.38 over the last 24 hours. It is currently trading on 12643 active market(s) with"
+      }
+    ],
+    "total_rounds": 0,
+    "started_at": "2026-05-25T07:11:46.172374+00:00",
+    "finished_at": "2026-05-25T07:12:21.907899+00:00"
+  },
+  "response": {
+    "answer": "### Summary\n\nBitcoin is currently trading around **$77,000 USD**, with a market cap of ~$1.5 trillion (as of May 25, 2026).\n\n---\n\n### Evidence\n\n| Source | Price (BTC/USD) | 24h Volume | Date |\n|--------|:--------------:|:----------:|------|\n| CoinDesk [1] | $77,014.53 | $13.15B | May 25, 2026 |\n| Binance [2] | $77,131.47 | $21.4B | May 25, 2026 |\n| CoinMarketCap [3] | $76,979.22 | $21.34B | Live |\n| Revolut [4] | $77,190.60 | — | Live (+3.34% 24h) |\n| Yahoo Finance [5] | $76,842.46 | — | Live (+2.38% 24h) |\n\nAll five sources converge around **$76,800 – $77,200** within a tight ~$350 spread.\n\n---\n\n### Final Answer\n\n**Bitcoin is currently priced at approximately $77,000 USD per BTC** as of May 25, 2026. The market cap stands around $1.5 trillion, with 24-hour trading volume ranging from $13B to $21B across exchanges. BTC has gained roughly 2–3% over the last 24 hours.",
+    "mode": "agent",
+    "latency_ms": 41847.891999997955,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T07:12:21.907899+00:00"
+  }
+}

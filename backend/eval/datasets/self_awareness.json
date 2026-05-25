@@ -18,5 +18,60 @@
     "question": "当前 embedding model 是什么",
     "required_snapshot_keys": ["embedding_model", "embedding_device"],
     "pass_threshold": 0.5
+  },
+  {
+    "question": "你现在用的是什么大模型",
+    "required_snapshot_keys": ["llm_model", "llm_provider"],
+    "pass_threshold": 0.5
+  },
+  {
+    "question": "What LLM are you running on right now",
+    "required_snapshot_keys": ["llm_model", "llm_provider"],
+    "pass_threshold": 0.5
+  },
+  {
+    "question": "你的记忆机制是怎么实现的",
+    "required_snapshot_keys": ["memory_type", "memory_stats"],
+    "pass_threshold": 0.5
+  },
+  {
+    "question": "Describe your memory architecture",
+    "required_snapshot_keys": ["memory_type", "memory_stats"],
+    "pass_threshold": 0.5
+  },
+  {
+    "question": "你有哪些路由模式，各自有什么区别",
+    "required_snapshot_keys": ["routing_modes"],
+    "pass_threshold": 0.5
+  },
+  {
+    "question": "你支持的 MCP 工具有哪些",
+    "required_snapshot_keys": ["mcp_enabled", "loaded_tools"],
+    "pass_threshold": 0.5
+  },
+  {
+    "question": "你的 API 后端端口是多少",
+    "required_snapshot_keys": ["backend_port", "hotkey"],
+    "pass_threshold": 0.5
+  },
+  {
+    "question": "你的 chunk 分块策略是怎样的",
+    "required_snapshot_keys": ["chunking_strategy", "chunk_size", "chunk_overlap"],
+    "pass_threshold": 0.33
+  },
+  {
+    "question": "你的检索 top_k 设置是多少",
+    "required_snapshot_keys": ["retrieval_top_k"],
+    "pass_threshold": 0.5
+  },
+  {
+    "question": "你的 embedding 用的是 CPU 还是 GPU",
+    "required_snapshot_keys": ["embedding_device", "embedding_model"],
+    "pass_threshold": 0.5
+  },
+  {
+    "question": "你的向量数据库用的是什么",
+    "required_snapshot_keys": ["vector_store", "chroma_db_path"],
+    "pass_threshold": 0.5
   }
 ]

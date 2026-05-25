@@ -1,0 +1,22 @@
+{
+  "trace_id": "ccc7d15fa5e94d25b8f8872a662a4c8a",
+  "created_at": "2026-05-23T17:56:59.824828+00:00",
+  "status": "success",
+  "query": "请列出 workspace 目录下的文件",
+  "session_id": "default",
+  "route": {
+    "decision": "mcp_tool",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-23T17:56:59.826828+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "工作目录似乎返回了空结果，让我换个方式再试一下：",
+    "mode": "mcp_tool",
+    "latency_ms": 6410.3197000004,
+    "rag_hit": null,
+    "error": null,
+    "timestamp": "2026-05-23T17:57:06.237384+00:00"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "trace_id": "39fdd237c6324f7faba4146262e7b507",
+  "created_at": "2026-05-25T02:52:13.870722+00:00",
+  "status": "success",
+  "query": "总结我上传的文档",
+  "session_id": "default",
+  "route": {
+    "decision": "rag",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T02:52:15.200916+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "Your uploaded documents include:\n\n- **R script** (ggplot2 boxplots): Analyzes categorical variable Y against four proportion variables (X15, X23, X28, X36), with mean point markers; final plot incomplete. *(from memory)*\n- **`.env` config**: Local embeddings (all-MiniLM-L6-v2, CPU), API key only for chat; warns about Chroma DB dimension mismatch when switching embeddings.\n- **Graph algorithm fragment**: Garbled two-DFS strong-connectivity check, testing all ordered vertex pairs.\n\n*(Short per your preference.)*",
+    "mode": "rag",
+    "latency_ms": 9413.441700002295,
+    "rag_hit": true,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T02:52:24.615115+00:00"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "trace_id": "f977a9e0e35d4730acb86cf2ef831ada",
+  "created_at": "2026-05-25T02:29:56.314994+00:00",
+  "status": "success",
+  "query": "查看当前项目的 git status",
+  "session_id": "default",
+  "route": {
+    "decision": "mcp_tool",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T02:29:57.381361+00:00"
+  },
+  "tools": {
+    "calls": [
+      {
+        "tool_name": "git__git_status",
+        "input": {
+          "repo_path": "C:\\Users\\19367\\Desktop\\XiaoDesk\\workspace"
+        },
+        "output": "[MCP 降级] "
+      }
+    ],
+    "total_rounds": 0,
+    "started_at": "2026-05-25T02:31:28.523155+00:00",
+    "finished_at": "2026-05-25T02:31:30.685545+00:00"
+  },
+  "response": {
+    "answer": "The git status tool returned a degraded response, which means it couldn't retrieve the git status for the workspace directory. This could be because:\n\n1. The workspace directory (`C:\\Users\\19367\\Desktop\\XiaoDesk\\workspace`) is **not a git repository** (no `.git` folder).\n2. Or there was a permission/access issue.\n\n**Suggestion:** You can manually check by running `git status` in the terminal from the workspace directory, or initialize a git repo there if needed with `git init`.",
+    "mode": "mcp_tool",
+    "latency_ms": 93303.03320000166,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T02:31:30.685545+00:00"
+  }
+}

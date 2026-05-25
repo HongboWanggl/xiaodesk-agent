@@ -1,0 +1,35 @@
+{
+  "trace_id": "6c3a3e6e3dbc4f23aaf4e28583f1935b",
+  "created_at": "2026-05-23T11:05:13.107376+00:00",
+  "status": "success",
+  "query": "hello world",
+  "session_id": "s1",
+  "route": {
+    "decision": "direct",
+    "confidence": 0.95,
+    "reason": "greeting",
+    "timestamp": "2026-05-23T11:05:13.107376+00:00"
+  },
+  "tools": {
+    "calls": [
+      {
+        "tool_name": "search_web",
+        "input": {
+          "q": "test"
+        },
+        "output": "ok"
+      }
+    ],
+    "total_rounds": 1,
+    "started_at": "2026-05-23T11:05:13.108381+00:00",
+    "finished_at": "2026-05-23T11:05:13.108381+00:00"
+  },
+  "response": {
+    "answer": "hi",
+    "mode": "direct",
+    "latency_ms": 12.3,
+    "rag_hit": null,
+    "error": null,
+    "timestamp": "2026-05-23T11:05:13.108381+00:00"
+  }
+}

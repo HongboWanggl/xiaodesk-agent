@@ -1,0 +1,27 @@
+{
+  "trace_id": "eb138c2a97df4fdb9ea50ff7190d8e6e",
+  "created_at": "2026-05-25T22:00:45.311181+00:00",
+  "status": "success",
+  "query": "Describe the CAP theorem and its implications for distributed systems",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T22:00:48.825032+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "## CAP Theorem\n\nThe CAP theorem (Brewer's theorem) states that a distributed data system can only guarantee **two** of the following three properties simultaneously:\n\n| Property | Meaning |\n|----------|---------|\n| **C**onsistency | Every read returns the most recent write (all nodes see same data at same time) |\n| **A**vailability | Every request receives a response (non-error), regardless of node failures |\n| **P**artition Tolerance | System continues operating despite network failures between nodes |\n\n## The Trade-off\n\nSince network partitions **will** happen in distributed systems, you must choose between **CP** or **AP**:\n\n```\n         Consistency\n             │\n             │\n    CP ──────┼────── CA\n   (banking) │     (single-node)\n             │\n             └────────── Availability\n                  AP\n              (social media)\n```\n\n- **CA** — Only possible in single-node systems (no partition to tolerate)\n- **CP** — Sacrifice availability during partition (e.g., block writes until consistency restored)\n- **AP** — Sacrifice consistency during partition (e.g., accept stale reads, eventual consistency)\n\n## Real-World Examples\n\n| System | Choice | Why |\n|--------|--------|-----|\n| **PostgreSQL** (single node) | CA | No partition, strong consistency |\n| **Cassandra** | AP | Always writable, eventual consistency |\n| **ZooKeeper** | CP | Strong consistency, unavailable during partition |\n| **DynamoDB** | AP | High availability, eventually consistent reads |\n| **etcd** | CP | Strong consistency for Kubernetes |\n\n## Implications for Design\n\n1. **Know your partition tolerance** — Networks fail; you must handle it\n2. **Choose based on business needs**:\n   - Banking/finance → CP (consistency over availability)\n   - Social media → AP (availability over consistency)\n3. **Use eventual consistency patterns** — Version vectors, CRDTs, conflict resolution\n4. **Consider PACELC** — Extension of CAP: during normal operation (no partition), you still choose between latency and consistency\n\n## Practical Takeaway\n\nYou cannot have all three. **Partition tolerance is mandatory** in distributed systems, so the real choice is between **consistency** and **availability** when failures occur.",
+    "mode": "direct",
+    "latency_ms": 4483.042599997134,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T22:00:53.311967+00:00"
+  }
+}

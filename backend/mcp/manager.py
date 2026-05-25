@@ -145,6 +145,7 @@ def set_app_event_loop(loop: asyncio.AbstractEventLoop) -> None:
 
 
 def mcp_invoke_for_langchain(tool_name: str, arguments: dict[str, Any]) -> str:
+    _logger.info("[mcp] invoke_for_langchain tool=%s", tool_name)
     mgr = get_mcp_manager()
     if not mgr.ready:
         _logger.info("[MCP] fallback triggered reason=not_ready tool=%s", tool_name)

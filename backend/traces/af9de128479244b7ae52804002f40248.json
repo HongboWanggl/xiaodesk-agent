@@ -1,0 +1,22 @@
+{
+  "trace_id": "af9de128479244b7ae52804002f40248",
+  "created_at": "2026-05-24T23:45:43.196867+00:00",
+  "status": "success",
+  "query": "你好",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-24T23:45:43.200867+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "你好～数吉同学，今天第五次打招呼啦 😄  \n我随时待命，需要查文件、跑命令、看 Git 状态，还是想随便聊聊天？",
+    "mode": "direct",
+    "latency_ms": 3633.6025999999038,
+    "rag_hit": null,
+    "error": null,
+    "timestamp": "2026-05-24T23:45:46.834769+00:00"
+  }
+}

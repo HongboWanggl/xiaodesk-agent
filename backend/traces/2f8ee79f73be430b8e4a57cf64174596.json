@@ -1,0 +1,22 @@
+{
+  "trace_id": "2f8ee79f73be430b8e4a57cf64174596",
+  "created_at": "2026-05-23T17:53:03.583774+00:00",
+  "status": "success",
+  "query": "查看 git status",
+  "session_id": "default",
+  "route": {
+    "decision": "mcp_tool",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-23T17:53:03.585517+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "Git 状态查询遇到了工具降级问题，让我尝试通过 shell 命令直接查询。",
+    "mode": "mcp_tool",
+    "latency_ms": 96586.07579999807,
+    "rag_hit": null,
+    "error": null,
+    "timestamp": "2026-05-23T17:54:40.173192+00:00"
+  }
+}

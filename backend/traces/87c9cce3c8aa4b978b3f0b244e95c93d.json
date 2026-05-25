@@ -1,0 +1,27 @@
+{
+  "trace_id": "87c9cce3c8aa4b978b3f0b244e95c93d",
+  "created_at": "2026-05-25T02:25:03.360381+00:00",
+  "status": "success",
+  "query": "Hi, what can you help me with",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T02:25:05.447420+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "你好，数吉！我是 XiaoDesk 桌面智能助手，可以帮你做这些事情：\n\n- **技术问答**：解答编程、架构、Python、FastAPI 等问题，提供清晰可执行的建议。\n- **文件管理**：在你的工作目录（`C:\\Users\\19367\\Desktop\\XiaoDesk\\workspace`）内创建、读取、编辑、删除文件或目录。\n- **命令执行**：通过 Shell 运行系统命令（需你确认执行）。\n- **Git 操作**：查看 Git 状态和日志。\n- **联网搜索**：搜索互联网获取最新信息摘要。\n- **网页打开**：在浏览器中打开指定网址。\n- **系统状态**：查看系统基本信息（OS、架构等）。\n\n有什么需要，直接告诉我就行！",
+    "mode": "direct",
+    "latency_ms": 8503.460600000835,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T02:25:13.952339+00:00"
+  }
+}

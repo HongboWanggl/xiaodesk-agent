@@ -1,0 +1,27 @@
+{
+  "trace_id": "5098c45f72da4ff190b000a52acccad1",
+  "created_at": "2026-05-25T06:59:48.816923+00:00",
+  "status": "success",
+  "query": "What's the difference between TCP and UDP",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T06:59:54.384535+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "**TCP (Transmission Control Protocol):**\n- Connection-oriented — establishes a connection before data transfer\n- Reliable — guarantees delivery, retransmits lost packets\n- Ordered — maintains packet order\n- Slower due to overhead (handshake, acknowledgments)\n- Use cases: web browsing (HTTP), email (SMTP), file transfer (FTP)\n\n**UDP (User Datagram Protocol):**\n- Connectionless — no handshake, just send\n- Unreliable — no guarantee of delivery or order\n- Faster, lower latency\n- Use cases: video streaming, online gaming, DNS queries, VoIP\n\n**Quick comparison:**\n\n| Feature | TCP | UDP |\n|---------|-----|-----|\n| Connection | Yes | No |\n| Reliability | Yes | No |\n| Ordering | Yes | No |\n| Speed | Slower | Faster |\n| Header size | 20 bytes | 8 bytes |\n\n**Rule of thumb:** Use TCP when data integrity matters, UDP when speed matters and occasional loss is acceptable.",
+    "mode": "direct",
+    "latency_ms": 2858.579500003543,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T06:59:57.244141+00:00"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "trace_id": "f6a1f41f797e4ecbb6b53c0bdab04603",
+  "created_at": "2026-05-23T17:59:49.422061+00:00",
+  "status": "success",
+  "query": "Search for all .json files recursively in the project",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-23T17:59:49.426077+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "```json\n{\n  \"tool\": \"mcp__file_system__search_files\",\n  \"arguments\": {\n    \"path\": \".\",\n    \"pattern\": \"*.json\",\n    \"exclude_patterns\": []\n  }\n}\n```",
+    "mode": "direct",
+    "latency_ms": 11207.141500002763,
+    "rag_hit": null,
+    "error": null,
+    "timestamp": "2026-05-23T18:00:00.633915+00:00"
+  }
+}

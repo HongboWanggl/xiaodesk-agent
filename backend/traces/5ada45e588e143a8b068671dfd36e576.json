@@ -1,0 +1,47 @@
+{
+  "trace_id": "5ada45e588e143a8b068671dfd36e576",
+  "created_at": "2026-05-25T02:14:01.691174+00:00",
+  "status": "success",
+  "query": "现在的比特币价格",
+  "session_id": "default",
+  "route": {
+    "decision": "agent",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T02:14:02.941770+00:00"
+  },
+  "tools": {
+    "calls": [
+      {
+        "tool_name": "search_web",
+        "input": {
+          "query": "比特币价格 2026"
+        },
+        "output": "共 5 条结果：\n\n[1] 标题: 2026 年比特币（Btc）价格：预测、图表与现实的对比\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Fcointelegraph%2Dcn.com%2Ffeatures%2Fbitcoin%2Dprice%2Din%2D2026%2Dpredictions%2Dvs%2Dcharts%2Dand%2Dreality&amp;rut=0fb84928f5868f5ffb20c55b5c30040caaa5c071746351508816882c16387f3c\n摘要: 近期，多家机构预测比特币2026年目标价15万。 截至1月28日发稿时，比特币最新报价88939美元，当前比特币价格较2025年历史高点回落约30%。 同时我们注意到2026年1月以来，市场在ETF资金流入与宏观风险间反复震荡。\n\n[2] 标题: 2026年比特币价格预测:多家机构预测目标价为15万,是机会还是风险?|比特币兑美元|银行相关基金|渣打银行|花旗银行|花旗公司_新浪新闻\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Fcj.sina.com.cn%2Farticles%2Fview%2F7879922977%2F1d5ae152101901ak3g&amp;rut=9221a518a4b4887e5689dc31466606a5da86c7f5df6e2506a51693c744320855\n摘要: 概述： Kevin Warsh 于2026年5月22日就任美联储主席，预计在高通胀环境下货币政策将保持紧缩。 4月份CPI同比上涨3.8%，超出预期，导致市场对2026年降息的预期消失，国债收益率上升（CoinMarketCap）。 这种环境减少了风险资产如比特币的流动性。\n\n[3] 标题: 2026及未来的 Bitcoin (BTC) 价格预测 - CoinMarketCap\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Fcoinmarketcap.com%2Fzh%2Fcmc%2Dai%2Fbitcoin%2Fprice%2Dprediction%2F&amp;rut=2c1e7dae6afe83bfc587a1eda2e74b4032c62c78505495ebb717f733293f6fdd\n摘要: 自去年底突破 10 万美元大关以来，比特币今年的走势受宏观经济表现与地缘政治因素影响，价格波动明显。年初一度回调至约 7.4 万美元，随后多次反复上升，并创下新高至 12.6 万美元。然而，经过近期市场的爆仓与清算潮后，价格再度回调，目前在 10 万美元以下徘徊。\n\n[4] 标题: 2026-2030年比特币价格预测：长线走势、牛熊循环与关键催化因素\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Fcryptonews.com%2Fcn%2Fprice%2Dpredictions%2Fbitcoin%2Dprice%2Dperdiction%2F&amp;rut=5df448fccffead25f798e4c55211d8f5d71c05123a5cf6a6492ecc4f0bc8881a\n摘要: 深入解析2026年比特币价格走势：基于减半周期规律，分析BTC在周期第三年的阶段特征，涵盖保守、中性、乐观三种价格区间预测（8万至16万美元），并评估机构资金、链上数据、宏观环境等关键影响因素及投资风险。\n\n[5] 标题: 2026年比特币价格预测：减半周期、趋势分析与目标区间 | Gate 学院\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Fwww.gate.com%2Fzh%2Flearn%2Farticles%2Fbitcoin%2Dprice%2Dforecast%2Dfor%2D2026%2Dcycle%2Ddynamics%2Dhalving%2Deffects%2Dand%2Dpotential%2Dtarget%2Dranges%2F15219&amp;rut=b63b5aa5d614ee5444792add6b8a353651a6431de9ee7d46a2e48a6f80a8e44e\n摘要: 2026年比特币会跌入寒冬还是突破15万美元？本文通过拆解渣打银行、Bernstein及Ark Invest的最新内部预测，结合2026年美联储货币政策与机构E"
+      },
+      {
+        "tool_name": "search_web",
+        "input": {
+          "query": "Bitcoin price today USD"
+        },
+        "output": "共 5 条结果：\n\n[1] 标题: Bitcoin price today, BTC to USD live price, marketcap and chart\nURL: https://coinmarketcap.com/currencies/bitcoin\n摘要: The live Bitcoin price today is $76070.78 USD with a 24-hour trading volume of $20205486452.92 USD. We update our BTC to USD price in real-time.\n\n[2] 标题: Bitcoin (BTC) Price USD Today, News, Charts, Market Cap | Coinbase\nURL: https://www.coinbase.com/price/bitcoin\n摘要: Bitcoin (BTC) Price USD Today is $75329.85. News, predictions, charts, market cap, buy, sell, convert, and invest on the most trusted platform for crypto.\n\n[3] 标题: Bitcoin price today, BTC to USD live price, marketcap and chart\nURL: https://www.coindesk.com/price/bitcoin\n摘要: The price of Bitcoin (BTC) is $76879.37 today as of May 24, 2026, 7:07 pm EDT, with a 24-hour trading volume of $12.50B.\n\n[4] 标题: Bitcoin Price Today in United States | BTC to USD Live Price & Chart\nURL: https://www.binance.com/en/price/bitcoin\n摘要: The live price of Bitcoin is $76,625.94 per (BTC / USD) with a current market cap of $1.5T USD. 24-hour trading volume is $20.8B USD. BTC to USD price is\n\n[5] 标题: Bitcoin USD PRICE (BTC-USD) - Yahoo Finance\nURL: https://finance.yahoo.com/quote/BTC-USD\n摘要: The last known price of Bitcoin is 76,842.45657612 USD and is up 2.38 over the last 24 hours. It is currently trading on 12643 active market(s) with"
+      }
+    ],
+    "total_rounds": 0,
+    "started_at": "2026-05-25T02:14:11.686587+00:00",
+    "finished_at": "2026-05-25T02:14:24.132388+00:00"
+  },
+  "response": {
+    "answer": "Agent 模式无法调用大模型。请确认项目根目录 `.env` 中 `OPENAI_API_KEY` 为 DeepSeek 控制台生成的有效密钥，保存后重启后端。（LLM API 错误 HTTP 400: The `reasoning_content` in the thinking mode must be passed back to the API.）",
+    "mode": "agent",
+    "latency_ms": 21189.94979999843,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T02:14:24.132388+00:00"
+  }
+}

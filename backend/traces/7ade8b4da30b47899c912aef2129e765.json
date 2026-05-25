@@ -1,0 +1,27 @@
+{
+  "trace_id": "7ade8b4da30b47899c912aef2129e765",
+  "created_at": "2026-05-25T02:28:01.192286+00:00",
+  "status": "success",
+  "query": "当前 embedding model 是什么",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T02:28:02.541050+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "根据当前运行时快照，嵌入模型为：\n\n- **模型**: `sentence-transformers/all-MiniLM-L6-v2`\n- **运行设备**: `cpu`\n- **存储位置**: 本地 HuggingFace 模型（无需 API 调用）\n- **向量数据库**: Chroma (`xiaodesk_kb`)\n\n该模型将文本转换为 384 维向量，用于语义检索。索引和检索均在本地 CPU 上完成，不依赖外部 API。",
+    "mode": "direct",
+    "latency_ms": 2448.306500002218,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T02:28:04.990634+00:00"
+  }
+}

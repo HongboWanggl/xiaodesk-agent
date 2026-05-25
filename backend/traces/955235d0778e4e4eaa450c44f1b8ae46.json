@@ -1,0 +1,40 @@
+{
+  "trace_id": "955235d0778e4e4eaa450c44f1b8ae46",
+  "created_at": "2026-05-25T04:20:55.616912+00:00",
+  "status": "success",
+  "query": "搜索今天的科技新闻",
+  "session_id": "default",
+  "route": {
+    "decision": "agent",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T04:20:56.747067+00:00"
+  },
+  "tools": {
+    "calls": [
+      {
+        "tool_name": "search_web",
+        "input": {
+          "query": "2026年5月25日 科技新闻"
+        },
+        "output": "共 5 条结果：\n\n[1] 标题: 陆家嘴财经早餐2026年5月25日星期一_腾讯新闻\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Fnews.qq.com%2Frain%2Fa%2F20260525A01Q3R00&amp;rut=b9adde30f31945c401580fc681f35736baaea674d980c2db0fcfbb59644a5733\n摘要: •本周市场聚焦美伊谈判进展，长鑫科技科创板IPO上会•特朗普称美伊谈判有序推进，不急于与伊朗达成协议•美伊协议再现&quot;罗生门&quot;，双方对核 ...\n\n[2] 标题: 2026 年 5 月科技圈四大爆炸事件， Ai、量子、航天多赛道|太空|卫星|空间科学|量子计算原型机_网易订阅\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Fwww.163.com%2Fdy%2Farticle%2FKTAP9DV005566XKW.html&amp;rut=a2ce038789de04feb29a1665a4ea44c799696710026d1ffcb7cfbcb48694d733\n摘要: 大家好，这里是「慧聊科技」!很高兴以一篇聚焦2026 年 5 月全球最新最热硬核科技事件的深度报道，正式和大家见面。首期内容全部基于权威公开数据与官方发布，涵盖 AI、量子计算、航天、通信四大领域，带你一次性看懂 ...\n\n[3] 标题: 中国载人航天官方网站\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Fwww.cmse.gov.cn%2F&amp;rut=93a8f6e01a35b951635597db3f75c058fc2cd3378bc2f28bf9b6e0cd1cf26eb3\n摘要: 在载人飞船与空间站组合体成功交会对接后，神舟二十三号航天员乘组从飞船返回舱顺利进入轨道舱。北京时间2026年5月25日5时13分，在轨... 25 2026-05 神舟二十三号载人飞船与空间站组合体完成自主快速交会对接\n\n[4] 标题: 5月25日新闻早知道丨昨夜今晨·热点不容错过_京报网\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Fnews.bjd.com.cn%2F2026%2F05%2F25%2F11764214.shtml&amp;rut=c7283fbce9d6d3d91937fb2b9a61ae98829b0ac5fe3662bd37bac0cedfe22982\n摘要: 祝贺!神舟二十三号载人飞船发射取得圆满成功 据中国载人航天工程办公室消息，北京时间2026年5月24日23时08分，搭载神舟二十三号载人飞船的长征二号F遥二十三运载火箭在酒泉卫星发射中...\n\n[5] 标题: 神舟二十三号载人飞船发射取得圆满成功_新闻频道_央视网 (cctv.com)\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Fnews.cctv.cn%2F2026%2F05%2F25%2FARTIQ8fzYLwO8S4ATShsfQeq260525.shtml&amp;rut=99235386d641fdf9c3f13f1f00b17d12d4b7b6ef12d181103a6c3023decffed5\n摘要: 据中国载人航天工程办公室消息，北京时间2026年5月24日23时08分，搭载神舟二十三号载人飞船的长征二号F遥二十三运载火箭在酒泉卫星发射中心点火发射，约10分钟后，飞船与火箭成功分离，进入预定轨道，航天员乘组状态良好，发射取得圆满成功。"
+      }
+    ],
+    "total_rounds": 0,
+    "started_at": "2026-05-25T04:21:00.707730+00:00",
+    "finished_at": "2026-05-25T04:21:22.393136+00:00"
+  },
+  "response": {
+    "answer": "### Summary\n\nToday's top tech headline: Shenzhou-23 successfully launched and docked with China's space station. Meanwhile, a roundup of May 2026's biggest breakthroughs spans AI, quantum computing, aerospace, and telecom.\n\n### Evidence\n\n- **Shenzhou-23**: Launched May 24, 2026 at 23:08 Beijing time; completed autonomous fast rendezvous and docking with the space station at 05:13 on May 25 [3][4].\n- **May 2026 tech roundup**: Covers four major domains — AI, quantum computing, aerospace, and communications — based on official releases [2].\n- **Other**: ChangXin Memory Technologies (CXMT) STAR Market IPO under review; US-Iran nuclear deal remains uncertain (\"Rashomon\"-style conflicting narratives) [1].\n\n### Final Answer\n\nToday is May 25, 2026. The biggest tech story:\n\n🚀 **Shenzhou-23** launched last night (23:08, May 24) and docked with China's space station this morning at 05:13. The crew has safely entered the orbital module.\n\nOther notable items: a broad May 2026 tech digest covering AI, quantum, aerospace, and telecom breakthroughs; plus CXMT's upcoming STAR Market IPO hearing.",
+    "mode": "agent",
+    "latency_ms": 25644.59839999836,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T04:21:22.393136+00:00"
+  }
+}

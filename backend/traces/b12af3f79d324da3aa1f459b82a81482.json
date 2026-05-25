@@ -1,0 +1,40 @@
+{
+  "trace_id": "b12af3f79d324da3aa1f459b82a81482",
+  "created_at": "2026-05-25T11:08:51.987011+00:00",
+  "status": "success",
+  "query": "列出backend目录",
+  "session_id": "default",
+  "route": {
+    "decision": "mcp_tool",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T11:08:55.648270+00:00"
+  },
+  "tools": {
+    "calls": [
+      {
+        "tool_name": "filesystem__list_directory",
+        "input": {
+          "path": "C:\\Users\\19367\\Desktop\\XiaoDesk\\workspace\\backend"
+        },
+        "output": "ENOENT: no such file or directory, scandir 'C:\\Users\\19367\\Desktop\\XiaoDesk\\workspace\\backend'"
+      }
+    ],
+    "total_rounds": 0,
+    "started_at": "2026-05-25T11:09:00.449321+00:00",
+    "finished_at": "2026-05-25T11:09:02.359569+00:00"
+  },
+  "response": {
+    "answer": "<｜｜DSML｜｜tool_calls>\n<invoke name=\"shell__run_shell_command\">\n<parameter name=\"command\" string=\"true\">dir /s /b \"C:\\Users\\19367\\Desktop\\XiaoDesk\\backend\" 2>nul || find \"C:\\Users\\19367\\Desktop\\XiaoDesk\\backend\" -type f 2>/dev/null</parameter>\n</invoke>\n</｜｜DSML｜｜tool_calls>\n\n（提示：MCP 工具服务未就绪，已改为普通对话回答。）",
+    "mode": "direct",
+    "latency_ms": 6709.824999998091,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T11:09:02.359569+00:00"
+  }
+}

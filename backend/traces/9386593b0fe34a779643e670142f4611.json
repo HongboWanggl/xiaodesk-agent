@@ -1,0 +1,22 @@
+{
+  "trace_id": "9386593b0fe34a779643e670142f4611",
+  "created_at": "2026-05-23T17:30:49.047607+00:00",
+  "status": "success",
+  "query": "What does my uploaded file say about the architecture",
+  "session_id": "default",
+  "route": {
+    "decision": "rag",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-23T17:30:49.049607+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "根据检索到的知识库上下文，目前并没有包含任何关于“架构”（architecture）的信息。\n\n当前上下文主要涉及两部分内容：\n- 多次重复的**本地 HuggingFace 嵌入配置**说明（如 `sentence-transformers/all-MiniLM-L6-v2`、设备设置、`.env` 示例等），这属于本系统本身的嵌入实现细节，而不是你上传文件的架构描述。\n- 一段与架构无关的**DFS 代码片段**。\n\n同时，从长期记忆中可以知道你之前上传过一份 R 语言绘制箱型图的代码，但那只是数据可视化脚本，没有涉及任何系统架构或方案架构的描述。\n\n因此，**你上传的文件里没有包含关于架构的内容**。如果你曾上传过其他具体的架构设计文档，可以确认一下文件名或在必要时重新上传，我再帮你进行语义检索与总结。",
+    "mode": "rag",
+    "latency_ms": 11522.223100000701,
+    "rag_hit": true,
+    "error": null,
+    "timestamp": "2026-05-23T17:31:00.571846+00:00"
+  }
+}

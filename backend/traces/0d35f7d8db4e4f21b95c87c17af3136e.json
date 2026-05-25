@@ -1,0 +1,27 @@
+{
+  "trace_id": "0d35f7d8db4e4f21b95c87c17af3136e",
+  "created_at": "2026-05-25T22:08:13.121548+00:00",
+  "status": "success",
+  "query": "你的 chunk 分块策略是怎样的",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T22:08:19.335850+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "当前分块策略采用 **RuleBasedChunkRouter**，优先级如下：\n\n1. **recursive**（递归分块）— 首选，按分隔符层级递归切分\n2. **hierarchical**（层级分块）— 若 recursive 不适用则降级\n3. **semantic**（语义分块）— 最后兜底\n\n**参数**：\n- `chunk_size`：1000 字符\n- `chunk_overlap`：200 字符\n\n分块后嵌入存入 Chroma 向量库，检索时返回 top-4 文档块（含来源文件名和 chunk_id）。",
+    "mode": "direct",
+    "latency_ms": 1392.550199991092,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T22:08:20.731083+00:00"
+  }
+}

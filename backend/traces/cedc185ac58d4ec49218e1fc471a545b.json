@@ -1,0 +1,40 @@
+{
+  "trace_id": "cedc185ac58d4ec49218e1fc471a545b",
+  "created_at": "2026-05-25T19:58:58.663596+00:00",
+  "status": "success",
+  "query": "Show me the git log of this repo",
+  "session_id": "default",
+  "route": {
+    "decision": "mcp_tool",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T19:59:02.110527+00:00"
+  },
+  "tools": {
+    "calls": [
+      {
+        "tool_name": "git__git_log",
+        "input": {
+          "repo_path": "C:\\Users\\19367\\Desktop\\XiaoDesk\\workspace"
+        },
+        "output": "Command '['git', 'log', '-10', '--oneline', '--decorate']' timed out after 30 seconds"
+      }
+    ],
+    "total_rounds": 0,
+    "started_at": "2026-05-25T20:00:05.662888+00:00",
+    "finished_at": "2026-05-25T20:00:06.609876+00:00"
+  },
+  "response": {
+    "answer": "<｜｜DSML｜｜tool_calls>\n<｜｜DSML｜｜tool_calls>\n<invoke name=\"git__git_log\">\n<｜｜DSML｜｜parameter name=\"working_directory\" string=\"true\">C:\\Users\\19367\\Desktop\\XiaoDesk\\workspace</｜｜DSML｜｜parameter>\n</｜｜DSML｜｜invoke>\n</｜｜DSML｜｜tool_calls>\n\n（提示：MCP 工具服务未就绪，已改为普通对话回答。）",
+    "mode": "direct",
+    "latency_ms": 64499.11650001013,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T20:00:06.609876+00:00"
+  }
+}

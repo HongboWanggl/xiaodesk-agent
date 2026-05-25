@@ -1,0 +1,22 @@
+{
+  "trace_id": "04f3b6e8446b41e88b4e7857e61f16f3",
+  "created_at": "2026-05-23T14:08:17.567410+00:00",
+  "status": "success",
+  "query": "上一条对话， 哪里出现了错误",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-23T14:08:17.570411+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "抱歉，刚才的调用没有成功执行。让我重新检查一下系统状态，然后直接帮你创建文件。\n\n<function_calls>\n<invoke name=\"get_system_status\">\n</invoke>\n</function_calls>",
+    "mode": "direct",
+    "latency_ms": 3341.4152999994258,
+    "rag_hit": null,
+    "error": null,
+    "timestamp": "2026-05-23T14:08:20.912509+00:00"
+  }
+}

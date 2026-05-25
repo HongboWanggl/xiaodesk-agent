@@ -1,0 +1,22 @@
+{
+  "trace_id": "9960fe7775f6482495a01ae2ebaa169a",
+  "created_at": "2026-05-24T23:45:43.117558+00:00",
+  "status": "success",
+  "query": "你好",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-24T23:45:43.121555+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "你好呀，数吉！👋  \n今天已经跟你打了好几次招呼了～是不是想让我帮你做点什么实际的事情？  \n\n比如查文件、跑命令、看 Git 日志，或者打开某个网页，随时告诉我。",
+    "mode": "direct",
+    "latency_ms": 4905.48839999974,
+    "rag_hit": null,
+    "error": null,
+    "timestamp": "2026-05-24T23:45:48.027179+00:00"
+  }
+}

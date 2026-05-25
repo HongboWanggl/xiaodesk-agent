@@ -1,0 +1,22 @@
+{
+  "trace_id": "8660542f1d0e496fa7cb8e0694cb2929",
+  "created_at": "2026-05-23T17:49:20.176745+00:00",
+  "status": "success",
+  "query": "How would you debug a 500 internal server error in FastAPI",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-23T17:49:20.181656+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "在 FastAPI 中遇到 500 Internal Server Error 时，可以从以下几个层面逐步定位和解决问题：\n\n---\n\n### 1. 启用详细错误输出\n确保应用以 **非生产模式** 运行，FastAPI/Starlette 会自动返回完整的 traceback：  \n```bash\nuvicorn main:app --reload\n```\n或指定 `debug=True`（适用于开发）：\n```python\nif __name__ == \"__main__\":\n    import uvicorn\n    uvicorn.run(\"main:app\", host=\"0.0.0.0\", port=8000, log_level=\"debug\")\n```\n\n---\n\n### 2. 检查 Uvicorn / 应用日志\n服务端控制台会打印 **堆栈跟踪**，仔细阅读最后几行错误信息。如果是导入错误、类型错误等，通常一目了然。\n\n---\n\n### 3. 增加全局异常处理器\n自定义处理器能捕获未处理的异常，并输出更友好的信息或日志：\n```python\n@app.exception_handler(Exception)\nasync def global_exception_handler(request, exc):\n    import traceback\n    error_detail = traceback.format_exc()\n    print(error_detail)                 # 或记录到日志文件\n    return JSONResponse(\n        status_code=500,\n        content={\"message\": \"Internal server error\", \"detail\": str(exc)}   # 生产环境隐藏细节\n    )\n```\n\n---\n\n### 4. 添加请求级日志（记录请求体/参数）\n有些 500 错误仅出现在特定请求下。用中间件打印请求数据和异常位置：\n```python\n@app.middleware(\"http\")\nasync def log_requests(request, call_next):\n    try:\n        response = await call_next(request)\n        return response\n    except Exception:\n        body = await request.body()\n        print(f\"Error on {request.method} {request.url}, body: {body}\")\n        raise\n```\n\n---\n\n### 5. 检查异步/阻塞调用\n- 在 `async def` 视图内调用了同步阻塞库（如 `requests` 而非 `httpx`）可能导致事件循环阻塞，引发超时或 RuntimeError。\n- 解决方法：改用异步库，或通过 `run_in_threadpool` 包裹。\n\n---\n\n### 6. 检查数据验证与依赖注入\n- 若视图内手动提取参数后做处理（如直接操作 `request.json()`）而未使用 Pydantic 模型，容易因格式错误触发 500。\n- 使用 `response_model` 时，返回的数据结构不符也会引发服务器错误（属于解析异常）。\n\n---\n\n### 7. 数据库 / 外部服务异常\n- 数据库连接失败、查询超时、SQL 语法错误等常常表现为 500。\n- 在数据库操作附近增加 `try...except`，至少记录具体错误：\n  ```python\n  try:\n      result = db.query(...)\n  except Exception as e:\n      print(\"DB error:\", e)\n      raise HTTPException(500, detail=\"Database error\")\n  ```\n\n---\n\n### 8. 单元测试与 Postman 精准复现\n- 编写针对报错接口的测试用例，尝试固定参数复现。\n- 用 Postman 或 curl 重复请求，并观察返回的响应体和日志。\n\n---\n\n### 9. 生产环境安全注意\n- **不要将 traceback 直接暴露给前端**，应该记录到日志文件，返回通用错误信息。\n- 可结合 `logging` 模块将错误写入文件：\n  ```python\n  import logging\n  logging.basicConfig(filename=\"error.log\", level=logging.ERROR)\n  logger = logging.getLogger(__name__)\n  ```\n\n---\n\n**总结**：90% 的 500 错误通过控制台完整的异常打印即可解决。优先确认运行在 debug 模式，捕捉并阅读堆栈，再逐层加日志，通常就能快速定位根因。",
+    "mode": "direct",
+    "latency_ms": 19432.55929999941,
+    "rag_hit": null,
+    "error": null,
+    "timestamp": "2026-05-23T17:49:39.614505+00:00"
+  }
+}

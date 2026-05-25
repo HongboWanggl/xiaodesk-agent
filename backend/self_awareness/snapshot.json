@@ -40,11 +40,11 @@
     }
   ],
   "local_skills_count": 3,
-  "memory_type": "SQLiteMemoryStore (hot=331, warm=30)",
+  "memory_type": "SQLiteMemoryStore (hot=1493, warm=61)",
   "memory_stats": {
     "type": "SQLiteMemoryStore",
-    "hot_messages": 331,
-    "warm_facts": 30,
+    "hot_messages": 1493,
+    "warm_facts": 61,
     "db_path": "C:\\Users\\19367\\Desktop\\XiaoDesk\\chroma_db\\xiaodesk_memory.db"
   },
   "hotkey": "ctrl+shift+space",
@@ -52,10 +52,11 @@
   "chroma_db_path": "C:\\Users\\19367\\Desktop\\XiaoDesk\\chroma_db",
   "openai_api_base": "https://api.deepseek.com/v1",
   "llm_temperature": 0.2,
-  "scanned_at": "2026-05-20T22:53:05.071503+00:00",
+  "scanned_at": "2026-05-25T04:32:35.835709+00:00",
   "repo_root": "C:\\Users\\19367\\Desktop\\XiaoDesk",
   "env_keys": [
     "LLM_MODEL",
+    "LLM_MODEL_FAST",
     "MCP_ENABLED",
     "OPENAI_API_BASE",
     "OPENAI_API_KEY",

@@ -1,0 +1,66 @@
+{
+  "trace_id": "8978499f3d2b453585262ab2d0f0de65",
+  "created_at": "2026-05-25T11:01:48.163453+00:00",
+  "status": "success",
+  "query": "今天发生的最大的新闻是什么",
+  "session_id": "default",
+  "route": {
+    "decision": "agent",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T11:01:53.138664+00:00"
+  },
+  "tools": {
+    "calls": [
+      {
+        "tool_name": "search_web",
+        "input": {
+          "query": "今日头条新闻 2026年5月"
+        },
+        "output": "共 5 条结果：\n\n[1] 标题: 2026年5月20日最新财经资讯汇总（国内+国际+市场） 一 - 今日头条\nURL: https://www.toutiao.com/w/1865659718010883\n摘要: - 今日9点将公布5月最新LPR贷款市场报价利率，市场普遍预期维持利率稳定。 4. 人民币与资金面在岸人民币兑美元收盘报6.8039，Shibor短期利率小幅下行，市场\n\n[2] 标题: 3分钟看完2026年5月10日新闻联播，看看有哪些属于你的发- 今日头条\nURL: https://www.toutiao.com/video/7638925330123587594\n摘要: 3分钟看完2026年5月10日新闻联播，看看有哪些属于你的发-小贝壳于2026-05-12发布在今日头条，来今日头条，看见更大的世界！\n\n[3] 标题: 上头条聊热点# 2026年5月15日，热点新闻聚焦民生利好、国际外\nURL: https://www.toutiao.com/w/1865207980083268\n摘要: 外交利好同步释放，外交部官宣6月1日起对巴西、阿根廷等5国试行30天免签政策，将进一步便利跨国往来，激活文旅与贸易活力。 安全与民生保障方面，多地启动防汛\n\n[4] 标题: 2026年5月13日大盘前热点一览表- 今日头条\nURL: https://www.toutiao.com/video/7639229656423956514\n摘要: 2026年5月13日大盘前热点一览表-萝卜头吖吖于2026-05-13发布在今日头条，已经收获了2个喜欢，来今日头条，看见更大的世界！\n\n[5] 标题: 2026年5月12日头条新闻速览\nURL: https://www.toutiao.com/article/7638740690968642083\n摘要: 1. 天舟十号货运飞船发射对接成功（5.11）：文昌发射，10分钟入轨，已对接空间站，携带舱外航天服、推进剂等补给。 · 2. 国乒世乒赛男女团双冠（5.11）：女团3-2日本"
+      },
+      {
+        "tool_name": "get_system_status",
+        "input": {},
+        "output": "本地时间: 2026-05-25 19:02:02 中国标准时间\n操作系统: Windows 10 (10.0.26200)\n机器类型: AMD64\nPython: 3.10.11\n主机名: Hambobo"
+      },
+      {
+        "tool_name": "search_web",
+        "input": {
+          "query": "breaking news today May 2026"
+        },
+        "output": "共 5 条结果：\n\n[1] 标题: Good Morning America: News to start your day | May 24\nURL: https://www.youtube.com/watch?v=cnmQbNSOEdc\n摘要: ABC World News Tonight with David Muir Full Broadcast - May 24, 2026 · All in With Chris Hayes 5/24/26 | 🅱️ Breaking News Today May 24, 2026.\n\n[2] 标题: Headlines for May 01, 2026\nURL: https://www.democracynow.org/2026/5/1/headlines\n摘要: Senate Republicans Block Iran War Powers Resolution for Sixth Time Ahead of 60-Day Deadline · Israel Continues Deadly Strikes on Southern Lebanon\n\n[3] 标题: Video. Latest news bulletin | May 24th, 2026 – Evening\nURL: https://www.euronews.com/video/2026/05/24/latest-news-bulletin-may-24th-2026-evening\n摘要: Latest news bulletin | May 24th, 2026 – Midday · Demonstrators holding Spanish flags take part in a protest against Prime Minister Pedro\n\n[4] 标题: Video. Latest news bulletin | May 23rd, 2026 – Evening\nURL: https://www.euronews.com/video/2026/05/23/latest-news-bulletin-may-23rd-2026-evening\n摘要: Latest news bulletin | May 23rd, 2026 – Morning · President Donald Trump looks toward Air Force One from his limousine known as \"The Beast\n\n[5] 标题: Latest news bulletin | May 5th, 2026 – Morning\nURL: https://nz.news.yahoo.com/latest-news-bulletin-may-5th-050033967.html\n摘要: Catch up with the most important stories from around Europe and beyond this May 5th, 2026 - latest news, breaking news, World, Business,"
+      },
+      {
+        "tool_name": "search_web",
+        "input": {
+          "query": "2026年5月25日 新闻头条"
+        },
+        "output": "共 5 条结果：\n\n[1] 标题: 【A1新闻头条】2026年5月25日（早报） - Facebook\nURL: https://www.facebook.com/kwongwah.my/posts/a1%E6%96%B0%E9%97%BB%E5%A4%B4%E6%9D%A12026%E5%B9%B45%E6%9C%8825%E6%97%A5%E6%97%A9%E6%8A%A5/1441953717964014\n摘要: 【A1新闻头条】2026年5月25日（早报） · 大马外交部证实，两名大马公民在菲律宾首都马尼拉以 北安格利斯市发生的建筑物倒塌事故中受到影响。 · 芬兰奥卢大学\n\n[2] 标题: 四大证券报头版头条内容精华摘要_2026年5月25日 - 新浪财经\nURL: https://finance.sina.cn/stock/ywgg/2026-05-25/detail-inhzafpq5891466.d.html?oid=%E4%B8%8A%E6%B5%B7%E9%97%B5%E8%A1%8C%E5%8C%BA%E7%BD%91%E7%BA%A2%E5%AE%89%E6%8E%92%EF%BC%88%E7%A7%81%E4%BA%BA%E5%AE%9A%E5%88%B6%EF%BC%89%E9%AD%8F%E6%96%B0%E5%8A%A0V%EF%BC%881177%E2%91%A7%E2%91%A493%EF%BC%89%E7%9C%9F%E5%AE%9E%E5%A4%A7%E5%AD%A6%E7%94%9F%E5%9C%A8%E9%A3%9E%E7%A9%BA%E5%A7%90%E5%9C%A8%E8%81%8C%E4%BA%BA%E5%91%98VSIHvBeRcEKZ9zu4CM0311&vt=4&cid=76699&node_id=76699\n摘要: ## 新浪财经 股票. # 四大证券报头版头条内容精华摘要\\_2026年5月25日\\_财经新闻. ## 股市直击. 伊朗总统：准备向世界保证，伊朗不寻求拥有核武器新华社德黑兰5月24日电据伊朗学生新闻网24日报道，伊朗总统佩泽希齐扬当天接受采访时表示，伊朗不寻求拥有核武器。. 经历周四的明显调整后，本周A股三大股指走势分化，上证指数本周收跌，深证成指、创业板指周涨幅收窄。展望后市，机构认为，市场短期或从快速反弹进入震荡整理阶段，但市场资金充裕的基础未发生根本性变化，后续可继续围绕主线挖掘结构性投资机会。. 5月22日，MLCC（积层陶瓷电容器）板块个股集体走高。Wind数据显示，三环集团、国瓷材料;)均涨逾16%，宏达电子;)涨逾11%，双星新材、火炬电子、风华高科等涨停。MLCC相关厂商出现缺货潮，后市如何演绎，产业链有何影响等备受市场关注。. 5月24日晚，仿制药CRO龙头百诚医药发布公告称，公司近日收到控股股东、实际控制人邵春能、楼金芳的通知，邵春能、楼金芳及其一致行动人正在筹划涉及公司控制权变更的重大事项。目前各方主体正就具体方案、协议等进行论证和磋商。公司股票自5月25日开市起停牌，预计停牌时间不超过2个交易日。. 在近几天的市场震荡行情中，资金流向悄然生变，以中证1000;)相关ETF、半导体相关ETF等为代表的成长风格ETF强势吸金。值得注意的是，韩国投资者也在积极买入中国先进制造相关ETF。. 今年以来，在资本市场整体上涨行情中，保险股作为大盘重要成分股却累计下跌超过20%。这一现象背后，是市场资金偏好极端分化、险企资产端盈利逻辑面临考验两方面共振的结果。多位市场人士认为，年初以来，虽然上市险企业绩表现为“负债端增长强劲，资产端波动较大”，但基本面长期依旧稳定向好。. 美联储正式步入“沃什时代”。当地时间5月22日，美国联邦储备委员会新任主席凯文·沃什宣誓就\n\n[3] 标题: 2026年5月25日（星期一）早報頭條 - Yahoo新聞\nURL: https://tw.news.yahoo.com/2026%E5%B9%B45%E6%9C%8825%E6%97%A5-%E6%98%9F%E6%9C%9F-%E6%97%A9%E5%A0%B1%E9%A0%AD%E6%A2%9D-223419812.html\n摘要: # 2026年5月25日（星期一）早報頭條. 將 Yahoo 設為首選來源，在 Google 上查看更多我們的精彩報導. ### 延伸閱讀. 爬樓梯喘、乾咳別輕忽！70歲翁確診肺纖維化 肺部變身「菜瓜布」. ## 其他人也在看. ### 台股9檔飆股抓去關！「這檔」連20根漲停　被重罰25分鐘撮合. 其中，處置最重的是近期市場高度關注的尚茂。該股已連續20個交易日攻上漲停，近30個營業日股價漲幅達587.54%，近60日累積漲幅也高達432.74%，成交量同步放大近8倍，成為近期台股漲勢最凌厲的個股之一。櫃買中心此次將尚茂列為25分鐘撮合一次，也代表交易限制進一步升高。上市... ### 記憶體紅利要變天？「中國2大廠」殺價搶市　便宜全球均價一半. [FTNN新聞網]記者周雅琦／綜合報導記憶體市場恐再掀價格戰，隨著中國大舉擴充DRAM與NAND產能，中系記憶體廠正以遠低於市場行情的價格搶攻市占。市場研究機構B... ### 台股盤前／標普連八週收紅！台指期夜盤再漲179點　台股今挑戰續創高. 台股週五（22）日在外資強力回補下再度大漲899點，加權指數收在42267點，成交值達1兆1884億元，市場多頭氣氛持續升溫。隨著美股再度收高，道瓊工業指數續創歷史新高，費城半導體指數更大漲近2%，搭配台指期夜盤續揚179點，市場看好台股今（25）日有機會延續強勢行情，AI、半導體與高價電子股仍將是盤面焦點。. 臨終前有預兆！癌末醫揭「1變化」出現　只剩24小時可活. 資深血液腫瘤科醫師張明志，長年照護癌症與重症病患，他近日在YouTube頻道談及多年臨床觀察時表示，人在臨終前往往會出現一連串明顯變化，不只生理狀況改變，連性格、行為甚至面貌都可能與平時截然不同。. ### 12生肖本週運勢　龍、馬愛情事業同步旺. 本周事業運前三名：1.蛇：本周運勢逆勢高升，為第一名。辛苦努力終於得到預\n\n[4] 标题: 美国相关多媒体报道- 美国之音中文网\nURL: https://www.voachinese.com/z/1746\n摘要: ## 无障碍链接. 中国时间 13:29 2026年5月25日 星期一. # 美国. 特朗普总统5月24日在他的真相社交平台发帖说，目前与伊朗的谈判正以有序和建设性的方式进行，他已通知美方代表不要匆匆达成协议，协议达成之前，美国将继续执行封锁措施。特朗普还说，目前正在谈判的协议与奥巴马总统时期签署的伊朗核协议截然不同。. 美国特勤局星期六(5月23日)晚间表示，在白宫附近的制造枪击事件的嫌疑人被特勤局警察击中，目前已经死亡。. 2026年5月24日 #### 特朗普总统：结束与伊朗冲突的协议已由美国、德黑兰和区域国家“基本谈成”. 唐纳德·特朗普(Donald Trump)总统星期六(5月23日)宣布，美国、伊朗和中东地区国家已经“基本谈成”一项协议，该协议可能包括开放具有战略意义的霍尔木兹海峡等。. * 唐纳德·特朗普(Donald Trump)总统 (2026年5月22日). 唐纳德·特朗普总统美东时间星期六(5月23日)下午4点30分在真相社交上发帖说，他与中东地区国家领导人就伊朗问题以及和平谅解备忘录等相关事宜进行了“很好的”通话，协议基本谈成，尚待美国、伊朗和地区各国最后敲定。他说，协议细节目前正在讨论中。. * 从左至右,美国国会参议员沙欣、蒂利斯、库恩斯和柯林斯。(此拼贴图片由美国之音制作). 来自美国参议院一个委员会的两党议员星期五(5月22日)提出跨党决议，重申美国国会对《台湾关系法》以及长期以来两党对台湾政策的支持。. 美国国家情报总监图尔西·加巴德(Tulsi Gabbard)于星期五(5月22日)辞职，理由是其丈夫近期确诊患病。. * 美国战争部公布的一段文档名为“4 UAP 队形 伊朗 2022年8月26日 水上”的视频。. 星期五(5月22日)，美国战争部公布了第二批此前列为机密的关于“不明异常现象”(UAP)的档案，其中包括一份来自美国高级情报\n\n[5] 标题: 2026年5月25日（星期一）早報頭條| 中廣新聞網 - LINE TODAY\nURL: https://today.line.me/tw/v3/article/peKmYe7\n摘要: ### 請更新您的瀏覽器啟用Javascript. 您使用的瀏覽器版本較舊，已不再受支援。建議您更新瀏覽器版本，以獲得最佳使用體驗。請在瀏覽器上啟用JavaScript來瀏覽頁面中的所有內容。. ## 國內. # 2026年5月25日（星期一）早報頭條. #### 中廣新聞網. #### 延伸閱讀. ## 更多國內相關文章. ### 獨家／北捷全武行！疑插隊糾紛爆口角　女控遭掐脖、扯髮. ### 快被台灣團客搞瘋！日本打工妹控訴「不排隊、商品用丟的」　網點名這群人最誇張. ### 21歲夫妻雙亡！家屬發聲從未接獲「求救訊息」　盼接手扶養4月大女嬰. ### 松機死亡車禍！男準備開車接空服員 遭同行撞亡. ### 3小時內2人OHCA「1人不治」　北所澄清：與高溫、飲食無關. ### 忘帶鑰匙釀悲劇？72歲老翁疑攀消防水帶 墜樓身亡."
+      },
+      {
+        "tool_name": "search_web",
+        "input": {
+          "query": "May 25 2026 news headlines"
+        },
+        "output": "共 5 条结果：\n\n[1] 标题: May 25, 2026 | News Headlines | New York Post\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Fnypost.com%2F2026%2F05%2F25%2F&amp;rut=184e8cf0ac6fea545c38aa2d533622e51957af16a352ed9bcf3fb40760c83926\n摘要: May 25, 2026 | News Headlines | New York Post\n\n[2] 标题: Latest news bulletin | May 25th, 2026 - Midday - Yahoo\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Fwww.yahoo.com%2Fnews%2Fworld%2Farticles%2Flatest%2Dnews%2Dbulletin%2Dmay%2D25th%2D100016229.html&amp;rut=100499335facd3efad7f05bdc185d8e7c2a20008e8ce21defdb97225f97be80a\n摘要: Latest news bulletin | May 25th, 2026 - Midday - Yahoo\n\n[3] 标题: Top 10 | ABP LIVE Afternoon Bulletin: Top News Headlines from 25 May ...\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Fnews.abplive.com%2Fnews%2Ftop%2D10%2Dabp%2Dlive%2Dafternoon%2Dbulletin%2Dtop%2Dnews%2Dheadlines%2Dfrom%2D25%2Dmay%2D2026%2Dafternoon%2D1845927&amp;rut=cbd3f29977c715f98e47a491bdc60cedd74b9cb8370c62117308bf92199dfda3\n摘要: Top 10 | ABP LIVE Afternoon Bulletin: Top News Headlines from 25 May ...\n\n[4] 标题: Israel-Iran war LIVE: Iran negotiating end of war with U.S., not on ...\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Fwww.thehindu.com%2Fnews%2Finternational%2Firan%2Disrael%2Dus%2Dwar%2Dlive%2Dupdates%2D25%2Dmay%2D2026%2Dtrump%2Dpeace%2Ddeal%2Dpakistan%2Farticle71019686.ece&amp;rut=bba4aa3ff158e16c1b5409006ac70af76ccbcc8625df14c92e7a10e842a55a99\n摘要: Israel-Iran war LIVE: Iran negotiating end of war with U.S., not on ...\n\n[5] 标题: The Hill&#x27;s Headlines - May 25, 2026 - AOL\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Fwww.aol.com%2Fnews%2Fhills%2Dheadlines%2Dmay%2D25%2D2026%2D153000234.html&amp;rut=ef7e9099c470560ba4a8ef9d8ed22f47c05fe4080dcd7482a8ab9ea23dbec83b\n摘要: The Hill&#x27;s Headlines - May 25, 2026 - AOL"
+      }
+    ],
+    "total_rounds": 0,
+    "started_at": "2026-05-25T11:01:58.797540+00:00",
+    "finished_at": "2026-05-25T11:02:35.841372+00:00"
+  },
+  "response": {
+    "answer": "### Summary\n\n2026年5月25日（星期一），全球最重要的头条新闻是**美伊和平协议接近达成**——特朗普宣布美国、伊朗及中东国家已\"基本谈成\"结束冲突的协议。此外，美联储正式进入\"沃什时代\"、白宫附近枪击事件、台股暴涨、中国扩大免签等也是今日重大新闻。\n\n### Evidence\n\n- **美伊协议基本谈成**（来源2、4）：特朗普5月23日在\"真相社交\"发帖，宣布美国、伊朗和中东国家已\"基本谈成\"结束冲突的协议，细节仍在讨论中。伊朗总统佩泽希齐扬同日表示\"伊朗不寻求拥有核武器\"。\n- **美联储进入\"沃什时代\"**（来源2）：新任美联储主席凯文·沃什于5月22日宣誓就职，市场密切关注其政策走向。\n- **白宫附近枪击事件**（来源4）：5月23日晚，一名嫌疑人在白宫附近制造枪击事件，被特勤局警察击毙。\n- **台股暴涨899点**（来源3）：台股5月22日大涨899点，收42,267点，外资强力回补，市场预期今日（25日）有望继续走高。另有一档个股尚茂连拉20根涨停，被处以25分钟撮合一次的重罚。\n- **中国免签扩至5国**（来源3）：外交部宣布6月1日起对巴西、阿根廷等5国试行30天免签政策。\n- **菲律宾建筑倒塌**（来源1）：马尼拉以北安格利斯市发生建筑倒塌，两名马来西亚公民受影响。\n- **MLCC缺货潮**（来源2）：积层陶瓷电容器板块集体大涨，三环集团、国瓷材料等涨幅超16%。\n- **美国国家情报总监辞职**（来源4）：图尔西·加巴德因丈夫确诊患病于5月22日辞职。\n\n### Final Answer\n\n今天（2026年5月25日）最大的新闻无疑是 **美伊和平协议取得突破性进展**。特朗普在周末宣布，美国、伊朗及中东地区国家已\"基本谈成\"结束冲突的协议，伊朗总统也放软姿态称不寻求核武器。这是近期中东局势的最大转折点，直接带动全球股市上涨——道琼斯创新高，台股单日暴涨899点。\n\n其他重要新闻包括：美联储新任主席凯文·沃什正式上任（\"沃什时代\"开启）、白宫附近发生枪击事件嫌疑人被击毙、中国宣布对巴西阿根廷等5国免签、以及MLCC电子元件出现缺货涨价潮。",
+    "mode": "agent",
+    "latency_ms": 42701.777800000855,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T11:02:35.841372+00:00"
+  }
+}

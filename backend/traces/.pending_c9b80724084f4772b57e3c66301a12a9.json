@@ -1,0 +1,10 @@
+{
+  "trace_id": "c9b80724084f4772b57e3c66301a12a9",
+  "created_at": "2026-05-23T11:05:13.111377+00:00",
+  "status": "pending",
+  "query": "x",
+  "session_id": "",
+  "route": null,
+  "tools": null,
+  "response": null
+}

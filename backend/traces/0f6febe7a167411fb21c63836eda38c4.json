@@ -1,0 +1,40 @@
+{
+  "trace_id": "0f6febe7a167411fb21c63836eda38c4",
+  "created_at": "2026-05-25T22:12:08.742983+00:00",
+  "status": "success",
+  "query": "List all files and directories under the workspace folder",
+  "session_id": "default",
+  "route": {
+    "decision": "mcp_tool",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T22:12:12.466166+00:00"
+  },
+  "tools": {
+    "calls": [
+      {
+        "tool_name": "filesystem__list_directory",
+        "input": {
+          "path": "C:\\Users\\19367\\Desktop\\XiaoDesk\\workspace"
+        },
+        "output": "[DIR] data\n[FILE] package-lock.json\n[FILE] test_hello.txt"
+      }
+    ],
+    "total_rounds": 0,
+    "started_at": "2026-05-25T22:12:14.410152+00:00",
+    "finished_at": "2026-05-25T22:12:15.318336+00:00"
+  },
+  "response": {
+    "answer": "I'll list the contents of the workspace folder.\n\n<shell_command>\n<command>dir \"C:\\Users\\19367\\Desktop\\XiaoDesk\\workspace\" /B</command>\n</shell_command>\n\n（提示：MCP 工具服务未就绪，已改为普通对话回答。）\n\n（提示：MCP 工具服务未就绪，已改为普通对话回答。）\n\n（提示：MCP 工具服务未就绪，已改为普通对话回答。）",
+    "mode": "direct",
+    "latency_ms": 2849.8450000042794,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T22:12:15.318336+00:00"
+  }
+}

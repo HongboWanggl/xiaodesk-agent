@@ -1,0 +1,27 @@
+{
+  "trace_id": "c714ee8f36994bc99c1780d5f6b03a6d",
+  "created_at": "2026-05-25T22:00:10.552299+00:00",
+  "status": "success",
+  "query": "Write a shell command to find all .log files larger than 10MB",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T22:00:20.255302+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "```bash\nfind . -type f -name \"*.log\" -size +10M\n```\n\n**Breakdown**:\n- `.` — search from current directory\n- `-type f` — files only\n- `-name \"*.log\"` — match `.log` extension\n- `-size +10M` — larger than 10 megabytes\n\nTo also show file sizes:\n```bash\nfind . -type f -name \"*.log\" -size +10M -exec ls -lh {} \\;\n```",
+    "mode": "direct",
+    "latency_ms": 1302.8928999992786,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T22:00:21.561298+00:00"
+  }
+}

@@ -12,8 +12,10 @@ from dataclasses import dataclass
 from backend.chat import rag_gateway
 from backend.chat.memory_context import MemoryContext
 from backend.chat.memory_extractor import extract_warm_facts_sync
-from backend.chat.query_router import QueryRoute, QueryRouter
+from backend.chat.query_router import QueryRoute, QueryRouter, classify_detailed
 from backend.chat.response_contract import AgentResponse, build_fallback_response
+from backend.trace.collector import TraceCollector
+from backend.trace.schema import TraceStatus
 from backend.constants import (
     DEFAULT_CHAT_SESSION_ID,
     HOT_MEMORY_LIMIT,
@@ -65,23 +67,35 @@ class ChatService:
     async def ask(self, message: str, session_id: str | None = None) -> ChatResult:
         text = (message or "").strip()
         sid = (session_id or DEFAULT_CHAT_SESSION_ID).strip()
+        from backend.rag.llm_client import reset_token_accumulator
+
+        reset_token_accumulator()
+        collector = TraceCollector(query=text, session_id=sid)
 
         if not text:
+            collector.record_route(QueryRoute.DIRECT.value, reason="empty_query")
+            collector.record_response(
+                answer=RAG_QUERY_FALLBACK_MESSAGE,
+                mode="direct",
+                error="empty_query",
+            )
+            collector.finalize()
+            await collector.async_save()
             resp = build_fallback_response(
                 RAG_QUERY_FALLBACK_MESSAGE,
                 route=QueryRoute.DIRECT.value,
             )
             return ChatResult(response=resp)
 
-        hot_history = self._safe_get_history(sid, limit=HOT_MEMORY_LIMIT)
-        warm_facts = self._safe_get_facts()
+        hot_history = await asyncio.to_thread(self._safe_get_history, sid, HOT_MEMORY_LIMIT)
+        warm_facts = await asyncio.to_thread(self._safe_get_facts)
         memory_ctx = MemoryContext(hot_history=hot_history, warm_facts=warm_facts)
 
         awareness_svc = get_self_awareness_service()
         self_awareness = ""
 
-        route = QueryRouter.classify(text)
-        if awareness_svc.is_self_awareness_question(text):
+        route, is_self_aware = await asyncio.to_thread(classify_detailed, text)
+        if is_self_aware:
             route = QueryRoute.DIRECT
             self_awareness = awareness_svc.format_architect_system_block()
             _logger.info(
@@ -90,18 +104,40 @@ class ChatService:
 
         _logger.info("QueryRoute=%s preview=%r", route.value, text[:80])
 
-        gw = await asyncio.to_thread(
-            rag_gateway.execute,
-            text,
-            route,
-            self_awareness=self_awareness,
-            memory=memory_ctx,
-        )
+        collector.record_route(route.value)
+
+        try:
+            gw = await asyncio.to_thread(
+                rag_gateway.execute,
+                text,
+                route,
+                self_awareness=self_awareness,
+                memory=memory_ctx,
+                collector=collector,
+            )
+        except Exception as exc:
+            _logger.exception("ChatService.ask gateway failed")
+            collector.record_response(error=str(exc), mode=route.value)
+            collector.finalize(TraceStatus.ERROR)
+            await collector.async_save()
+            raise
+
+        from backend.rag.llm_client import get_cumulative_tokens
 
         result = ChatResult(response=gw.response, rag_hit=gw.rag_hit)
 
-        self._safe_memory_append(sid, "user", text)
-        self._safe_memory_append(sid, "assistant", result.response.memory_text())
+        collector.record_response(
+            answer=result.answer,
+            mode=result.mode,
+            latency_ms=result.latency_ms,
+            rag_hit=result.rag_hit,
+            token_usage=get_cumulative_tokens(),
+        )
+        collector.finalize()
+        await collector.async_save()
+
+        await asyncio.to_thread(self._safe_memory_append, sid, "user", text)
+        await asyncio.to_thread(self._safe_memory_append, sid, "assistant", result.response.memory_text())
 
         asyncio.create_task(
             self._extract_warm_facts_async(text, result.response.memory_text())

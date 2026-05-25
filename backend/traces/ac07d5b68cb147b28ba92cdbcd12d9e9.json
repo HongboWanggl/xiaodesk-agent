@@ -1,0 +1,40 @@
+{
+  "trace_id": "ac07d5b68cb147b28ba92cdbcd12d9e9",
+  "created_at": "2026-05-25T20:04:16.289448+00:00",
+  "status": "success",
+  "query": "帮我看下 workspace 下面有什么文件",
+  "session_id": "default",
+  "route": {
+    "decision": "mcp_tool",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T20:04:18.966974+00:00"
+  },
+  "tools": {
+    "calls": [
+      {
+        "tool_name": "filesystem__list_directory",
+        "input": {
+          "path": "C:\\Users\\19367\\Desktop\\XiaoDesk\\workspace"
+        },
+        "output": "[DIR] data\n[FILE] package-lock.json\n[FILE] test_hello.txt"
+      }
+    ],
+    "total_rounds": 0,
+    "started_at": "2026-05-25T20:04:20.740501+00:00",
+    "finished_at": "2026-05-25T20:04:21.705754+00:00"
+  },
+  "response": {
+    "answer": "<｜｜DSML｜｜tool_calls>\n<｜｜DSML｜｜invoke name=\"shell__run_shell_command\">\n<｜｜DSML｜｜parameter name=\"command\" string=\"true\">dir \"C:\\Users\\19367\\Desktop\\XiaoDesk\\workspace\" /b</｜｜DSML｜｜parameter>\n</｜｜DSML｜｜invoke>\n</｜｜DSML｜｜tool_calls>\n\n（提示：MCP 工具服务未就绪，已改为普通对话回答。）",
+    "mode": "direct",
+    "latency_ms": 2738.365800003521,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T20:04:21.705754+00:00"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "trace_id": "62fd77c795cb4bb99ab0c9f1ebb71f2a",
+  "created_at": "2026-05-25T22:16:22.979025+00:00",
+  "status": "success",
+  "query": "执行 python --version 查看 Python 版本",
+  "session_id": "default",
+  "route": {
+    "decision": "mcp_tool",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T22:16:26.273315+00:00"
+  },
+  "tools": {
+    "calls": [
+      {
+        "tool_name": "shell__run_shell_command",
+        "input": {
+          "command": "python --version"
+        },
+        "output": "Python 3.10.11\n'DOSKEY' �����ڲ����ⲿ���Ҳ���ǿ����еĳ���\n���������ļ���"
+      }
+    ],
+    "total_rounds": 0,
+    "started_at": "2026-05-25T22:16:28.811429+00:00",
+    "finished_at": "2026-05-25T22:16:29.824257+00:00"
+  },
+  "response": {
+    "answer": "I'll run the command to check the Python version.\n\n<shell_command>\n<command>cd /d \"C:\\Users\\19367\\Desktop\\XiaoDesk\\workspace\" && python --version</command>\n</shell_command>\n\n（提示：MCP 工具服务未就绪，已改为普通对话回答。）\n\n（提示：MCP 工具服务未就绪，已改为普通对话回答。）",
+    "mode": "direct",
+    "latency_ms": 3545.899000004283,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T22:16:29.824257+00:00"
+  }
+}

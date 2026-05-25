@@ -1,0 +1,27 @@
+{
+  "trace_id": "e3f722a1d66b41cb8b966b9068f9a5a2",
+  "created_at": "2026-05-25T22:07:25.441114+00:00",
+  "status": "success",
+  "query": "你的记忆机制是怎么实现的",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T22:07:35.530655+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "记忆机制基于 **SQLiteMemoryStore**，采用**分层存储与注入策略**：\n\n### 存储结构\n- **热记忆**（当前 251 条）：最近且重要的事实，直接注入对话上下文\n- **温记忆**（当前 61 条）：次要或过时的事实，放入 system 消息\n\n### 工作流程\n1. **自动提取**：每轮对话结束后，从对话中提取结构化事实\n2. **分层存储**：事实按引用频率、时间衰减、重要性评分存入热/温记忆\n3. **分层注入**：下一轮对话时，热记忆直接注入上下文，温记忆放入 system 消息\n4. **裁剪策略**：当热记忆满（上限 251 条）时，触发批量降级，最低分条目转入温记忆\n\n### 独立存储\n- **对话记忆** → SQLite\n- **上传文件** → Chroma 向量数据库（分块嵌入后存储）\n\n两者独立存储，互不干扰。",
+    "mode": "direct",
+    "latency_ms": 1871.9968000077643,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T22:07:37.410335+00:00"
+  }
+}

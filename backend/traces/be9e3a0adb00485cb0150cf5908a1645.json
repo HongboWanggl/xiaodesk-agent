@@ -1,0 +1,40 @@
+{
+  "trace_id": "be9e3a0adb00485cb0150cf5908a1645",
+  "created_at": "2026-05-25T11:07:29.529244+00:00",
+  "status": "success",
+  "query": "最近 Tesla 股价多少",
+  "session_id": "default",
+  "route": {
+    "decision": "agent",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T11:07:32.871082+00:00"
+  },
+  "tools": {
+    "calls": [
+      {
+        "tool_name": "search_web",
+        "input": {
+          "query": "Tesla stock price May 2026"
+        },
+        "output": "共 5 条结果：\n\n[1] 标题: What will Tesla, Inc. (TSLA) hit in May 2026?\nURL: https://polymarket.com/event/what-price-will-tsla-hit-in-may-2026\n摘要: Any timestamp within the listed market time frame may be used to view the relevant candle data (e.g., https://pythdata.app/explore/Equity.US.TSLA%2FUSD?t=1773432000) If the relevant Pyth data is unavailable due to a system outage, data failure, or other technical disruption that prevents verification of the required 1-minute candle data, the official daily low price published by the primary exchange on which the listed security trades will be used to determine whether the listed price was reached during the applicable trading session.Tesla shares closed at $426.01 on May 22, 2026, after rising 1.95% that session and posting a 12.5% gain over the prior month, though remaining down 5.27% year-to-date. Any timestamp within the listed market time frame may be used to view the relevant candle d\n\n[2] 标题: Buy, Hold or Sell Tesla Stock Below $400 in May 2026? - 24/7 Wall St.\nURL: https://247wallst.com/investing/2026/05/06/buy-hold-or-sell-tesla-stock-below-400-in-may-2026\n摘要: [Skip to content](https://247wallst.com/investing/2026/05/06/buy-hold-or-sell-tesla-stock-below-400-in-may-2026/#content). ![Image 15: Buy, Hold or Sell Tesla Stock Below $400 in May 2026?](https://247wallst.com/wp-content/uploads/2026/05/shutterstock-2653644653-huge-licensed-scaled.jpg). [![Image 20: TSLA logo](https://247wallst.com/investing/2026/05/06/buy-hold-or-sell-tesla-stock-below-400-in-may-2026) TSLA Tesla ----%](https://247wallst.com/companies/tsla/). [![Image 23: Beware: Trump’s Bull Market Might Skip Tesla This Year](https://247wallst.com/wp-content/uploads/2025/02/GettyImages-2194966481-400x267.jpg) Vandita Jadeja | May 14, 2026 at 1:43 PM EDT ## Tesla at $445: Buy, Sell or Hold? [![Image 27: This Will Be Tesla’s Stock Price in 2030](https://247wallst.com/wp-content/uploads/2\n\n[3] 标题: Tesla (TSLA) Stock in 2026 - Phemex\nURL: https://phemex.com/academy/tesla-tsla-stock-2026\n摘要: [Markets Get the latest crypto prices and updates](https://phemex.com/markets). [Earn Explore all the different ways for investment products](https://phemex.com/earn-crypto). [Academy](https://phemex.com/academy)Tesla (TSLA) Stock in 2026: The Most Polarizing Bet in Markets Just Got Bigger. Tesla ([TSLAUSDT](https://phemex.com/futures/TSLA-USDT)) is no longer trying to be the world's biggest car company. That much became clear when CEO Elon Musk used the [Q4 2025 earnings call](https://www.cnbc.com/2026/01/28/tesla-tsla-2025-q4-earnings.html) to announce the end of Model S and Model X production, the conversion of Fremont factory lines to build humanoid robots, and a vision statement that boils down to four words: the future is autonomous. **Energy Generation & Storage (roughly 13% of reve\n\n[4] 标题: Tesla (TSLA) Stock Forecast & Price Prediction 2026–2030\nURL: https://coincodex.com/stock/TSLA/price-prediction\n摘要: # Tesla (TSLA) Stock Forecast & Price Prediction 2026–2030 | CoinCodex. *   [BTC Price: BTC: $ 76,846 (1.93%)](https://coincodex.com/crypto/bitcoin/). *   [S&P 500: 7,473.47 (-0.01%)](https://coincodex.com/stocks/). [Stocks](https://coincodex.com/stocks/)›. *   [EN](https://coincodex.com/stock/TSLA/price-prediction#)Deutsch Italiano Español Türkçe. [![Image 4: CoinCodex - Crypto Prices, Charts, and Cryptocurrency Market Cap](https://coincodex.com/images/coincodex-light.svg?v=1)![Image 5: CoinCodex - Crypto Prices, Charts, and Cryptocurrency Market Cap](https://coincodex.com/images/coincodex-dark.svg?v=1)](https://coincodex.com/) Crypto  Stocks  Forex  Metals [Portfolio](https://coincodex.com/portfolio/) Exchanges  Token Sales [News](https://coincodex.com/news/)[Tools](https://coincodex.com\n\n[5] 标题: __symbol__ Stock Quote Price and Forecast | CNN\nURL: https://www.cnn.com/markets/stocks/TSLA\n摘要: [More](https://www.cnn.com/markets/stocks/TSLA). *   [Sign out](https://www.cnn.com/markets/stocks/TSLA#). *   [Sign out](https://www.cnn.com/markets/stocks/TSLA#). *   [US](https://www.cnn.com/us). [About](https://www.cnn.com/markets/stocks/TSLA#about \"About\"). [Competitors](https://www.cnn.com/markets/stocks/TSLA#competitors \"Competitors\"). JEPQ: Which High-Yield ETF Offers the Highest Dividend Right Now?by TipRanks](https://www.tipranks.com/news/gpiq-vs-qqqi-vs-jepq-which-high-yield-etf-offers-the-highest-dividend-right-now?utm_source=edition.cnn.com&utm_medium=referral)[May 20, 2026 4:55pm ET SpaceX discloses Q1 revenue of $4.69B as part of S-1 prospectus by TipRanks](https://www.tipranks.com/news/the-fly/spacex-discloses-q1-revenue-of-4-69b-as-part-of-s-1-prospectus-thefly-news?utm_so"
+      }
+    ],
+    "total_rounds": 0,
+    "started_at": "2026-05-25T11:07:37.093020+00:00",
+    "finished_at": "2026-05-25T11:07:53.591858+00:00"
+  },
+  "response": {
+    "answer": "### Summary\n\nTesla (TSLA) 最近收盘价为 **$426.01**（2026年5月22日），当日上涨 1.95%。\n\n### Evidence\n\n- 根据 Polymarket 数据，Tesla 于 2026年5月22日收盘报 **$426.01**，当日涨幅 1.95%，过去一个月累计上涨 12.5%，但年初至今仍下跌 5.27%。\n- 24/7 Wall St. 在 2026年5月6日的文章中提到 Tesla 股价低于 $400，说明近期股价在 $400 附近波动后有所回升。\n\n### Final Answer\n\n截至最近交易日（2026年5月22日），Tesla（TSLA）股价收于 **$426.01**，当日上涨 1.95%。过去一个月累计上涨约 12.5%，但年初至今仍下跌约 5.27%。近期股价曾在 5月初低于 $400，随后有所反弹。",
+    "mode": "agent",
+    "latency_ms": 20719.72399999504,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T11:07:53.591858+00:00"
+  }
+}

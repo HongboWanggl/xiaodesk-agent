@@ -1,0 +1,41 @@
+{
+  "trace_id": "3a6ff7edd60f48bd857a36c56c993b58",
+  "created_at": "2026-05-25T22:12:22.708147+00:00",
+  "status": "success",
+  "query": "Run the command: dir /s /b *.py",
+  "session_id": "default",
+  "route": {
+    "decision": "mcp_tool",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T22:12:27.638307+00:00"
+  },
+  "tools": {
+    "calls": [
+      {
+        "tool_name": "shell__run_shell_command",
+        "input": {
+          "command": "dir /s /b *.py",
+          "cwd": "C:\\Users\\19367\\Desktop\\XiaoDesk\\workspace"
+        },
+        "output": "'DOSKEY' �����ڲ����ⲿ���Ҳ���ǿ����еĳ���\n���������ļ���\n�Ҳ����ļ�"
+      }
+    ],
+    "total_rounds": 0,
+    "started_at": "2026-05-25T22:12:33.974243+00:00",
+    "finished_at": "2026-05-25T22:12:35.400757+00:00"
+  },
+  "response": {
+    "answer": "I'll run the command to list all Python files recursively.\n\n<shell_command>\n<command>dir /s /b \"C:\\Users\\19367\\Desktop\\XiaoDesk\\workspace\\*.py\"</command>\n</shell_command>\n\n（提示：MCP 工具服务未就绪，已改为普通对话回答。）\n\n（提示：MCP 工具服务未就绪，已改为普通对话回答。）\n\n（提示：MCP 工具服务未就绪，已改为普通对话回答。）\n\n（提示：MCP 工具服务未就绪，已改为普通对话回答。）\n\n（提示：MCP 工具服务未就绪，已改为普通对话回答。）\n\n（提示：MCP 工具服务未就绪，已改为普通对话回答。）",
+    "mode": "direct",
+    "latency_ms": 7759.017600008519,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T22:12:35.400757+00:00"
+  }
+}

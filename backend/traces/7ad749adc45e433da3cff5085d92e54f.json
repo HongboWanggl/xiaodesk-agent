@@ -1,0 +1,27 @@
+{
+  "trace_id": "7ad749adc45e433da3cff5085d92e54f",
+  "created_at": "2026-05-25T02:18:24.003847+00:00",
+  "status": "success",
+  "query": "创建一个新的文件夹叫 data",
+  "session_id": "default",
+  "route": {
+    "decision": "mcp_tool",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T02:18:25.307033+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "目前无法创建文件夹，因为 MCP 工具服务未就绪，文件系统工具不可用。\n\n您可以尝试：\n- 确认 MCP 服务是否已连接并重启客户端。\n- 直接在文件管理器中手动创建名为 `data` 的文件夹。\n\n（提示：MCP 工具服务未就绪，已改为普通对话回答。）",
+    "mode": "mcp_tool",
+    "latency_ms": 1437.7698000025703,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T02:18:26.745404+00:00"
+  }
+}

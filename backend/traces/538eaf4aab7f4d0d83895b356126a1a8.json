@@ -1,0 +1,40 @@
+{
+  "trace_id": "538eaf4aab7f4d0d83895b356126a1a8",
+  "created_at": "2026-05-25T02:12:59.423553+00:00",
+  "status": "success",
+  "query": "今天OpenAI有什么新闻",
+  "session_id": "default",
+  "route": {
+    "decision": "agent",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T02:13:00.567300+00:00"
+  },
+  "tools": {
+    "calls": [
+      {
+        "tool_name": "search_web",
+        "input": {
+          "query": "OpenAI 最新新闻 2026"
+        },
+        "output": "共 5 条结果：\n\n[1] 标题: OpenAI 新聞\nURL: https://openai.com/zh-Hant-HK/news\n摘要: # OpenAI 新聞 | OpenAI. ## All. Image 1: Geometry > ArtCard > Polynomial Construction. An OpenAI model has disproved a central conjecture in discrete geometry 研究 2026年5月20日. Image 2: Art card (4). 推動內容來源識別，建立更安全、更透明的 AI 生態系統 安全 2026年5月19日. OpenAI and Dell Technologies partner to bring Codex to hybrid and on-premises enterprise environments 2026年5月18日. Image 4: Personal finance in ChatGPT > Media > Cover. Work with Codex from anywhere 2026年5月14日. Image 6: Helping ChatGPT better recognize context in sensitive conversations > Cover Image. Helping ChatGPT better recognize context in sensitive conversations 安全 2026年5月14日. Image 7: codex windows > art card. Building a safe, effective sandbox to enable Codex on Windows 工程 2026年5月13日. 我們對 TanStack npm 供應鏈攻擊事件的回應 2026年5月13日. Parameter Golf 帶給我們的啟示 研究\n\n[2] 标题: OpenAI 新闻动态\nURL: https://openai.com/zh-Hans-CN/news\n摘要: # OpenAI 新闻动态 | OpenAI. ## All. Image 1: Launching Sora responsibly art card 1 x 1. Image 2: OAI Monitoring internal deployments for loss of control risks Art Card 1x1. Image 3: OAI Astral 1x1 Art Card. OpenAI to acquire Astral 公司 2026年3月19日. Image 4: 5.4 Mini Nano Art Card. GPT-5.4 mini 与 nano 正式发布 公司 2026年3月17日. Image 5: Japan teen safety blueprint > art card. OpenAI Japan announces Japan Teen Safety Blueprint to put teen safety first 安全 2026年3月17日. Image 6: Codex doesn't include SAST > art card. 为什么 Codex Security 不依赖 SAST 报告 产品 2026年3月16日. Image 7: Designing AI agents to resist prompt injection > Cover Image. 优化 AI 智能体设计：提升对“提示注入”的免疫力 安全防护 2026年3月11日. Image 8: Equip responses API > card image. 从模型到智能体：为 Responses API 配备计算机环境 工程 2026年3月11日. Image 9: Safety research the challenge > Cover\n\n[3] 标题: OpenAI 新闻中心| 产品\nURL: https://openai.com/zh-Hans-CN/news/product-releases\n摘要: ... 和托管智能体上线AWS. 2026年4月28日. Hero Art Card SEO 1x1. 重磅发布GPT-5.5. 2026年4月23日. 加载更多. 我们的研究. 研究索引 · 研究概览 · 研究驻留 · 经济研究. 最新\n\n[4] 标题: OpenAI 最新消息\nURL: https://openai.com/zh-Hant/news\n摘要: # OpenAI 最新消息 | OpenAI. ## All. Image 1: Futures 1 1. Introducing ChatGPT Futures: Class of 2026 公司 2026年5月6日. Image 2: What frontier enterprises do differently > Cover Image. Image 3: System Card 1x1. GPT-5.5 Instant System Card 2026年5月5日. Supercomputer networking to accelerate large scale AI training 2026年5月5日. GPT-5.5 Instant：更聰明、更清晰，也更個人化 2026年5月5日. Image 6: New ways to buy ChatGPT ads > Cover Image. New ways to buy ChatGPT ads 2026年5月5日. Image 7: How OpenAI delivers low-latency voice AI at scale > art card. How OpenAI delivers low-latency voice AI at scale 2026年5月4日. Image 8: Introducing Advanced Account Security. Introducing Advanced Account Security 2026年4月30日. Image 9: community safety > card image. Our commitment to community safety 2026年4月28日. (在新視窗中開啟)(在新視窗中開啟)(在新視窗中開啟)(在新視窗中開啟)\n\n[5] 标题: OpenAI 新聞中心｜研究\nURL: https://openai.com/zh-Hant/news/research\n摘要: 2026年4月22日. Images 2.0 blog art card. ChatGPT 圖像2.0 登場. 2026年4月21日. 載入更多. 我們的研究. 研究指引 · 研究概覽 · 研究駐留計畫 · 經濟研究. 最新進展. GPT"
+      }
+    ],
+    "total_rounds": 0,
+    "started_at": "2026-05-25T02:13:03.552563+00:00",
+    "finished_at": "2026-05-25T02:13:09.536842+00:00"
+  },
+  "response": {
+    "answer": "Agent 模式无法调用大模型。请确认项目根目录 `.env` 中 `OPENAI_API_KEY` 为 DeepSeek 控制台生成的有效密钥，保存后重启后端。（LLM API 错误 HTTP 400: The `reasoning_content` in the thinking mode must be passed back to the API.）",
+    "mode": "agent",
+    "latency_ms": 8967.629200000374,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T02:13:09.536842+00:00"
+  }
+}

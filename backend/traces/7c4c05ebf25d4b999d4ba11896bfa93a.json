@@ -1,0 +1,22 @@
+{
+  "trace_id": "7c4c05ebf25d4b999d4ba11896bfa93a",
+  "created_at": "2026-05-24T23:57:18.420824+00:00",
+  "status": "success",
+  "query": "你好",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-24T23:57:18.435827+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "你好，数吉！👋  \n已经第七次“你好”了～如果你在我面前，我猜你应该在对着屏幕笑。  \n\n我这边一切正常：  \n- 文件操作、Shell、Git、打开网页都可以随时用  \n- 如果你只是想确认我在不在，答案是：**在，随时可以开干**  \n\n要把这次“你好”当真命令也可以——比如：  \n- 要不要我列出你 workspace 里有哪些文件？  \n- 还是想看看当前 Git 仓库的状态？  \n\n直接告诉我，我立刻执行。",
+    "mode": "direct",
+    "latency_ms": 9384.8409000002,
+    "rag_hit": null,
+    "error": null,
+    "timestamp": "2026-05-24T23:57:27.823797+00:00"
+  }
+}

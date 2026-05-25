@@ -1,0 +1,22 @@
+{
+  "trace_id": "f7b01eb72a9f48d3992833dceb9ce8da",
+  "created_at": "2026-05-23T17:50:36.539486+00:00",
+  "status": "success",
+  "query": "Hi, what can you help me with",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-23T17:50:36.546488+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "你好！我是 XiaoDesk 桌面智能助手，可以用中文为你提供以下帮助：\n\n- **编程与技术问题**：Python、FastAPI、分布式系统、前端 React、数据库、工具使用等。\n- **系统操作**：通过工具执行 shell 命令、管理文件、查看 Git 状态（在 Agent 模式下）。\n- **文档与知识检索**：如果你上传过文档或设定了知识库，我可以基于内容回答。\n- **搜索网页**：需要时我可以进行网络搜索获取信息。\n- **打开网页**：通过内置技能直接打开指定 URL。\n\n有什么具体问题或任务，尽管告诉我！",
+    "mode": "direct",
+    "latency_ms": 5317.574500000774,
+    "rag_hit": null,
+    "error": null,
+    "timestamp": "2026-05-23T17:50:41.865042+00:00"
+  }
+}

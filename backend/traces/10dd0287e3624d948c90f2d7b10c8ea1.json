@@ -1,0 +1,27 @@
+{
+  "trace_id": "10dd0287e3624d948c90f2d7b10c8ea1",
+  "created_at": "2026-05-25T22:00:59.685829+00:00",
+  "status": "success",
+  "query": "Hi, what can you help me with",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T22:01:03.577760+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "I can help you with:\n\n- **Programming** — Code review, debugging, architecture design (Python, Rust, JavaScript, etc.)\n- **System design** — Distributed systems, databases, APIs\n- **DevOps** — Docker, CI/CD, deployment\n- **Data analysis** — R, Python, visualization\n- **Technical questions** — Explain concepts, compare technologies\n- **File operations** — Read/write files in my workspace\n- **Shell commands** — Run commands in my workspace directory\n- **Git** — Check status, view logs\n\nWhat do you need help with?",
+    "mode": "direct",
+    "latency_ms": 1518.6854000057792,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T22:01:05.099076+00:00"
+  }
+}

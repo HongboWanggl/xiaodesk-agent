@@ -1,0 +1,27 @@
+{
+  "trace_id": "95455ec193d84da19a576b16885e45c8",
+  "created_at": "2026-05-25T02:43:53.444093+00:00",
+  "status": "success",
+  "query": "根据上传资料概括",
+  "session_id": "default",
+  "route": {
+    "decision": "rag",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T02:43:54.549578+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "Your knowledge base contains one document: an R script using **ggplot2** to draw box plots of categorical variable **Y** against four proportion variables (**X15, X23, X28, X36**), with mean markers added. The last plot is incomplete.",
+    "mode": "rag",
+    "latency_ms": 4643.4512000014365,
+    "rag_hit": true,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T02:43:59.193660+00:00"
+  }
+}

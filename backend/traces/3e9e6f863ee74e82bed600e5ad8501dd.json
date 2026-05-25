@@ -1,0 +1,27 @@
+{
+  "trace_id": "3e9e6f863ee74e82bed600e5ad8501dd",
+  "created_at": "2026-05-25T02:48:52.935539+00:00",
+  "status": "success",
+  "query": "总结我上传的文档",
+  "session_id": "default",
+  "route": {
+    "decision": "rag",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T02:48:54.129696+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "Your uploaded document is an incomplete **R script** using `ggplot2` — it creates boxplots of a categorical variable `Y` against four proportion variables (`X15`, `X23`, `X28`, `X36`) with mean points added. The last plot (for `X36`) is cut off and unfinished. *(Based on stored memory.)*",
+    "mode": "rag",
+    "latency_ms": 3711.809500000527,
+    "rag_hit": true,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T02:48:57.843022+00:00"
+  }
+}

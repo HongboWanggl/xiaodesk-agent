@@ -1,0 +1,22 @@
+{
+  "trace_id": "0faaf33084d2408997dfde78ab97855b",
+  "created_at": "2026-05-24T23:55:31.539938+00:00",
+  "status": "success",
+  "query": "你好",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-24T23:55:31.555444+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "你好，数吉！👋  \n这是今天的第六次打招呼了～看来今天心情不错呀。\n\n系统早已端到端就绪，等你一句话就可以开干了：查文件、跑命令、看 Git、打开网页，或者聊点别的，尽管说。",
+    "mode": "direct",
+    "latency_ms": 8518.899200000305,
+    "rag_hit": null,
+    "error": null,
+    "timestamp": "2026-05-24T23:55:40.076737+00:00"
+  }
+}

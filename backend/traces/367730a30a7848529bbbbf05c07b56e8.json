@@ -1,0 +1,22 @@
+{
+  "trace_id": "367730a30a7848529bbbbf05c07b56e8",
+  "created_at": "2026-05-24T23:57:18.422824+00:00",
+  "status": "success",
+  "query": "你好",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-24T23:57:18.439171+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "你好，数吉！👋\n\n咱们这是达成“问候马拉松”成就了吗？哈哈。  \n如果你是在顺手试试我的响应速度，那没问题 —— 我随时在位，随时响应。\n\n不过也是时候问问啦：  \n- 你想让我 **看看 workspace 里的文件** 吗？  \n- 或者 **跑个命令行** 处理点数据？  \n- 还是需要 **打开某个网页** 或 **查项目 Git 状态**？  \n\n直接给指令，我立刻动手 🚀",
+    "mode": "direct",
+    "latency_ms": 5455.66350000081,
+    "rag_hit": null,
+    "error": null,
+    "timestamp": "2026-05-24T23:57:23.899554+00:00"
+  }
+}

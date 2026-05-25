@@ -1,0 +1,22 @@
+{
+  "trace_id": "805840547f10425fa9e36dd136313ec7",
+  "created_at": "2026-05-23T17:59:23.892581+00:00",
+  "status": "success",
+  "query": "Show me the last 5 git commits in this repo",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-23T17:59:23.895580+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "```json\n{\n  \"tool\": \"git__git_log\",\n  \"arguments\": {}\n}\n```",
+    "mode": "direct",
+    "latency_ms": 7703.006799998548,
+    "rag_hit": null,
+    "error": null,
+    "timestamp": "2026-05-23T17:59:31.599518+00:00"
+  }
+}

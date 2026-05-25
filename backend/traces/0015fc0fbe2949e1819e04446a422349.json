@@ -1,0 +1,27 @@
+{
+  "trace_id": "0015fc0fbe2949e1819e04446a422349",
+  "created_at": "2026-05-25T02:38:32.224128+00:00",
+  "status": "success",
+  "query": "什么是 Python",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T02:38:33.405225+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "Python is a high-level, interpreted programming language known for its readability and versatility.",
+    "mode": "direct",
+    "latency_ms": 9000.939800000197,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T02:38:42.406541+00:00"
+  }
+}

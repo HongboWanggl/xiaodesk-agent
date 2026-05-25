@@ -1,0 +1,22 @@
+{
+  "trace_id": "edfad862c53b48f5a9b0a2f608d03330",
+  "created_at": "2026-05-23T17:29:16.559126+00:00",
+  "status": "success",
+  "query": "1+1等于几",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-23T17:29:16.563132+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "1+1 等于 **2**。这是最基本的算术运算结果。",
+    "mode": "direct",
+    "latency_ms": 2078.039500000159,
+    "rag_hit": null,
+    "error": null,
+    "timestamp": "2026-05-23T17:29:18.641383+00:00"
+  }
+}

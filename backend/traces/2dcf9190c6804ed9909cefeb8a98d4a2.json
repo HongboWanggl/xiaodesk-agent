@@ -1,0 +1,22 @@
+{
+  "trace_id": "2dcf9190c6804ed9909cefeb8a98d4a2",
+  "created_at": "2026-05-23T17:54:53.405824+00:00",
+  "status": "success",
+  "query": "帮我创建目录 test/data",
+  "session_id": "default",
+  "route": {
+    "decision": "mcp_tool",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-23T17:54:53.409762+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "路径需要放在工作区内，让我用完整路径创建：",
+    "mode": "mcp_tool",
+    "latency_ms": 6332.955800000491,
+    "rag_hit": null,
+    "error": null,
+    "timestamp": "2026-05-23T17:54:59.743034+00:00"
+  }
+}

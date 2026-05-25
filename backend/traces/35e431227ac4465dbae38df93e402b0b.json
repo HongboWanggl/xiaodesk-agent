@@ -1,0 +1,27 @@
+{
+  "trace_id": "35e431227ac4465dbae38df93e402b0b",
+  "created_at": "2026-05-25T02:28:10.220153+00:00",
+  "status": "success",
+  "query": "你的记忆机制是怎么实现的",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T02:28:11.554428+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "根据当前运行时快照，我的记忆机制实现如下：\n\n## 架构概览\n\n记忆层位于 `backend/memory/` 目录，由 **5 个模块** 组成：\n\n| 模块 | 职责 |\n|------|------|\n| `sqlite_store.py` | 底层存储引擎（SQLite） |\n| `conversation.py` | 对话记忆管理 |\n| `preferences.py` | 用户偏好提取与存储 |\n| `vector_memory.py` | 向量化记忆检索 |\n| `memory_context.py` | 记忆注入上下文组装 |\n\n## 核心策略\n\n### 1. 分层存储\n- **热记忆**（当前 251 条）：最近且重要的事实，**直接注入对话上下文**\n- **温记忆**（当前 24 条）：次要或较旧的事实，**放入 system 消息**\n\n### 2. 自动提取\n每轮对话结束后，系统自动从对话中提取结构化事实（如用户偏好、关键信息），存入 SQLite。\n\n### 3. 分层注入\n下一轮对话时：\n- 热记忆 → 直接拼入 `user` 消息之前\n- 温记忆 → 放入 `system` 消息中\n\n### 4. 降级与裁剪\n- 当热记忆达到上限（251 条）时，触发批量降级：**引用频率低 + 时间衰减大 + 重要性评分低** 的条目转入温记忆\n- 上下文超出 token 限制时，**优先保留最近轮次**，裁剪最早的轮次\n\n### 5. 独立存储\n- **对话记忆** → SQLite（结构化事实）\n- **上传文件** → Chroma 向量数据库（分块嵌入）\n- 两者互不干扰，各自独立管理\n\n## 当前状态\n- 热记忆：251 条\n- 温记忆：24 条\n- 底层存储：SQLiteMemoryStore",
+    "mode": "direct",
+    "latency_ms": 3633.6058999986562,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T02:28:15.189675+00:00"
+  }
+}

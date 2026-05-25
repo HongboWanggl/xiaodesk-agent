@@ -1,0 +1,27 @@
+{
+  "trace_id": "8880aaa6bd7947e5bb99c9e703fe8879",
+  "created_at": "2026-05-25T22:07:02.390533+00:00",
+  "status": "success",
+  "query": "当前 embedding model 是什么",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T22:07:11.965261+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "当前 embedding 模型是 **`sentence-transformers/all-MiniLM-L6-v2`**，运行在 **CPU** 上。\n\n该模型通过本地 HuggingFace 嵌入运行，不依赖外部 API，索引和检索均在本地完成。",
+    "mode": "direct",
+    "latency_ms": 969.6210999973118,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T22:07:12.942131+00:00"
+  }
+}

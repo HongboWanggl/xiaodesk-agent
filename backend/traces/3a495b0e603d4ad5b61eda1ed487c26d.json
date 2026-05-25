@@ -1,0 +1,27 @@
+{
+  "trace_id": "3a495b0e603d4ad5b61eda1ed487c26d",
+  "created_at": "2026-05-25T02:23:40.478299+00:00",
+  "status": "success",
+  "query": "帮我设计一个简单的用户认证系统架构",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T02:23:41.557511+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "基于你现有的 **FastAPI + React** 技术栈，这里是一个简单而安全的 JWT 认证架构设计。\n\n---\n\n## 整体架构\n\n```\n┌─────────────┐        ┌──────────────┐        ┌─────────────┐\n│  React 前端  │───────▶│  FastAPI 后端 │───────▶│  数据库(SQLite)│\n│              │◀───────│              │◀───────│              │\n└─────────────┘        └──────────────┘        └─────────────┘\n      │                       │\n   存储 Token            签发 / 验证 JWT\n (httpOnly Cookie /     (依赖注入保护路由)\n  localStorage)\n```\n\n---\n\n## 核心流程\n\n### 1. 用户注册\n- 前端发送 `POST /register`，含 `username`, `email`, `password`\n- 后端检查唯一性，**密码用 bcrypt 哈希**后存入数据库\n- 返回成功消息（可自动登录，也可让用户重新登录）\n\n### 2. 用户登录\n- 前端发送 `POST /login`，含 `username`, `password`\n- 后端验证密码，签发两个 JWT：\n  - `access_token`（短有效期，如 15 分钟）\n  - `refresh_token`（长有效期，如 7 天，存于数据库或 Redis）\n- 返回 tokens（通常放在 `httpOnly` Cookie 中防 XSS，或放在响应体由前端存 `localStorage`）\n\n### 3. 访问受保护接口\n- 前端每次请求自动携带 `access_token`（Cookie 或 `Authorization: Bearer <token>`）\n- 后端通过 FastAPI 依赖注入（`Depends`）解码并验证 token，提取当前用户\n\n### 4. 令牌刷新\n- 当 `access_token` 过期，前端调用 `POST /refresh` 并携带 `refresh_token`\n- 后端验证 refresh_token，返回新的 `access_token`\n\n---\n\n## 关键组件设计\n\n### 数据库模型（SQLAlchemy 示例）\n```python\nfrom sqlalchemy import Column, Integer, String\nfrom database import Base\n\nclass User(Base):\n    __tablename__ = \"users\"\n\n    id = Column(Integer, primary_key=True, index=True)\n    username = Column(String, unique=True, index=True)\n    email = Column(String, unique=True, index=True)\n    hashed_password = Column(String)\n```\n\n### 密码哈希\n```python\nfrom passlib.context import CryptContext\npwd_context = CryptContext(schemes=[\"bcrypt\"], deprecated=\"auto\")\n\ndef hash_password(password: str) -> str:\n    return pwd_context.hash(password)\n\ndef verify_password(plain_password: str, hashed_password: str) -> bool:\n    return pwd_context.verify(plain_password, hashed_password)\n```\n\n### JWT 工具函数\n```python\nfrom datetime import datetime, timedelta\nfrom jose import JWTError, jwt\n\nSECRET_KEY = \"your-secret-key\"   # 从环境变量获取\nALGORITHM = \"HS256\"\nACCESS_TOKEN_EXPIRE_MINUTES = 15\n\ndef create_access_token(data: dict) -> str:\n    to_encode = data.copy()\n    expire = datetime.utcnow() + timedelta(minutes=ACCESS_TOKEN_EXPIRE_MINUTES)\n    to_encode.update({\"exp\": expire})\n    return jwt.encode(to_encode, SECRET_KEY, algorithm=ALGORITHM)\n```\n\n### FastAPI 依赖注入（保护路由）\n```python\nfrom fastapi import Depends, HTTPException, status\nfrom fastapi.security import OAuth2PasswordBearer\n\noauth2_scheme = OAuth2PasswordBearer(tokenUrl=\"login\")\n\nasync def get_current_user(token: str = Depends(oauth2_scheme)):\n    try:\n        payload = jwt.decode(token, SECRET_KEY, algorithms=[ALGORITHM])\n        username = payload.get(\"sub\")\n        if username is None:\n            raise HTTPException(401, \"Invalid token\")\n    except JWTError:\n        raise HTTPException(401, \"Invalid token\")\n    user = get_user_from_db(username)   # 查询数据库\n    if user is None:\n        raise HTTPException(401, \"User not found\")\n    return user\n```\n\n### API 端点\n```python\n@app.post(\"/register\")\ndef register(user: UserCreate):\n    # 检查唯一性，哈希密码，存库，返回成功\n\n@app.post(\"/login\")\ndef login(form_data: OAuth2PasswordRequestForm = Depends()):\n    # 验证密码，生成 access_token 和 refresh_token\n    return {\"access_token\": access_token, \"token_type\": \"bearer\"}\n\n@app.get(\"/users/me\")\ndef read_current_user(current_user: User = Depends(get_current_user)):\n    return current_user\n```\n\n---\n\n## 前端集成要点\n- 登录成功后，将 `access_token` 存入 **httpOnly Cookie**（推荐，防 XSS）或 `localStorage`（方便但需防 XSS）\n- 使用 axios 拦截器自动添加 `Authorization` 头，或在 `401` 时自动请求刷新令牌\n- 刷新令牌可存于 Cookie 或 `localStorage`，并设置短期有效期\n\n---\n\n## 安全注意事项\n1. **强制 HTTPS**（生产环境），避免 token 被窃听\n2. **密钥管理**：`SECRET_KEY` 必须随机、足够长（如 `openssl rand -hex 32`），并放在 `.env` 文件中\n3. **密码强度**：注册时要求最小长度、复杂度\n4. **令牌有效期**：access token 短（15分钟），refresh token 长（7天）并可撤销\n5. **CORS 配置**：只允许前端域名\n6. **CSRF 防护**：若使用 Cookie，需配合 `SameSite=Strict/Lax` 和 CSRF token\n\n---\n\n此架构足够轻量，可直接嵌入你现有的 XiaoDesk 项目（后端 `backend/` 目录下新增 `auth.py` 路由模块，数据库扩展 `User` 表）。需要任何部分的详细代码可以告诉我。",
+    "mode": "direct",
+    "latency_ms": 41796.36399999799,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T02:24:23.355248+00:00"
+  }
+}

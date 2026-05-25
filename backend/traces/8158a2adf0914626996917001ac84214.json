@@ -1,0 +1,27 @@
+{
+  "trace_id": "8158a2adf0914626996917001ac84214",
+  "created_at": "2026-05-25T02:41:45.865851+00:00",
+  "status": "success",
+  "query": "什么是 Python",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T02:41:47.287721+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "Python 是一门高级、解释型、通用编程语言，以简洁易读的语法著称，广泛应用于 web 开发、数据科学、自动化等领域。",
+    "mode": "direct",
+    "latency_ms": 3090.641799997684,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T02:41:50.380432+00:00"
+  }
+}

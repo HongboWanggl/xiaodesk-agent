@@ -1,0 +1,27 @@
+{
+  "trace_id": "90320078986a4c8aaa97a8716c48e7a4",
+  "created_at": "2026-05-25T02:39:09.854273+00:00",
+  "status": "success",
+  "query": "谢谢",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T02:39:09.861811+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "不客气！有问题随时问我。",
+    "mode": "direct",
+    "latency_ms": 2466.447099999641,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T02:39:12.329588+00:00"
+  }
+}

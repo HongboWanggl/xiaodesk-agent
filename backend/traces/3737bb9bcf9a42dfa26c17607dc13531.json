@@ -1,0 +1,47 @@
+{
+  "trace_id": "3737bb9bcf9a42dfa26c17607dc13531",
+  "created_at": "2026-05-25T04:39:50.083433+00:00",
+  "status": "success",
+  "query": "Search for the latest Python 3.14 release notes",
+  "session_id": "default",
+  "route": {
+    "decision": "agent",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T04:39:56.336423+00:00"
+  },
+  "tools": {
+    "calls": [
+      {
+        "tool_name": "search_web",
+        "input": {
+          "query": "Python 3.14 latest release notes 2026"
+        },
+        "output": "共 5 条结果：\n\n[1] 标题: Python Source Releases\nURL: https://www.python.org/downloads/source\n摘要: Stable Releases. Python 3.14.5 - May 10, 2026. Download Gzipped source tarball; Download XZ compressed source tarball · Python 3.13.13 - April 7, 2026.\n\n[2] 标题: Latest Python upgrade (3.13 -> 3.14) on Jan, 3 2026 (!!) - Reddit\nURL: https://www.reddit.com/r/arch/comments/1q3o79o/latest_python_upgrade_313_314_on_jan_3_2026\n摘要: I am on the main repository of Arch Linux , and python is version 3.13 not 3.14. ... Release notes v3.3.31 – November 28, 2025. 3. 3. Dependencies\n\n[3] 标题: Python 3.14 Released and Other Python News for November 2025\nURL: https://realpython.com/python-news-november-2025\n摘要: Python 3.15 is scheduled for final release in October 2026. The alpha period, which will run through April 2026, is when new features land.\n\n[4] 标题: Python 3.14 in 2026: What's New, What's Faster, and When You'll ...\nURL: https://medium.com/@gautsoni/python-3-14-in-2026-whats-new-what-s-faster-and-when-you-ll-actually-feel-it-with-code-4b2b5a62c9fd\n摘要: Python 3.14 includes major work around deferred evaluation of annotations (PEP 649 / PEP 749 are called out as core interpreter improvements).\n\n[5] 标题: Python Release Python 3.14.3\nURL: https://www.python.org/downloads/release/python-3143\n摘要: Python 3.14.3 is the third maintenance release of 3.14, containing around 299 bugfixes, build improvements and documentation changes since 3.14.2. Major new"
+      },
+      {
+        "tool_name": "search_web",
+        "input": {
+          "query": "Python 3.14.5 release notes changelog"
+        },
+        "output": "共 5 条结果：\n\n[1] 标题: Changelog — Python 3.14.5 documentation\nURL: https://docs.python.org/3/whatsnew/changelog.html\n摘要: * gh-149254: Update macOS installer to use OpenSSL 3.5.6. * gh-149254: Updated bundled version of OpenSSL to 3.5.6. * gh-149698: Update bundled libexpat to version 2.8.1 for the fix for **CVE 2026-45186**. * gh-87451: The `ftplib`.\") module’s undocumented `ftpcp` function no longer trusts the IPv4 address value returned from the source server in response to the `PASV` command by default, completing the fix for CVE-2021-4189. * gh-149486: `tarfile.data_filter()` now validates link targets using the same normalised value that is written to disk, strips trailing separators from the member name when resolving a symlink’s directory, and rejects link members that would replace the destination directory itself. * gh-149816: Fix a race condition in `_random.Random.__init__` method in free-threadin\n\n[2] 标题: Python Release Python 3.14.5 | Python.org\nURL: https://www.python.org/downloads/release/python-3145\n摘要: # Python 3.14.5. Python 3.14.5 final is the fifth maintenance release of 3.14, containing around 154 bugfixes, build improvements and documentation changes since 3.14.4. Notably, the garbage collector (GC) has changed in Python 3.14.5. The incremental garbage collector shipped in Python 3.14.0-3.14.4 has been reverted back to the generational garbage collector from 3.13, due to a number of reports of significant memory pressure in production environments. See What's New and discuss.python.org for details. The official macOS installer has been updated to use Tcl/Tk 9.0.3 instead of 8.6.17. ## Major new features of the 3.14 series, compared to 3.13. Some of the major new features and changes in Python 3.14 are:. For more details on the changes to Python 3.14, see What’s new in Python 3.14. T\n\n[3] 标题: Python 3.14.5 released: Maintenance update with return to the old garbage collector|igor´sLAB\nURL: https://www.igorslab.de/en/python-3-14-5-released-maintenance-update-old-garbage-collector\n摘要: # Python 3.14.5 released: Maintenance update with return to the old garbage collector. According to Python.org, it is the fifth maintenance release in the 3.14 series; the version was published on May 10, 2026, and contains around 154 changes since Python 3.14.4. This sober classification is important, because with Python 3.14.5 the relevant message is not a new feature, but a rollback. Python 3.14.0 through 3.14.4 were shipped with a new incremental Garbage Collector. Python 3.14.5 therefore returns to the generational Garbage Collector from Python 3.13. | Python.org release page | Python 3.14.5 was released on May 10, 2026 as the fifth maintenance release in the 3.14 series with around 154 changes. | Python documentation “What’s New in Python 3.14” | Documents the return from the increme\n\n[4] 标题: What's new in Python 3.14 — Python 3.14.5 documentation\nURL: https://docs.python.org/3/whatsnew/3.14.html\n摘要: # What’s new in Python 3.14¶. This article explains the new features in Python 3.14, compared to 3.13. **PEP 745** – Python 3.14 release schedule. Python 3.14 is the latest stable release of the Python programming language, with a mix of changes to the language, the implementation, and the standard library. The biggest changes include template string literals, deferred evaluation of annotations, and support for subinterpreters in the standard library. The library changes include significantly improved capabilities for introspection in asyncio, support for Zstandard via a new `compression.zstd` module, syntax highlighting in the REPL, as well as the usual deprecations and removals, and improvements in user-friendliness and correctness. To understand the complete implementation and design ra\n\n[5] 标题: Releases · actions/python-versions - GitHub\nURL: https://github.com/actions/python-versions/releases\n摘要: ## Navigation Menu. # Search code, repositories, users, issues, pull requests... # Provide feedback. We read every piece of feedback, and take your input very seriously. # Saved searches. ## Use saved searches to filter your results more quickly. To see all available qualifiers, see our documentation. # Releases: actions/python-versions. ## Footer. # Choose a tag to compare. ## Sorry, something went wrong. ### Uh oh! There was an error while loading. ## No results found. ## 3.15.0-beta.1. Python 3.15.0-beta.1. ## 3.14.5-rc.1. Python 3.14.5-rc.1. ## 3.15.0-alpha.8. Python 3.15.0-alpha.8. ### Footer navigation."
+      }
+    ],
+    "total_rounds": 0,
+    "started_at": "2026-05-25T04:40:01.827343+00:00",
+    "finished_at": "2026-05-25T04:40:26.883149+00:00"
+  },
+  "response": {
+    "answer": "### Summary\n\nPython 3.14.5 是最新的稳定维护版本（2026年5月10日发布），包含约154个错误修复、构建改进和文档更新。\n\n### Evidence\n\n- **Python 3.14.5** 于 2026年5月10日发布，是 3.14 系列的第五个维护版本（来源 [1][2]）。\n- 该版本包含约 **154 个 bugfix**、构建改进和文档变更（来源 [2]）。\n- 安全修复包括：更新 OpenSSL 至 3.5.6、修复 CVE-2026-45186（libexpat）、修复 CVE-2021-4189（ftplib）、修复 tarfile 路径验证问题、修复 free-threading 模式下 `_random.Random.__init__` 的竞态条件（来源 [1]）。\n- Python 3.14 系列的核心新特性包括：**延迟注解求值**（PEP 649 / PEP 749）、自由线程（无 GIL）等（来源 [4]）。\n\n### Final Answer\n\nPython 3.14 的最新稳定版本是 **3.14.5**，于 **2026年5月10日** 发布。这是 3.14 系列的第五个维护版本，包含约 **154 个错误修复**、构建改进和文档更新。\n\n主要安全修复包括：\n- OpenSSL 更新至 3.5.6\n- libexpat 更新至 2.8.1（修复 CVE-2026-45186）\n- ftplib 模块修复 CVE-2021-4189\n- tarfile 路径验证改进\n- free-threading 模式下随机数初始化的竞态条件修复\n\n3.14 系列本身引入了**自由线程（无 GIL）**、**延迟注解求值（PEP 649/749）** 等重大特性。如需查看完整变更日志，可访问 [Python 3.14.5 官方发布页](https://www.python.org/downloads/release/python-3145) 或 [Changelog 文档](https://docs.python.org/3/whatsnew/changelog.html)。",
+    "mode": "agent",
+    "latency_ms": 30545.29249999905,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T04:40:26.883149+00:00"
+  }
+}

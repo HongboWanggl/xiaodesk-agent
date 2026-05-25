@@ -1,0 +1,22 @@
+{
+  "trace_id": "347d0b654a284c6fb3dded9e9d3d8895",
+  "created_at": "2026-05-23T17:30:27.840808+00:00",
+  "status": "success",
+  "query": "知识库里关于部署的内容是什么",
+  "session_id": "default",
+  "route": {
+    "decision": "rag",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-23T17:30:27.844805+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "根据检索到的上下文，其中并未包含与“部署”直接相关的内容（当前上下文仅涉及 `.env` 配置示例和无关的 DFS 代码片段）。因此，**你的知识库中目前没有检索到关于部署的具体文档或说明**。\n\n如果你需要部署方面的帮助，建议将相关的部署文档或步骤上传到知识库（例如通过文件上传接口将 README、部署指南等文本文件存入 Chroma 向量库），之后即可通过 RAG 模式检索到详细的部署流程。当前系统本身（XiaoDesk）的技术栈为 FastAPI + React，后端端口 8000，工作目录 `/home/ubuntu/chatbot_project`，这些信息仅反映系统本身的运行配置，并非一份完整的部署手册。",
+    "mode": "rag",
+    "latency_ms": 6881.435799998144,
+    "rag_hit": true,
+    "error": null,
+    "timestamp": "2026-05-23T17:30:34.726697+00:00"
+  }
+}

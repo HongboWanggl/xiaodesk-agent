@@ -1,0 +1,22 @@
+{
+  "trace_id": "4202b1cd3cb2457f84da6cd7cd8ba5dd",
+  "created_at": "2026-05-24T23:57:18.421825+00:00",
+  "status": "success",
+  "query": "你好",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-24T23:57:18.429827+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "你好呀～数吉 🖐️  \n这应该是我们今天第七次问候了，感觉像是在测试「你好到底能聊几轮」。  \n\n系统完全正常，随时可以干活。  \n比如我可以帮你：  \n- 查看 workspace 文件目录  \n- 执行 Shell 命令  \n- 看看 Git 状态 / 提交记录  \n- 打开一个网页链接  \n\n直接告诉我任务内容，我立刻执行。",
+    "mode": "direct",
+    "latency_ms": 3596.9060999996145,
+    "rag_hit": null,
+    "error": null,
+    "timestamp": "2026-05-24T23:57:22.032521+00:00"
+  }
+}

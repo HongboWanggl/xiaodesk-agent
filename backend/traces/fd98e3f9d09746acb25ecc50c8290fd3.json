@@ -1,0 +1,27 @@
+{
+  "trace_id": "fd98e3f9d09746acb25ecc50c8290fd3",
+  "created_at": "2026-05-25T04:35:06.496945+00:00",
+  "status": "success",
+  "query": "从知识库里检索关于用户认证的内容",
+  "session_id": "default",
+  "route": {
+    "decision": "rag",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T04:35:10.234519+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "根据知识库检索，**没有找到关于用户认证的内容**。\n\n知识库中主要包含：\n\n- RAG 检索配置（top_k、阈值、分块策略）\n- 嵌入模型与向量数据库（Chroma）\n- 记忆系统架构（热记忆/温记忆、SQLite）\n- 工具路由模式\n- 你上传的 R 语言数据分析代码\n\n**用户认证（登录、注册、JWT、OAuth 等）相关内容为空。** 如果你需要，我可以根据 XiaoDesk 项目结构提供一般性的认证实现建议。",
+    "mode": "rag",
+    "latency_ms": 2102.0264999970095,
+    "rag_hit": true,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T04:35:12.337418+00:00"
+  }
+}

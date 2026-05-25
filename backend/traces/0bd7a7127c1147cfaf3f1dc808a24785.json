@@ -1,0 +1,27 @@
+{
+  "trace_id": "0bd7a7127c1147cfaf3f1dc808a24785",
+  "created_at": "2026-05-25T02:28:37.547892+00:00",
+  "status": "success",
+  "query": "你的检索 top_k 设置是多少",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T02:28:38.984727+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "根据当前运行时快照，检索 `top_k` 设置为 **4**。\n\n即每次检索最多返回 4 个最相关的文档块。",
+    "mode": "direct",
+    "latency_ms": 1024.0521000014269,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T02:28:40.010056+00:00"
+  }
+}

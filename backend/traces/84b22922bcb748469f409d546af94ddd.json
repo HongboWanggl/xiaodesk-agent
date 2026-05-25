@@ -1,0 +1,22 @@
+{
+  "trace_id": "84b22922bcb748469f409d546af94ddd",
+  "created_at": "2026-05-23T17:28:48.035844+00:00",
+  "status": "success",
+  "query": "Explain the concept of recursion in programming",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-23T17:28:48.039650+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "递归（Recursion）是编程中的一种技术，指**函数直接或间接地调用自身**来解决问题。\n\n一个递归函数通常包含两个关键部分：\n1. **基准条件（Base Case）**：最简单的情况，不再调用自身，直接返回结果，防止无限递归。\n2. **递归步骤（Recursive Step）**：将原问题分解成规模更小的同类问题，并调用自身。\n\n经典例子：计算阶乘 \\( n! \\)\n```python\ndef factorial(n):\n    if n == 1:          # 基准条件\n        return 1\n    else:               # 递归步骤\n        return n * factorial(n - 1)\n```\n执行流程：`factorial(4)` → `4 * factorial(3)` → `4 * 3 * factorial(2)` → ... → `4 * 3 * 2 * 1 = 24`\n\n**注意**：递归必须有能够到达的基准条件，否则会导致栈溢出（stack overflow）。递归适合处理具有自我相似结构的问题，如遍历树、分治算法等。\n\n如果需要更深入的讨论（比如尾递归优化、递归与迭代的对比），可以继续问我。",
+    "mode": "direct",
+    "latency_ms": 8732.665700001235,
+    "rag_hit": null,
+    "error": null,
+    "timestamp": "2026-05-23T17:28:56.772031+00:00"
+  }
+}

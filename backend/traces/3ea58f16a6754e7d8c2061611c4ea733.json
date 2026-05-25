@@ -1,0 +1,22 @@
+{
+  "trace_id": "3ea58f16a6754e7d8c2061611c4ea733",
+  "created_at": "2026-05-23T17:47:16.157376+00:00",
+  "status": "success",
+  "query": "Introduce yourself in one sentence",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-23T17:47:16.164376+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "I'm XiaoDesk, a desktop AI assistant that combines long-term memory and knowledge retrieval to help you with tasks, files, and commands.",
+    "mode": "direct",
+    "latency_ms": 2731.3199999989592,
+    "rag_hit": null,
+    "error": null,
+    "timestamp": "2026-05-23T17:47:18.898222+00:00"
+  }
+}

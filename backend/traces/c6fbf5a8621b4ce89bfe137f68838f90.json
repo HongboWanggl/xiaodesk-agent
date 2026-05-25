@@ -1,0 +1,27 @@
+{
+  "trace_id": "c6fbf5a8621b4ce89bfe137f68838f90",
+  "created_at": "2026-05-25T02:47:23.268703+00:00",
+  "status": "success",
+  "query": "总结我上传的文档",
+  "session_id": "default",
+  "route": {
+    "decision": "rag",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T02:47:24.418972+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "Your uploaded document is an incomplete R script that uses `ggplot2` to generate boxplots of a categorical variable `Y` against four proportion variables (`X15`, `X23`, `X28`, `X36`). Each plot marks the group means, and the last plot is incomplete. *(From memory.)*",
+    "mode": "rag",
+    "latency_ms": 6410.966100000223,
+    "rag_hit": true,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T02:47:30.830792+00:00"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "trace_id": "8355b1ffc8024bdbb692c1ab615628a5",
+  "created_at": "2026-05-23T17:06:46.307123+00:00",
+  "status": "success",
+  "query": "你的系统配置从哪来的",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-23T17:06:46.310125+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "我的系统配置信息来自项目后端的配置文件，主要是项目根目录下的 **`.env` 环境变量文件** 和 **`backend/app/core/config.py`** 中的配置类。\n\n`.env` 文件中定义了模型名称、API 地址、温度参数等关键信息，后端启动时通过 `python-dotenv` 加载这些环境变量，然后由 `config.py` 读取并组织成统一的配置对象供整个应用使用。所以我回答中关于模型、温度等参数的说明，就是从这个统一配置里提取的。",
+    "mode": "direct",
+    "latency_ms": 5196.650399997452,
+    "rag_hit": null,
+    "error": null,
+    "timestamp": "2026-05-23T17:06:51.507516+00:00"
+  }
+}

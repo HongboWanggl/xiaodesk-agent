@@ -1,0 +1,40 @@
+{
+  "trace_id": "3b68e58d876542a3b4d3dfa455be6d22",
+  "created_at": "2026-05-25T03:11:56.279418+00:00",
+  "status": "success",
+  "query": "列出当前目录下的文件",
+  "session_id": "default",
+  "route": {
+    "decision": "mcp_tool",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T03:11:57.391687+00:00"
+  },
+  "tools": {
+    "calls": [
+      {
+        "tool_name": "filesystem__list_directory",
+        "input": {
+          "path": "."
+        },
+        "output": "Access denied - path outside allowed directories: C:\\Users\\19367\\Desktop\\XiaoDesk not in C:\\Users\\19367\\Desktop\\XiaoDesk\\workspace"
+      }
+    ],
+    "total_rounds": 0,
+    "started_at": "2026-05-25T03:11:58.784743+00:00",
+    "finished_at": "2026-05-25T03:12:05.008625+00:00"
+  },
+  "response": {
+    "answer": "MCP 工具暂不可用。请在终端执行：\n\n```bash\ndir\n```\n\n或使用 Rust：\n\n```rust\nuse std::fs;\nfn main() -> std::io::Result<()> {\n    for entry in fs::read_dir(\".\")? {\n        println!(\"{}\", entry?.file_name().to_string_lossy());\n    }\n    Ok(())\n}\n```\n\n（提示：MCP 工具服务未就绪，已改为普通对话回答。）",
+    "mode": "direct",
+    "latency_ms": 7615.545399999974,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T03:12:05.008625+00:00"
+  }
+}

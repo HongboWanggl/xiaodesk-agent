@@ -1,0 +1,27 @@
+{
+  "trace_id": "c41fb01faec54b489eec73f131e0adf5",
+  "created_at": "2026-05-25T02:20:45.995681+00:00",
+  "status": "success",
+  "query": "Explain what a REST API is and give an example",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T02:20:47.439491+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "A REST API (Representational State Transfer) is a way for two systems to communicate over HTTP by treating server‑side data as **resources** identified by URLs. It uses standard HTTP methods, is **stateless** (each request contains all the information the server needs), and typically exchanges data in JSON format.\n\n---\n\n### Example: A simple bookstore API\n\n**Base URL**  \n`https://api.bookstore.example/v1`\n\n| Action                 | Method | URL               | Request body (JSON)                | Response (JSON)                  | Status |\n|------------------------|--------|-------------------|-------------------------------------|----------------------------------|--------|\n| List all books         | GET    | `/books`          | –                                   | `[ { \"id\":1, \"title\":\"...\" }, … ]` | 200    |\n| Get one book           | GET    | `/books/1`        | –                                   | `{ \"id\":1, \"title\":\"REST in Action\" }` | 200    |\n| Create a new book      | POST   | `/books`          | `{ \"title\":\"New Book\", \"price\":29 }` | `{ \"id\":2, \"title\":\"New Book\", \"price\":29 }` | 201    |\n| Update a book          | PUT    | `/books/1`        | `{ \"title\":\"Updated Title\" }`       | `{ \"id\":1, \"title\":\"Updated Title\" }` | 200    |\n| Delete a book          | DELETE | `/books/1`        | –                                   | – (empty body)                   | 204    |\n\n**Sample request (GET /books/1)**  \n```http\nGET /v1/books/1 HTTP/1.1\nHost: api.bookstore.example\nAccept: application/json\n```\n\n**Sample response**  \n```json\nHTTP/1.1 200 OK\nContent-Type: application/json\n\n{\n  \"id\": 1,\n  \"title\": \"REST in Action\",\n  \"author\": \"Jane Doe\",\n  \"price\": 39.99,\n  \"in_stock\": true\n}\n```\n\nThis style makes APIs predictable, easily testable, and scalable – that’s why REST is the backbone of most web services today.",
+    "mode": "direct",
+    "latency_ms": 17011.58779999969,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T02:21:04.452610+00:00"
+  }
+}

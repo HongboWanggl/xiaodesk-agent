@@ -73,6 +73,30 @@ class McpMetrics:
 
 
 @dataclass
+class PreferenceMetrics:
+    """偏好提取评测。"""
+
+    total: int = 0
+    correct_keys: int = 0
+    total_expected_keys: int = 0
+    precision: float = 0.0
+    recall: float = 0.0
+    f1: float = 0.0
+    details: list[dict[str, Any]] = field(default_factory=list)
+
+
+@dataclass
+class TokenMetrics:
+    """Token 消耗统计。"""
+
+    total_prompt_tokens: int = 0
+    total_completion_tokens: int = 0
+    total_tokens: int = 0
+    avg_tokens_per_request: float = 0.0
+    request_count: int = 0
+
+
+@dataclass
 class StabilityMetrics:
     """压力 / 稳定性测试。"""
 

@@ -1,0 +1,27 @@
+{
+  "trace_id": "090d375d20ad444c9a440bce7324dcf2",
+  "created_at": "2026-05-25T02:08:24.485993+00:00",
+  "status": "success",
+  "query": "结合代码给优化建议",
+  "session_id": "default",
+  "route": {
+    "decision": "hybrid",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T02:08:25.778695+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "根据你索引中的 R 语言绘图代码，我来给出优化建议。\n\n---\n\n## 🔍 代码现状分析\n\n你的代码用 `ggplot2` 分别绘制四个箱型图，分析分类变量 **Y**（A/B/C/D）与 **X15占比、X23占比、X28占比、X36占比** 的关系，并用 `stat_summary` 标注均值点。最后一张 `X36占比` 的图不完整。\n\n---\n\n## 💡 优化建议\n\n### 1. 避免重复代码 — 使用 `pivot_longer` + `facet_wrap` 批量绘制\n\n**原代码问题**：四个变量各写一遍完整绘图代码，重复率极高，维护困难。\n\n**优化方案**：将数据转换为长格式（tidy data），一次出四张分面图。\n\n```r\nlibrary(tidyverse)\n\n# 将宽数据转为长数据\ndf_long <- df %>%\n  pivot_longer(\n    cols = c(\"X15占比\", \"X23占比\", \"X28占比\", \"X36占比\"),\n    names_to = \"变量\",\n    values_to = \"占比\"\n  )\n\n# 一张图出四个分面\nggplot(df_long, aes(x = Y, y = 占比, fill = Y)) +\n  geom_boxplot(outlier.shape = 21, outlier.size = 1.5, alpha = 0.7) +\n  stat_summary(fun = mean, geom = \"point\", shape = 18, size = 3, color = \"red\") +\n  facet_wrap(~ 变量, scales = \"free_y\", ncol = 2) +\n  labs(\n    title = \"各类别下不同占比变量的分布\",\n    subtitle = \"红色菱形标记为均值\",\n    x = \"分类 Y\",\n    y = \"占比值\"\n  ) +\n  theme_minimal(base_size = 14) +\n  theme(legend.position = \"none\")\n```\n\n**优势**：代码量减少 70% 以上，且添加新变量只需修改 `cols` 参数。\n\n---\n\n### 2. 统一主题与配色\n\n**建议**：\n- 使用 `theme_` 系列统一风格（如 `theme_bw()`、`theme_minimal()`）\n- 显式指定调色板，避免默认色区分度不足\n\n```r\n+ scale_fill_brewer(palette = \"Set2\")  # 色盲友好\n```\n\n---\n\n### 3. 补充 `X36占比` 图并统一 y 轴标签\n\n补全遗漏的代码，并用 `labs(y = \"占比 (%)\")` 统一所有图的 y 轴说明。\n\n---\n\n### 4. 考虑异常值的处理策略\n\n箱型图默认将超出 1.5×IQR 的点标为异常值。如果你的数据是比值类数据（0~1 或 0~100%），可能需要：\n\n```r\ngeom_boxplot(coef = 2)    # 放宽异常值阈值\n# 或\ngeom_boxplot(outlier.shape = NA)  # 隐藏异常值，避免视觉干扰\n```\n\n---\n\n### 5. 添加统计检验标注（可选）\n\n若想增强分析深度，可用 `ggsignif` 或 `ggpubr` 添加显著性标注：\n\n```r\nlibrary(ggpubr)\n# 在 facet 内添加比较\n+ stat_compare_means(method = \"kruskal.test\", label.y = max_val * 1.1)\n```\n\n---\n\n### 6. 调整均值标注的颜色和样式\n\n**原代码**：均值点颜色可能不够醒目。\n\n**优化**：\n\n```r\nstat_summary(\n  fun = mean, \n  geom = \"text\",         # 用文字标注均值\n  aes(label = round(after_stat(y), 2)),\n  vjust = -1,\n  color = \"darkred\",\n  size = 3.5\n)\n```\n\n或者同时保留点和数值：\n\n```r\nstat_summary(fun = mean, geom = \"point\", shape = 18, size = 3, color = \"red\") +\nstat_summary(fun = mean, geom = \"text\", aes(label = round(after_stat(y), 2)), \n             vjust = -1, size = 3, color = \"darkred\")\n```\n\n---\n\n### 7. 整体代码改进前后对比\n\n| 维度 | 改进前 | 改进后 |\n|------|--------|--------|\n| 代码行数 | ~80+ 行 | ~25 行 |\n| 维护难度 | 高（重复修改四处） | 低（一处修改） |\n| 图表一致性 | 手动对齐，易出错 | 分面自动对齐 |\n| 扩展性 | 新增变量需复制整段 | 修改一行 `cols` |\n| 缺失处理 | 最后一张图不完整 | 一次补全 |\n\n---\n\n> **以上建议基于你已索引的 R 语言绘图代码，结合 R 数据分析的最佳实践给出。** 如果你愿意分享完整数据的前几行，我还可以针对数据特征给出更贴合的建议。",
+    "mode": "hybrid",
+    "latency_ms": 37079.27050000217,
+    "rag_hit": true,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T02:09:02.858930+00:00"
+  }
+}

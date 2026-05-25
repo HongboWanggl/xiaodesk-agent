@@ -1,0 +1,27 @@
+{
+  "trace_id": "c4a7f0950ee144cea42fdc43a5c30db0",
+  "created_at": "2026-05-25T02:27:56.929606+00:00",
+  "status": "success",
+  "query": "你有哪些工具",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T02:27:57.950438+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "根据当前运行时快照，我共加载 **20 个工具**，分为两类：\n\n## 1. 本地 Skills（3 个 LangChain `@tool`）\n\n| 工具名 | 功能 |\n|--------|------|\n| `open_url_in_browser` | 在默认浏览器中打开指定 URL |\n| `get_system_status` | 查询本机时间、操作系统、机器类型 |\n| `search_web` | 搜索互联网实时信息，返回标题、摘要与 URL |\n\n## 2. MCP Tools（17 个，已启用）\n\n### 文件系统（14 个）\n- `filesystem__read_file`\n- `filesystem__read_text_file`\n- `filesystem__read_media_file`\n- `filesystem__read_multiple_files`\n- `filesystem__write_file`\n- `filesystem__edit_file`\n- `filesystem__create_directory`\n- `filesystem__list_directory`\n- `filesystem__list_directory_with_sizes`\n- `filesystem__directory_tree`\n- `filesystem__move_file`\n- `filesystem__search_files`\n- `filesystem__get_file_info`\n- `filesystem__list_allowed_directories`\n\n### Shell（1 个）\n- `shell__run_shell_command`\n\n### Git（2 个）\n- `git__git_status`\n- `git__git_log`\n\n### 工作目录限制\nMCP 文件系统工具仅可操作 `C:\\Users\\19367\\Desktop\\XiaoDesk\\workspace` 及其子目录，无法访问外部路径。\n\n### 路由模式\n- **agent 模式** 可调用全部 20 个工具\n- **mcp_tool 模式** 仅调用 17 个 MCP 工具\n- **direct / rag / hybrid 模式** 不调用工具\n\n需要我演示某个工具的具体用法吗？",
+    "mode": "direct",
+    "latency_ms": 3226.396300000488,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T02:28:01.178675+00:00"
+  }
+}

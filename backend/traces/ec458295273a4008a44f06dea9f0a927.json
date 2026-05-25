@@ -1,0 +1,22 @@
+{
+  "trace_id": "ec458295273a4008a44f06dea9f0a927",
+  "created_at": "2026-05-23T14:06:29.168828+00:00",
+  "status": "success",
+  "query": "你的agent可以调用哪些工具",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-23T14:06:29.173815+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "根据当前运行时快照，我共加载 **20 个工具**，在 **agent 模式**下均可调用：\n\n---\n\n## 🛠️ Agent 可调用工具清单\n\n### 1️⃣ 本地内置技能（3 个）\n\n| 工具名称 | 功能说明 |\n|---------|---------|\n| `open_url_in_browser` | 在默认浏览器中打开指定 URL |\n| `get_system_status` | 查询本地时间、操作系统、机器状态 |\n| `search_web` | 互联网搜索，返回标题、摘要与 URL |\n\n### 2️⃣ MCP 协议工具（17 个）\n\n**文件系统操作（14 个）：**\n| 工具名称 | 功能 |\n|---------|------|\n| `filesystem__read_file` | 读取文件内容 |\n| `filesystem__read_text_file` | 读取文本文件 |\n| `filesystem__read_media_file` | 读取媒体文件 |\n| `filesystem__read_multiple_files` | 批量读取多个文件 |\n| `filesystem__write_file` | 写入文件 |\n| `filesystem__edit_file` | 编辑文件 |\n| `filesystem__create_directory` | 创建目录 |\n| `filesystem__list_directory` | 列出目录内容 |\n| `filesystem__list_directory_with_sizes` | 列出目录及文件大小 |\n| `filesystem__directory_tree` | 显示目录树结构 |\n| `filesystem__move_file` | 移动/重命名文件 |\n| `filesystem__search_files` | 搜索文件 |\n| `filesystem__get_file_info` | 获取文件信息 |\n| `filesystem__list_allowed_directories` | 列出允许访问的目录 |\n\n**Shell 命令（1 个）：**\n| 工具名称 | 功能 |\n|---------|------|\n| `shell__run_shell_command` | 执行 Shell 命令 |\n\n**Git 操作（2 个）：**\n| 工具名称 | 功能 |\n|---------|------|\n| `git__git_status` | 查看 Git 仓库状态 |\n| `git__git_log` | 查看 Git 提交日志 |\n\n---\n\n### 路由选择建议\n\n| 你的需求 | 推荐路由模式 |\n|---------|------------|\n| 打开网页、查系统时间 | `agent`（调用本地技能） |\n| 搜索互联网信息 | `agent`（调用 `search_web`） |\n| 读写文件、创建目录 | `agent` 或 `mcp_tool` |\n| 执行 Shell 命令 | `agent` 或 `mcp_tool` |\n| 查看 Git 状态 | `agent` 或 `mcp_tool` |\n\n需要我演示某个工具的具体用法吗？",
+    "mode": "direct",
+    "latency_ms": 5176.117500001055,
+    "rag_hit": null,
+    "error": null,
+    "timestamp": "2026-05-23T14:06:34.351216+00:00"
+  }
+}

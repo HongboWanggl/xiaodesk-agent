@@ -1,0 +1,27 @@
+{
+  "trace_id": "08b7bb1a581640ce8c3433ce053b8cc9",
+  "created_at": "2026-05-25T02:42:47.095249+00:00",
+  "status": "success",
+  "query": "知识库里有什么",
+  "session_id": "default",
+  "route": {
+    "decision": "rag",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T02:42:48.428991+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "Your knowledge base contains the previously uploaded **R script** (ggplot2 box plots for Y vs X15/X23/X28/X36). No other documents are stored.  \n(From memory.)",
+    "mode": "rag",
+    "latency_ms": 6173.7515999993775,
+    "rag_hit": true,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T02:42:54.602817+00:00"
+  }
+}

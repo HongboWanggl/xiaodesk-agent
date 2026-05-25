@@ -1,0 +1,54 @@
+{
+  "trace_id": "98cb3dc6571d4817b7d8cebea1d7fb76",
+  "created_at": "2026-05-25T02:13:09.549083+00:00",
+  "status": "success",
+  "query": "有什么最新的科技新闻吗",
+  "session_id": "default",
+  "route": {
+    "decision": "agent",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T02:13:10.738590+00:00"
+  },
+  "tools": {
+    "calls": [
+      {
+        "tool_name": "search_web",
+        "input": {
+          "query": "最新科技新闻 2026"
+        },
+        "output": "共 5 条结果：\n\n[1] 标题: 《自然》展望2026年值得关注的科学大事—新闻—科学网\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Fnews.sciencenet.cn%2Fhtmlnews%2F2025%2F12%2F557517.shtm&amp;rut=965c24161c089664d8eaa1f76bd5823fd98c9613b83eb0d301e7d804c1b73e7d\n摘要: 《自然》杂志网站12月18日刊发文章，展望2026年值得关注的科学事件，涉及多个领域。 科研人工智能 今年，人工智能（AI）驱动的科研取得了飞跃式 ...\n\n[2] 标题: 2026年，这些科技进展值得期待_腾讯新闻\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Fnews.qq.com%2Frain%2Fa%2F20251223A03UYM00&amp;rut=a8ed81f6e791cf7f5a2e935cb311f6f4df96cbe4655d8dd89a99cc0e862d5b22\n摘要: 近日，《自然》杂志网站梳理出多项2026年值得期待的重大科技进展：AI技术将进一步赋能各行各业，尤其在科研中扮演关键角色；基因编辑技术也将 ...\n\n[3] 标题: 2026年科技突发新闻：AI的狂野前沿、量子飞跃与全球颠覆 - Coaio\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Fcoaio.com%2Fzh%2Fnews%2F2026%2F05%2Fbreaking%2Dtech%2Dnews%2Din%2D2026%2Dais%2Dwild%2Dfrontier%2Dquantum%2Dleaps%2Dand%2Dglobal%2D2pkc%2F&amp;rut=2a8aada64026a61517f9dd0f987098876e7f411ca9a87ed045c0e566202c90e6\n摘要: 在我们总结2026年科技新闻概述时，想象一个世界，其中尖端技术如AI和量子计算不仅仅是头条新闻，而是能简化您运营的工具。 这正是Coaio介入的地方——在本叙述中两次出现——作为AI和IT自动化的先驱，帮助企业识别和自动化流程，以节省时间并降低风险。\n\n[4] 标题: 《自然》展望2026年科学&quot;大事件&quot;_科学湃_澎湃新闻-The Paper\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Fwww.thepaper.cn%2FnewsDetail_forward_32235051&amp;rut=a2c44f82f1af01b8029a53b071d9e1a3a6edf0877609e0574e70b06f52a2db4d\n摘要: 《自然》杂志网站12月18日刊发文章，展望了2026年值得关注的科学事件，涉及人工智能（AI）、基因编辑和太空探索等多个领域。 科研AI 今年，AI驱动的科研取\n\n[5] 标题: 全球科技早参-国际 | 新闻决定影响力 |《每日经济新闻》报社旗下网站\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Fwww.nbd.com.cn%2Fcolumns%2F2092%2F&amp;rut=7ca3a6364de8932e396eb8537d204f94d4a4a7c4b11f3579b7270055935c9ebd\n摘要: 每经网是24小时新闻网站，依托新锐财经日报《每日经济新闻》打造中国具有影响力的新闻网站，覆盖品牌价值、汽车资讯、视频、基金、财经 ..."
+      },
+      {
+        "tool_name": "search_web",
+        "input": {
+          "query": "2026年6月 科技新闻 热点"
+        },
+        "output": "共 5 条结果：\n\n[1] 标题: 2026年，这些科技进展值得期待_腾讯新闻\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Fnews.qq.com%2Frain%2Fa%2F20251223A03UYM00&amp;rut=a8ed81f6e791cf7f5a2e935cb311f6f4df96cbe4655d8dd89a99cc0e862d5b22\n摘要: 近日，《自然》杂志网站梳理出多项2026年值得期待的重大科技进展：AI技术将进一步赋能各行各业，尤其在科研中扮演关键角色；基因编辑技术也将 ...\n\n[2] 标题: 特稿｜生命、家园、深空与智能——2026年全球科技展望-新华网\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Fwww.xinhuanet.com%2Fworld%2F20260108%2Fa6291ff2eca94acc8d10236a5ffb396f%2Fc.html&amp;rut=e17679aa0bb7e2a81666197c5f7157c826c52e22b4dadb977d7c8bb5b5c4d65e\n摘要: 特稿｜生命、家园、深空与智能——2026年全球科技展望-2026年，科学与技术将持续深刻影响人类对生命、地球与宇宙的认知边界。 从实验室到临床，从地球到深空，一系列值得期待的科学实验、气候行动与太空任务，不仅勾勒出新一年创新图景，更预示着人类在应对疾病、气候危机和科学前沿挑战 ...\n\n[3] 标题: 《自然》展望2026年科学&quot;大事件&quot;_科学湃_澎湃新闻-The Paper\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Fwww.thepaper.cn%2FnewsDetail_forward_32235051&amp;rut=a2c44f82f1af01b8029a53b071d9e1a3a6edf0877609e0574e70b06f52a2db4d\n摘要: 《自然》杂志网站12月18日刊发文章，展望了2026年值得关注的科学事件，涉及人工智能（AI）、基因编辑和太空探索等多个领域。 科研AI 今年，AI驱动的科研取\n\n[4] 标题: 2026 年全球热点事件速览 - 今日头条\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Fwww.toutiao.com%2Farticle%2F7598152355435037193%2F&amp;rut=21140a3ee5a1e11e4deb3dde25db363262fe275577ebe55b5d2a5627a744d4aa\n摘要: 川观早8点丨神舟二十三号航天员乘组顺利进驻&quot;天宫&quot;；今年首个红色山洪灾害预警发布；特朗普称美伊协议&quot;尚未完全谈妥&quot;（2026年5月25日） 早听天下，速览热点。 听众朋友们，早上好，今天是5月25日，星期一。 昨夜今晨，这些大事，为你播报!\n\n[5] 标题: 《自然》展望2026年值得关注的科学大事—新闻—科学网\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Fnews.sciencenet.cn%2Fhtmlnews%2F2025%2F12%2F557517.shtm&amp;rut=965c24161c089664d8eaa1f76bd5823fd98c9613b83eb0d301e7d804c1b73e7d\n摘要: 《自然》杂志网站12月18日刊发文章，展望2026年值得关注的科学事件，涉及多个领域。 科研人工智能 今年，人工智能（AI）驱动的科研取得了飞跃式 ..."
+      },
+      {
+        "tool_name": "search_web",
+        "input": {
+          "query": "2026年6月 科技新闻 AI 最新"
+        },
+        "output": "共 5 条结果：\n\n[1] 标题: COMPUTEX 2026六月登場，聚焦AI，規模空前 - Yahoo股市\nURL: https://tw.stock.yahoo.com/news/computex-2026%E5%85%AD%E6%9C%88%E7%99%BB%E5%A0%B4-%E8%81%9A%E7%84%A6ai-%E8%A6%8F%E6%A8%A1%E7%A9%BA%E5%89%8D-075537179.html\n摘要: COMPUTEX作為全球指標性的AIoT和新創產業展覽，2026年以「AI Together」為主軸，聚焦「AI運算」、「機器人&智慧移動」及「次世代科技」三大核心，內容涵蓋AI\n\n[2] 标题: NVIDIA GTC Taipei 2026 | 6 月1 — 4 日| 台北國際會議中心\nURL: https://www.nvidia.com/zh-tw/gtc/taipei\n摘要: # 開啟下一代 AI. NVIDIA GTC 大會重返台北，共同探索下一代 AI 技術。這場全球 AI 盛會將匯聚開發人員、研究人員與產業領袖，深入探討重塑各產業的最新突破。議程內容涵蓋 AI 工廠與擴充基礎架構、代理與推理 AI、科學領域 AI、物理 AI 與機器人技術等多元主題。. 在 COMPUTEX 2026 期間，您可透過在台北國際會議中心 (TICC) 及台北各地舉辦的動態議程、實作訓練與交流活動，全面參與 GTC Taipei，並獲取獨家限定周邊。掌握與塑造下一代 AI 創新社群連結的絕佳機會，參與驅動全球最先進技術的 GTC 盛會。. ## 親臨 GTC Taipei，見證 AI 的實際應用. 聆聽 NVIDIA 執行長黃仁勳於台北流行音樂中心登台演講，建議提早抵達以觀看 *GTC Live* *at Taipei 2026* 會前直播節目，內容涵蓋與產業領袖的精彩對談，共同探討 AI、加速運算以及改變世界的各項最新技術。. 投身專家指導的技術實作坊，在 NVIDIA 平台上針對物理 AI、機器人技術與生成式 AI / LLM 進行深入訓練。取得關鍵 AI 領域認證，全面提升下一個專案的技術層次。. 從場邊的隨性交流到正式的主題聚會，GTC 大會讓您能與形塑 AI 生態系的開發人員、新創公司及產業領袖建立深度連結。. 瞭解如何運用 OpenClaw 與 NVIDIA NeMoClaw，快速建構可於任何環境運行且更安全的代理程式。無論您是想與 NVIDIA 專家進行現場演示交流、在雲端虛擬機器 (VM) 上親自體驗，或是準備開始使用新購入的 NVIDIA DGX Spark™，都能在活動結束後帶走一個專屬於您、可實際運作的 AI 代理程式。. Deepu Talla - Vice President of Robotics and Edge AI at NVI\n\n[3] 标题: 2026 AI TAIWAN 未來商務展｜All in AI 全台最大 AI 應用與轉型解決方案展\nURL: http://ai-taiwan.com.tw\n摘要: ## NEWS UPDATED. #### 最新消息. 2026 AI TAIWAN 聚焦商業決策與組織轉型，協助企業找對起點、選對夥伴，. All in AI - 全 AI 解方，一站對接. ### All in AI，助攻企業精準對接商機！. ### 10大關鍵技術應用展區. ### 重磅議程總覽. ### 新聞直擊. ## KEY FACTS. ## 2026 AI TAIWAN 未來商務展 6/24 週三 —— 6/26 週五. 每日 09:00 - 17:00 開放參觀. #### 臺北圓山花博園區. ##### 台北市中山區玉門街１號.\n\n[4] 标题: 2026年科技行业前瞻：AI、自动驾驶、机器人、世界模型 - YouTube\nURL: https://www.youtube.com/watch?v=lAy9RKQSi2U\n摘要: [Video 1](https://www.youtube.com/watch?v=lAy9RKQSi2U). [2026年科技行业前瞻：AI、自动驾驶、机器人、世界模型、美股...](https://www.youtube.com/watch?v=lAy9RKQSi2U). ![Image 4](https://www.youtube.com/watch?v=lAy9RKQSi2U). ![Image 6](https://www.youtube.com/watch?v=lAy9RKQSi2U). [1:59:30 【20260524 文茜兩小時不間斷】 | TVBS文茜的世界周報 TVBS Sisy's World News TVBS 文茜的世界周報 TVBS Sisy's World News 46K views • Streamed 8 hours ago Live Playlist ()Mix (50+)](https://www.youtube.com/watch?v=1_bxa0aqBi0)[1:03:37 谷歌AI的14年、Gemini翻身之战，与视觉理解模型：专访DeepMind前核心科学家Andrew Dai｜Neolabs特辑 硅谷101 121K views • 5 days ago Live Playlist ()Mix (50+)](https://www.youtube.com/watch?v=cqW_VWYbIcU)[1:33:25 硅谷101首场直播：万亿基建市场还是AI投资泡沫？硅谷101 126K views • Streamed 6 months ago Live Playlist ()Mix (50+)](https://www.youtube.com/watch?v=_AdW48HjadE)[31:23 A new Iran de\n\n[5] 标题: 2026年，AI将深度嵌入日常生活 - 世界互联网大会\nURL: https://cn.wicinternet.org/2026-01/13/content_38534441.htm\n摘要: # 2026年，AI将深度嵌入日常生活. 美国《纽约时报》网站在近日的报道中表示，生成式人工智能（AI）已不再是实验室里的奇观，而成为推动人机关系根本变革的引擎，其正在悄然重塑人们行走、思考以及与机器互动的方式。从耳畔低语的智能伴侣，到街头无声行驶的自动驾驶车辆，科技正褪去冰冷外壳，融入人们日常生活。. 15年前，Siri初登场时，世界曾为之一振。人们幻想未来将与机器自由交谈。然而现实却略显尴尬，语音助手多被用于设置闹钟、查询天气，在公共场合开口“自言自语”，仍被视为怪异之举。. 但如今，风向变了。随着ChatGPT等AI大模型席卷全球，一种全新的交互范式正在形成。越来越多的人开始通过文字与AI深入对话：倾诉烦恼、探讨哲学、策划旅行路线。它们不再是搜索引擎的延伸，而是具备理解力与共情能力的“数字灵魂”。. “当AI的声音听起来像真人，谁还会拒绝与它说话？”CivAI创始人卢卡斯·哈森如此预言。他指出，技术正迈向一个临界点：戴上一副耳机，你便可悄声与AI通话，仿佛拨打一通私密电话。路人难以察觉，你的倾听者并非人类，而是一串流动的数据与算法。. 美国旧金山初创公司芝麻AI已在模拟人类语调方面取得突破。抑扬顿挫、情绪起伏，甚至带有轻微口音，这种“类人语音”让交流更具温度，却也带来伦理隐忧，对于心理脆弱者而言，过度依赖虚拟陪伴可能加剧孤独，甚至诱发危险行为。. Meta雷朋眼镜已售出数百万副，用户用它拍照、听歌、导航。而最新推出的雷朋显示屏更进一步，在佩戴者的视野边缘浮现出半透明信息层，邮件提醒、路线指引、实时翻译……一切尽在眼角余光之中。谷歌和新兴企业Pickle亦纷纷入局，推出带屏智能眼镜产品。. 这让人想起十年前折戟沉沙的谷歌眼镜。彼时它因外形怪异、隐私争议而遭群嘲。但这一次，科技公司学会了包装艺术：外观时尚如普通墨镜，内置一位健谈的AI搭档，使其吸引力大增。. 据传苹果公司"
+      }
+    ],
+    "total_rounds": 0,
+    "started_at": "2026-05-25T02:13:13.920008+00:00",
+    "finished_at": "2026-05-25T02:13:28.428023+00:00"
+  },
+  "response": {
+    "answer": "### Summary\n\n2026年科技领域正迎来AI深度嵌入日常生活、重大科技展会聚焦AI与机器人、以及太空探索与基因编辑等多领域突破的活跃期。\n\n### Evidence\n\n1. **AI深度融入日常生活** — 《纽约时报》报道，生成式AI正从实验室走向日常，智能语音助手、Meta雷朋AI眼镜等产品普及，人机交互方式发生根本性变革。\n2. **COMPUTEX 2026（6月）** — 台北国际电脑展以\"AI Together\"为主轴，聚焦AI运算、机器人&智能移动、次世代科技三大核心，规模空前。\n3. **NVIDIA GTC Taipei 2026（6月1-4日）** — 与COMPUTEX同期举办，涵盖AI工厂、代理与推理AI、物理AI与机器人技术等主题，黄仁勋将发表演讲。\n4. **AI TAIWAN 未来商务展（6月24-26日）** — 全台最大AI应用与转型解决方案展，聚焦商业决策与组织转型。\n5. **《自然》杂志2026年科学展望** — 科研AI取得飞跃式进展，基因编辑技术持续突破，太空探索任务值得期待。\n6. **神舟二十三号** — 航天员乘组已顺利进驻\"天宫\"空间站（2026年5月）。\n\n### Final Answer\n\n当前（2026年6月）科技领域最值得关注的动态如下：\n\n**🤖 AI全面渗透生活与产业**\nAI已不再是实验室里的新奇事物，而是深度嵌入日常生活的引擎。从能模拟人类语调和情绪的智能语音助手，到Meta雷朋AI眼镜（可显示邮件提醒、实时翻译等信息），人机交互正经历根本性变革。同时，AI在科研领域也扮演着越来越关键的角色，推动着从药物研发到气候建模的飞跃。\n\n**📅 6月重磅科技展会扎堆**\n本月是科技盛会密集期：\n- **COMPUTEX 2026**（台北）以\"AI Together\"为主题，聚焦AI运算与机器人技术\n- **NVIDIA GTC Taipei 2026**（6月1-4日）同期登场，黄仁勋将发表主题演讲，探讨AI工厂、推理AI与物理AI\n- **AI TAIWAN 未来商务展**（6月24-26日）聚焦企业AI转型解决方案\n\n**🚀 太空探索与前沿科学**\n神舟二十三号航天员已顺利进驻天宫空间站，中国载人航天工程持续推进。《自然》杂志展望2026年还将迎来基因编辑技术的新突破以及多项深空探测任务。\n\n总体来看，2026年6月的科技关键词是 **\"AI落地\"**——从展会上的前沿技术展示，到普通人日常佩戴的智能眼镜，AI正在从概念走向无处不在的实际应用。",
+    "mode": "agent",
+    "latency_ms": 17686.4628000003,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T02:13:28.428023+00:00"
+  }
+}

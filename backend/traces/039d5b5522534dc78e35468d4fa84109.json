@@ -1,0 +1,27 @@
+{
+  "trace_id": "039d5b5522534dc78e35468d4fa84109",
+  "created_at": "2026-05-25T22:07:42.757707+00:00",
+  "status": "success",
+  "query": "你有哪些路由模式，各自有什么区别",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T22:07:51.396324+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "当前系统支持 **5 种路由模式**，区别如下：\n\n| 模式 | 触发条件 | 行为 |\n|------|----------|------|\n| **direct** | 自省问句 / 简单闲聊 | 直接 LLM 回答，**不触发** Chroma 检索 |\n| **rag** | 需要知识库内容 | 检索 Chroma 向量库，将 top-4 文档块注入提示 |\n| **hybrid** | 需要知识库 + 实时信息 | 语义检索 + 关键词检索融合，低于阈值 0.35 降级为 direct |\n| **agent** | 需要调用本地技能（3 个） | 可调用 `open_url_in_browser`、`get_system_status`、`search_web` |\n| **mcp_tool** | 需要文件/Shell/Git 操作 | 可调用 17 个 MCP 工具（文件系统、Shell、Git） |\n\n**路由入口**：`QueryRouter` → `rag_gateway.execute`，根据用户意图自动选择模式。",
+    "mode": "direct",
+    "latency_ms": 1889.5216999953846,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T22:07:53.290386+00:00"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "trace_id": "97a584bd4dbe4ef690868562ede8c73b",
+  "created_at": "2026-05-25T07:00:06.420875+00:00",
+  "status": "success",
+  "query": "Who are you and what can you do",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T07:00:10.897369+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "I'm **XiaoDesk**, your desktop smart assistant.\n\n**What I can do:**\n\n- **Answer questions** — general knowledge, tech explanations, coding help\n- **Search the web** — real-time info, news, prices, updates\n- **Manage files** — read, write, edit, organize files on your desktop (via MCP tools)\n- **Run shell commands** — execute commands in your workspace\n- **Git operations** — check status, view logs\n- **Open websites** — launch URLs in your default browser\n- **Check system status** — time, OS info, machine type\n- **Knowledge base** — retrieve info from uploaded documents (RAG)\n\n**Current config:**\n- Model: DeepSeek-chat\n- Memory: 251 hot + 61 warm facts stored\n- Tools: 3 built-in skills + 17 MCP tools (filesystem, shell, git)\n\nAsk me anything — I'll keep answers short and to the point.",
+    "mode": "direct",
+    "latency_ms": 3384.6941999945557,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T07:00:14.282877+00:00"
+  }
+}

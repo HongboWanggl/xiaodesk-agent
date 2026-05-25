@@ -1,0 +1,27 @@
+{
+  "trace_id": "2f5a3dcbf6824411812b5c03ee325d4c",
+  "created_at": "2026-05-25T02:05:14.428803+00:00",
+  "status": "success",
+  "query": "如何在 FastAPI 中处理 CORS",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T02:05:15.790475+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "在 FastAPI 中处理 CORS（跨域资源共享）非常简单，框架内置了 `CORSMiddleware` 中间件。你只需要把它添加到应用中，并配置允许的源、方法等参数即可。\n\n### 基本步骤\n\n1. 从 `fastapi.middleware.cors` 导入 `CORSMiddleware`。\n2. 在创建 `FastAPI` 应用后，用 `app.add_middleware()` 把它加进去。\n\n### 代码示例\n\n```python\nfrom fastapi import FastAPI\nfrom fastapi.middleware.cors import CORSMiddleware\n\napp = FastAPI()\n\n# 配置 CORS\norigins = [\n    \"http://localhost:3000\",      # 前端开发服务器\n    \"https://yourdomain.com\",    # 生产环境域名\n]\n\napp.add_middleware(\n    CORSMiddleware,\n    allow_origins=origins,          # 允许的源列表\n    allow_credentials=True,         # 允许携带 Cookie\n    allow_methods=[\"*\"],            # 允许的 HTTP 方法，[\"*\"] 表示全部\n    allow_headers=[\"*\"],            # 允许的请求头，[\"*\"] 表示全部\n)\n```\n\n### 常用参数说明\n\n| 参数 | 说明 |\n|------|------|\n| `allow_origins` | 允许跨域的源列表。可以设置成 `[\"*\"]` 允许所有源（但不建议在生产环境使用，且当 `allow_credentials=True` 时不能为 `*`）。 |\n| `allow_credentials` | 是否允许携带认证信息（如 Cookie、Authorization 头）。若设为 `True`，则 `allow_origins` 不能是 `[\"*\"]`。 |\n| `allow_methods` | 允许的 HTTP 方法，例如 `[\"GET\", \"POST\"]`。默认是 `[\"GET\"]`，可以用 `[\"*\"]` 通配所有方法。 |\n| `allow_headers` | 允许的请求头，例如 `[\"Content-Type\", \"Authorization\"]`。常用 `[\"*\"]` 通配所有头。 |\n| `expose_headers` | 允许浏览器访问的响应头。默认空列表。 |\n| `max_age` | 预检请求（OPTIONS）的缓存时间，单位秒。可提升性能。 |\n\n### 典型场景配置\n\n**开发环境**（允许所有源）：\n```python\nallow_origins=[\"*\"],\nallow_credentials=False,\nallow_methods=[\"*\"],\nallow_headers=[\"*\"],\n```\n\n**生产环境**（精确控制）：\n```python\nallow_origins=[\"https://frontend.example.com\"],\nallow_credentials=True,\nallow_methods=[\"GET\", \"POST\", \"PUT\", \"DELETE\"],\nallow_headers=[\"Authorization\", \"Content-Type\"],\n```\n\n### 注意事项\n\n- 中间件的添加顺序有影响，通常 CORS 中间件应放在最前面，以便尽早处理跨域请求。\n- 如果使用了反向代理（如 Nginx），也可以在代理层处理 CORS，但 FastAPI 中间件是最直接的方式。\n- `allow_origins=[\"*\"]` 时不能使用 `allow_credentials=True`，否则浏览器会报错。\n\n如果你的项目中已经用了其他中间件，只需确保 `CORSMiddleware` 的注册顺序靠前即可。需要的话我还可以演示如何与前端开发工具（如 React/Vue）配合调试。",
+    "mode": "direct",
+    "latency_ms": 18024.209900000642,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T02:05:33.815183+00:00"
+  }
+}

@@ -16,12 +16,14 @@ from typing import Any
 from backend.chat.query_router import QueryRouter
 from backend.eval.client import AgentEvalClient, ChatResponse
 from backend.eval.metrics import (
+    LatencyMetrics,
     McpMetrics,
+    PreferenceMetrics,
     QualityMetrics,
     RoutingMetrics,
     SelfAwarenessMetrics,
     StabilityMetrics,
-    LatencyMetrics,
+    TokenMetrics,
     compute_latency_metrics,
     compute_quality_metrics,
     compute_routing_metrics,
@@ -54,6 +56,8 @@ class EvalRunResult:
     latency: LatencyMetrics | None = None
     self_awareness: SelfAwarenessMetrics | None = None
     mcp: McpMetrics | None = None
+    preferences: PreferenceMetrics | None = None
+    tokens: TokenMetrics | None = None
     stability: StabilityMetrics | None = None
     meta: dict[str, Any] = field(default_factory=dict)
     wall_time_ms: float = 0.0
@@ -234,6 +238,83 @@ def run_mcp_eval(client: AgentEvalClient) -> McpMetrics:
     return metrics
 
 
+def run_preference_eval(client: AgentEvalClient) -> PreferenceMetrics:
+    """偏好提取评测：调用 memory_extractor 验证偏好的 pref: 键提取正确性。"""
+    try:
+        from backend.chat.memory_extractor import extract_warm_facts_sync
+        from backend.memory.sqlite_store import get_sqlite_memory_store
+    except Exception:
+        return PreferenceMetrics()
+
+    cases = _load_json_dataset("preferences.json")
+    store = get_sqlite_memory_store()
+    metrics = PreferenceMetrics(total=len(cases))
+    total_correct = 0
+    total_expected = 0
+
+    for item in cases:
+        conversation = item.get("conversation") or []
+        expected = item.get("expected_prefs") or {}
+        if len(conversation) < 2:
+            continue
+        user_msg = str(conversation[0].get("content", ""))
+        assistant_msg = str(conversation[1].get("content", ""))
+        facts = extract_warm_facts_sync(user_msg, assistant_msg, store=store)
+        pref_facts = {k: v for k, v in facts.items() if k.startswith("pref:")}
+
+        correct = sum(1 for k in expected if k in pref_facts)
+        total_correct += correct
+        total_expected += len(expected)
+
+        metrics.details.append({
+            "user": user_msg[:80],
+            "extracted": list(pref_facts.keys()),
+            "expected": list(expected.keys()),
+            "hits": correct,
+            "total_expected": len(expected),
+        })
+
+    metrics.correct_keys = total_correct
+    metrics.total_expected_keys = total_expected
+    metrics.precision = total_correct / len(cases) if cases else 0.0
+    metrics.recall = total_correct / total_expected if total_expected else 0.0
+    metrics.f1 = (
+        2 * metrics.precision * metrics.recall / (metrics.precision + metrics.recall)
+        if (metrics.precision + metrics.recall) > 0
+        else 0.0
+    )
+    return metrics
+
+
+def compute_token_metrics(
+    client: AgentEvalClient, *, since: str | None = None
+) -> TokenMetrics:
+    """从 trace 文件统计 token 消耗。since 为 ISO 时间戳时仅统计该时间之后的 trace。"""
+    traces_dir = Path(__file__).resolve().parent.parent / "traces"
+    metrics = TokenMetrics()
+    if not traces_dir.is_dir():
+        return metrics
+    for p in sorted(traces_dir.glob("*.json")):
+        if p.name.startswith("."):
+            continue
+        try:
+            data = json.loads(p.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        if since and str(data.get("created_at", "")).replace("Z", "+00:00") < since:
+            continue
+        resp = data.get("response") or {}
+        usage = resp.get("token_usage") or {}
+        if usage:
+            metrics.total_prompt_tokens += usage.get("prompt_tokens", 0)
+            metrics.total_completion_tokens += usage.get("completion_tokens", 0)
+            metrics.total_tokens += usage.get("total_tokens", 0)
+            metrics.request_count += 1
+    if metrics.request_count:
+        metrics.avg_tokens_per_request = metrics.total_tokens / metrics.request_count
+    return metrics
+
+
 def run_stability_eval(
     client: AgentEvalClient,
     *,
@@ -318,6 +399,9 @@ def run_full_eval(
 ) -> EvalRunResult:
     """运行全部评测维度并聚合。"""
     t0 = time.perf_counter()
+    from datetime import datetime, timezone
+
+    run_started = datetime.now(timezone.utc).isoformat()
     result = EvalRunResult(meta={"base_url": client.base_url})
 
     _logger.info("开始路由评测 …")
@@ -336,6 +420,12 @@ def run_full_eval(
 
     _logger.info("开始 MCP 评测 …")
     result.mcp = run_mcp_eval(client)
+
+    _logger.info("开始偏好提取评测 …")
+    result.preferences = run_preference_eval(client)
+
+    _logger.info("统计 Token 消耗 …")
+    result.tokens = compute_token_metrics(client, since=run_started)
 
     if include_stability:
         _logger.info("开始稳定性压力测试 …")

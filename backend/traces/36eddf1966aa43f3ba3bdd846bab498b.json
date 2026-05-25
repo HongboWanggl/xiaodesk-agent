@@ -1,0 +1,41 @@
+{
+  "trace_id": "36eddf1966aa43f3ba3bdd846bab498b",
+  "created_at": "2026-05-25T22:12:15.354785+00:00",
+  "status": "success",
+  "query": "帮我看看当前目录下有哪些 JSON 文件",
+  "session_id": "default",
+  "route": {
+    "decision": "mcp_tool",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T22:12:19.019467+00:00"
+  },
+  "tools": {
+    "calls": [
+      {
+        "tool_name": "filesystem__search_files",
+        "input": {
+          "path": "C:\\Users\\19367\\Desktop\\XiaoDesk\\workspace",
+          "pattern": "**/*.json"
+        },
+        "output": "C:\\Users\\19367\\Desktop\\XiaoDesk\\workspace\\package-lock.json"
+      }
+    ],
+    "total_rounds": 0,
+    "started_at": "2026-05-25T22:12:21.505592+00:00",
+    "finished_at": "2026-05-25T22:12:22.676591+00:00"
+  },
+  "response": {
+    "answer": "I'll search for JSON files in the workspace directory.\n\n<shell_command>\n<command>dir \"C:\\Users\\19367\\Desktop\\XiaoDesk\\workspace\" *.json /B /S</command>\n</shell_command>\n\n（提示：MCP 工具服务未就绪，已改为普通对话回答。）\n\n（提示：MCP 工具服务未就绪，已改为普通对话回答。）\n\n（提示：MCP 工具服务未就绪，已改为普通对话回答。）\n\n（提示：MCP 工具服务未就绪，已改为普通对话回答。）",
+    "mode": "direct",
+    "latency_ms": 3653.9289000065764,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T22:12:22.676591+00:00"
+  }
+}

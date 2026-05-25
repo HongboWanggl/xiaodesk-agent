@@ -1,0 +1,22 @@
+{
+  "trace_id": "52eb2940787f402cad3df164f7ca7b12",
+  "created_at": "2026-05-23T17:28:34.172632+00:00",
+  "status": "success",
+  "query": "嗨，在吗",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-23T17:28:34.177021+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "在的，数吉！有什么可以帮你？",
+    "mode": "direct",
+    "latency_ms": 5290.310100001079,
+    "rag_hit": null,
+    "error": null,
+    "timestamp": "2026-05-23T17:28:39.468279+00:00"
+  }
+}

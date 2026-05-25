@@ -1,0 +1,27 @@
+{
+  "trace_id": "38d3629530444d2a80a8b1aadf676bd0",
+  "created_at": "2026-05-25T22:08:20.776018+00:00",
+  "status": "success",
+  "query": "你的检索 top_k 设置是多少",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T22:08:26.029686+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "当前检索 **top_k** 设置为 **4**。\n\n即每次从 Chroma 向量库中最多返回 4 个最相关的文档块。",
+    "mode": "direct",
+    "latency_ms": 783.7974000140093,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T22:08:26.814591+00:00"
+  }
+}

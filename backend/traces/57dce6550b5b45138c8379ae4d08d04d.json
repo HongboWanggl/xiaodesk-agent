@@ -1,0 +1,27 @@
+{
+  "trace_id": "57dce6550b5b45138c8379ae4d08d04d",
+  "created_at": "2026-05-25T07:00:21.483995+00:00",
+  "status": "success",
+  "query": "Summarize the document I just uploaded",
+  "session_id": "default",
+  "route": {
+    "decision": "rag",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T07:00:26.963969+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "Based on the retrieved context, the document you uploaded is an **R script** using `ggplot2` to draw boxplots. It analyzes the relationship between a categorical variable **Y** and four proportion variables:\n\n- **X15占比** (X15 proportion)\n- **X23占比** (X23 proportion)\n- **X28占比** (X28 proportion)\n- **X36占比** (X36 proportion)\n\nThe code includes mean point markers on the plots. The last plot is incomplete.\n\nWant me to explain the code logic or help complete it?",
+    "mode": "rag",
+    "latency_ms": 2900.74089999689,
+    "rag_hit": true,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T07:00:29.866016+00:00"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "trace_id": "726847f1dd474637b6b347962e2d5b7c",
+  "created_at": "2026-05-23T17:57:21.517892+00:00",
+  "status": "success",
+  "query": "查看当前项目的 git status",
+  "session_id": "default",
+  "route": {
+    "decision": "mcp_tool",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-23T17:57:21.519891+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "Git 状态查询遇到了问题。让我直接查看 workspace 目录的文件结构：",
+    "mode": "mcp_tool",
+    "latency_ms": 96690.73190000199,
+    "rag_hit": null,
+    "error": null,
+    "timestamp": "2026-05-23T17:58:58.212746+00:00"
+  }
+}

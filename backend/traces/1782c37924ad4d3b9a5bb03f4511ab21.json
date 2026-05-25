@@ -1,0 +1,27 @@
+{
+  "trace_id": "1782c37924ad4d3b9a5bb03f4511ab21",
+  "created_at": "2026-05-25T02:19:01.290825+00:00",
+  "status": "success",
+  "query": "查看当前项目的 git diff",
+  "session_id": "default",
+  "route": {
+    "decision": "mcp_tool",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T02:19:02.335870+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "目前无法查看 git diff，因为 MCP 工具服务未就绪，Git 工具暂时不可用。\n\n您可以尝试：\n- 确认 MCP 服务是否已连接并重启客户端。\n- 直接在终端中运行 `git diff` 查看变更。\n\n（提示：MCP 工具服务未就绪，已改为普通对话回答。）",
+    "mode": "mcp_tool",
+    "latency_ms": 1266.616700002487,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T02:19:03.603753+00:00"
+  }
+}

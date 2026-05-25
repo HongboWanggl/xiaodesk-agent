@@ -1,0 +1,27 @@
+{
+  "trace_id": "d9fba392fcc040808a954372e55e7d56",
+  "created_at": "2026-05-25T02:39:44.883354+00:00",
+  "status": "success",
+  "query": "什么是 Python",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T02:39:46.087650+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "Python is a high-level, interpreted programming language known for its readability and versatility. It's widely used for web development, data science, AI, automation, and more.",
+    "mode": "direct",
+    "latency_ms": 2945.710700001655,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T02:39:49.034170+00:00"
+  }
+}

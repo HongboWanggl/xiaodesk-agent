@@ -1,0 +1,27 @@
+{
+  "trace_id": "db2be6a96a964636aa7491f0d40bbbfa",
+  "created_at": "2026-05-25T07:00:14.295809+00:00",
+  "status": "success",
+  "query": "总结我上传的文档",
+  "session_id": "default",
+  "route": {
+    "decision": "rag",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T07:00:18.897218+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "根据检索到的上下文，你上传的文档是一段 **R 语言代码**，使用 `ggplot2` 绘制箱线图，分析分类变量 **Y** 与四个占比变量的关系：\n\n- **X15占比**\n- **X23占比**\n- **X28占比**\n- **X36占比**\n\n代码包含均值点标记，最后一张图不完整。\n\n需要我进一步分析代码逻辑或帮你完善它吗？",
+    "mode": "rag",
+    "latency_ms": 2574.323500004539,
+    "rag_hit": true,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T07:00:21.472126+00:00"
+  }
+}

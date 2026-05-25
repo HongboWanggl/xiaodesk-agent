@@ -1,0 +1,22 @@
+{
+  "trace_id": "7ecb6d595ec14667ae6adb212e7b1d6e",
+  "created_at": "2026-05-23T17:34:49.688748+00:00",
+  "status": "success",
+  "query": "帮我查一下现在系统状态",
+  "session_id": "default",
+  "route": {
+    "decision": "agent",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-23T17:34:49.692707+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "你当前系统状态如下：\n\n| 项目 | 详情 |\n|------|------|\n| 📅 **本地时间** | 2026 年 5 月 24 日（周日）01:34:51 |\n| 🌏 **时区** | 中国标准时间 (CST) |\n| 🖥️ **操作系统** | Windows 10（版本 10.0.26200） |\n| 💻 **机器类型** | AMD64 |\n| 🐍 **Python 版本** | 3.10.11 |\n| 🏷️ **主机名** | Hambobo |\n\n一切运行正常！",
+    "mode": "agent",
+    "latency_ms": 5825.516699998843,
+    "rag_hit": null,
+    "error": null,
+    "timestamp": "2026-05-23T17:34:55.518154+00:00"
+  }
+}

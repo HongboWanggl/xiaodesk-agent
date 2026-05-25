@@ -1,0 +1,22 @@
+{
+  "trace_id": "c1951c26251d451fa1112a880fbbb147",
+  "created_at": "2026-05-23T17:57:06.249752+00:00",
+  "status": "success",
+  "query": "读取 workspace 目录中 README 文件的内容（若存在）",
+  "session_id": "default",
+  "route": {
+    "decision": "mcp_tool",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-23T17:57:06.252752+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "（模型未返回文本）",
+    "mode": "mcp_tool",
+    "latency_ms": 7206.529200000659,
+    "rag_hit": null,
+    "error": null,
+    "timestamp": "2026-05-23T17:57:13.459148+00:00"
+  }
+}

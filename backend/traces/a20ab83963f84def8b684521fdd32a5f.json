@@ -1,0 +1,40 @@
+{
+  "trace_id": "a20ab83963f84def8b684521fdd32a5f",
+  "created_at": "2026-05-25T02:18:12.930125+00:00",
+  "status": "success",
+  "query": "执行命令 echo test",
+  "session_id": "default",
+  "route": {
+    "decision": "mcp_tool",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T02:18:14.089567+00:00"
+  },
+  "tools": {
+    "calls": [
+      {
+        "tool_name": "shell__run_shell_command",
+        "input": {
+          "command": "echo test"
+        },
+        "output": "Input validation error: None is not of type 'string'"
+      }
+    ],
+    "total_rounds": 0,
+    "started_at": "2026-05-25T02:18:15.076266+00:00",
+    "finished_at": "2026-05-25T02:18:19.178664+00:00"
+  },
+  "response": {
+    "answer": "目前无法执行该命令，因为 MCP 工具服务未就绪，shell 命令行工具不可用。\n\n您可以尝试：\n- 确认 MCP 服务是否已连接并重启客户端。\n- 直接在系统终端中手动执行 `echo test` 测试。\n\n（提示：MCP 工具服务未就绪，已改为普通对话回答。）",
+    "mode": "direct",
+    "latency_ms": 5088.19289999883,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T02:18:19.178664+00:00"
+  }
+}

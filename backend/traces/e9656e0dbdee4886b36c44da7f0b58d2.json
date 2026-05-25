@@ -1,0 +1,27 @@
+{
+  "trace_id": "e9656e0dbdee4886b36c44da7f0b58d2",
+  "created_at": "2026-05-25T06:59:30.737555+00:00",
+  "status": "success",
+  "query": "Explain the concept of recursion in programming",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T06:59:35.060781+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "Recursion is a technique where a function calls itself to solve a problem by breaking it down into smaller subproblems.\n\n**Key components:**\n1. **Base case** — stops the recursion\n2. **Recursive case** — function calls itself with a smaller input\n\n**Example (factorial):**\n```rust\nfn factorial(n: u32) -> u32 {\n    if n <= 1 {  // base case\n        1\n    } else {     // recursive case\n        n * factorial(n - 1)\n    }\n}\n```\n\n**When to use:**\n- Tree/graph traversal\n- Divide-and-conquer algorithms (merge sort, quicksort)\n- Problems with recursive structure (Fibonacci, file system navigation)\n\n**Watch out for:**\n- Stack overflow if recursion is too deep\n- Prefer iteration for simple loops — recursion has overhead",
+    "mode": "direct",
+    "latency_ms": 2425.9996000037063,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T06:59:37.487942+00:00"
+  }
+}

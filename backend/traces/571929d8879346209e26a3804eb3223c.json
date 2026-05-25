@@ -1,0 +1,22 @@
+{
+  "trace_id": "571929d8879346209e26a3804eb3223c",
+  "created_at": "2026-05-23T17:45:25.757919+00:00",
+  "status": "success",
+  "query": "Read the content of config.json file",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-23T17:45:25.763006+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "让我先看看当前工作目录下有什么文件：",
+    "mode": "direct",
+    "latency_ms": 3631.38009999966,
+    "rag_hit": null,
+    "error": null,
+    "timestamp": "2026-05-23T17:45:29.397815+00:00"
+  }
+}

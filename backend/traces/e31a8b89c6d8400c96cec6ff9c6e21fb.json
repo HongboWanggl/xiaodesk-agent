@@ -1,0 +1,27 @@
+{
+  "trace_id": "e31a8b89c6d8400c96cec6ff9c6e21fb",
+  "created_at": "2026-05-25T02:08:10.408638+00:00",
+  "status": "success",
+  "query": "帮我把索引里的内容总结一下",
+  "session_id": "default",
+  "route": {
+    "decision": "rag",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T02:08:11.746073+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "根据索引中已存储的文档内容，目前主要包括两部分：\n\n### 1. R语言数据分析代码\n- **目的**：使用 `ggplot2` 绘制箱型图，分析分类变量 **Y** 与 **X15占比、X23占比、X28占比、X36占比** 四个连续变量的关系。\n- **方式**：每个变量单独生成一张箱型图，按 Y 分组，并用 `stat_summary` 在图上标注均值点（菱形）。\n- **状态**：代码片段中最后一组 `X36占比` 的绘图代码不完整。\n\n### 2. 系统环境配置示例\n- 来自 `.env` 示例文件，说明：\n  - 聊天功能需要 `OPENAI_API_KEY`，但上传/索引文档时可省略。\n  - 嵌入模型已切换为**本地 Hugging Face 模型**（默认 `sentence-transformers/all-MiniLM-L6-v2`），运行在 CPU 上。\n  - 首次运行会联网下载模型，需注意向量维度兼容性问题（若曾使用 OpenAI 嵌入，需清理或重建向量库）。\n\n> 以上总结均基于索引中的实际文档片段，若需更详细的技术解释或补充未索引的部分，请告知。",
+    "mode": "rag",
+    "latency_ms": 12722.84639999998,
+    "rag_hit": true,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T02:08:24.469307+00:00"
+  }
+}

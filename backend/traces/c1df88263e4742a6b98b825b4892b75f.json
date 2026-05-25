@@ -1,0 +1,27 @@
+{
+  "trace_id": "c1df88263e4742a6b98b825b4892b75f",
+  "created_at": "2026-05-25T02:50:09.160664+00:00",
+  "status": "success",
+  "query": "根据上传资料概括",
+  "session_id": "default",
+  "route": {
+    "decision": "rag",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T02:50:10.601245+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "Based on your uploaded materials in the knowledge base:\n\n1. **Environment setup notes** — Local embeddings via `all-MiniLM-L6-v2` on CPU; no API key needed for indexing, only for chat. ChromaDB may need resetting if previously using OpenAI embeddings due to dimension mismatch.\n\n2. **R script (incomplete)** — `ggplot2` boxplots analyzing categorical `Y` against four proportion variables (`X15`, `X23`, `X28`, `X36`), with mean points overlaid. The final plot is unfinished.\n\n*(Summarized from retrieved document chunks and memory.)*",
+    "mode": "rag",
+    "latency_ms": 5443.802699999651,
+    "rag_hit": true,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T02:50:16.046042+00:00"
+  }
+}

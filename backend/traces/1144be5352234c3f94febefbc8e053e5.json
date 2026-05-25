@@ -1,0 +1,41 @@
+{
+  "trace_id": "1144be5352234c3f94febefbc8e053e5",
+  "created_at": "2026-05-25T02:55:37.080127+00:00",
+  "status": "success",
+  "query": "执行命令 echo hello",
+  "session_id": "default",
+  "route": {
+    "decision": "mcp_tool",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T02:55:38.416437+00:00"
+  },
+  "tools": {
+    "calls": [
+      {
+        "tool_name": "shell__run_shell_command",
+        "input": {
+          "command": "echo hello",
+          "cwd": "C:\\Users\\19367\\Desktop\\XiaoDesk\\workspace"
+        },
+        "output": "hello"
+      }
+    ],
+    "total_rounds": 0,
+    "started_at": "2026-05-25T02:55:39.913624+00:00",
+    "finished_at": "2026-05-25T02:55:52.440050+00:00"
+  },
+  "response": {
+    "answer": "MCP tools are still unavailable. Run it locally in your terminal:\n\n```bash\necho hello\n```\n\n（提示：MCP 工具服务未就绪，已改为普通对话回答。）",
+    "mode": "direct",
+    "latency_ms": 14021.656000000803,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T02:55:52.440050+00:00"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "trace_id": "cbd6e09d3ada4ccda3f486b8bfb555fa",
+  "created_at": "2026-05-24T23:57:18.419824+00:00",
+  "status": "success",
+  "query": "你好",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-24T23:57:18.427826+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "你好，数吉！  \n\n一切都准备好了，随时可以开始。  \n要是想让我动手做事（看 workspace 里的文件、执行命令、查 Git 状态、打开网页），直接吩咐就行。",
+    "mode": "direct",
+    "latency_ms": 3412.6742000007653,
+    "rag_hit": null,
+    "error": null,
+    "timestamp": "2026-05-24T23:57:21.841786+00:00"
+  }
+}

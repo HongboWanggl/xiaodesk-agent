@@ -1,0 +1,42 @@
+{
+  "trace_id": "2a5b5e0c0c334222ae1e76ee439718c2",
+  "created_at": "2026-05-25T03:22:12.072878+00:00",
+  "status": "running",
+  "query": "搜索今天的科技新闻",
+  "session_id": "default",
+  "route": {
+    "decision": "agent",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T03:22:13.202202+00:00"
+  },
+  "tools": {
+    "calls": [
+      {
+        "tool_name": "search_web",
+        "input": {
+          "query": "today tech news 2025"
+        },
+        "output": "共 5 条结果：\n\n[1] 标题: FUTURE Sci & Tech NEWS Apr 2025 Wk. 13-14 - YouTube\nURL: https://www.youtube.com/watch?v=onG8UR-i8X8\n摘要: Future #Business #TechnologyTrends Download FREE Books: www.311institute.com/insights Follow the BLOG: www.fanaticalfuturist.com Matt's\n\n[2] 标题: Tech News | Today's Latest Technology News - Reuters\nURL: https://www.reuters.com/technology\n摘要: Lenovo Q4 revenue tops estimates on strong PC sales; shares jump 15% · The Week in Numbers: SpaceX's IPO plans, Samsung settles dispute · SpaceX scrubs upgraded\n\n[3] 标题: Technology - Bloomberg.com\nURL: https://www.bloomberg.com/technology\n摘要: ... News on everything pertaining to technology. ... Key Speakers at The 2025 VivaTech Conference · Nvidia CEO Urges Super Micro to Tighten Up on Compliance.\n\n[4] 标题: TechNewsWorld - Technology News and Information\nURL: https://www.technewsworld.com\n摘要: Tech news, reviews and analysis of computing, enterprise IT, cybersecurity, mobile technology, cloud computing, tech industry trends, how-tos,\n\n[5] 标题: The Latest News in Technology - PCMag\nURL: https://www.pcmag.com/news\n摘要: Get the latest technology news and in-depth analysis from the expert analysts at PCMag."
+      },
+      {
+        "tool_name": "search_web",
+        "input": {
+          "query": "科技新闻 今天 2025年7月"
+        },
+        "output": "共 5 条结果：\n\n[1] 标题: 科技晚报ai速递：今日科技热点一览 丨2025年7月25日|Ai文章_晚报_2025年7月25日_科技_新浪新闻\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Fnews.sina.com.cn%2Fzx%2Fds%2F2025%2D07%2D25%2Fdoc%2Dinfhsrzr1782075.shtml&amp;rut=1928bf6680d2d5ab99541507067b0fc27ce7ec4651c8b7d8710564c34bb28674\n摘要: 2025年7月25日，SpaceX旗下&quot;星链&quot;卫星网络服务突发全球性中断，持续约2.5小时。 故障影响欧美等140个国家逾600万用户，最高峰收到6.1万份故障报告。\n\n[2] 标题: 科技新闻_央视网(cctv.com)\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Fnews.cctv.com%2Ftech%2Findex.shtml&amp;rut=a16501cc6a10a534593bc2b318b7eeca8dc5b534a11493360c0a3250a34d08f1\n摘要: 央视网(cctv.com)科技频道以全球视角，第一时间呈现最新科技资讯、独到的观点和前沿的科技产品信息，覆盖通信、互联网、IT产业、IT产品和科普探索等领域。洞察业界趋势，引领科技潮流。\n\n[3] 标题: 2025年7月全球科技领域重大事件综述 - 知乎\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Fzhuanlan.zhihu.com%2Fp%2F1934270916491195802&amp;rut=37df5968e1368fbe1b599bc63cda887cf79d6e3e5e21be3ab8eb335a01b709c6\n摘要: 7月26日，2025世界人工智能大会暨人工智能全球治理高级别会议盛大召开。 此次大会堪称科技界的一场饕餮盛宴，集中发布3000余项前沿展品，规模刷新历届纪录，涵盖大模型、AI终端、智能机器人等核心领域。 在大模型方面，40余款大模型集中展示，百家争鸣。\n\n[4] 标题: 【光明网】2025年度&quot;十大科技新闻事件&quot;&quot;十大科技热词&quot;出炉\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Fwww.cas.cn%2Fcm%2F202601%2Ft20260130_5099165.shtml&amp;rut=837c0b2222a6620522c281ff54eab61ad1e999ea0a0ba88b5a167af4d0448cc0\n摘要: 1月29日，中国科技新闻学会召开新闻发布会，发布了2025年度&quot;十大科技新闻事件&quot;&quot;十大科技热词&quot;。榜单聚焦&quot;国家战略与科技传播价值&quot;的双重价值，清晰地勾勒出中国作为一个科技大国，在2025年的系统性进展和整体性 ...\n\n[5] 标题: 2025国内十大科技新闻解读 - 新华网\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Fwww.news.cn%2Fliangzi%2F20251225%2F8c4f3d42625344daad5db5a5cac6d067%2Fc.html&amp;rut=cf52e6c11dc7f4d060695cc797070703ce6fed6c4ca8f25d06b1b6fb7d9df572\n摘要: 2025国内十大科技新闻解读-由中国科学技术大学联合国内多家科研机构共同构建的超导量子计算原型机&quot;祖冲之三号&quot;打破超导体系量子计算优越性世界纪录。"
+      },
+      {
+        "tool_name": "search_web",
+        "input": {
+          "query": "科技新闻 今天 2025年7月26日"
+        },
+        "output": "共 5 条结果：\n\n[1] 标题: 科技晚报AI速递：今日科技热点一览丨2025年7月26日 - 新浪新闻\nURL: https://news.sina.cn/2025-07-26/detail-infhuzhs1973956.d.html?vt=4\n摘要: 马斯克旗下Neuralink加入AI仿生眼研究让盲人复明的脑机设备何时落地？ 马斯克旗下Neuralink宣布与加州大学圣巴巴拉分校及西班牙机构合作，开展视觉\n\n[2] 标题: 2025年度“十大科技新闻事件”“十大科技热词”出炉 - 光明网科技频道\nURL: https://tech.gmw.cn/2026-01/29/content_38567657.htm\n摘要: # 2025年度“十大科技新闻事件”“十大科技热词”出炉. 来源：光明网2026-01-29 16:39. 2025年年初，DeepSeek AI智能助手在全球140个市场的应用商店下载榜中排名第一。其因显著降低模型训练成本而震动全球AI格局，引发国内外广泛关注和热议，被誉为“神秘的东方魔法”。. 2025年5月，全球首个融合量子密钥分发（QKD）和后量子加密算法（PQC）的分布式密码体系发布。同时，全球首例基于融合QKD和PQC的分布式密码系统的跨域量子密信电话横跨超1000公里成功接通。这意味着，QKD与分布式密码架构的深度融合将重塑全球通信安全边界。. 2025年7月9日，中国科学院发布嫦娥六号月球样品系列研究成果。其中，4项成果分别揭示了月背岩浆活动、月球古磁场、月幔水含量及月幔演化特征，首次为人类揭开了月球背面的演化历史。同时也表明，嫦娥六号样品的返回和研究创造了月球探测的历史。. 2025年7月19日，雅鲁藏布江下游水电工程正式开工。作为全球瞩目的超级能源工程之一，雅下水电工程规模相当于3座三峡水电站。工程建成后，每年可提供近3000亿千瓦时的清洁、可再生、零碳电力，足以满足逾3亿人年度用电需求。. 2025年8月2日，新一代神经拟态类脑计算机—Darwin Monkey（简称“悟空”）发布。“悟空”支持的脉冲神经元规模超过20亿，神经突触超过千亿，其神经元数量已接近猕猴大脑规模。这是国际上首台神经元规模超过20亿的基于专用神经拟态芯片的类脑计算机。. 2025年8月21日，国务院印发《关于深入实施“人工智能+”行动的意见》，提出加快实施6大重点行动，强化8项基础支撑能力，推动人工智能与经济社会各行业各领域广泛深度融合，加快形成人机协同、跨界融合、共创分享的智能经济和智能社会新形态。. 2025年9月，首个全国科普月成功举办，主题为“科技改变生活创新赢得未来”。\n\n[3] 标题: 美股重點新聞摘要2025年7月26日\nURL: https://news.cnyes.com/news/id/6077471\n摘要: # 美股重點新聞摘要2025年7月26日. 鉅亨網新聞中心2025-07-26 08:00. ###### 美股連創新高泡沫疑雲再起 分析師憂重演網路泡沫. cover image of news article. 據《金融時報》周五（25 日）報導，華爾街今夏持續上漲推升股票估值接近歷史新高，但分析師警告「狂熱」市場正進入泡沫區間。標普 500 指數本月多次創下歷史新高，美國企業債券相對政府債券的利差降至數十年來最低水準，與川普貿易戰引發的 4 月暴跌形成強烈對比。儘管美國總統川普簽署的貿易協議確認美國進口關稅創數十年新高，市場泡沫跡象仍不斷湧現。全文詳讀. ###### 川普擬用關稅收入發紅包 專家憂心重演疫情通膨. 據《CNBC》周五（25 日）報導，美國總統川普表示政府正考慮利用向貿易夥伴加徵關稅的收入，向部分消費者發放退稅。但專家警告此舉可能加劇通膨壓力並擴大聯邦預算赤字。川普表示：「我們想做的大事是償還債務，但我們也在考慮退稅。對特定收入水準的民眾發放小額退稅可能很不錯。」全文詳讀. ###### 川普：強勢美元好聽 弱美元才有利美國製造與出口. 美國總統川普周五 (25 日) 對美元強勢表達了複雜的看法。他指出，儘管強勢美元「聽起來不錯」，在心理層面也讓人感覺良好，但較弱的貨幣對美國製造商和出口商帶來更大的經濟利益。川普表示，「當我們擁有強勢美元時，會發生一件事：聽起來很不錯，但觀光客不會來，你也賣不出拖拉機、卡車，什麼東西都賣不出去。」全文詳讀. ###### 英特爾宣布拆分網通業務為獨立公司 陳立武啟動全面重組. 英特爾 (INTC-US）週五 (26 日) 啟動資產瘦身計畫，宣布將旗下網路與通訊 (Networking and Communications) 業務拆分為獨立公司，並已啟動尋找外部投資人的程序。這項策略調整，標誌著新任執行長陳立武 (Lip\n\n[4] 标题: 多所高校成果入选“2025年中国十大科技进展新闻”\nURL: https://www.edu.cn/ke_yan_yu_fa_zhan/gao_xiao_cheng_guo/gao_xiao_zi_xun/202601/t20260127_2717534.shtml\n摘要: # 多所高校成果入选“2025年中国十大科技进展新闻”-高校科技-中国教育和科研计算机网CERNET. 1月26日，由中国科学院、中国工程院主办，中国科学院学部工作局、中国科学报社承办，中国科学院院士和中国工程院院士投票评选的2025年中国十大科技进展新闻、世界十大科技进展新闻在北京揭晓。. 中国科学院副院长、党组副书记吴朝晖，中国工程院党组成员、副院长李仲平出席会议并致辞。中国科学院学部工作局局长王笃金、中国工程院办公厅副主任于泽华为2025年中国十大科技进展新闻入选团队颁发纪念证书及纪念牌。. **1.中国“人造太阳”EAST创造“亿度千秒”世界纪录**. 1月20日，我国有“人造太阳”之称的全超导托卡马克核聚变实验装置（EAST）在安徽合肥创造新世界纪录，首次完成1亿摄氏度1066秒“高质量燃烧”，标志着我国聚变能源研究实现从基础科学向工程实践的重大跨越，对人类加快实现聚变发电具有重要意义。EAST形如“巨罐”，集“超高温”“超低温”“超高真空”“超强磁场”“超大电流”等尖端技术于一体，近百万个零部件协同工作，拥有专利近2000项。十余年来，EAST历经15万多次实验，最终实现“亿度千秒”的长脉冲高约束模等离子体运行，攀上新的科学高峰。. 1月20日，成立仅一年多的深度求索（DeepSeek）公司，推出新一代大模型R1，在性能比肩OpenAI o1正式版的同时，实现了超低训练成本，并且全面开源，给全球人工智能（AI）界带来了一场“地震”。美国硅谷顶级投资人马克·安德森惊呼，AI的“斯普特尼克时刻”来了。业内人士表示，从某种角度说，DeepSeek-R1的横空出世意味着中国在模型研发方面从模仿OpenAI走向了超越。传播内容认知全国重点实验室首席科学家张勇东表示：“DeepSeek-R1是AI 大模型领域的一次重大突破，不仅挑战了OpenAI的领先地位，还为AI技术发展\n\n[5] 标题: 中国科技网\nURL: https://www.stdaily.com\n摘要: ### 科技日报报系. 300米高空“穿针引线”，杭州第一高楼“云眼”初绽. ### 我国生态保护补偿机制“再升级”. ### 两部门印发《推进生态综合补偿实施方案》. ### 夏季降水频繁事故多发 公安部交管局发出提示. ### 为中小学基本办学条件划底线，四部门联合发文. ### 司法部：数智化手段提升涉企行政执法质效. ### 翦知湣：极地研究进入“科学深耕”阶段. ### 彭永臻：污水处理技术创新不能止步. ### 吴宜灿：瞄准社会需求，做有用的科研. ### 刘合：打造中国“数字石油工人”. ### 直击神舟二十三号乘组出征现场. ### 537天！中国万米深海腐蚀试验实现全球最长周期突破. ### 为啥一定要在空间站种水稻？. ### 全球出货第一！消费级无人机锂电硬核领跑. ### 新疆三农智库研究中心揭牌成立. ### 湖南出台《进一步加强科技赋能公共安全的若干举措》. ### 上海科技节：“科学之星”闪耀红毯. ### 一面科创一面人文  上海6G信通智谷种下产业“美学绿洲”. ### 2025化工园区综合竞争力百强名单公布 成都这一园区上榜. ### 最高补助3000万元，福建大力支持引培企业研发机构. ### 云南：构建长效机制 系统守护生物多样性之美. ### 福建泉州：打造全国创新成果转化节点城市. ### 天津静海团泊健康城打好“三张牌”构建“双航母”. ### 友情链接. #### 抱歉，您使用的浏览器版本过低或开启了浏览器兼容模式，这会影响您正常浏览本网页. ### 您可以进行以下操作:. ## 1.将浏览器切换回极速模式. ## 2.点击下面图标升级或更换您的浏览器. ## 3.暂不升级，继续浏览."
+      }
+    ],
+    "total_rounds": 0,
+    "started_at": "2026-05-25T03:22:16.412831+00:00",
+    "finished_at": ""
+  },
+  "response": null
+}

@@ -1,0 +1,27 @@
+{
+  "trace_id": "bd61b9407c034b73851149ee07d72e7a",
+  "created_at": "2026-05-25T02:51:01.587765+00:00",
+  "status": "success",
+  "query": "总结我上传的文档",
+  "session_id": "default",
+  "route": {
+    "decision": "rag",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T02:51:02.749186+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "Based on the retrieved knowledge base chunks, your uploaded documents contain:\n\n1. **`.env` configuration** – local embeddings using `sentence-transformers/all-MiniLM-L6-v2` on CPU; `OPENAI_API_KEY` only required for chat; warning to delete or rename `chroma_db` collection if switching from OpenAI embeddings to avoid dimension mismatch.\n\n2. **Graph algorithm snippet** – a garbled fragment describing a two‑DFS check for strong connectivity (likely `IsSCCG`). It attempts to verify that for every ordered pair of vertices `(u, v)`, there is a path from `u` to `v` (and possibly back), which is a naive all‑pairs reachability test.\n\n*(These summaries come from the chunks retrieved right now; the R script you uploaded earlier is in memory but was not among the current retrieval results.)*",
+    "mode": "rag",
+    "latency_ms": 40053.29340000026,
+    "rag_hit": true,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T02:51:42.804900+00:00"
+  }
+}

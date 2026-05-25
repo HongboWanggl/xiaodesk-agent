@@ -1,0 +1,47 @@
+{
+  "trace_id": "39c348d9056147188fa725bdaba2b03f",
+  "created_at": "2026-05-25T04:36:26.924295+00:00",
+  "status": "success",
+  "query": "Review this system design against best practices in the knowledge base",
+  "session_id": "default",
+  "route": {
+    "decision": "agent",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T04:36:42.280166+00:00"
+  },
+  "tools": {
+    "calls": [
+      {
+        "tool_name": "filesystem__directory_tree",
+        "input": {
+          "path": "C:\\Users\\19367\\Desktop\\XiaoDesk\\workspace"
+        },
+        "output": "[\n  {\n    \"name\": \"test_hello.txt\",\n    \"type\": \"file\"\n  }\n]"
+      },
+      {
+        "tool_name": "filesystem__read_text_file",
+        "input": {
+          "path": "C:\\Users\\19367\\Desktop\\XiaoDesk\\workspace\\test_hello.txt"
+        },
+        "output": "Hello"
+      }
+    ],
+    "total_rounds": 0,
+    "started_at": "2026-05-25T04:36:58.590632+00:00",
+    "finished_at": "2026-05-25T04:37:33.517659+00:00"
+  },
+  "response": {
+    "answer": "Let me check the knowledge base for relevant best practices.",
+    "mode": "agent",
+    "latency_ms": 51237.28610000035,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T04:37:33.517659+00:00"
+  }
+}

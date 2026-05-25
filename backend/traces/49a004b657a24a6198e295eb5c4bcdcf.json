@@ -1,0 +1,27 @@
+{
+  "trace_id": "49a004b657a24a6198e295eb5c4bcdcf",
+  "created_at": "2026-05-25T02:44:10.243562+00:00",
+  "status": "success",
+  "query": "知识库里有什么",
+  "session_id": "default",
+  "route": {
+    "decision": "rag",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T02:44:11.445976+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "Knowledge base: one incomplete R script — box plots of `Y` vs. `X15`, `X23`, `X28`, `X36` proportions with mean markers. (From memory)",
+    "mode": "rag",
+    "latency_ms": 13581.395899997005,
+    "rag_hit": true,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T02:44:25.028331+00:00"
+  }
+}

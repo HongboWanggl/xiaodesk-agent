@@ -1,0 +1,27 @@
+{
+  "trace_id": "844d33ba28054ab59d9cd1273a208111",
+  "created_at": "2026-05-25T02:50:29.141923+00:00",
+  "status": "success",
+  "query": "知识库里有什么",
+  "session_id": "default",
+  "route": {
+    "decision": "rag",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T02:50:30.568244+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "Retrieved context is empty, so this is from conversation memory:\n\nYour knowledge base currently contains:\n\n- **Incomplete R script** — `ggplot2` boxplots of `Y` vs proportions (`X15`, `X23`, `X28`, `X36`), with mean points overlaid (last plot unfinished).\n- **`.env` setup notes** — local embeddings (`all-MiniLM-L6-v2`, CPU), API key only needed for chat, and a warning to reset ChromaDB after switching embedding models.",
+    "mode": "rag",
+    "latency_ms": 12305.158999999549,
+    "rag_hit": true,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T02:50:42.873882+00:00"
+  }
+}

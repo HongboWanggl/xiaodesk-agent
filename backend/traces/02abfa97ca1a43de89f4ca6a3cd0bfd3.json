@@ -1,0 +1,27 @@
+{
+  "trace_id": "02abfa97ca1a43de89f4ca6a3cd0bfd3",
+  "created_at": "2026-05-25T02:18:19.194669+00:00",
+  "status": "success",
+  "query": "查看 git status",
+  "session_id": "default",
+  "route": {
+    "decision": "mcp_tool",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T02:18:20.341310+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "目前无法执行 `git status`，因为 MCP 工具服务未就绪，Git 工具不可用。\n\n您可以尝试：\n- 确认 MCP 服务是否已连接并重启客户端。\n- 直接在终端中手动运行 `git status` 查看仓库状态。\n\n（提示：MCP 工具服务未就绪，已改为普通对话回答。）",
+    "mode": "mcp_tool",
+    "latency_ms": 1231.058999997913,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T02:18:21.573910+00:00"
+  }
+}

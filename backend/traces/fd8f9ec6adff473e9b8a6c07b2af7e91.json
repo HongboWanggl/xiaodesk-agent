@@ -1,0 +1,27 @@
+{
+  "trace_id": "fd8f9ec6adff473e9b8a6c07b2af7e91",
+  "created_at": "2026-05-25T04:34:40.123431+00:00",
+  "status": "success",
+  "query": "根据知识库解释RAG",
+  "session_id": "default",
+  "route": {
+    "decision": "rag",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T04:34:43.518927+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "Based on the knowledge base, here's a summary of **RAG (Retrieval-Augmented Generation)** in XiaoDesk:\n\n- **Hybrid retrieval** — Combines semantic search (via embeddings) and keyword search\n- **Top-k = 4** — Retrieves the 4 most relevant document chunks\n- **Relevance threshold = 0.35** — If no chunk scores above 0.35, it falls back to direct answer mode\n- **Chunking strategy:** `RuleBasedChunkRouter` with priority: recursive → hierarchical → semantic, chunk size = 1000, overlap = 200\n- **Embedding model:** `sentence-transformers/all-MiniLM-L6-v2` (local, CPU, no API key needed for indexing)\n- **Vector DB:** Chroma\n- **Source tracking:** Each retrieved chunk includes the source filename and chunk_id\n\nIn short: when you ask a question, XiaoDesk searches your uploaded documents, finds the most relevant pieces, and uses them to generate a grounded answer.",
+    "mode": "rag",
+    "latency_ms": 2601.2545000012324,
+    "rag_hit": true,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T04:34:46.120989+00:00"
+  }
+}

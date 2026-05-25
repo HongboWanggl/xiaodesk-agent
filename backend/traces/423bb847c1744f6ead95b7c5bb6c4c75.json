@@ -1,0 +1,27 @@
+{
+  "trace_id": "423bb847c1744f6ead95b7c5bb6c4c75",
+  "created_at": "2026-05-25T02:21:46.857297+00:00",
+  "status": "success",
+  "query": "你的搜索策略是什么",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T02:21:48.191361+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "我的搜索策略是基于 **混合检索（Hybrid Search）**，融合了语义检索与关键词检索，确保既能理解含义又能精确匹配。具体机制如下：\n\n---\n\n### 1️⃣ 两路并行检索\n- **语义检索**：将用户问题通过嵌入模型（`sentence-transformers/all-MiniLM-L6-v2`）转为向量，在 Chroma 向量库中做相似度搜索。\n- **关键词检索**：使用经典的关键词匹配算法（如 BM25 或规则分词）直接匹配文档内容。\n\n### 2️⃣ 分数融合与排序\n两路结果通过加权融合（如 RRF，Reciprocal Rank Fusion）得出最终相关性分数，取 **top‑k=4** 个最相关的文档块。\n\n### 3️⃣ 相关性阈值降级\n- 若最高融合分数 **低于 0.35**，则认为知识库无可靠匹配，自动**降级为直接回答模式**（即不使用检索结果），避免注入无关片段干扰答案。\n- 分数 ≥ 0.35 时，将检索到的文档块注入提示中，并附带来源文件名与 `chunk_id`。\n\n### 4️⃣ 文档分块策略\n所有知识库文档均经过 **Rule‑Based Chunk Router**，依次尝试递归、分层、语义分块，以 **块大小 1000 字符**、**重叠 200 字符** 的方式切分，确保上下文连贯性。\n\n---\n\n这种设计兼顾了 **准确率**（关键词匹配）与 **理解深度**（语义匹配），同时通过阈值避免 “幻觉式引用”。",
+    "mode": "direct",
+    "latency_ms": 11605.167399997299,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T02:21:59.798191+00:00"
+  }
+}

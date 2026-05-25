@@ -19,7 +19,7 @@ from backend.rag.config import RAGConfig
 from backend.rag.exceptions import RAGInitializationError
 from backend.rag.llm_setup import LLMFactory
 from backend.skills.base import execute_tool, get_local_tools
-
+from backend.trace.collector import TraceCollector
 _logger = logging.getLogger(__name__)
 
 _MCP_SYSTEM_PREFIX = """你是 XiaoDesk 桌面智能助手，当前处于 **MCP 工具模式**。
@@ -31,11 +31,30 @@ _MCP_SYSTEM_PREFIX = """你是 XiaoDesk 桌面智能助手，当前处于 **MCP 
 """
 
 
+def _build_mcp_synthesizer_context(
+    system_msg: BaseMessage,
+    user_msg: BaseMessage,
+    tool_records: list[ToolCallRecord],
+) -> list[BaseMessage]:
+    """构建 MCP synthesizer（主模型）的干净上下文。"""
+    parts = ["MCP 工具执行结果如下：", ""]
+    for i, rec in enumerate(tool_records, 1):
+        preview = str(rec.output)[:1200]
+        parts.append(f"### {rec.tool_name}（{i}）\n{preview}\n")
+    parts.append("请基于以上 MCP 工具返回的信息，用中文简洁汇报结果。")
+    return [
+        system_msg,
+        user_msg,
+        HumanMessage(content="\n".join(parts)),
+    ]
+
+
 def run_mcp_tool(
     question: str,
     *,
     self_awareness: str = "",
     memory: MemoryContext | None = None,
+    collector: TraceCollector | None = None,
 ) -> ToolRunResult | None:
     """
     执行 MCP 工具链。返回 None 表示应 fallback 到 direct。
@@ -53,22 +72,35 @@ def run_mcp_tool(
     try:
         config = RAGConfig()
         llm = LLMFactory().create(config)
+        fast_model = config.LLM_MODEL_FAST
+        llm_fast = (
+            LLMFactory().create(config, model=fast_model) if fast_model else None
+        )
         tools = _tools_for_mcp_mode()
         if not tools:
             _logger.info("[MCP] fallback triggered reason=no_tools")
             return None
 
         llm_with_tools = llm.bind_tools(tools)
+        llm_fast_with_tools = llm_fast.bind_tools(tools) if llm_fast else None
         messages = _build_messages(q, self_awareness=self_awareness, memory=mem)
 
-        ai_msg = invoke_llm(llm_with_tools, messages, tag="mcp_tool_runner")
+        tool_decider = llm_fast_with_tools or llm_with_tools
+        _logger.warning(
+            "[diag] mcp models: main=%s fast=%s (config_fast=%s) tool_decider=%s",
+            getattr(getattr(llm_with_tools, 'client', None), 'model', '?'),
+            getattr(getattr(llm_fast_with_tools, 'client', None), 'model', None) if llm_fast_with_tools else 'None',
+            fast_model or 'None',
+            'llm_fast' if llm_fast_with_tools else 'llm_main',
+        )
+        ai_msg = invoke_llm(tool_decider, messages, tag="mcp_tool_runner")
         if not getattr(ai_msg, "tool_calls", None):
             return ToolRunResult(answer=_content_to_str(ai_msg))
 
         tool_records: list[ToolCallRecord] = []
         messages.append(ai_msg)  # 原样保留 reasoning_content / additional_kwargs
         for tc in ai_msg.tool_calls:
-            rec = _run_single_tool_call(tc)
+            rec = _run_single_tool_call(tc, collector)
             tool_records.append(rec)
             messages.append(
                 ToolMessage(
@@ -77,7 +109,11 @@ def run_mcp_tool(
                 )
             )
 
-        final = invoke_llm(llm_with_tools, messages, tag="mcp_tool_runner_final")
+        # 最终回答使用主模型 + 干净上下文（不含 planner assistant 历史）
+        synth_msgs = _build_mcp_synthesizer_context(
+            messages[0], messages[-1], tool_records
+        )
+        final = invoke_llm(llm_with_tools, synth_msgs, tag="mcp_tool_runner_final")
         return ToolRunResult(answer=_content_to_str(final), tool_calls=tool_records)
     except RAGInitializationError as exc:
         _logger.warning("mcp_tool_runner LLM unavailable: %s", exc)
@@ -117,13 +153,22 @@ def _build_messages(
     return messages
 
 
-def _run_single_tool_call(tool_call: dict[str, Any]) -> ToolCallRecord:
+def _run_single_tool_call(
+    tool_call: dict[str, Any], collector: TraceCollector | None = None
+) -> ToolCallRecord:
     name = str(tool_call.get("name", "")).strip()
     args = tool_call.get("args") or {}
     if not isinstance(args, dict):
         args = {}
     _logger.info("[MCP] tool invoked (llm) name=%s args=%r", name, args)
-    output = execute_tool(name, args)
+    try:
+        output = execute_tool(name, args)
+    except Exception:
+        if collector is not None:
+            collector.record_tool_call(tool_name=name, input=args, output="<error>")
+        raise
+    if collector is not None:
+        collector.record_tool_call(tool_name=name, input=args, output=output)
     return ToolCallRecord(tool_name=name, input=args, output=output)
 
 

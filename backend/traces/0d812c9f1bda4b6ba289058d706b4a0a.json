@@ -1,0 +1,22 @@
+{
+  "trace_id": "0d812c9f1bda4b6ba289058d706b4a0a",
+  "created_at": "2026-05-23T17:50:24.196782+00:00",
+  "status": "success",
+  "query": "你好",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-23T17:50:24.201457+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "你好！我是 XiaoDesk 桌面智能助手，随时为你提供技术解答和开发支持。有什么我可以帮你的吗？",
+    "mode": "direct",
+    "latency_ms": 3347.1037999988766,
+    "rag_hit": null,
+    "error": null,
+    "timestamp": "2026-05-23T17:50:27.549814+00:00"
+  }
+}

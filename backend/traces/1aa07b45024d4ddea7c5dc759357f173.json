@@ -1,0 +1,40 @@
+{
+  "trace_id": "1aa07b45024d4ddea7c5dc759357f173",
+  "created_at": "2026-05-25T02:17:36.907774+00:00",
+  "status": "success",
+  "query": "列出backend目录",
+  "session_id": "default",
+  "route": {
+    "decision": "mcp_tool",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T02:17:38.240394+00:00"
+  },
+  "tools": {
+    "calls": [
+      {
+        "tool_name": "filesystem__directory_tree",
+        "input": {
+          "path": "C:\\Users\\19367\\Desktop\\XiaoDesk\\workspace\\backend"
+        },
+        "output": "MCP error -32602: Input validation error: Invalid arguments for tool directory_tree: [\n  {\n    \"expected\": \"array\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"excludePatterns\"\n    ],\n    \"message\": \"Invalid input: expected array, received null\"\n  }\n]"
+      }
+    ],
+    "total_rounds": 0,
+    "started_at": "2026-05-25T02:17:39.524059+00:00",
+    "finished_at": "2026-05-25T02:18:03.028512+00:00"
+  },
+  "response": {
+    "answer": "我来查看项目中的 `backend` 目录内容。根据工作目录限制，我将在当前工作目录 `C:\\Users\\19367\\Desktop\\XiaoDesk\\workspace` 下执行 `dir backend` 命令。\n\n<tool_calls>\n<tool_call name=\"shell__run_shell_command\">\n{\"command\": \"dir backend\"}\n</tool_call>\n</tool_calls>\n\n（提示：MCP 工具服务未就绪，已改为普通对话回答。）",
+    "mode": "direct",
+    "latency_ms": 24787.567300001683,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T02:18:03.028512+00:00"
+  }
+}

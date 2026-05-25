@@ -1,0 +1,27 @@
+{
+  "trace_id": "67b46aa75bbe493d804dfe86c59bded3",
+  "created_at": "2026-05-25T02:50:42.887261+00:00",
+  "status": "success",
+  "query": "根据上传资料概括",
+  "session_id": "default",
+  "route": {
+    "decision": "rag",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T02:50:44.158368+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "Based on your uploaded materials:\n\n1. **R script (incomplete)** – ggplot2 boxplots of `Y` vs proportions `X15`, `X23`, `X28`, `X36`, with mean points overlaid; the last plot is unfinished.\n2. **`.env` setup** – local embeddings via `sentence-transformers/all-MiniLM-L6-v2` on CPU, API key only required for chat, and a warning to delete/recreate `chroma_db` if switching from OpenAI embeddings.",
+    "mode": "rag",
+    "latency_ms": 17407.516200000828,
+    "rag_hit": true,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T02:51:01.567240+00:00"
+  }
+}

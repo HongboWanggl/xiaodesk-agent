@@ -1,0 +1,22 @@
+{
+  "trace_id": "98f20a27009b45c8a656e18c783697f1",
+  "created_at": "2026-05-23T17:56:56.243144+00:00",
+  "status": "success",
+  "query": "你的向量数据库用的是什么",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-23T17:56:56.247144+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "我的向量数据库使用的是 **Chroma**，结合 embedding 进行语义检索，用于存储和查询文档块的向量表示。",
+    "mode": "direct",
+    "latency_ms": 3549.747600001865,
+    "rag_hit": null,
+    "error": null,
+    "timestamp": "2026-05-23T17:56:59.797738+00:00"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "trace_id": "a9f8e28afec448c58b0882ca141a4adf",
+  "created_at": "2026-05-23T17:55:58.922740+00:00",
+  "status": "success",
+  "query": "Describe your memory architecture",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-23T17:55:58.927065+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "Here’s a breakdown of my memory architecture:\n\n---\n\n### 1. **Fact Extraction**\nAfter each conversation, the system automatically extracts **structured facts** from our interaction — things like your name, preferences, tool settings, or any information you explicitly shared. This happens automatically without manual input.\n\n### 2. **Layered Storage (Hot & Warm)**\nFacts are stored in an **SQLite** database and split into two tiers:\n\n| Tier | Purpose | Current Size | Injection Location |\n|------|---------|--------------|-------------------|\n| **Hot Memory** | Recent, frequently used, high-importance facts | 251 entries max | Injected directly into the **conversation context** (visible to me immediately) |\n| **Warm Memory** | Older or lower-importance facts that have been downgraded | 24 entries | Injected into the **system message** as background knowledge (less prominent) |\n\n### 3. **Memory Injection Strategy**\nWhen you send a new query:\n- **Hot memories** are appended to the dialogue context, so I treat them as recent, active knowledge.\n- **Warm memories** are placed in the system prompt, giving me reference material without polluting the immediate conversation flow.\n\n### 4. **Automatic Tier Management**\nWhen hot memory reaches its 251‑entry limit, a **batch downgrade** is triggered. Each fact is scored using:\n- Citation frequency\n- Time decay (older facts lose relevance)\n- Importance rating\n- Capacity pressure\n\nThe lowest-scoring facts are moved to warm memory to free up space.\n\n### 5. **Context Pruning**\nIf the total context exceeds the model’s token limit, I prioritize **recent conversation turns**. Older messages are trimmed first, while extracted facts (hot/warm memory) are preserved as long as possible.\n\n### 6. **Separation from File Knowledge**\nMy memory of our conversations (stored in SQLite) is entirely independent from the knowledge retrieved from uploaded files. File content is chunked, embedded, and stored in a **Chroma vector database** — that retrieval system has no overlap with the personal memory pipeline.\n\n---\n\nIn short: I remember what you tell me across time, prioritize the most relevant facts, and keep the rest as gentle background knowledge — all updated and tiered automatically.",
+    "mode": "direct",
+    "latency_ms": 17222.442800000863,
+    "rag_hit": null,
+    "error": null,
+    "timestamp": "2026-05-23T17:56:16.149830+00:00"
+  }
+}

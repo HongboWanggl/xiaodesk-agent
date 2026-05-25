@@ -1,0 +1,27 @@
+{
+  "trace_id": "598da71031334fc28e462246ba2d6fe5",
+  "created_at": "2026-05-25T02:46:36.234516+00:00",
+  "status": "success",
+  "query": "知识库里有什么",
+  "session_id": "default",
+  "route": {
+    "decision": "rag",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T02:46:37.387532+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "Your knowledge base contains one document: an incomplete R script using `ggplot2` to create boxplots of `Y` vs. `X15`, `X23`, `X28`, and `X36` proportions, with mean points added. The last plot is unfinished.",
+    "mode": "rag",
+    "latency_ms": 3399.480799998855,
+    "rag_hit": true,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T02:46:40.787665+00:00"
+  }
+}

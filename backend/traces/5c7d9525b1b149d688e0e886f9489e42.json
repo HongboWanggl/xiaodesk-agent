@@ -1,0 +1,27 @@
+{
+  "trace_id": "5c7d9525b1b149d688e0e886f9489e42",
+  "created_at": "2026-05-25T02:45:18.480456+00:00",
+  "status": "success",
+  "query": "总结我上传的文档",
+  "session_id": "default",
+  "route": {
+    "decision": "rag",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T02:45:19.811220+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "Your uploaded document is an incomplete R script using `ggplot2` to draw boxplots of categorical `Y` against four proportion variables (`X15`, `X23`, `X28`, `X36`), with mean points marked. The final plot is not finished.",
+    "mode": "rag",
+    "latency_ms": 7940.351000001101,
+    "rag_hit": true,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T02:45:27.752857+00:00"
+  }
+}

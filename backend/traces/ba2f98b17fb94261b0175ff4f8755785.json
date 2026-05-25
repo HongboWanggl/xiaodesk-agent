@@ -1,0 +1,27 @@
+{
+  "trace_id": "ba2f98b17fb94261b0175ff4f8755785",
+  "created_at": "2026-05-25T02:49:10.716913+00:00",
+  "status": "success",
+  "query": "根据上传资料概括",
+  "session_id": "default",
+  "route": {
+    "decision": "rag",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T02:49:11.974842+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "The uploaded material contains two parts:\n\n1. **`.env` setup notes** — local HuggingFace embeddings (`all-MiniLM-L6-v2`, CPU); no API key needed for upload/indexing, but an OpenAI key is required for chat. Warns about potential ChromaDB dimension mismatches when switching from OpenAI embeddings.\n\n2. **Graph algorithm fragment** — a connectivity check (likely for a directed graph) using two DFS passes per vertex pair; the code is incomplete with garbled characters.\n\n*(Summarized from the retrieved document chunks.)*",
+    "mode": "rag",
+    "latency_ms": 31384.48779999817,
+    "rag_hit": true,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T02:49:43.360111+00:00"
+  }
+}

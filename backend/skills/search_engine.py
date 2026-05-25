@@ -20,7 +20,7 @@ from urllib.parse import quote_plus
 import requests
 
 from backend.core.env_loader import get_dotenv_value
-
+from concurrent.futures import ThreadPoolExecutor, FIRST_COMPLETED, wait
 _logger = logging.getLogger(__name__)
 
 _DEFAULT_UA = "Mozilla/5.0 (compatible; XiaoDesk/1.0)"
@@ -64,48 +64,47 @@ def perform_search(query: str, *, max_results: int | None = None) -> list[Search
         _logger.info("[search_web] MOCK mode query=%r", q[:80])
         return _mock_results(q, limit)
 
-    attempts: list[str] = []
-
+   # --- 并发 failover: 谁先返回用谁 ---
     tavily_key = get_dotenv_value("TAVILY_API_KEY")
-    if tavily_key:
-        try:
-            results = _search_tavily(q, tavily_key, limit)
-            if results:
-                _logger.info("[search_web] Tavily ok query=%r count=%d", q[:60], len(results))
-                return results
-            attempts.append("Tavily：未返回任何结果")
-        except Exception as exc:
-            attempts.append(f"Tavily：{exc}")
-            _logger.warning("[search_web] Tavily failed: %s", exc)
-
     brave_key = get_dotenv_value("BRAVE_API_KEY")
-    if brave_key:
-        try:
-            results = _search_brave(q, brave_key, limit)
-            if results:
-                _logger.info("[search_web] Brave ok query=%r count=%d", q[:60], len(results))
-                return results
-            attempts.append("Brave Search：未返回任何结果")
-        except Exception as exc:
-            attempts.append(f"Brave Search：{exc}")
-            _logger.warning("[search_web] Brave failed: %s", exc)
 
-    try:
-        results = _search_duckduckgo(q, limit)
-        if results:
-            _logger.info("[search_web] DuckDuckGo ok query=%r count=%d", q[:60], len(results))
-            return results
-        attempts.append("DuckDuckGo：未返回任何结果（该源对中文/新闻类查询覆盖有限）")
-    except Exception as exc:
-        attempts.append(f"DuckDuckGo：{exc}")
-        _logger.warning("[search_web] DuckDuckGo failed: %s", exc)
+    futures_map: dict = {}
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        if tavily_key:
+            futures_map[pool.submit(_search_tavily, q, tavily_key, limit)] = "Tavily"
+        if brave_key:
+            futures_map[pool.submit(_search_brave, q, brave_key, limit)] = "Brave Search"
+        # DuckDuckGo always as last resort
+        ddg_future = pool.submit(_search_duckduckgo, q, limit)
+        futures_map[ddg_future] = "DuckDuckGo"
+
+        attempts: list[str] = []
+        pending = set(futures_map.keys())
+
+        while pending:
+            done, pending = wait(pending, timeout=10.0, return_when=FIRST_COMPLETED)
+            if not done and pending:
+                continue  # timeout but some still running
+            for future in done:
+                backend_name = futures_map[future]
+                try:
+                    results = future.result(timeout=0)
+                    if results:
+                        _logger.info("[search_web] %s ok query=%r count=%d", backend_name, q[:60], len(results))
+                        # Cancel remaining futures
+                        for f in pending:
+                            f.cancel()
+                        return results
+                    attempts.append(f"{backend_name}：未返回任何结果")
+                except Exception as exc:
+                    attempts.append(f"{backend_name}：{exc}")
+                    _logger.warning("[search_web] %s failed: %s", backend_name, exc)
 
     hint = (
         "请在项目根 `.env` 配置至少一项：`TAVILY_API_KEY`（推荐）或 `BRAVE_API_KEY`。"
     )
     detail = "；".join(attempts) if attempts else "无可用搜索后端"
     raise SearchEngineError(f"联网搜索失败：{detail}。{hint}", attempts=attempts)
-
 
 def format_results_for_llm(results: list[SearchResult]) -> str:
     """格式化为 Agent observation。"""

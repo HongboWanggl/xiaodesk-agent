@@ -1,0 +1,22 @@
+{
+  "trace_id": "0166e8b50c0d40f2b241d9601ce93547",
+  "created_at": "2026-05-23T17:09:05.323577+00:00",
+  "status": "success",
+  "query": "今天发生的最大的事情是什么",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-23T17:09:05.326578+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "我来帮您搜索一下今天的重大新闻。\n\n<search_web>\n<query>今天重大新闻 2026年1月3日</query>\n</search_web>",
+    "mode": "direct",
+    "latency_ms": 9666.656299999886,
+    "rag_hit": null,
+    "error": null,
+    "timestamp": "2026-05-23T17:09:14.994192+00:00"
+  }
+}

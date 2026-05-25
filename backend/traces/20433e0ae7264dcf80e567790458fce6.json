@@ -1,0 +1,22 @@
+{
+  "trace_id": "20433e0ae7264dcf80e567790458fce6",
+  "created_at": "2026-05-23T17:58:58.228397+00:00",
+  "status": "success",
+  "query": "List all files and directories under the workspace folder",
+  "session_id": "default",
+  "route": {
+    "decision": "mcp_tool",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-23T17:58:58.232830+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "（模型未返回文本）",
+    "mode": "mcp_tool",
+    "latency_ms": 6000.878999999259,
+    "rag_hit": null,
+    "error": null,
+    "timestamp": "2026-05-23T17:59:04.234419+00:00"
+  }
+}

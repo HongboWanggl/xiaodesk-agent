@@ -1,0 +1,27 @@
+{
+  "trace_id": "25a0c131bc33429d92037bde327a7328",
+  "created_at": "2026-05-25T02:08:03.136860+00:00",
+  "status": "success",
+  "query": "从知识库里检索关于用户认证的内容",
+  "session_id": "default",
+  "route": {
+    "decision": "rag",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T02:08:04.198717+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "根据当前检索结果，知识库中**没有找到关于用户认证（User Authentication）的相关内容**。\n\n如果你想了解常见的用户认证实现方式，我可以结合通用知识简要说明：\n- **JWT（JSON Web Token）**：无状态认证，服务端签发令牌，客户端每次请求携带\n- **OAuth 2.0**：第三方授权登录（如 Google、GitHub）\n- **Session-based**：服务端维护会话状态，客户端通过 Cookie 传递 session ID\n- **API Key**：适用于机器间通信的简单密钥认证\n\n以上为一般性说明，不来自你的文档。如果需要补充认证模块的文档，请上传相关文件。",
+    "mode": "rag",
+    "latency_ms": 6194.482200000493,
+    "rag_hit": true,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T02:08:10.394157+00:00"
+  }
+}

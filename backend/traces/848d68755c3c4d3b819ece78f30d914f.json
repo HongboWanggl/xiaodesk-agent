@@ -1,0 +1,27 @@
+{
+  "trace_id": "848d68755c3c4d3b819ece78f30d914f",
+  "created_at": "2026-05-25T22:00:21.600743+00:00",
+  "status": "success",
+  "query": "解释一下什么是向量数据库，它和传统数据库有什么不同",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T22:00:25.334170+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "**向量数据库**是一种专门存储和检索高维向量（embedding）的数据库，通过向量间的距离（如余弦相似度、欧氏距离）进行语义搜索，而非精确匹配。\n\n## 与传统数据库的区别\n\n| 维度 | 向量数据库 | 传统数据库（如 MySQL） |\n|------|-----------|----------------------|\n| **数据模型** | 高维向量 + 元数据 | 结构化行/列数据 |\n| **查询方式** | 近似最近邻（ANN）搜索 | 精确匹配、范围查询、JOIN |\n| **索引结构** | HNSW、IVF、PQ 等 | B+树、哈希索引 |\n| **匹配逻辑** | 语义相似度（最相似的 Top-K） | 精确等值或范围条件 |\n| **适用场景** | 语义搜索、RAG、推荐系统、图像/文本相似度 | 事务处理、CRUD、报表 |\n| **ACID 支持** | 通常较弱或部分支持 | 强 ACID 保证 |\n\n## 典型应用\n\n- **RAG（检索增强生成）**：将文档分块嵌入后存入向量库，LLM 回答时检索相关片段\n- **语义搜索**：搜索\"如何修复网络连接\"时，能匹配到\"排查断网问题\"的内容\n- **推荐系统**：根据用户行为向量查找相似物品\n\nXiaoDesk 当前使用 Chroma 作为向量数据库，嵌入模型为 `sentence-transformers/all-MiniLM-L6-v2`，用于文档检索和记忆管理。",
+    "mode": "direct",
+    "latency_ms": 3391.4691000099992,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T22:00:28.727681+00:00"
+  }
+}

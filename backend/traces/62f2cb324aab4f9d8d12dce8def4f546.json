@@ -1,0 +1,27 @@
+{
+  "trace_id": "62f2cb324aab4f9d8d12dce8def4f546",
+  "created_at": "2026-05-25T21:59:02.161474+00:00",
+  "status": "success",
+  "query": "你好，请用一句话介绍你自己",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T21:59:06.019514+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "我是 XiaoDesk 桌面智能助手，一个基于 DeepSeek 模型、支持知识库检索、本地技能和 MCP 工具调用的轻量级桌面 AI 助手。",
+    "mode": "direct",
+    "latency_ms": 811.4513000036823,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T21:59:06.831710+00:00"
+  }
+}

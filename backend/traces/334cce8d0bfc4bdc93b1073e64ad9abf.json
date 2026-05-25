@@ -1,0 +1,27 @@
+{
+  "trace_id": "334cce8d0bfc4bdc93b1073e64ad9abf",
+  "created_at": "2026-05-25T22:06:56.560456+00:00",
+  "status": "success",
+  "query": "你有哪些工具",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T22:07:00.392995+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "根据当前运行时快照，我共加载 **20 个工具**，分为两类：\n\n### 1. 本地 Skills（3 个，LangChain `@tool`）\n\n| 工具名 | 用途 |\n|--------|------|\n| `open_url_in_browser` | 在默认浏览器中打开指定 URL |\n| `get_system_status` | 查询本机时间、操作系统、机器类型 |\n| `search_web` | 搜索互联网实时信息，返回标题/摘要/URL |\n\n### 2. MCP Tools（17 个，已启用）\n\n**文件系统（14 个）**：`read_file`、`read_text_file`、`read_media_file`、`read_multiple_files`、`write_file`、`edit_file`、`create_directory`、`list_directory`、`list_directory_with_sizes`、`directory_tree`、`move_file`、`search_files`、`get_file_info`、`list_allowed_directories`\n\n**Shell（1 个）**：`run_shell_command`\n\n**Git（2 个）**：`git_status`、`git_log`\n\n> 文件系统工具的工作目录限制在 `C:\\Users\\19367\\Desktop\\XiaoDesk\\workspace`，无法操作外部路径。",
+    "mode": "direct",
+    "latency_ms": 1966.9409999914933,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T22:07:02.362415+00:00"
+  }
+}

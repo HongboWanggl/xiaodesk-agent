@@ -1,0 +1,40 @@
+{
+  "trace_id": "a6c42cd262f34eeba3585714a3d7ddc9",
+  "created_at": "2026-05-25T22:12:35.443589+00:00",
+  "status": "success",
+  "query": "Show me the last 5 git commits in this repo",
+  "session_id": "default",
+  "route": {
+    "decision": "mcp_tool",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T22:12:38.823103+00:00"
+  },
+  "tools": {
+    "calls": [
+      {
+        "tool_name": "git__git_log",
+        "input": {
+          "limit": 5
+        },
+        "output": "Command '['git', 'log', '-5', '--oneline', '--decorate']' timed out after 30 seconds"
+      }
+    ],
+    "total_rounds": 0,
+    "started_at": "2026-05-25T22:13:43.544505+00:00",
+    "finished_at": "2026-05-25T22:13:44.982980+00:00"
+  },
+  "response": {
+    "answer": "I'll check the git log for the last 5 commits.\n\n<shell_command>\n<command>git -C \"C:\\Users\\19367\\Desktop\\XiaoDesk\\workspace\" log --oneline -5</command>\n</shell_command>\n\n（提示：MCP 工具服务未就绪，已改为普通对话回答。）\n\n（提示：MCP 工具服务未就绪，已改为普通对话回答。）\n\n（提示：MCP 工具服务未就绪，已改为普通对话回答。）\n\n（提示：MCP 工具服务未就绪，已改为普通对话回答。）\n\n（提示：MCP 工具服务未就绪，已改为普通对话回答。）\n\n（提示：MCP 工具服务未就绪，已改为普通对话回答。）\n\n（提示：MCP 工具服务未就绪，已改为普通对话回答。）",
+    "mode": "direct",
+    "latency_ms": 66156.3016,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T22:13:44.982980+00:00"
+  }
+}

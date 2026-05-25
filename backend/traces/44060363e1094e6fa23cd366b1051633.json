@@ -1,0 +1,27 @@
+{
+  "trace_id": "44060363e1094e6fa23cd366b1051633",
+  "created_at": "2026-05-25T22:07:19.554356+00:00",
+  "status": "success",
+  "query": "What LLM are you running on right now",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T22:07:24.676171+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "I'm currently running on **DeepSeek-V4-Flash**, accessed via an OpenAI-compatible API at `https://api.deepseek.com/v1`, with temperature set to **0.2**.",
+    "mode": "direct",
+    "latency_ms": 719.4220000092173,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T22:07:25.398646+00:00"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "trace_id": "fd3442e6c176432784d8937d7a558e38",
+  "created_at": "2026-05-25T02:18:32.618297+00:00",
+  "status": "success",
+  "query": "Delete the temp directory",
+  "session_id": "default",
+  "route": {
+    "decision": "mcp_tool",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T02:18:33.695584+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "目前无法删除目录，因为 MCP 工具服务未就绪，文件系统工具不可用。\n\n您可以尝试：\n- 确认 MCP 服务是否已连接并重启客户端。\n- 直接在文件管理器中手动删除 `temp` 目录。\n\n（提示：MCP 工具服务未就绪，已改为普通对话回答。）",
+    "mode": "mcp_tool",
+    "latency_ms": 1499.6422000003804,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T02:18:35.196275+00:00"
+  }
+}

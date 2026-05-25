@@ -1,0 +1,22 @@
+{
+  "trace_id": "bba998ea2e464addb90bc40d43faade8",
+  "created_at": "2026-05-23T17:35:51.981684+00:00",
+  "status": "success",
+  "query": "有什么最新的科技新闻吗",
+  "session_id": "default",
+  "route": {
+    "decision": "agent",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-23T17:35:51.984687+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "### Summary\n\n2026 年 5 月下旬科技圈被 **Google I/O 大会**、**OpenAI IPO 冲刺** 和 **AI 行业大洗牌** 三大主线主导，同时还穿插了扎克伯格裁员争议和教皇涉足 AI 伦理等重磅话题。\n\n---\n\n### Evidence\n\n**🧠 Google I/O 2026（5 月 19–21 日）**\n- Google 发布了 **Gemini Omni**（支持从任意输入生成任意输出，首发视频编辑）、**Gemini 3.5 Flash**、**Gemini Spark**（个性化 AI 助手），全面进入「Agentic Gemini」时代。[来源：Google Blog、CNET、Reddit]\n- 同步推出 **Android XR 智能眼镜**（与三星合作），以及由 Gemini 驱动的「Agentic Search」。[来源：CNET]\n- 公布 **Google Antigravity** 技术与 agentic coding 能力。[来源：Google Blog]\n\n**💰 OpenAI Q1 营收近 60 亿美元（5 月 22 日）**\n- OpenAI 2026 年 Q1 营收接近 **60 亿美元**，主要由企业服务与 Codex 推动。同时正在提交机密 S-1 文件冲刺秋季 IPO。[来源：Tech Startups 5/22]\n\n**🏢 Meta 裁员 8000 人 + 争议（5 月 23 日）**\n- 扎克伯格被曝**先用员工数据训练 AI，然后再裁掉 8000 人**，引发巨大争议。[来源：AI Hub / machinebrief 5/23]\n\n**💻 英伟达 Vera CPU 交付（5 月 19 日）**\n- NVIDIA 专为 AI 设计的 Vera CPU 正式交付 OpenAI 等四大实验室，内存带宽提升 30%，标志着 NVIDIA 向全栈 AI 计算方案转型。[来源：contentplatform.info 5/19]\n\n**☁️ Google + 黑石组建 AI 云公司（5 月 19 日）**\n- Google 与 Blackstone 计划合资成立美国 AI 云公司，黑石出资 50 亿美元并持多数股权，基于 Google 专用芯片运行。[来源：contentplatform.info 5/19]\n\n**🇨🇳 国内 AI 动态**\n- 微信 AI 团队在 ICASSP 国际会议上获「最佳工业论文奖」，为该奖十年首次由中国企业获得。[来源 5/19]\n- DeepSeek 启动首轮融资，估值 450 亿美元；Anthropic 估值已达 **9000 亿美元**，反超 OpenAI。[来源：掘金 5/9 汇总]\n\n**✝️ 教皇将发布 AI 通谕（5 月 25 日）**\n- 教皇利奥十四世将于 5 月 25 日发布首份关于人工智能的通谕，科技界高度关注。[来源：EWTN 5/22]\n\n---\n\n### Final Answer\n\n2026 年 5 月下旬的科技圈热闹非凡，以下是近期最重要的动态：\n\n---\n\n### 🔥 本周头条：Google I/O 2026\n\n5 月 19 日至 21 日，Google 在 I/O 大会上全面拥抱「**Agentic AI**」时代，一口气发布了：\n- **Gemini Omni**：多模态大模型，能从任意输入生成任意输出，首发功能是「一句话编辑视频」；\n- **Gemini 3.5 Flash**：新一代轻量模型 + agentic coding；\n- **Gemini Spark**：个性化 AI 助手，全天候待命；\n- **Android XR 智能眼镜**：与三星合作的 AR 眼镜；\n- **Agentic Search**：搜索不再只是链接列表，AI 直接帮你完成任务。\n\n---\n\n### 💸 AI 巨头 IPO 赛跑\n\n| 公司 | 估值 | 最新动态 |\n|------|------|----------|\n| OpenAI | 8520 亿美元 | Q1 营收近 60 亿美元，S-1 已秘密提交，秋季 IPO |\n| Anthropic | 9000 亿美元 | 已反超 OpenAI，Q2 预计营收 109 亿美元，计划 10 月 IPO |\n| DeepSeek | 450 亿美元 | 首轮融资启动，国家集成电路产业基金领投 |\n\n---\n\n### ⚡ 其他值得关注的新闻\n\n- **扎克伯格争议**：Meta 被曝用员工数据训练 AI 后裁掉 8000 人，舆论哗然。\n- **NVIDIA Vera CPU**：专为 AI 设计的新一代 CPU 已交付 OpenAI 等四家顶级实验室。\n- **Google + 黑石联手**：组建 50 亿美元规模的 AI 云公司，黑石控股。\n- **中国声音**：微信 AI 获 ICASSP「最佳工业论文奖」，十年首次由中国企业夺得。\n- **梵蒂冈入局**：教皇利奥十四世将于明日（5 月 25 日）发布史上首份 AI 主题教皇通谕，科技界密切关注。\n\n总体来看，5 月的科技圈可以说是 **「AI 全面加速月」**——从模型发布、IPO 冲刺、算力基建到伦理讨论，几乎没有一块领域不被 AI 重塑。",
+    "mode": "agent",
+    "latency_ms": 58993.66100000043,
+    "rag_hit": null,
+    "error": null,
+    "timestamp": "2026-05-23T17:36:50.981863+00:00"
+  }
+}

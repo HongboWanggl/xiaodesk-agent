@@ -1,0 +1,22 @@
+{
+  "trace_id": "fa21624940b44d0a96292cd7506b986e",
+  "created_at": "2026-05-24T23:45:42.972148+00:00",
+  "status": "success",
+  "query": "你好",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-24T23:45:42.977175+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "你好呀，数吉！看来今天的问候很热情呢 😄  \n有什么具体想聊的、想做的，或者需要我帮忙的地方吗？",
+    "mode": "direct",
+    "latency_ms": 3142.92850000038,
+    "rag_hit": null,
+    "error": null,
+    "timestamp": "2026-05-24T23:45:46.121124+00:00"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "trace_id": "162752bd7072407ebf8c587edddf73b3",
+  "created_at": "2026-05-25T00:06:58.475523+00:00",
+  "status": "success",
+  "query": "搜索Python最新版本",
+  "session_id": "default",
+  "route": {
+    "decision": "agent",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T00:06:58.908469+00:00"
+  },
+  "tools": {
+    "calls": [
+      {
+        "tool_name": "search_web",
+        "input": {
+          "query": "Python 最新版本 2026"
+        },
+        "output": "共 5 条结果：\n\n[1] 标题: 2026 Python版本选择+命令行适配终极指南 - CSDN博客\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Fblog.csdn.net%2F2602_94958286%2Farticle%2Fdetails%2F159254623&amp;rut=7609d786aed4cb0e727ab21bd626e93b7490f33b11a53ed017093e96277c82d2\n摘要: 2026最新Python3.12下载、安装、配置一站搞定（附安装包+图文步骤），Python3.12是Python编程语言最新的大版本稳定版，于2023年10月正式发布。相对于Python3.11，3.12版整体性能提升了约5%，还引入了更灵活的f-string解析、新的类型注解语法、调试和性能分析API等重磅功能。来看看Python各个版本的情况，方便 ...\n\n[2] 标题: Python Release Python 3.14.5 | Python.org\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Fwww.python.org%2Fdownloads%2Flatest%2Fpython3.14%2F&amp;rut=dc965caa99725ef6832c8a009e7b8c0e1690e07d6850b394f3c1486bbb51cd9e\n摘要: Python Release Python 3.14.5 | Python.org\n\n[3] 标题: PyCharm 2026年4月新版本 2026.1 更新内容，安装激活使用教程\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Fzhuanlan.zhihu.com%2Fp%2F2024784205964478110&amp;rut=68d42d02557dc848893e4d02bf2f1a55bcb07489bb14b8bf377d8d5ad6399139\n摘要: PyCharm 2026年4月新版本 2026.1 更新内容，安装激活使用教程\n\n[4] 标题: 2026最新Python3.12下载、安装、配置一站搞定（附安装包+图文步骤）_mb6942983c22db8的技术博客_51CTO博客\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Fblog.51cto.com%2Fu_17603632%2F14595718&amp;rut=88feb99c4b648b9b5471ceb1ff6f51787c3b2b5f81659a0c1b549aab80677ebe\n摘要: 2026最新Python3.12下载、安装、配置一站搞定（附安装包+图文步骤）_mb6942983c22db8的技术博客_51CTO博客\n\n[5] 标题: PyCharm 2026.1 新版本安装激活使用教程：完美适配 Python 3.13 自由线程模式（2026.4 更新）\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Fwww.cnblogs.com%2Fshenwapai%2Fp%2F19943161&amp;rut=1207f4295bccd6db7c75264a1ac94e83d31e2773930d9ba950de29b34cd2e415\n摘要: PyCharm 2026.1 新版本安装激活使用教程：完美适配 Python 3.13 自由线程模式（2026.4 更新）"
+      },
+      {
+        "tool_name": "search_web",
+        "input": {
+          "query": "Python 3.14 release date"
+        },
+        "output": "共 5 条结果：\n\n[1] 标题: Python 3.14: time for a release name? - Reddit\nURL: https://www.reddit.com/r/Python/comments/1ma6dbd/python_314_time_for_a_release_name\n摘要: 3.14.0rc1 was released on 22 July which is pi approximation day . I don't know if that is a coincidence or not (I like to\n\n[2] 标题: PEP 745 – Python 3.14 Release Schedule\nURL: https://peps.python.org/pep-0745\n摘要: # PEP 745 – Python 3.14 Release Schedule | peps.python.org. PEP 745 – Python 3.14 Release Schedule. # PEP 745 – Python 3.14 Release Schedule. Author:Hugo van Kemenade Status:Active Type:Informational Topic:[Release](https://peps.python.org/topic/release/)Created:24-Apr-2024 Python-Version:3.14. *   [Release manager and crew](https://peps.python.org/pep-0745/#release-manager-and-crew). *   [Release schedule](https://peps.python.org/pep-0745/#release-schedule). *   [3.14.0 schedule](https://peps.python.org/pep-0745/#schedule). *   [Bugfix releases](https://peps.python.org/pep-0745/#bugfix-releases). *   [Source-only security fix releases](https://peps.python.org/pep-0745/#source-only-security-fix-releases). ## [Release manager and crew](https://peps.python.org/pep-0745/#release-manager-and-c\n\n[3] 标题: What's new in Python 3.14 — Python 3.14.5 documentation\nURL: https://docs.python.org/3/whatsnew/3.14.html\n摘要: # What’s new in Python 3.14¶. This article explains the new features in Python 3.14, compared to 3.13. **PEP 745** – Python 3.14 release schedule. Python 3.14 is the latest stable release of the Python programming language, with a mix of changes to the language, the implementation, and the standard library. The biggest changes include template string literals, deferred evaluation of annotations, and support for subinterpreters in the standard library. The library changes include significantly improved capabilities for introspection in asyncio, support for Zstandard via a new `compression.zstd` module, syntax highlighting in the REPL, as well as the usual deprecations and removals, and improvements in user-friendliness and correctness. To understand the complete implementation and design ra\n\n[4] 标题: Python 3.14 Released and Other Python News for November 2025\nURL: https://realpython.com/python-news-november-2025\n摘要: *   [Learn Python](https://realpython.com/python-news-november-2025#)###### Start Learning. *   [Python Releases](https://realpython.com/python-news-november-2025#python-releases). *   [Python 3.14 Final Released](https://realpython.com/python-news-november-2025#python-314-final-released). *   [Python 3.15 Alpha 1 Released](https://realpython.com/python-news-november-2025#python-315-alpha-1-released). *   [Django 6.0 Beta 1 Released](https://realpython.com/python-news-november-2025#django-60-beta-1-released). *   [PEP Highlights](https://realpython.com/python-news-november-2025#pep-highlights). *   [PEP 679 Rejected: New Assert Syntax](https://realpython.com/python-news-november-2025#pep-679-rejected-new-assert-syntax). *   [Python Releases](https://realpython.com/python-news-november-2025\n\n[5] 标题: Python 3.14's best new features - YouTube\nURL: https://www.youtube.com/watch?v=bcMXCxefUPk\n摘要: Python 3.14's best new features\nPython Morsels\n4960 subscribers\n233 likes\n8030 views\n7 Oct 2025\nThis is my version of \"What's new in Python 3.14\", with a focus on the features that are immediately relevant for most Python developers.\n\nPython 3.13 comes with a brand new REPL and improvements to virtual environments and the Python debugger.\n\nArticle version of this video available at https://pym.dev/python314\n\nDownload Python 3.14 from https://www.python.org/downloads/release/python-3140/\n\n00:00 Important but not discussed: JIT, Free-Threading, and Optimizations\n00:17 Syntax highlighting in the REPL and PDB\n00:43 Color in unittest output\n00:56 Color in argparse help text\n01:06 My tiny contribution: python -m json\n01:22 Beginner-friendly error messages\n01:47 Tab completion for import statemen"
+      }
+    ],
+    "total_rounds": 0,
+    "started_at": "2026-05-25T00:07:03.568544+00:00",
+    "finished_at": "2026-05-25T00:07:24.066978+00:00"
+  },
+  "response": {
+    "answer": "### Summary\n\nPython 最新稳定版是 **Python 3.14.5**，于 2025 年 11 月正式发布。同时，**Python 3.15 Alpha 1** 也已释出，处于早期开发阶段。\n\n---\n\n### Evidence\n\n| # | 来源 | 关键信息 |\n|---|------|----------|\n| 1 | Python.org 官方下载页 | 最新版本直链指向 **Python 3.14.5** |\n| 2 | Python 3.14.5 官方文档 (`docs.python.org`) | 明确标注 3.14 为「最新稳定版」，介绍模板字符串、延迟注解求值等新特性 |\n| 3 | Real Python - 2025年11月新闻 | Python 3.14 Final 于 2025 年 11 月发布，**3.15 Alpha 1** 同步释出 |\n| 4 | PEP 745 | Python 3.14 发布计划，RC1 于 7 月 22 日（圆周率日近似日）释出 |\n| 5 | CSDN / 51CTO 博客 | 仍有 3.12 安装教程在传播，但已非最新版本 |\n\n---\n\n### Final Answer\n\n当前 Python 最新稳定版本是 **Python 3.14.5**，也是你系统上 3.10.11 的大版本升级目标。🚀\n\n**Python 3.14 的主要新特性：**\n\n- 📝 **模板字符串字面量**（Template string literals）\n- ⏳ **延迟注解求值**（Deferred evaluation of annotations）\n- 🔀 **子解释器标准库支持**（Subinterpreters 进入标准库）\n- 🔍 **asyncio 内省能力大幅增强**\n- 🗜️ **Zstandard 压缩支持**（新模块 `compression.zstd`）\n- 🎨 **REPL 语法高亮**\n- 🐛 **更友好的错误提示信息**\n\n此外，**Python 3.15 Alpha 1** 也已发布，预计 2026 年晚些时候推出正式版。如果你打算升级本地环境，可以从 [python.org/downloads](https://www.python.org/downloads/) 获取 3.14.5 安装包。需要我帮你规划升级步骤吗？",
+    "mode": "agent",
+    "latency_ms": 25121.739599999273,
+    "rag_hit": null,
+    "error": null,
+    "timestamp": "2026-05-25T00:07:24.066978+00:00"
+  }
+}

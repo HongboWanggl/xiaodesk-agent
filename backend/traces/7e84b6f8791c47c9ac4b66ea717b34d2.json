@@ -1,0 +1,40 @@
+{
+  "trace_id": "7e84b6f8791c47c9ac4b66ea717b34d2",
+  "created_at": "2026-05-25T02:53:08.012808+00:00",
+  "status": "success",
+  "query": "查看 git status",
+  "session_id": "default",
+  "route": {
+    "decision": "mcp_tool",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T02:53:09.127733+00:00"
+  },
+  "tools": {
+    "calls": [
+      {
+        "tool_name": "git__git_status",
+        "input": {
+          "repo_path": "C:\\Users\\19367\\Desktop\\XiaoDesk\\workspace"
+        },
+        "output": "Command '['git', 'status', '-sb']' timed out after 30 seconds"
+      }
+    ],
+    "total_rounds": 0,
+    "started_at": "2026-05-25T02:54:11.077951+00:00",
+    "finished_at": "2026-05-25T02:54:18.262184+00:00"
+  },
+  "response": {
+    "answer": "MCP tool service is still unavailable — unable to check git status at this moment.\n\nLet me attempt the call directly:\n\n（提示：MCP 工具服务未就绪，已改为普通对话回答。）",
+    "mode": "direct",
+    "latency_ms": 69133.37589999719,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T02:54:18.262184+00:00"
+  }
+}

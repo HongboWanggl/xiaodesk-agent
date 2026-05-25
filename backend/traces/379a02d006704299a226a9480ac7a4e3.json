@@ -1,0 +1,40 @@
+{
+  "trace_id": "379a02d006704299a226a9480ac7a4e3",
+  "created_at": "2026-05-25T20:04:07.835166+00:00",
+  "status": "success",
+  "query": "Delete the temp directory",
+  "session_id": "default",
+  "route": {
+    "decision": "mcp_tool",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T20:04:12.845448+00:00"
+  },
+  "tools": {
+    "calls": [
+      {
+        "tool_name": "filesystem__directory_tree",
+        "input": {
+          "path": "C:\\Users\\19367\\Desktop\\XiaoDesk\\workspace"
+        },
+        "output": "[\n  {\n    \"name\": \"data\",\n    \"type\": \"directory\",\n    \"children\": []\n  },\n  {\n    \"name\": \"package-lock.json\",\n    \"type\": \"file\"\n  },\n  {\n    \"name\": \"test_hello.txt\",\n    \"type\": \"file\"\n  }\n]"
+      }
+    ],
+    "total_rounds": 0,
+    "started_at": "2026-05-25T20:04:15.121745+00:00",
+    "finished_at": "2026-05-25T20:04:16.265805+00:00"
+  },
+  "response": {
+    "answer": "<｜｜DSML｜｜tool_calls>\n<｜｜DSML｜｜invoke name=\"shell__run_shell_command\">\n<｜｜DSML｜｜parameter name=\"command\" string=\"true\">rmdir /s /q \"C:\\Users\\19367\\Desktop\\XiaoDesk\\workspace\\temp\"</｜｜DSML｜｜parameter>\n</｜｜DSML｜｜invoke>\n</｜｜DSML｜｜tool_calls>\n\n（提示：MCP 工具服务未就绪，已改为普通对话回答。）\n\n（提示：MCP 工具服务未就绪，已改为普通对话回答。）",
+    "mode": "direct",
+    "latency_ms": 3419.339400003082,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T20:04:16.265805+00:00"
+  }
+}

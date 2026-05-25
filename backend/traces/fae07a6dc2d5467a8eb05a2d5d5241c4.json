@@ -1,0 +1,22 @@
+{
+  "trace_id": "fae07a6dc2d5467a8eb05a2d5d5241c4",
+  "created_at": "2026-05-23T17:56:50.974043+00:00",
+  "status": "success",
+  "query": "你的检索 top_k 设置是多少",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-23T17:56:50.975657+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "我的检索 **top_k** 默认设置为 **4**，即每次检索最终返回与查询最相关的 **4 个文档块**。",
+    "mode": "direct",
+    "latency_ms": 2880.5064000007405,
+    "rag_hit": null,
+    "error": null,
+    "timestamp": "2026-05-23T17:56:53.856884+00:00"
+  }
+}

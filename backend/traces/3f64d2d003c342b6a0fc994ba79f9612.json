@@ -1,0 +1,22 @@
+{
+  "trace_id": "3f64d2d003c342b6a0fc994ba79f9612",
+  "created_at": "2026-05-23T17:47:59.364333+00:00",
+  "status": "success",
+  "query": "你的搜索策略是什么",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-23T17:47:59.377742+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "根据当前运行时架构，我的搜索策略是**混合检索（Hybrid）**，融合了两种检索方式：\n\n1. **语义检索（密集向量）**  \n   使用 `sentence-transformers/all-MiniLM-L6-v2` 嵌入模型，将用户查询与知识库文档块转换为向量，通过余弦相似度找出语义相近的内容。\n\n2. **关键词检索（稀疏 / BM25 等）**  \n   同时利用基于词频的关键词匹配进行召回，弥补语义检索在精确术语匹配上的不足。\n\n两者结果经过**融合与重排序**，最终取 **top_k=4** 个最相关的文档块，并设置 **相关性阈值 0.35**：若所有块得分均低于该阈值，系统会降级为直接回答模式（不注入知识库上下文），以避免引入噪声。\n\n实现上，该策略由 `backend/rag/pipeline.py` 的 `query_selective_hybrid` 方法执行，通过 `search_strategy` 模块协调 `retriever` 和 `vector_store` 完成检索。",
+    "mode": "direct",
+    "latency_ms": 9739.617200000794,
+    "rag_hit": null,
+    "error": null,
+    "timestamp": "2026-05-23T17:48:09.118082+00:00"
+  }
+}

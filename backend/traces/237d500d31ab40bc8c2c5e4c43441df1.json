@@ -1,0 +1,22 @@
+{
+  "trace_id": "237d500d31ab40bc8c2c5e4c43441df1",
+  "created_at": "2026-05-23T17:56:43.813911+00:00",
+  "status": "success",
+  "query": "你的 chunk 分块策略是怎样的",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-23T17:56:43.823111+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "我的文档分块策略如下：\n\n---\n\n### 分块流程\n采用 **RuleBasedChunkRouter** 智能路由，依次按优先级选择分块器：\n\n1. **recursive** — 递归分割，先按段落、句子等自然边界切分\n2. **hierarchical** — 层级分块，保留文档结构（如标题层级）\n3. **semantic** — 语义分块，尝试在语义边界处切分\n\n---\n\n### 参数配置\n- **chunk_size**：`1000` 字符\n- **overlap**：`200` 字符（块之间有重叠，避免关键信息被截断）\n\n---\n\n### 设计意图\n- 先尝试**保持自然语义连贯**的分块方式\n- 若不适合则回退到更规则化的分割\n- 最终确保每个文本块大小控制在 1000 字符左右，上下文衔接有 200 字符的冗余\n\n这样可以兼顾检索的粒度（足够小）与语义完整性（足够连贯）。",
+    "mode": "direct",
+    "latency_ms": 7135.587699998723,
+    "rag_hit": null,
+    "error": null,
+    "timestamp": "2026-05-23T17:56:50.960557+00:00"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "trace_id": "1e5be0e2d24e40d8bd781cc5dbd01796",
+  "created_at": "2026-05-25T21:59:25.346705+00:00",
+  "status": "success",
+  "query": "总结我上传的文档要点",
+  "session_id": "default",
+  "route": {
+    "decision": "rag",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T21:59:29.487974+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "根据你上传的文档，要点如下：\n\n- 使用 **R 语言** 和 **ggplot2** 绘制箱线图\n- 分析**分类变量 Y** 与四个占比变量的关系：**X15占比、X23占比、X28占比、X36占比**\n- 箱线图中包含**均值点标记**\n- 最后一张图**不完整**",
+    "mode": "rag",
+    "latency_ms": 1157.8515000001062,
+    "rag_hit": true,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T21:59:30.647264+00:00"
+  }
+}

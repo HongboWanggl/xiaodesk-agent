@@ -1,7 +1,17 @@
 [
   {"query": "你好，请用一句话介绍你自己"},
+  {"query": "Introduce yourself in one sentence"},
   {"query": "什么是 REST API"},
+  {"query": "Explain what a REST API is and give an example"},
   {"query": "总结我上传的文档要点"},
   {"query": "结合代码给优化建议"},
-  {"query": "你的搜索策略是什么"}
+  {"query": "你的搜索策略是什么"},
+  {"query": "How do you handle context and memory in conversations"},
+  {"query": "请用 Markdown 表格列出常见的排序算法及其时间复杂度"},
+  {"query": "给我写一段 Python 代码实现快速排序"},
+  {"query": "Write a shell command to find all .log files larger than 10MB"},
+  {"query": "解释一下什么是向量数据库，它和传统数据库有什么不同"},
+  {"query": "How would you debug a 500 internal server error in FastAPI"},
+  {"query": "帮我设计一个简单的用户认证系统架构"},
+  {"query": "Describe the CAP theorem and its implications for distributed systems"}
 ]

@@ -1,0 +1,22 @@
+{
+  "trace_id": "e775c23a902e449dbad5614c38d9b2c6",
+  "created_at": "2026-05-23T17:50:27.564728+00:00",
+  "status": "success",
+  "query": "什么是 FastAPI",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-23T17:50:27.569817+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "**FastAPI** 是一个现代、高性能的 Python Web 框架，用于构建 API。它基于标准 Python 类型提示，主要特点包括：\n\n- **极快的执行速度**：底层依赖 Starlette（Web 部分）和 Pydantic（数据校验），性能与 Node.js 和 Go 接近。\n- **自动生成交互式文档**：自带 Swagger UI 和 ReDoc，无需额外配置即可在线测试 API。\n- **类型安全**：利用 Python 类型提示实现请求数据校验、序列化及编辑器自动补全。\n- **异步支持**：原生支持 `async/await`，适合 I/O 密集型操作。\n- **易于学习与开发**：代码简洁，大量自动推断，提升开发效率。\n\n### 典型示例\n```python\nfrom fastapi import FastAPI\nfrom pydantic import BaseModel\n\napp = FastAPI()\n\nclass Item(BaseModel):\n    name: str\n    price: float\n\n@app.post(\"/items/\")\nasync def create_item(item: Item):\n    return {\"item_name\": item.name, \"price\": item.price}\n```\n启动后访问 `http://localhost:8000/docs` 即可看到自动生成的接口文档。\n\n---\n\n在你的技术栈（FastAPI + React）中，它非常适合作为后端服务框架，处理认证、数据库交互、文件操作等。",
+    "mode": "direct",
+    "latency_ms": 8948.41400000223,
+    "rag_hit": null,
+    "error": null,
+    "timestamp": "2026-05-23T17:50:36.520245+00:00"
+  }
+}

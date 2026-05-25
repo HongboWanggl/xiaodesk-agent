@@ -14,6 +14,7 @@ from langchain_core.messages import AIMessage, BaseMessage, HumanMessage, ToolMe
 
 from backend.chat.message_preservation import append_assistant_as_is, invoke_llm
 from backend.chat.response_contract import ToolCallRecord
+from backend.trace.collector import TraceCollector
 from backend.chat.tool_parser import (
     ParsedToolCall,
     content_implies_tool_use,
@@ -31,6 +32,28 @@ _FINAL_NUDGE = (
 )
 
 
+def _build_synthesizer_context(
+    system_msg: BaseMessage,
+    user_msg: BaseMessage,
+    tool_records: list[ToolCallRecord],
+) -> list[BaseMessage]:
+    """构建 synthesizer（主模型）的干净上下文。
+
+    只包含 system prompt、原始用户问题、格式化工具结果。
+    不包含 planner（快模型）的 assistant 历史。
+    """
+    parts = ["工具执行结果如下：", ""]
+    for i, rec in enumerate(tool_records, 1):
+        preview = str(rec.output)[:1200]
+        parts.append(f"### {rec.tool_name}（{i}）\n{preview}\n")
+    parts.append("请基于以上工具返回的信息，用中文输出面向用户的最终回答。")
+    return [
+        system_msg,
+        user_msg,
+        HumanMessage(content="\n".join(parts)),
+    ]
+
+
 def run_tool_loop(
     llm_with_tools: BaseChatModel,
     messages: list[BaseMessage],
@@ -38,18 +61,29 @@ def run_tool_loop(
     *,
     max_rounds: int = 3,
     final_nudge: str = _FINAL_NUDGE,
+    collector: TraceCollector | None = None,
+    llm_fast: BaseChatModel | None = None,
 ) -> tuple[str, list[ToolCallRecord]]:
     """
     执行完整 tool use → observation → reasoning 闭环。
 
     返回 (final_answer, tool_records)。仅对返回给前端的字符串做 sanitize。
+
+    llm_fast 非 None 时用于所有工具决策轮次，llm_with_tools 仅用于最终回答生成。
+    synthesizer 使用干净上下文（不含 planner assistant 历史），避免
+    thinking 模型校验非 thinking 模型消息的 reasoning_content。
     """
+    # 保存原始上下文，供 synthesizer 使用
+    _system_msg = messages[0]
+    _user_msg = messages[-1]
+
+    tool_record_maker = llm_fast or llm_with_tools  # 工具决策用快模型
     tool_records: list[ToolCallRecord] = []
     known = known_tool_names_from_tools(tools)
     rounds = max(1, max_rounds)
 
     for round_idx in range(rounds):
-        ai_msg = invoke_llm(llm_with_tools, messages, tag=f"agent_tool_loop_r{round_idx + 1}")
+        ai_msg = invoke_llm(tool_record_maker, messages, tag=f"agent_tool_loop_r{round_idx + 1}")
         native_calls = list(getattr(ai_msg, "tool_calls", None) or [])
         parsed_calls = (
             extract_tool_calls(ai_msg, known_tool_names=known) if not native_calls else []
@@ -59,9 +93,9 @@ def run_tool_loop(
             append_assistant_as_is(messages, ai_msg)
 
             if native_calls:
-                _append_tool_results_from_native(messages, ai_msg, native_calls, tool_records)
+                _append_tool_results_from_native(messages, ai_msg, native_calls, tool_records, collector)
             else:
-                _append_tool_results_from_parsed(messages, parsed_calls, tool_records)
+                _append_tool_results_from_parsed(messages, parsed_calls, tool_records, collector)
 
             _logger.info(
                 "[agent] tool round %d/%d native=%d parsed=%d",
@@ -77,12 +111,18 @@ def run_tool_loop(
             parsed_calls = extract_tool_calls(ai_msg, known_tool_names=known)
             if parsed_calls:
                 append_assistant_as_is(messages, ai_msg)
-                _append_tool_results_from_parsed(messages, parsed_calls, tool_records)
+                _append_tool_results_from_parsed(messages, parsed_calls, tool_records, collector)
                 _logger.info("[agent] recovered tool calls from text round=%d", round_idx + 1)
                 continue
 
         clean = sanitize_agent_answer(raw_answer)
         if clean:
+            # 执行过工具 + 快模型参与了决策 → 用主模型 + 干净上下文生成最终回答
+            if tool_records and llm_fast is not None:
+                synth_msgs = _build_synthesizer_context(_system_msg, _user_msg, tool_records)
+                final_msg = invoke_llm(llm_with_tools, synth_msgs, tag="agent_tool_loop_main_final")
+                final_clean = sanitize_agent_answer(_content_to_str(final_msg))
+                return (final_clean or clean), tool_records
             return clean, tool_records
 
         if tool_records:
@@ -92,7 +132,7 @@ def run_tool_loop(
         return raw_answer or "（模型未返回文本）", tool_records
 
     messages.append(HumanMessage(content=final_nudge))
-    final_msg = invoke_llm(llm_with_tools, messages, tag="agent_tool_loop_final")
+    final_msg = invoke_llm(tool_record_maker, messages, tag="agent_tool_loop_final")
     native_final = list(getattr(final_msg, "tool_calls", None) or [])
     parsed_final = (
         extract_tool_calls(final_msg, known_tool_names=known) if not native_final else []
@@ -101,10 +141,12 @@ def run_tool_loop(
     if native_final or parsed_final:
         append_assistant_as_is(messages, final_msg)
         if native_final:
-            _append_tool_results_from_native(messages, final_msg, native_final, tool_records)
+            _append_tool_results_from_native(messages, final_msg, native_final, tool_records, collector)
         else:
-            _append_tool_results_from_parsed(messages, parsed_final, tool_records)
-        final_msg = invoke_llm(llm_with_tools, messages, tag="agent_tool_loop_final_after_tools")
+            _append_tool_results_from_parsed(messages, parsed_final, tool_records, collector)
+        # 最终回答使用主模型 + 干净上下文
+        synth_msgs = _build_synthesizer_context(_system_msg, _user_msg, tool_records)
+        final_msg = invoke_llm(llm_with_tools, synth_msgs, tag="agent_tool_loop_final_after_tools")
 
     clean = sanitize_agent_answer(_content_to_str(final_msg))
     if clean:
@@ -119,10 +161,11 @@ def _append_tool_results_from_native(
     ai_msg: AIMessage,
     native_calls: list[dict[str, Any]],
     tool_records: list[ToolCallRecord],
+    collector: TraceCollector | None = None,
 ) -> None:
     """使用模型原生 tool_calls（id 与 assistant 消息一致）。"""
     for tc in native_calls:
-        rec = _run_tool_call_dict(tc)
+        rec = _run_tool_call_dict(tc, collector)
         tool_records.append(rec)
         call_id = str(tc.get("id", "")).strip()
         if not call_id:
@@ -140,10 +183,11 @@ def _append_tool_results_from_parsed(
     messages: list[BaseMessage],
     parsed_calls: list[ParsedToolCall],
     tool_records: list[ToolCallRecord],
+    collector: TraceCollector | None = None,
 ) -> None:
     """正文解析出的工具调用（无原生 tool_calls 时的兜底；assistant 已 as-is 追加）。"""
     for p in parsed_calls:
-        rec = _execute_parsed(p)
+        rec = _execute_parsed(p, collector)
         tool_records.append(rec)
         messages.append(
             ToolMessage(
@@ -153,19 +197,39 @@ def _append_tool_results_from_parsed(
         )
 
 
-def _run_tool_call_dict(tc: dict[str, Any]) -> ToolCallRecord:
+def _run_tool_call_dict(
+    tc: dict[str, Any], collector: TraceCollector | None = None
+) -> ToolCallRecord:
     name = str(tc.get("name", "")).strip()
     args = tc.get("args") or {}
     if not isinstance(args, dict):
         args = {}
     _logger.info("[agent] tool_call name=%s args=%r", name, args)
-    output = execute_tool(name, args)
+    try:
+        output = execute_tool(name, args)
+    except Exception:
+        if collector is not None:
+            collector.record_tool_call(tool_name=name, input=args, output="<error>")
+        raise
+    if collector is not None:
+        collector.record_tool_call(tool_name=name, input=args, output=output)
     return ToolCallRecord(tool_name=name, input=args, output=output)
 
 
-def _execute_parsed(call: ParsedToolCall) -> ToolCallRecord:
+def _execute_parsed(
+    call: ParsedToolCall, collector: TraceCollector | None = None
+) -> ToolCallRecord:
     _logger.info("[agent] tool_call name=%s args=%r", call.name, call.args)
-    output = execute_tool(call.name, call.args if isinstance(call.args, dict) else {})
+    try:
+        output = execute_tool(call.name, call.args if isinstance(call.args, dict) else {})
+    except Exception:
+        if collector is not None:
+            collector.record_tool_call(
+                tool_name=call.name, input=call.args, output="<error>"
+            )
+        raise
+    if collector is not None:
+        collector.record_tool_call(tool_name=call.name, input=call.args, output=output)
     return ToolCallRecord(
         tool_name=call.name,
         input=call.args,

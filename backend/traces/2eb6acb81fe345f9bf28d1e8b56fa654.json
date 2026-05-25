@@ -1,0 +1,27 @@
+{
+  "trace_id": "2eb6acb81fe345f9bf28d1e8b56fa654",
+  "created_at": "2026-05-25T02:38:52.330118+00:00",
+  "status": "success",
+  "query": "谢谢",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T02:38:52.334535+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "不客气~ 有需要随时找我。",
+    "mode": "direct",
+    "latency_ms": 1412.8602000018873,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T02:38:53.747750+00:00"
+  }
+}

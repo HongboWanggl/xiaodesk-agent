@@ -1,0 +1,27 @@
+{
+  "trace_id": "5db83ec0c202494697f7e7f51cca0136",
+  "created_at": "2026-05-25T22:07:53.323644+00:00",
+  "status": "success",
+  "query": "你支持的 MCP 工具有哪些",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T22:08:04.231754+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "当前已启用 **17 个 MCP 工具**，按功能分组如下：\n\n### 文件系统（14 个）\n- `filesystem__read_file`\n- `filesystem__read_text_file`\n- `filesystem__read_media_file`\n- `filesystem__read_multiple_files`\n- `filesystem__write_file`\n- `filesystem__edit_file`\n- `filesystem__create_directory`\n- `filesystem__list_directory`\n- `filesystem__list_directory_with_sizes`\n- `filesystem__directory_tree`\n- `filesystem__move_file`\n- `filesystem__search_files`\n- `filesystem__get_file_info`\n- `filesystem__list_allowed_directories`\n\n### Shell（1 个）\n- `shell__run_shell_command`\n\n### Git（2 个）\n- `git__git_status`\n- `git__git_log`\n\n**工作目录限制**：所有文件系统工具仅可操作 `C:\\Users\\19367\\Desktop\\XiaoDesk\\workspace` 及其子目录。",
+    "mode": "direct",
+    "latency_ms": 1612.3866999987513,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T22:08:05.847585+00:00"
+  }
+}

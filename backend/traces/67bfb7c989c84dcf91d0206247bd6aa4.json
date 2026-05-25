@@ -1,0 +1,27 @@
+{
+  "trace_id": "67bfb7c989c84dcf91d0206247bd6aa4",
+  "created_at": "2026-05-25T22:01:18.355558+00:00",
+  "status": "success",
+  "query": "结合文档分析架构",
+  "session_id": "default",
+  "route": {
+    "decision": "rag",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T22:01:24.141870+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "根据知识库检索到的文档内容，文档是一段 **R 语言代码**，并非系统架构文档。因此无法基于该文档分析 XiaoDesk 的架构。\n\n以下是一般性说明：\n\n**XiaoDesk 架构概览（基于系统配置）：**\n\n- **前端**：React\n- **后端**：FastAPI（端口 8000）\n- **向量数据库**：Chroma（本地嵌入模型 `sentence-transformers/all-MiniLM-L6-v2`，CPU 运行）\n- **长期记忆**：SQLite（分层存储：热记忆直接注入对话上下文，温记忆放入 system 消息）\n- **LLM**：DeepSeek-V4-Flash（通过 OpenAI 兼容接口调用，temperature 0.2）\n- **路由模式**：direct / rag / hybrid / agent / mcp_tool\n- **工具集**：20 个工具（3 个本地内置 + 17 个 MCP 协议工具），支持文件操作、shell 命令、Git 操作\n\n如果你上传的是架构文档，请重新上传，我可以基于文档内容做详细分析。",
+    "mode": "rag",
+    "latency_ms": 2450.9821999963606,
+    "rag_hit": true,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T22:01:26.595600+00:00"
+  }
+}

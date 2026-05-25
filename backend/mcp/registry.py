@@ -4,8 +4,8 @@ ToolRegistry：汇总所有 MCP Client 暴露的工具，并生成 LangChain 可
 
 from __future__ import annotations
 
+import inspect
 import logging
-from functools import partial
 from typing import Any, Callable
 
 from langchain_core.tools import StructuredTool
@@ -90,12 +90,15 @@ class ToolRegistry:
         out: list[StructuredTool] = []
         for spec in self.list_specs():
             args_schema = _schema_to_pydantic(spec.name, spec.input_schema)
-            reg_name = spec.name
-            _run = partial(lambda tn, **kw: invoke_fn(tn, kw), reg_name)
-
+            func = _make_mcp_tool_callable(
+                spec.name,
+                spec.description,
+                invoke_fn,
+                args_schema,
+            )
             out.append(
                 StructuredTool.from_function(
-                    func=_run,
+                    func=func,
                     name=_langchain_safe_name(spec.name),
                     description=spec.description,
                     args_schema=args_schema,
@@ -113,6 +116,60 @@ def get_tool_registry() -> ToolRegistry:
 
 def _langchain_safe_name(name: str) -> str:
     return name.replace("-", "_").replace(".", "_")
+
+
+def _make_mcp_tool_callable(
+    tool_name: str,
+    description: str,
+    invoke_fn: Callable[[str, dict[str, Any]], str],
+    args_schema: type | None,
+) -> Callable[..., str]:
+    """
+    为每个 MCP 工具生成真实 function（非 partial），供 LangChain inspect / invoke。
+    """
+    safe_name = _langchain_safe_name(tool_name)
+
+    def _invoke_mcp_tool(**kwargs: Any) -> str:
+        _logger.info("[mcp] execute tool name=%s keys=%s", tool_name, list(kwargs.keys()))
+        return invoke_fn(tool_name, dict(kwargs))
+
+    _invoke_mcp_tool.__name__ = safe_name
+    _invoke_mcp_tool.__qualname__ = safe_name
+    _invoke_mcp_tool.__doc__ = (description or "").strip() or f"MCP tool: {tool_name}"
+    _invoke_mcp_tool.__signature__ = (
+        _signature_from_pydantic_model(args_schema)
+        if args_schema is not None
+        else inspect.Signature(
+            [
+                inspect.Parameter(
+                    "kwargs",
+                    inspect.Parameter.VAR_KEYWORD,
+                    annotation=Any,
+                )
+            ]
+        )
+    )
+    return _invoke_mcp_tool
+
+
+def _signature_from_pydantic_model(model: type) -> inspect.Signature:
+    """从 Pydantic args 模型生成可解析签名，兼容 bind_tools / OpenAI tool_calls。"""
+    params: list[inspect.Parameter] = []
+    for field_name, field_info in model.model_fields.items():
+        default = (
+            inspect.Parameter.empty
+            if field_info.is_required()
+            else field_info.default
+        )
+        params.append(
+            inspect.Parameter(
+                field_name,
+                inspect.Parameter.KEYWORD_ONLY,
+                default=default,
+                annotation=field_info.annotation,
+            )
+        )
+    return inspect.Signature(params)
 
 
 def _schema_to_pydantic(tool_name: str, schema: dict[str, Any]) -> type | None:

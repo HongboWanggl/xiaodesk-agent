@@ -1,0 +1,27 @@
+{
+  "trace_id": "1af4a9ea57f54ac9b935a3bd2d0019e5",
+  "created_at": "2026-05-25T22:00:05.804873+00:00",
+  "status": "success",
+  "query": "给我写一段 Python 代码实现快速排序",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T22:00:09.033113+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "```python\ndef quicksort(arr: list[int]) -> list[int]:\n    if len(arr) <= 1:\n        return arr\n\n    pivot = arr[len(arr) // 2]\n    left = [x for x in arr if x < pivot]\n    middle = [x for x in arr if x == pivot]\n    right = [x for x in arr if x > pivot]\n\n    return quicksort(left) + middle + quicksort(right)\n\n\nif __name__ == \"__main__\":\n    data = [3, 6, 8, 10, 1, 2, 1]\n    print(quicksort(data))  # [1, 1, 2, 3, 6, 8, 10]\n```",
+    "mode": "direct",
+    "latency_ms": 1475.1112999947509,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T22:00:10.512380+00:00"
+  }
+}

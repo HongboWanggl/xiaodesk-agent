@@ -1,7 +1,16 @@
 [
   {"query": "你好", "expected_route": "direct"},
   {"query": "什么是 FastAPI", "expected_route": "direct"},
+  {"query": "Hi, what can you help me with", "expected_route": "direct"},
   {"query": "总结知识库中的内容", "expected_route": "rag"},
+  {"query": "Summarize my uploaded documents", "expected_route": "rag"},
   {"query": "结合文档分析架构", "expected_route": "hybrid"},
-  {"query": "现在几点", "expected_route": "agent"}
+  {"query": "Analyze this code against the uploaded architecture doc", "expected_route": "hybrid"},
+  {"query": "现在几点", "expected_route": "agent"},
+  {"query": "Open bilibili.com in browser", "expected_route": "agent"},
+  {"query": "搜一下今天的科技新闻", "expected_route": "agent"},
+  {"query": "What's the latest version of React and its new features", "expected_route": "agent"},
+  {"query": "查看 git status", "expected_route": "mcp_tool"},
+  {"query": "List the files in my Downloads folder", "expected_route": "mcp_tool"},
+  {"query": "帮我创建目录 test/data", "expected_route": "mcp_tool"}
 ]

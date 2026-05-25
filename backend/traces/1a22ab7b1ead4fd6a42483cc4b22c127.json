@@ -1,0 +1,27 @@
+{
+  "trace_id": "1a22ab7b1ead4fd6a42483cc4b22c127",
+  "created_at": "2026-05-25T02:43:13.648168+00:00",
+  "status": "success",
+  "query": "总结我上传的文档",
+  "session_id": "default",
+  "route": {
+    "decision": "rag",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T02:43:14.725037+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "Your uploaded document is an R script using `ggplot2` to create box plots of a categorical variable **Y** against four proportion variables (**X15**, **X23**, **X28**, **X36**). Each plot includes mean point markers, and the last plot is incomplete. (From memory — no relevant retrieval context.)",
+    "mode": "rag",
+    "latency_ms": 10326.529300000402,
+    "rag_hit": true,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T02:43:25.052690+00:00"
+  }
+}

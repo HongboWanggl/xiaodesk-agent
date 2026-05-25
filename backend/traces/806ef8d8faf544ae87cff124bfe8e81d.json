@@ -1,0 +1,22 @@
+{
+  "trace_id": "806ef8d8faf544ae87cff124bfe8e81d",
+  "created_at": "2026-05-23T17:52:52.886958+00:00",
+  "status": "success",
+  "query": "What's the latest version of React and its new features",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-23T17:52:52.891613+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "我来帮您查一下 React 的最新版本和特性。\n**Calling:** `search_web`\n```\n{\"query\": \"React latest version 2026 new features\"}\n```",
+    "mode": "direct",
+    "latency_ms": 10676.686800001335,
+    "rag_hit": null,
+    "error": null,
+    "timestamp": "2026-05-23T17:53:03.569828+00:00"
+  }
+}

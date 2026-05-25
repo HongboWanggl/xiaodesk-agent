@@ -1,0 +1,27 @@
+{
+  "trace_id": "48c66841b4bc4c0ea2f159a985f14e4c",
+  "created_at": "2026-05-25T02:44:39.568742+00:00",
+  "status": "success",
+  "query": "根据上传资料概括",
+  "session_id": "default",
+  "route": {
+    "decision": "rag",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T02:44:40.925037+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "Your uploaded document is an incomplete R script that uses `ggplot2` to create boxplots for categorical variable `Y` against four proportion variables (`X15`, `X23`, `X28`, `X36`), with mean points overlaid.",
+    "mode": "rag",
+    "latency_ms": 6946.254700000281,
+    "rag_hit": true,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T02:44:47.871673+00:00"
+  }
+}

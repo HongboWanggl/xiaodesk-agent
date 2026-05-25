@@ -1,0 +1,22 @@
+{
+  "trace_id": "2c348f462ac944af9f35aa1ba2d83cf4",
+  "created_at": "2026-05-23T17:38:11.781080+00:00",
+  "status": "success",
+  "query": "What's the current exchange rate of USD to CNY",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-23T17:38:11.786098+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "<search_web query=\"USD to CNY exchange rate May 2026\"></search_web>",
+    "mode": "direct",
+    "latency_ms": 4557.4142999976175,
+    "rag_hit": null,
+    "error": null,
+    "timestamp": "2026-05-23T17:38:16.343925+00:00"
+  }
+}

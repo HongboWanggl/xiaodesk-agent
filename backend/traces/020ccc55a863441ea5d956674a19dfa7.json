@@ -1,0 +1,22 @@
+{
+  "trace_id": "020ccc55a863441ea5d956674a19dfa7",
+  "created_at": "2026-05-23T17:52:13.333422+00:00",
+  "status": "success",
+  "query": "Open bilibili.com in browser",
+  "session_id": "default",
+  "route": {
+    "decision": "agent",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-23T17:52:13.340422+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "已在默认浏览器中打开 bilibili.com（B站），请查看浏览器窗口。🎬",
+    "mode": "agent",
+    "latency_ms": 10780.506299997796,
+    "rag_hit": null,
+    "error": null,
+    "timestamp": "2026-05-23T17:52:24.126458+00:00"
+  }
+}

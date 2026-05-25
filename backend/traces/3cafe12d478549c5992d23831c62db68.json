@@ -1,0 +1,22 @@
+{
+  "trace_id": "3cafe12d478549c5992d23831c62db68",
+  "created_at": "2026-05-24T23:55:31.541938+00:00",
+  "status": "success",
+  "query": "你好",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-24T23:55:31.568811+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "你好，数吉～  \n连续几次问候，我猜你可能在测试我，或者单纯想确认我在 😄  \n\n不管怎样，我都在这儿，随时可以帮你：  \n- 查看文件和管理工作目录  \n- 执行 Shell 命令  \n- 检查 Git 状态和日志  \n- 打开网页或搜索  \n- 回答技术问题  \n\n想做什么，直接告诉我～",
+    "mode": "direct",
+    "latency_ms": 3670.024299999568,
+    "rag_hit": null,
+    "error": null,
+    "timestamp": "2026-05-24T23:55:35.243489+00:00"
+  }
+}

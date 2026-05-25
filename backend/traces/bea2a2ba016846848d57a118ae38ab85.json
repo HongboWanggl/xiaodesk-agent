@@ -1,0 +1,54 @@
+{
+  "trace_id": "bea2a2ba016846848d57a118ae38ab85",
+  "created_at": "2026-05-25T02:14:24.155049+00:00",
+  "status": "success",
+  "query": "What's the current exchange rate of USD to CNY",
+  "session_id": "default",
+  "route": {
+    "decision": "agent",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T02:14:25.280320+00:00"
+  },
+  "tools": {
+    "calls": [
+      {
+        "tool_name": "search_web",
+        "input": {
+          "query": "USD CNY exchange rate today"
+        },
+        "output": "共 5 条结果：\n\n[1] 标题: Live Renminbi to US Dollars Exchange Rate - ¥ 1 CNY/USD Today\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Fcny.currencyrate.today%2Fusd&amp;rut=9f098009080834b25fcc1ca16849a1a028646c0c4be472054879dd8d644614d5\n摘要: 中国银行外汇牌价表，提供多种货币的买入价、卖出价和中间价，仅供参考，实际交易以柜台汇率为准。\n\n[2] 标题: US Dollar to Chinese Yuan (USD/CNY) Exchange Rate Today\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Fexchangerates.com%2Fpairs%2Fusd%2Dto%2Dcny%2F&amp;rut=3ae8392d3be65228d735f7a47ccef413f97e1ec897708b36bb3739519d567a41\n摘要: US Dollar to Chinese Yuan (USD/CNY) Exchange Rate Today\n\n[3] 标题: USD/CNY (USDCNY=X) Live Rate, Chart &amp; News - Yahoo Finance\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Ffinance.yahoo.com%2Fquote%2FUSDCNY%3DX%2F&amp;rut=ee532fdd3ede39ed53b6fd111cd7d4100925164e58c3b99537dc5326ea050513\n摘要: USD/CNY (USDCNY=X) Live Rate, Chart &amp; News - Yahoo Finance\n\n[4] 标题: USD/CNY - US Dollar Chinese Yuan - Investing.com\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Fwww.investing.com%2Fcurrencies%2Fusd%2Dcny&amp;rut=1062df026384aa5707feb6123e9e8030d083e9900aafd47dde3587d13be89f29\n摘要: USD/CNY - US Dollar Chinese Yuan - Investing.com\n\n[5] 标题: 1 USD to CNY - US Dollars to Chinese Yuan Renminbi Exchange Rate - Xe\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Fwww.xe.com%2Fen%2Dus%2Fcurrencyconverter%2Fconvert%2F%3FAmount%3D1%26From%3DUSD%26To%3DCNY&amp;rut=7e5cda484be1b7d13fac6a87cab5874f8c5a44a6a08bac2646955524cda1e4f3\n摘要: 1 USD to CNY - US Dollars to Chinese Yuan Renminbi Exchange Rate - Xe"
+      },
+      {
+        "tool_name": "search_web",
+        "input": {
+          "query": "USD to CNY exchange rate 2026"
+        },
+        "output": "共 5 条结果：\n\n[1] 标题: US Dollar to Chinese Yuan History: 2026 - Exchange Rates UK\nURL: https://www.exchangerates.org.uk/USD-CNY-spot-exchange-rates-history-2026.html\n摘要: Exchange Rates UK : Your Live Currency Exchange Rates Website. Exchange Rates Currency Converter Signup for FREE Daily Rates. Home » Currency Exchange Rates » **2026 USD to CNY exchange rate history**. # US Dollar to Chinese Yuan History: 2026. This is the **US Dollar (USD) to Chinese Yuan (CNY)** exchange rate history data page for the year of 2026, covering 143 days of USD CNY historical data. Chinese Yuan to US Dollar history. Below is a table showing 143 days of historical exchange rates data for the year of 2026, covering the **US Dollar (USD) to Chinese Yuan (CNY)** conversion. ## Converting US Dollar (USD) to Chinese Yuan (CNY) in 2026 with the best, worst and average exchange rates of the year. | Table of 1 US Dollar to Chinese Yuan Exchange Rate: | *Last Updated: 24/05/26 07:46* |\n\n[2] 标题: Exchange Rate Average (US Dollar, Chinese Yuan Renminbi)\nURL: http://www.x-rates.com/average?from=USD&to=CNY&amount=1&year=2026\n摘要: # Monthly Average Converter Chinese Yuan Renminbi per 1 US Dollar Monthly average. * Jan 6.974286 – 31 days. * May 6.814025 – 24 days. * View USD / CNY Currency Calculator. ## Change Monthly Average base currency. #### Percent Change in the Last 24 Hours. May 24, 2026 12:02 UTC. ## Useful Links.\n\n[3] 标题: US dollar to Chinese yuan rmb Exchange Rate History | Currency Converter | Wise\nURL: https://wise.com/us/currency-converter/usd-to-cny-rate/history\n摘要: Down by -0.63%](/us/currency-converter/usd-to-krw-rate/history)[1 USD = 95.42 INR. Down by -0.23%](/us/currency-converter/usd-to-inr-rate/history)[1 USD = 158.90 JPY. Down by -0.36%](/us/currency-converter/usd-to-gbp-rate/history)[1 USD = 6.80 CNY. Down by -0.02%](/us/currency-converter/usd-to-cny-rate/history)[1 USD = 17.26 MXN. Down by -0.40%](/us/currency-converter/usd-to-mxn-rate/history). Our currency converter will show you the current USD to CNY rate and how it’s changed over the past day, week or month. Our currency converter will show you the current USD to CNY rate and how it’s changed over the past day, week or month. * [الإمارات العربية المتحدة](/ar/currency-converter/usd-to-cny-rate/history). * [Australia](/au/currency-converter/usd-to-cny-rate/history). * [Brazil](/br/currenc\n\n[4] 标题: USD to CNY historical exchange rate - OFX (US)\nURL: https://www.ofx.com/en-us/forex-news/historical-exchange-rates/usd/cny\n摘要: *   [Resources](https://www.ofx.com/en-us/forex-news/historical-exchange-rates/usd/cny#)   [Blog Read the latest insights, OFX news and stories](https://www.ofx.com/en-us/blog/)  [Exchange Rates Get live global rates no matter where you go](https://www.ofx.com/en-us/exchange-rates/)  [Rate Alerts Stay notified when exchange rates move](https://www.ofx.com/en-us/forex-news/exchange-rate-alert/)  [Currency Charts Keep up to date with currency movements](https://www.ofx.com/en-us/forex-news/)  [Historical exchange rates See historical trends across currencies](https://www.ofx.com/en-us/forex-news/historical-exchange-rates/)  [SWIFT/BIC Codes Find bank codes for international transfers](https://www.ofx.com/en-us/swift-codes/)  [Investors Find resources for shareholders, analysts & potential in\n\n[5] 标题: Dollar Yuan Exchange Rate (1981-2026) - Macrotrends\nURL: https://www.macrotrends.net/2575/us-dollar-yuan-exchange-rate-historical-chart\n摘要: ## Dollar Yuan Exchange Rate (1981-2026). [Markets](/1319/dow-jones-100-year-historical-chart) [Metals](/1333/historical-gold-prices-100-year-chart) [Energy](/1369/crude-oil-price-history-chart) [Commodities](/2532/corn-prices-historical-chart-data) [Interest Rates](/2016/10-year-treasury-bond-rate-yield-chart) [Exchange Rates](/2548/euro-dollar-exchange-rate-historical-chart) [Economy](/2497/historical-inflation-rate-by-year). [EURUSD](/2548/euro-dollar-exchange-rate-historical-chart) [DOLLAR INDEX](/1329/us-dollar-index-historical-chart) [GBPUSD](/2549/pound-dollar-exchange-rate-historical-chart) [USDJPY](/2550/dollar-yen-exchange-rate-historical-chart) [USDCHF](/2558/us-dollar-swiss-franc-exchange-rate-historical-chart) [AUDUSD](/2551/australian-us-dollar-exchange-rate-historical-chart)"
+      },
+      {
+        "tool_name": "search_web",
+        "input": {
+          "query": "USD CNY rate today May 2026"
+        },
+        "output": "共 5 条结果：\n\n[1] 标题: Exchange rate from US Dollar to Chinese Yuan - الان چند\nURL: https://alanchand.com/en/exchange-rates/usd-cny\n摘要: The US Dollar to Chinese Yuan exchange rate today, Sunday 24 May 2026, is 6.79. That means 1 US Dollar equals 6.79 Chinese Yuan. The US Dollar to Chinese Yuan\n\n[2] 标题: Quote USDCNY today 2026-05-22 | Bloomberg Linea\nURL: https://www.bloomberglinea.com/english/quote/USDCNY:CUR\n摘要: Quote USDCNY mayo 22, 2026 | 11:55 AMBloomberg Linea · USDCNY · USD-CNY X-RATE · 6.7975 · CNY · Historical data about USDCNY rate\n\n[3] 标题: US Dollar to Chinese Yuan History: 2026 - Exchange Rates UK\nURL: https://www.exchangerates.org.uk/USD-CNY-spot-exchange-rates-history-2026.html\n摘要: Average exchange rate in 2026: 6.8882 CNY. Worst exchange rate: 6.7852 CNY on 14 May 2026. Looking to make an USD to CNY money transfer?\n\n[4] 标题: USD/CNY (CNY=X) - Yahoo Finance\nURL: https://finance.yahoo.com/quote/CNY%3DX/history\n摘要: USD/CNY (CNY=X) ; May 4, 2026, 6.8275, 6.8275 ; May 1, 2026, 6.8273, 6.8273 ; Apr 30, 2026, 6.8375, 6.8375 ; Apr 29, 2026, 6.8374, 6.8374\n\n[5] 标题: US dollar to Chinese yuan rmb Exchange Rate History - Wise\nURL: https://wise.com/us/currency-converter/usd-to-cny-rate/history\n摘要: ... make informed decisions with our reliable data. Mid-market exchange rate. $1 USD = 6.798 CNY. Amount. USD. Converted to. CNY. May 24, 2026. Send money. Track"
+      }
+    ],
+    "total_rounds": 0,
+    "started_at": "2026-05-25T02:14:28.694234+00:00",
+    "finished_at": "2026-05-25T02:14:39.671376+00:00"
+  },
+  "response": {
+    "answer": "### Summary\n\n截至2026年5月24日，美元兑人民币（USD/CNY）汇率约为 **1 USD = 6.79 ~ 6.80 CNY**，近期处于年内低位区间。\n\n### Evidence\n\n- 2026年5月24日，实时汇率显示 **1 USD = 6.79 CNY**（来源：alanchand.com）\n- 2026年5月22日，Bloomberg 报价 **USDCNY = 6.7975**（来源：Bloomberg Linea）\n- 2026年5月24日，Wise 显示中间市场汇率 **1 USD = 6.798 CNY**（来源：Wise）\n- 2026年5月14日创下年内最低点 **6.7852 CNY**，当前汇率接近该低点（来源：Exchange Rates UK）\n- 2026年5月月均汇率约为 **6.8140 CNY**（来源：x-rates.com）\n- 2026年全年平均汇率约为 **6.8882 CNY**（来源：Exchange Rates UK）\n\n### Final Answer\n\n截至 **2026年5月24日**，美元兑人民币（USD/CNY）的实时汇率约为：\n\n> **1 美元 ≈ 6.79 ~ 6.80 人民币**\n\n具体参考数据如下：\n\n| 来源 | 汇率 | 日期 |\n|------|:----:|:----:|\n| alanchand.com | **6.79** | 5月24日 |\n| Wise | **6.798** | 5月24日 |\n| Bloomberg Linea | **6.7975** | 5月22日 |\n| 2026年5月月均 | 6.8140 | 5月（24天均值） |\n\n**趋势说明：** 当前汇率处于2026年内的低位区间（年内最低点为5月14日的6.7852），低于全年均值6.8882。如果你需要换汇，当前美元相对较弱，用美元换人民币能获得较多人民币；反之，用人民币换美元则成本较高。\n\n> ⚠️ 以上为中间市场参考汇率，实际银行柜台结售汇价格会包含买卖差价，请以交易时的实时牌价为准。",
+    "mode": "agent",
+    "latency_ms": 14390.28270000199,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T02:14:39.671376+00:00"
+  }
+}

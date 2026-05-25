@@ -1,0 +1,27 @@
+{
+  "trace_id": "f1b32b06a18c4df2aa0cedc9a98bcd11",
+  "created_at": "2026-05-25T04:34:52.689937+00:00",
+  "status": "success",
+  "query": "我上传的资料里提到的那个方案是什么",
+  "session_id": "default",
+  "route": {
+    "decision": "rag",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T04:34:57.158179+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "根据你上传的文档，方案是：\n\n**使用 R 语言（ggplot2）绘制箱型图，分析分类变量 Y 与多个占比变量（X15占比、X23占比、X28占比、X36占比、X48占比、X50占比、X58占比）的关系，并在图上标记均值点。**\n\n此外，代码还包含：\n\n- **AIC/BIC 逐步回归**：对模型 `glm3` 进行变量选择\n- **AUC 计算**：使用 `pROC` 包评估模型 `glm1` 的预测性能\n\n这是一个**数据探索 + 逻辑回归建模**的分析方案，用于找出哪些变量对 Y 有显著影响，并评估模型效果。",
+    "mode": "rag",
+    "latency_ms": 1894.7459000009985,
+    "rag_hit": true,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-25T04:34:59.053580+00:00"
+  }
+}

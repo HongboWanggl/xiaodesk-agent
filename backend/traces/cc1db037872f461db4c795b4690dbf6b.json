@@ -1,0 +1,22 @@
+{
+  "trace_id": "cc1db037872f461db4c795b4690dbf6b",
+  "created_at": "2026-05-23T17:56:53.867888+00:00",
+  "status": "success",
+  "query": "你的 embedding 用的是 CPU 还是 GPU",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-23T17:56:53.871704+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "我的 embedding 模型是在 **CPU** 上运行的，使用 `sentence-transformers/all-MiniLM-L6-v2`，没有使用 GPU 加速。",
+    "mode": "direct",
+    "latency_ms": 2359.287499999482,
+    "rag_hit": null,
+    "error": null,
+    "timestamp": "2026-05-23T17:56:56.231098+00:00"
+  }
+}

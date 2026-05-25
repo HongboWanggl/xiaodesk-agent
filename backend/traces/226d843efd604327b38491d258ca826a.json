@@ -1,0 +1,49 @@
+{
+  "trace_id": "226d843efd604327b38491d258ca826a",
+  "created_at": "2026-05-25T00:06:58.471523+00:00",
+  "status": "success",
+  "query": "搜索Python最新版本",
+  "session_id": "default",
+  "route": {
+    "decision": "agent",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-25T00:06:58.737564+00:00"
+  },
+  "tools": {
+    "calls": [
+      {
+        "tool_name": "search_web",
+        "input": {
+          "query": "Python 最新版本 2025"
+        },
+        "output": "共 5 条结果：\n\n[1] 标题: 2025 年Python 现状\nURL: https://blog.jetbrains.com/zh-hans/pycharm/2025/09/the-state-of-python-2025\n摘要: Python 3.14 将是首个完全支持自由线程Python 的Python 版本。 自由线程Python 是Python 运行时的一个版本，它不使用GIL（全局解释器锁），最初作为实验性功能\n\n[2] 标题: 手把手教你安裝Python環境和PyCharm編輯器\nURL: https://www.youtube.com/watch?v=wQOwDk285Sw\n摘要: Python安裝教程（2025最新版）|從零開始配寘Python環境|手把手教你安裝Python環境和PyCharm編輯器|包含環境變量設定教程. 4.7K views · 10 months ago.\n\n[3] 标题: What's new for Python in 2025? - Jumping Rivers\nURL: https://www.jumpingrivers.com/blog/whats-new-py314\n摘要: [Skip to main content](https://www.jumpingrivers.com/blog/whats-new-py314). *   [Overview](https://www.jumpingrivers.com/about). *   [Contact](https://www.jumpingrivers.com/contact). *   [Overview](https://www.jumpingrivers.com/data-science). *   [Gallery](https://www.jumpingrivers.com/data-science/gallery). *   [Blog](https://www.jumpingrivers.com/blog). **tags:**[r](https://www.jumpingrivers.com/tags/r/), [python](https://www.jumpingrivers.com/tags/python/). ![Image 2](https://www.jumpingrivers.com/blog/whats-new-py314/featured.png). Whether you want to start from scratch, or improve your skills, [Jumping Rivers has a training course for you](https://www.jumpingrivers.com/training/?utm_source=blog&utm_medium=banner&utm_campaign=2025-whats-new-py314). Python is used for the data preparati\n\n[4] 标题: Python Developers Are Sticking with Old Versions in 2025 - Medium\nURL: https://medium.com/@muruganantham52524/python-developers-are-sticking-with-old-versions-in-2025-heres-why-that-s-costing-you-237d1770e5ac\n摘要: # Python Developers Are Sticking with Old Versions in 2025 — Here’s Why That’s Costing You Performance and Features | by Er.Muruganantham | Medium. # Python Developers Are Sticking with Old Versions in 2025 — Here’s Why That’s Costing You Performance and Features. Many developers still use outdated Python versions in 2025, unaware of the performance boosts, security updates, and AI-focused features they’re missing. Even in **2025**, Python developers across startups, enterprises, and open-source communities are holding on to older versions like **3.7 or 3.8**. Image 8: How I Built a Python AI Assistant in One Night — And Why Every Developer Should Learn This Skill. ## How I Built a Python AI Assistant in One Night — And Why Every Developer Should Learn This Skill ### A beginner-friendly gu\n\n[5] 标题: Python 3.13 and the Latest Trends: A Developer's Guide to 2025\nURL: https://www.youtube.com/watch?v=GPwYSf1t8Lw\n摘要: [About](https://www.youtube.com/about/)[Press](https://www.youtube.com/about/press/)[Copyright](https://www.youtube.com/about/copyright/)[Contact us](/t/contact_us/)[Creators](https://www.youtube.com/creators/)[Advertise](https://www.youtube.com/ads/)[Developers](https://developers.google.com/youtube)[Terms](/t/terms)[Privacy](/t/privacy)[Policy & Safety](https://www.youtube.com/about/policies/)[How YouTube works](https://www.youtube.com/howyoutubeworks?utm_campaign=ytgen&utm_source=ythp&utm_medium=LeftNav&utm_content=txt&u=https%3A%2F%2Fwww.youtube.com%2Fhowyoutubeworks%3Futm_source%3Dythp%26utm_medium%3DLeftNav%26utm_campaign%3Dytgen)[Test new features](/new)[NFL Sunday Ticket](https://tv.youtube.com/learn/nflsundayticket)."
+      },
+      {
+        "tool_name": "search_web",
+        "input": {
+          "query": "Python 3.14 release date 2025 2026"
+        },
+        "output": "共 5 条结果：\n\n[1] 标题: Python 3.14: The Future of Coding Begins\nURL: https://python.plainenglish.io/python-3-14-the-future-of-coding-begins-d28cf1b3bd13\n摘要: And now, in late 2025, Python is back with something big: Python 3.14.0, the latest stable release that officially launched on October 6, 2025.\n\n[2] 标题: PEP 745 – Python 3.14 Release Schedule\nURL: https://peps.python.org/pep-0745\n摘要: # PEP 745 – Python 3.14 Release Schedule | peps.python.org. PEP 745 – Python 3.14 Release Schedule. # PEP 745 – Python 3.14 Release Schedule. Author:Hugo van Kemenade Status:Active Type:Informational Topic:[Release](https://peps.python.org/topic/release/)Created:24-Apr-2024 Python-Version:3.14. *   [Release manager and crew](https://peps.python.org/pep-0745/#release-manager-and-crew). *   [Release schedule](https://peps.python.org/pep-0745/#release-schedule). *   [3.14.0 schedule](https://peps.python.org/pep-0745/#schedule). *   [Bugfix releases](https://peps.python.org/pep-0745/#bugfix-releases). *   [Source-only security fix releases](https://peps.python.org/pep-0745/#source-only-security-fix-releases). ## [Release manager and crew](https://peps.python.org/pep-0745/#release-manager-and-c\n\n[3] 标题: Python 3.14 Released and Other Python News for November 2025\nURL: https://realpython.com/python-news-november-2025\n摘要: *   [Learn Python](https://realpython.com/python-news-november-2025#)###### Start Learning. *   [Python Releases](https://realpython.com/python-news-november-2025#python-releases). *   [Python 3.14 Final Released](https://realpython.com/python-news-november-2025#python-314-final-released). *   [Python 3.15 Alpha 1 Released](https://realpython.com/python-news-november-2025#python-315-alpha-1-released). *   [Django 6.0 Beta 1 Released](https://realpython.com/python-news-november-2025#django-60-beta-1-released). *   [PEP Highlights](https://realpython.com/python-news-november-2025#pep-highlights). *   [PEP 679 Rejected: New Assert Syntax](https://realpython.com/python-news-november-2025#pep-679-rejected-new-assert-syntax). *   [Python Releases](https://realpython.com/python-news-november-2025\n\n[4] 标题: Python Source Releases\nURL: https://www.python.org/downloads/source\n摘要: *   [**A A**](https://www.python.org/downloads/source#). *   [Socialize](https://www.python.org/downloads/source#). *   [All releases](https://www.python.org/downloads/). *   [Python 3.14.5 - May 10, 2026](https://www.python.org/downloads/release/python-3145/). 7, 2024](https://www.python.org/downloads/release/python-31110/). 7, 2024](https://www.python.org/downloads/release/python-31015/). 6, 2024](https://www.python.org/downloads/release/python-3126/). 6, 2024](https://www.python.org/downloads/release/python-3920/). 6, 2024](https://www.python.org/downloads/release/python-3820/). 6, 2022](https://www.python.org/downloads/release/python-3714/). 6, 2022](https://www.python.org/downloads/release/python-3814/). 6, 2022](https://www.python.org/downloads/release/python-3914/). 6, 2022](https:/\n\n[5] 标题: Python 3.14: time for a release name? - Reddit\nURL: https://www.reddit.com/r/Python/comments/1ma6dbd/python_314_time_for_a_release_name\n摘要: 3.14.0rc1 was released on 22 July which is pi approximation day . I don't know if that is a coincidence"
+      },
+      {
+        "tool_name": "search_web",
+        "input": {
+          "query": "Python 3.15 latest release 2026"
+        },
+        "output": "共 5 条结果：\n\n[1] 标题: Python Release Python 3.15.0b1\nURL: https://www.python.org/downloads/release/python-3150b1\n摘要: Python 3.15.0b1. Release date: May 7, 2026. It's the first beta and feature freeze! This is a beta preview of Python 3.15.\n\n[2] 标题: Python Release Python 3.15.0a7\nURL: https://www.python.org/downloads/release/python-3150a7\n摘要: Release date: March 10, 2026. This is an early developer preview of Python 3.15. Major new features of the 3.15 series, compared to 3.14.\n\n[3] 标题: What's new in Python 3.15 | Early look - YouTube\nURL: https://www.youtube.com/watch?v=X3STC_9FdP0\n摘要: Python 3.15 is currently in alpha stage and planned to release in October 2026. In this video, we'll get an early look on what's coming in\n\n[4] 标题: Changes/Python3.15 - Fedora Project Wiki\nURL: https://fedoraproject.org/wiki/Changes/Python3.15\n摘要: 0rc2. 2026-10-01: Python 3.15.0 final; 2026-10-06: Fedora 45 Final Freeze. If the 3.15.0 final release is delayed, we'll update it using a freeze exception.\n\n[5] 标题: Python 3.15.0 (2026-10-01)\nURL: https://gdevops.frama.io/python/versions/3.15.0/3.15.0.html\n摘要: Python 3.15 will receive bugfix updates approximately every second month for two years. Around the time of the release of 3.18.0 final, the final 3.15 bugfix"
+      }
+    ],
+    "total_rounds": 0,
+    "started_at": "2026-05-25T00:07:04.221289+00:00",
+    "finished_at": "2026-05-25T00:07:26.436210+00:00"
+  },
+  "response": {
+    "answer": "### Summary\n\n截至 2026 年 5 月，Python 最新**稳定版**为 **3.14.5**（2026 年 5 月 10 日发布），同时 **Python 3.15** 已进入 Beta 阶段（3.15.0b1，2026 年 5 月 7 日发布），正式版预计 2026 年 10 月 1 日推出。\n\n---\n\n### Evidence\n\n- **[1] Python 官方下载页**：明确列出 Python 3.14.5 发布于 2026 年 5 月 10 日，为当前最新稳定 bugfix 版本。\n- **[2] Real Python 2025 年 11 月新闻**：Python 3.14.0 正式版于 2025 年 10 月 6 日发布，同时 3.15 Alpha 1 已释出。\n- **[3] Python 官方发布页**：Python 3.15.0b1 发布于 2026 年 5 月 7 日，标志着功能冻结（feature freeze），进入 Beta 阶段。\n- **[4] Fedora Wiki / 发布计划**：Python 3.15.0 正式版计划于 2026 年 10 月 1 日发布，之后每两个月推出 bugfix 版本。\n- **[5] JetBrains 博客**：Python 3.14 是首个完全支持自由线程（无 GIL）的版本，是近年来最重要的架构变革之一。\n\n---\n\n### Final Answer\n\n数吉，截至 **2026 年 5 月 25 日**，Python 版本情况如下：\n\n| 版本 | 状态 | 发布日期 |\n|------|------|----------|\n| **Python 3.14.5** | ✅ 最新稳定版 | 2026-05-10 |\n| Python 3.15.0b1 | 🔧 Beta 预览版 | 2026-05-07 |\n| Python 3.15.0 | 📅 正式版计划 | 2026-10-01 |\n\n你当前系统装的是 **Python 3.10.11**，已经落后好几个大版本了。3.14 最大的亮点是**正式支持自由线程（无 GIL）**，对并发性能是质的飞跃；3.15 目前刚 Beta 功能冻结，主要新特性还在陆续曝光中。\n\n要不要考虑升级一把？😄",
+    "mode": "agent",
+    "latency_ms": 27663.375899999664,
+    "rag_hit": null,
+    "error": null,
+    "timestamp": "2026-05-25T00:07:26.436210+00:00"
+  }
+}
