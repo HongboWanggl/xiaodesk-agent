@@ -9,6 +9,7 @@ SkillEvolver：Evolution Loop 编排器。
 
 from __future__ import annotations
 
+import asyncio
 import json
 import logging
 from typing import Any
@@ -71,27 +72,48 @@ async def evolve_if_needed(
             skill.status = STATUS_TESTING
             pool.save(skill)
 
-            # 测试每个 test_case
-            all_passed = True
-            for tc in skill.test_cases:
-                test_input = tc.get("input", task)
-                result = await test_skill(
+            # 测试每个 test_case（并行）
+            if not skill.test_cases:
+                _logger.warning(
+                    "[SkillEvolver] Skill %s has no test_cases — rejecting",
                     skill.name,
-                    test_input,
-                    skill_prose=skill.prose,
                 )
-                criteria = tc.get("success_criteria", {})
-                passed = evaluate_result(result, criteria)
-
-                if not passed:
-                    all_passed = False
-                    _logger.info(
-                        "[SkillEvolver] test failed iter=%d skill=%s input=%s",
-                        iteration, skill.name, test_input[:60],
+                all_passed = False
+            else:
+                async def _run_test(tc: dict) -> tuple[str, bool]:
+                    test_input = tc.get("input", task)
+                    result = await test_skill(
+                        skill.name, test_input, skill_prose=skill.prose,
                     )
-                    break
+                    criteria = tc.get("success_criteria", {})
+                    return test_input, evaluate_result(result, criteria)
+
+                results = await asyncio.gather(*[_run_test(tc) for tc in skill.test_cases])
+                all_passed = all(p for _, p in results)
+                if not all_passed:
+                    for test_input, passed in results:
+                        if not passed:
+                            _logger.info(
+                                "[SkillEvolver] test failed iter=%d skill=%s input=%s",
+                                iteration, skill.name, test_input[:60],
+                            )
 
             if all_passed:
+                from backend.skills.auditor import audit_skill
+
+                audit_result = await audit_skill(skill, pool)
+                skill.audit_passed = audit_result.passed
+                skill.audit_failures = audit_result.failures
+
+                if not audit_result.passed:
+                    _logger.warning(
+                        "[SkillEvolver] overfit audit failed skill=%s failures=%s",
+                        skill.name, audit_result.failures,
+                    )
+                    skill.status = STATUS_DRAFT
+                    pool.save(skill)
+                    return None
+
                 pool.promote(skill.name, STATUS_ACTIVE)
                 pool.rebuild_embeddings()
                 _logger.info(
@@ -133,13 +155,26 @@ def _should_evolve(trace_json: str) -> bool:
     except json.JSONDecodeError:
         return False
 
-    # 有 tool_calls 但全部失败 → 值得进化
+    # 有 tool_calls 但大量失败 → 值得进化
     tools = data.get("tools") or {}
     calls = tools.get("calls") or []
     if not calls:
         return False
-    failed = [c for c in calls if "<error>" in str(c.get("output", ""))]
+    failed = [c for c in calls if _is_failed_output(str(c.get("output", "")))]
     return len(failed) >= len(calls) * MIN_CONFIDENCE_FOR_EVOLVE
+
+
+def _is_failed_output(output: str) -> bool:
+    """检测工具输出是否为失败结果。
+
+    agent_tool_loop 在 execute_tool 抛异常时写 "<error>"，
+    execute_tool 本身兜底返回 "工具「...」执行失败" 或 "错误：..."。
+    """
+    return (
+        "<error>" in output
+        or "执行失败" in output
+        or output.startswith("错误：")
+    )
 
 
 def _parse_skill_yaml(yaml_str: str) -> Skill | None:

@@ -13,3 +13,4 @@ class ToolRunResult:
 
     answer: str
     tool_calls: list[ToolCallRecord] = field(default_factory=list)
+    failed: bool = False

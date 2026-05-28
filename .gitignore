@@ -38,6 +38,9 @@ backend/eval/results/
 backend/traces/
 *.pending_*.json
 
+# ========== Meta-Agent (independent repo) ==========
+meta_agent/
+
 # ========== Temp ==========
 tmp/
 temp/

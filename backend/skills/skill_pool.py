@@ -9,6 +9,7 @@ SkillPool：Skill 资产存储层。
 from __future__ import annotations
 
 import json
+import logging
 import shutil
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
@@ -40,6 +41,8 @@ class Skill:
     test_cases: list[dict[str, Any]] = field(default_factory=list)
     success_count: int = 0
     fail_count: int = 0
+    audit_passed: bool = False
+    audit_failures: list[str] = field(default_factory=list)
     created_at: str = ""
     updated_at: str = ""
 
@@ -55,6 +58,8 @@ class Skill:
             "test_cases": self.test_cases,
             "success_count": self.success_count,
             "fail_count": self.fail_count,
+            "audit_passed": self.audit_passed,
+            "audit_failures": self.audit_failures,
             "created_at": self.created_at,
             "updated_at": self.updated_at,
         }
@@ -229,9 +234,70 @@ class SkillPool:
             test_cases=data.get("test_cases", []),
             success_count=data.get("success_count", 0),
             fail_count=data.get("fail_count", 0),
+            audit_passed=data.get("audit_passed", False),
+            audit_failures=data.get("audit_failures", []),
             created_at=data.get("created_at", ""),
             updated_at=data.get("updated_at", ""),
         )
+
+
+    def bootstrap_builtin_skills(self) -> int:
+        """确保内置 skill（如 meta_agent）已注册到 SkillPool。返回新增数量。"""
+        builtin_dir = self._root / "meta_agent"
+        skill_yaml = builtin_dir / "skill.yaml"
+        if not skill_yaml.is_file():
+            return 0
+        skill = self.load("meta_agent")
+        if skill is None:
+            return 0
+        # 已在索引中则跳过，避免每次重启升版本
+        index = self._load_index()
+        if "meta_agent" in index and index["meta_agent"].get("status") == STATUS_ACTIVE:
+            return 0
+        skill.status = STATUS_ACTIVE
+        self.save(skill)
+        self.rebuild_embeddings()
+        _logger = logging.getLogger(__name__)
+        _logger.info("[SkillPool] bootstrapped builtin skill: meta_agent")
+        return 1
+
+    def detect_silent_bypass(self, min_age_days: int = 7) -> list[str]:
+        """检测 active 但从未被成功调用的 Skill（silent-bypass），标记为 deprecated。
+
+        Returns:
+            被标记的 skill 名称列表。
+        """
+        from datetime import datetime, timedelta, timezone
+
+        active = self.list_by_status(STATUS_ACTIVE)
+        cutoff = datetime.now(timezone.utc) - timedelta(days=min_age_days)
+        bypassed: list[str] = []
+
+        for skill in active:
+            if skill.name == "meta_agent":
+                continue
+            if skill.success_count > 0:
+                continue
+            # 有 code_tools 的 skill 通过 shell 调用，trace 无法追踪 → 跳过
+            if skill.code_tools:
+                continue
+            updated = skill.updated_at
+            if updated:
+                try:
+                    dt = datetime.fromisoformat(updated)
+                    if dt > cutoff:
+                        continue
+                except (ValueError, TypeError):
+                    pass
+            _logger = logging.getLogger(__name__)
+            _logger.warning(
+                "[SkillPool] silent-bypass detected: %s (active but 0 success, age>%dd)",
+                skill.name, min_age_days,
+            )
+            self.promote(skill.name, STATUS_DEPRECATED)
+            bypassed.append(skill.name)
+
+        return bypassed
 
 
 _pool_singleton: SkillPool | None = None

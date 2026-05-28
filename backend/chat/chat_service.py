@@ -194,10 +194,17 @@ class ChatService:
         collector.finalize()
         await collector.async_save()
 
+        # 记录 Skill 调用结果
+        if result.mode == "agent":
+            _record_skill_results(collector, success=not gw.run_failed)
+
         # 后台：Skill 进化（仅 agent 路径失败时触发）
-        if result.mode == "agent" and "抱歉" in (result.answer or ""):
+        if result.mode == "agent" and gw.run_failed:
             asyncio.create_task(
                 _trigger_skill_evolution(text, collector)
+            )
+            asyncio.create_task(
+                _refine_failed_skills(text, collector)
             )
 
         await asyncio.to_thread(self._safe_memory_append, sid, "user", text)
@@ -263,20 +270,95 @@ def _execute_all_pending() -> str:
 
 
 async def _trigger_skill_evolution(task: str, collector: TraceCollector) -> None:
-    """后台任务：检测失败 trace 并触发 Skill 进化。"""
+    """后台任务：通过 MCP meta_agent__evolve 触发完整 Evolution Loop。"""
     try:
         import json as _json
-        from backend.skills.evolver import evolve_if_needed
+        from backend.mcp.manager import get_mcp_manager
 
         trace = _json.dumps(
-            _json.loads(
-                collector._trace.model_dump_json()
-            ),
+            _json.loads(collector._trace.model_dump_json()),
             ensure_ascii=False,
         )
-        await evolve_if_needed(task, trace)
+        mgr = get_mcp_manager()
+        if mgr.ready:
+            result = await mgr.invoke_tool("meta_agent__evolve", {
+                "task": task, "trace_json": trace,
+            })
+            _logger.info("[SkillEvolver] MCP evolve result: %s", result.content[:200])
+        else:
+            from backend.skills.evolver import evolve_if_needed
+            await evolve_if_needed(task, trace)
     except Exception as exc:
         _logger.warning("Skill evolution trigger failed: %s", exc)
+
+
+def _record_skill_results(collector: TraceCollector, success: bool) -> None:
+    """从 trace 中提取被调用的 Skill 并记录成功/失败。"""
+    try:
+        from backend.skills.skill_pool import get_skill_pool
+
+        pool = get_skill_pool()
+        tools_stage = collector._trace.tools
+        if tools_stage is None:
+            return
+        calls = tools_stage.calls
+        if not calls:
+            return
+        seen: set[str] = set()
+        for call in calls:
+            name = (call.tool_name or "").strip()
+            if not name:
+                continue
+            # 解析为 pool 中的 skill 名
+            skill_name = name
+            if not pool.exists(name):
+                resolved = _skill_name_from_mcp(name, pool)
+                if resolved:
+                    skill_name = resolved
+                else:
+                    continue
+            if skill_name in seen:
+                continue
+            seen.add(skill_name)
+            pool.record_result(skill_name, success)
+    except Exception as exc:
+        _logger.debug("Skill result recording skipped: %s", exc)
+
+
+def _skill_name_from_mcp(mcp_name: str, pool) -> str | None:
+    """从 MCP 工具名提取 skill 名，检查是否在 pool 中。
+
+    MCP 命名规则为 {server}__{tool}，其中 server 名或 tool 名都可能匹配 pool 中的 skill。
+    """
+    parts = mcp_name.split("__", 1)
+    if len(parts) == 2:
+        server_name = parts[0]
+        tool_name = parts[1]
+        if pool.exists(server_name):
+            return server_name
+        if pool.exists(tool_name):
+            return tool_name
+    return None
+
+
+async def _refine_failed_skills(task: str, collector: TraceCollector) -> None:
+    """后台任务：通过 MCP meta_agent__refine_from_trace 修缮被调用的 Skill。"""
+    try:
+        import json as _json
+        from backend.mcp.manager import get_mcp_manager
+
+        trace = _json.dumps(
+            _json.loads(collector._trace.model_dump_json()),
+            ensure_ascii=False,
+        )
+        mgr = get_mcp_manager()
+        if mgr.ready:
+            result = await mgr.invoke_tool("meta_agent__refine_from_trace", {
+                "task": task, "trace_json": trace,
+            })
+            _logger.info("[SkillEvolver] MCP refine_from_trace result: %s", result.content[:200])
+    except Exception as exc:
+        _logger.warning("Real-failure skill refinement failed: %s", exc)
 
 
 def get_chat_service() -> ChatService:

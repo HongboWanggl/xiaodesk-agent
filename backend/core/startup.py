@@ -54,6 +54,20 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     except Exception as exc:
         _logger.warning("Memory purge skipped: %s", exc)
 
+    # 内置 Skill 注册 + Silent-bypass 检测
+    try:
+        from backend.skills.skill_pool import get_skill_pool
+
+        pool = get_skill_pool()
+        added = pool.bootstrap_builtin_skills()
+        if added:
+            _logger.info("Bootstrapped %d builtin skill(s)", added)
+        bypassed = pool.detect_silent_bypass()
+        if bypassed:
+            _logger.info("Silent-bypass deprecated: %s", bypassed)
+    except Exception as exc:
+        _logger.warning("Builtin skill bootstrap skipped: %s", exc)
+
     yield
 
     try:

@@ -37,6 +37,7 @@ class GatewayResult:
 
     response: AgentResponse
     rag_hit: bool | None = None
+    run_failed: bool = False
 
     @property
     def answer(self) -> str:
@@ -156,7 +157,7 @@ def _run_agent(
         tool_calls=run.tool_calls,
         latency_ms=latency_ms,
     )
-    return GatewayResult(response=resp, rag_hit=None)
+    return GatewayResult(response=resp, rag_hit=None, run_failed=run.failed)
 
 
 def _run_direct(
@@ -284,6 +285,7 @@ async def execute_async(
             run = await run_agent_async(q, self_awareness=self_awareness, memory=mem, collector=collector)
             resp = build_tool_response(run.answer, mode="agent", route=route.value,
                                        tool_calls=run.tool_calls, latency_ms=_elapsed())
+            return GatewayResult(response=resp, rag_hit=None, run_failed=run.failed)
         else:
             # DIRECT / RAG / HYBRID — 同步路径，用 to_thread
             result = await _asyncio.to_thread(

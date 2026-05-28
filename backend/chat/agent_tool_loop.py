@@ -54,6 +54,13 @@ def _build_synthesizer_context(
     ]
 
 
+def _all_outputs_confirm_requests(records: list[ToolCallRecord]) -> bool:
+    """是否所有工具输出都是确认请求，无需 Synthesizer 深度推理。"""
+    if not records:
+        return False
+    return all("CONFIRM_REQUIRED" in (rec.output or "") for rec in records)
+
+
 def run_tool_loop(
     llm_with_tools: BaseChatModel,
     messages: list[BaseMessage],
@@ -127,8 +134,7 @@ def run_tool_loop(
 
         clean = sanitize_agent_answer(raw_answer)
         if clean:
-            # 执行过工具 + 快模型参与了决策 → 用主模型 + 干净上下文生成最终回答
-            if tool_records and llm_fast is not None:
+            if tool_records and llm_fast is not None and not _all_outputs_confirm_requests(tool_records):
                 if _cancelled():
                     return _fallback_from_tool_outputs(tool_records), tool_records
                 synth_msgs = _build_synthesizer_context(_system_msg, _user_msg, tool_records)
@@ -141,7 +147,7 @@ def run_tool_loop(
             messages.append(HumanMessage(content=final_nudge))
             continue
 
-        return raw_answer or "抱歉，我暂时无法处理这个请求，请稍后重试。", tool_records
+        return raw_answer or "[TASK_FAILED] 抱歉，我暂时无法处理这个请求，请稍后重试。", tool_records
 
     if _cancelled():
         return _fallback_from_tool_outputs(tool_records) if tool_records else "已取消当前请求。", tool_records
@@ -158,18 +164,18 @@ def run_tool_loop(
             _append_tool_results_from_native(messages, final_msg, native_final, tool_records, collector)
         else:
             _append_tool_results_from_parsed(messages, parsed_final, tool_records, collector)
-        # 最终回答使用主模型 + 干净上下文
-        if _cancelled():
-            return _fallback_from_tool_outputs(tool_records), tool_records
-        synth_msgs = _build_synthesizer_context(_system_msg, _user_msg, tool_records)
-        final_msg = invoke_llm(llm_with_tools, synth_msgs, tag="agent_tool_loop_final_after_tools")
+        if not _all_outputs_confirm_requests(tool_records):
+            if _cancelled():
+                return _fallback_from_tool_outputs(tool_records), tool_records
+            synth_msgs = _build_synthesizer_context(_system_msg, _user_msg, tool_records)
+            final_msg = invoke_llm(llm_with_tools, synth_msgs, tag="agent_tool_loop_final_after_tools")
 
     clean = sanitize_agent_answer(_content_to_str(final_msg))
     if clean:
         return clean, tool_records
     if tool_records:
         return _fallback_from_tool_outputs(tool_records), tool_records
-    return "未能根据检索结果生成回答，请稍后重试。", tool_records
+    return "[TASK_FAILED] 未能根据检索结果生成回答，请稍后重试。", tool_records
 
 
 # ---------------------------------------------------------------------------
@@ -242,7 +248,7 @@ async def run_tool_loop_async(
 
         clean = sanitize_agent_answer(raw_answer)
         if clean:
-            if tool_records and llm_fast is not None:
+            if tool_records and llm_fast is not None and not _all_outputs_confirm_requests(tool_records):
                 if _cancelled_async():
                     return _fallback_from_tool_outputs(tool_records), tool_records
                 synth_msgs = _build_synthesizer_context(_system_msg, _user_msg, tool_records)
@@ -254,7 +260,7 @@ async def run_tool_loop_async(
         if tool_records:
             messages.append(HumanMessage(content=final_nudge))
             continue
-        return raw_answer or "抱歉，我暂时无法处理这个请求，请稍后重试。", tool_records
+        return raw_answer or "[TASK_FAILED] 抱歉，我暂时无法处理这个请求，请稍后重试。", tool_records
 
     if _cancelled_async():
         return _fallback_from_tool_outputs(tool_records) if tool_records else "已取消当前请求。", tool_records
@@ -275,17 +281,18 @@ async def run_tool_loop_async(
             for p in parsed_final:
                 rec = await _execute_parsed_async(p, collector)
                 tool_records.append(rec)
-        if _cancelled_async():
-            return _fallback_from_tool_outputs(tool_records), tool_records
-        synth_msgs = _build_synthesizer_context(_system_msg, _user_msg, tool_records)
-        final_msg = await invoke_llm_async(llm_with_tools, synth_msgs, tag="agent_tool_loop_final_after_tools")
+        if not _all_outputs_confirm_requests(tool_records):
+            if _cancelled_async():
+                return _fallback_from_tool_outputs(tool_records), tool_records
+            synth_msgs = _build_synthesizer_context(_system_msg, _user_msg, tool_records)
+            final_msg = await invoke_llm_async(llm_with_tools, synth_msgs, tag="agent_tool_loop_final_after_tools")
 
     clean = sanitize_agent_answer(_content_to_str(final_msg))
     if clean:
         return clean, tool_records
     if tool_records:
         return _fallback_from_tool_outputs(tool_records), tool_records
-    return "未能根据检索结果生成回答，请稍后重试。", tool_records
+    return "[TASK_FAILED] 未能根据检索结果生成回答，请稍后重试。", tool_records
 
 
 async def _run_tool_call_dict_async(tc: dict[str, Any], collector: TraceCollector | None = None) -> ToolCallRecord:
@@ -401,7 +408,7 @@ def _execute_parsed(
 
 
 def _fallback_from_tool_outputs(records: list[ToolCallRecord]) -> str:
-    parts = ["根据检索结果，摘要如下：", ""]
+    parts = ["[TASK_FAILED] 根据检索结果，摘要如下：", ""]
     for i, rec in enumerate(records, 1):
         preview = str(rec.output)[:1200]
         parts.append(f"### 工具 {rec.tool_name}（{i}）\n{preview}\n")

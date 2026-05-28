@@ -30,6 +30,11 @@ _DEFAULT_SERVERS: list[dict[str, Any]] = [
         "command": "python",
         "args": ["-m", "backend.mcp.servers.git_server"],
     },
+    {
+        "name": "meta_agent",
+        "command": "python",
+        "args": ["-m", "backend.mcp.servers.meta_agent_server"],
+    },
 ]
 
 

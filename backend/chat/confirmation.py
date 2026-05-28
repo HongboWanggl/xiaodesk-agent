@@ -166,9 +166,20 @@ def _execute_write(filepath: str, content: str) -> str:
 
 
 def _execute_command(cmd: str) -> str:
+    import subprocess
     try:
-        from backend.skills.base import execute_tool
-        output = execute_tool("shell__run_shell_command", {"command": cmd})
-        return f"[EXECUTED] {output}"
+        result = subprocess.run(
+            cmd, shell=True, capture_output=True, text=True, timeout=60,
+        )
+        out = result.stdout.strip()
+        err = result.stderr.strip()
+        output = out or err
+        if output:
+            return f"[SUCCESS]\n{output}"
+        if result.returncode != 0:
+            return f"[FAILURE] 命令执行失败（exit code {result.returncode}，无输出）"
+        return "[SUCCESS] 命令执行完毕（无输出）"
+    except subprocess.TimeoutExpired:
+        return "[FAILURE] 命令执行超时（60s）"
     except Exception as exc:
-        return f"[FAILURE] 命令执行失败：{exc}"
+        return f"[FAILURE] 命令执行异常：{exc}"

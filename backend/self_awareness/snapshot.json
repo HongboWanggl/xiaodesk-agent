@@ -75,10 +75,10 @@
     }
   ],
   "local_skills_count": 10,
-  "memory_type": "SQLiteMemoryStore (hot=3339, warm=64)",
+  "memory_type": "SQLiteMemoryStore (hot=3407, warm=64)",
   "memory_stats": {
     "type": "SQLiteMemoryStore",
-    "hot_messages": 3339,
+    "hot_messages": 3407,
     "warm_facts": 64,
     "db_path": "C:\\Users\\19367\\Desktop\\XiaoDesk\\chroma_db\\xiaodesk_memory.db"
   },
@@ -87,7 +87,7 @@
   "chroma_db_path": "C:\\Users\\19367\\Desktop\\XiaoDesk\\chroma_db",
   "openai_api_base": "https://api.deepseek.com/v1",
   "llm_temperature": 0.2,
-  "scanned_at": "2026-05-28T08:48:12.442973+00:00",
+  "scanned_at": "2026-05-28T22:44:06.835857+00:00",
   "repo_root": "C:\\Users\\19367\\Desktop\\XiaoDesk",
   "env_keys": [
     "EMBEDDING_MODEL",
@@ -149,6 +149,7 @@
     ],
     "backend_skills": [
       "__init__.py",
+      "auditor.py",
       "base.py",
       "desktop_skills.py",
       "evolver.py",
@@ -202,9 +203,14 @@
     "filesystem__list_allowed_directories",
     "shell__run_shell_command",
     "git__git_status",
-    "git__git_log"
+    "git__git_log",
+    "meta_agent__generate_skill",
+    "meta_agent__refine_skill",
+    "meta_agent__evolve",
+    "meta_agent__audit_skill",
+    "meta_agent__refine_from_trace"
   ],
-  "tool_count": 17,
+  "tool_count": 22,
   "available_skills": [
     {
       "name": "open_url_in_browser",
@@ -339,6 +345,31 @@
     {
       "name": "git__git_log",
       "description": "[git] 查看最近提交 (git log --oneline)",
+      "source": "mcp"
+    },
+    {
+      "name": "meta_agent__generate_skill",
+      "description": "[meta_agent] 分析 Agent 失败执行轨迹，从零生成新 Skill 资产（YAML）。含 prose、code_tools、test_cases。",
+      "source": "mcp"
+    },
+    {
+      "name": "meta_agent__refine_skill",
+      "description": "[meta_agent] 根据失败轨迹修缮已有 Skill 的 prose 和 description。",
+      "source": "mcp"
+    },
+    {
+      "name": "meta_agent__evolve",
+      "description": "[meta_agent] 完整 Evolution Loop：Meta-Agent 生成 → Worker 测试 → Overfit 审计 → 上线。返回结果摘要。",
+      "source": "mcp"
+    },
+    {
+      "name": "meta_agent__audit_skill",
+      "description": "[meta_agent] 对指定 Skill 做独立过拟合审计：用外部 LLM 生成测试输入，验证 Skill 的泛化性。",
+      "source": "mcp"
+    },
+    {
+      "name": "meta_agent__refine_from_trace",
+      "description": "[meta_agent] 从真实执行轨迹中提取被调用的 Skill，用 Meta-Agent 逐一修缮其 prose。",
       "source": "mcp"
     }
   ]

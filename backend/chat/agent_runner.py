@@ -134,6 +134,14 @@ _AGENT_SYSTEM_PREFIX = """你是 XiaoDesk 桌面智能助手，当前处于 **Ag
 
 （面向用户的完整中文回答）
 
+
+
+## 任务失败标记（重要）
+
+当你经过工具尝试后**确实无法完成**用户的任务时（工具返回无意义、信息不足、超出能力范围等），
+请在回答的**最开头**加入标记 `[TASK_FAILED]`，然后如实说明原因。
+不要滥用此标记——只有在你真的尽力但做不到时才使用。正常完成的任务不要加这个标记。
+
 """
 
 
@@ -216,7 +224,7 @@ def run_agent(
 
 
 
-        answer, tool_records = run_tool_loop(
+        raw_answer, tool_records = run_tool_loop(
 
             llm_with_tools,
 
@@ -234,11 +242,12 @@ def run_agent(
 
         )
 
-        answer = sanitize_agent_answer(answer) or answer
+        failed = _detect_failure(raw_answer)
+        answer = sanitize_agent_answer(raw_answer) or raw_answer
 
 
 
-        return ToolRunResult(answer=answer, tool_calls=tool_records)
+        return ToolRunResult(answer=answer, tool_calls=tool_records, failed=failed)
 
 
 
@@ -298,13 +307,14 @@ async def run_agent_async(
             if fast_model else None
         )
         messages = _build_messages(q, self_awareness=self_awareness, memory=mem, max_rounds=rounds)
-        answer, tool_records = await run_tool_loop_async(
+        raw_answer, tool_records = await run_tool_loop_async(
             llm_with_tools, messages, tools,
             max_rounds=rounds, final_nudge=_AGENT_FINAL_NUDGE,
             collector=collector, llm_fast=llm_fast,
         )
-        answer = sanitize_agent_answer(answer) or answer
-        return ToolRunResult(answer=answer, tool_calls=tool_records)
+        failed = _detect_failure(raw_answer)
+        answer = sanitize_agent_answer(raw_answer) or raw_answer
+        return ToolRunResult(answer=answer, tool_calls=tool_records, failed=failed)
     except RAGInitializationError as exc:
         _logger.warning("agent_runner async LLM unavailable: %s", exc)
         return ToolRunResult(answer=f"Agent 模式无法调用大模型。（{exc}）")
@@ -367,5 +377,10 @@ def _build_messages(
     messages.append(HumanMessage(content=question))
 
     return messages
+
+
+def _detect_failure(answer: str) -> bool:
+    """检测 agent 回答中的失败标记。"""
+    return "[TASK_FAILED]" in (answer or "")
 
 
