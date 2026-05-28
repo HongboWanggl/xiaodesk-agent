@@ -1,0 +1,27 @@
+{
+  "trace_id": "f3b1aefb197c4a3fa4ab763fa781b13c",
+  "created_at": "2026-05-28T08:46:38.511762+00:00",
+  "status": "success",
+  "query": "你的记忆机制是怎么实现的",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-28T08:46:42.413110+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "记忆机制由 `backend/memory/` 下的 10 个模块组成，核心实现如下：\n\n- **SQLiteMemoryStore**：持久化存储对话历史，当前热数据 3323 条、温数据 64 条。\n- **HybridStore**：混合短期/长期记忆，结合 SQLite 和向量记忆（`vector_memory.py`）进行语义检索。\n- **ContextBuilder**：在对话时动态构建上下文，注入记忆层提供的相关事实。\n- **AsyncExtractor**：异步从对话中提取偏好和事实，存入 `preferences.py` 和记忆库。\n- **Retriever**：在对话启动时检索相关记忆，辅助生成个性化回复。\n\n简单说：对话历史 → SQLite 持久化 → 向量化语义检索 → 提取偏好 → 构建上下文 → 注入 LLM 提示。",
+    "mode": "direct",
+    "latency_ms": 6572.910999995656,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-28T08:46:48.986022+00:00"
+  }
+}

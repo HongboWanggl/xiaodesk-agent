@@ -1,0 +1,27 @@
+{
+  "trace_id": "2756d89fdd28435fa01f06b1b9199d7d",
+  "created_at": "2026-05-28T07:16:47.960790+00:00",
+  "status": "success",
+  "query": "我上传的资料里提到的那个方案是什么",
+  "session_id": "default",
+  "route": {
+    "decision": "rag",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-28T07:16:52.941435+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "根据你上传的近代史纲要复习资料，文中**没有明确提到“某个方案”**。  \n\n可能你指的是：  \n- **第一次国共合作**中以“党内合作”形式与国民党联合的方案；  \n- **中共八大**确定集中力量发展生产力、实现工业化的总任务；  \n\n但文档本身并未将这些内容冠以“方案”一词。如果你能补充更多细节，我可以帮你进一步定位。",
+    "mode": "rag",
+    "latency_ms": 8865.472699981183,
+    "rag_hit": true,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-28T07:17:01.806930+00:00"
+  }
+}

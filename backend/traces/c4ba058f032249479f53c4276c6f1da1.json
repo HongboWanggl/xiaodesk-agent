@@ -1,0 +1,27 @@
+{
+  "trace_id": "c4ba058f032249479f53c4276c6f1da1",
+  "created_at": "2026-05-26T06:51:28.033395+00:00",
+  "status": "success",
+  "query": "React 19 新特性",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-26T06:51:29.676326+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "React 19（2024 年 12 月发布）主要新特性：\n\n- **Actions 与 `useActionState`**：通过 `action` 属性简化表单处理，内置乐观更新。\n- **`use()` Hook**：可直接读取 Promise 和 Context，支持 Suspense。\n- **`useOptimistic`**：原生乐观 UI 更新支持。\n- **服务器组件（RSC）**：稳定化，客户端/服务器组件可无缝组合。\n- **文档元数据原生支持**：在组件中直接写 `<title>`、`<meta>` 等，无需第三方库。\n- **增强的 `ref`**：函数组件中直接使用 `ref` 作为 prop。\n- **`<form>` 改进**：新增 `formAction`、`encType` 等属性。\n- **`onCaughtError` 与 `onUncaughtError`**：更细粒度的错误处理。\n- **`Suspense` 兄弟树合并**：减少 loading 闪烁。\n- **`useDeferredValue` 初始值支持**：可传入初始值。",
+    "mode": "direct",
+    "latency_ms": 9589.895899989642,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-26T06:51:39.267576+00:00"
+  }
+}

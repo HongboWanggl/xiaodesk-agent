@@ -1,0 +1,27 @@
+{
+  "trace_id": "c073a2dd266d4d7aa070667e778e238c",
+  "created_at": "2026-05-27T14:25:47.255977+00:00",
+  "status": "cancelled",
+  "query": "啊",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-27T14:25:52.743002+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "啊，明白，是感觉有点失望吧。  \n中断功能确实还没做，这个我会优先跟进迭代 🙏  \n现在需要我帮你处理别的吗？",
+    "mode": "direct",
+    "latency_ms": 9233.142599987332,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-27T14:26:01.976594+00:00"
+  }
+}

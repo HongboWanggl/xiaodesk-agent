@@ -1,0 +1,27 @@
+{
+  "trace_id": "cce2339d825444af8b67f59b478cdb3d",
+  "created_at": "2026-05-27T02:28:19.616631+00:00",
+  "status": "success",
+  "query": "Explain what a REST API is and give an example",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-27T02:28:23.950564+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "REST API 是一种基于 HTTP、以资源为中心的接口架构风格，使用标准 HTTP 方法对 JSON/XML 等表示进行操作，要求无状态、统一接口。以下是用 Rust 调用一个用户列表 API 的示例：\n\n```rust\nuse reqwest;\n\n#[tokio::main]\nasync fn main() -> Result<(), reqwest::Error> {\n    let client = reqwest::Client::new();\n    let resp = client\n        .get(\"https://api.example.com/users\")\n        .header(\"Authorization\", \"Bearer token123\")\n        .send()\n        .await?\n        .json::<serde_json::Value>()\n        .await?;\n    println!(\"{:#}\", resp);\n    Ok(())\n}\n```",
+    "mode": "direct",
+    "latency_ms": 11252.779700007522,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-27T02:28:35.205015+00:00"
+  }
+}

@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import asyncio
 import logging
+import threading
 import time
 from contextlib import AsyncExitStack
 from pathlib import Path
@@ -20,6 +21,7 @@ from backend.mcp.router import ToolRouter
 _logger = logging.getLogger(__name__)
 
 _manager: "MCPManager | None" = None
+_manager_lock = threading.Lock()
 _app_loop: asyncio.AbstractEventLoop | None = None
 
 
@@ -129,14 +131,16 @@ class MCPManager:
 
 def get_mcp_manager() -> MCPManager:
     global _manager
-    if _manager is None:
-        _manager = MCPManager()
-    return _manager
+    with _manager_lock:
+        if _manager is None:
+            _manager = MCPManager()
+        return _manager
 
 
 def set_mcp_manager(manager: MCPManager) -> None:
     global _manager
-    _manager = manager
+    with _manager_lock:
+        _manager = manager
 
 
 def set_app_event_loop(loop: asyncio.AbstractEventLoop) -> None:

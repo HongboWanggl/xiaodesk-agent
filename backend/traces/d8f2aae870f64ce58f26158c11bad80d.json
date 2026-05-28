@@ -1,0 +1,40 @@
+{
+  "trace_id": "d8f2aae870f64ce58f26158c11bad80d",
+  "created_at": "2026-05-28T02:38:25.237074+00:00",
+  "status": "success",
+  "query": "What's the current exchange rate of USD to CNY",
+  "session_id": "default",
+  "route": {
+    "decision": "agent",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-28T02:38:30.106679+00:00"
+  },
+  "tools": {
+    "calls": [
+      {
+        "tool_name": "search_web",
+        "input": {
+          "query": "USD CNY exchange rate today 2026"
+        },
+        "output": "共 5 条结果：\n\n[1] 标题: US Dollar to Chinese Yuan History: 2026 - Exchange Rates UK\nURL: https://www.exchangerates.org.uk/USD-CNY-spot-exchange-rates-history-2026.html\n摘要: Average exchange rate in 2026: 6.8862 CNY. Worst exchange rate: 6.7852 CNY on 14 May 2026. Looking to make an USD to CNY money transfer?\n\n[2] 标题: usd/cny (usdcny=x) - Yahoo Finance\nURL: https://finance.yahoo.com/quote/USDCNY%3DX/history\n摘要: USD/CNY (USDCNY=X) ; May 26, 2026, 6.7945, 6.7945 ; May 25, 2026, 6.7945, 6.7945 ; May 22, 2026, 6.8025, 6.8025 ; May 21, 2026, 6.8005, 6.8005\n\n[3] 标题: USD to CNY historical exchange rate - OFX (US)\nURL: https://www.ofx.com/en-us/forex-news/historical-exchange-rates/usd/cny\n摘要: USD to CNY historical exchange rates ; December 31, 2025, 7.047292 ; January 31, 2026, 6.974519 ; February 28, 2026, 6.912643 ; March 31, 2026, 6.892627.\n\n[4] 标题: USD to CNY Exchange Rate - Bloomberg.com\nURL: https://www.bloomberg.com/quote/USDCNY:CUR\n摘要: USD-CNY X-RATE. Following Follow Follow. USDCNY:CUR. Following Follow Follow. (CNY). 6.7793. 0.01–0.10%. As of 2:59 PM EDT 05/27/26 .\n\n[5] 标题: US dollar to Chinese yuan rmb Exchange Rate History - Wise\nURL: https://wise.com/us/currency-converter/usd-to-cny-rate/history\n摘要: During the past week, the exchange rate of US dollar to Chinese yuan rmb has fluctuated between a high of 6.8042 on 21-05-2026 and a low of 6.779 on 27-05-2026."
+      }
+    ],
+    "total_rounds": 0,
+    "started_at": "2026-05-28T02:38:33.639999+00:00",
+    "finished_at": "2026-05-28T02:38:46.965835+00:00"
+  },
+  "response": {
+    "answer": "### Summary\n\n当前 USD/CNY 汇率约在 **6.78 ~ 6.80** 区间，Bloomberg 最新报价为 **6.7793**。\n\n### Evidence\n\n- **[4] Bloomberg**：截至 2026年5月27日 14:59 EDT，USD/CNY 报 **6.7793**（跌 0.10%）。\n- **[2] Yahoo Finance**：2026年5月26日报价 **6.7945**。\n- **[1] Exchange Rates UK**：2026年平均汇率 **6.8862**，最低触及 **6.7852**（5月14日）。\n- **[3] OFX**：2026年3月31日报 **6.8926**，之后持续走低。\n\n### Final Answer\n\n当前美元兑人民币汇率大约在 **6.78 左右**。Bloomberg 最新实时报价为 **6.7793**，Yahoo Finance 前一交易日收盘为 **6.7945**。整体来看，2026年以来 USD/CNY 呈下行趋势，从年初的 ~6.97 逐步走低至当前的 ~6.78。\n\n> ⚠️ 以上为搜索结果中的实时数据，外汇市场波动频繁，实际交易请以银行或换汇平台实时报价为准。",
+    "mode": "agent",
+    "latency_ms": 16859.36140001286,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 21467,
+      "completion_tokens": 742,
+      "total_tokens": 22209
+    },
+    "timestamp": "2026-05-28T02:38:46.965835+00:00"
+  }
+}

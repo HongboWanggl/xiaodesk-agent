@@ -24,7 +24,8 @@ TRACES_DIR = Path(__file__).resolve().parent.parent / "traces"
 
 class TraceCollector:
 
-    def __init__(self, query: str = "", session_id: str = "") -> None:
+    def __init__(self, query: str = "", session_id: str = "", request_id: str = "") -> None:
+        self.request_id = request_id
         self._trace = RuntimeTrace(
             trace_id=uuid.uuid4().hex,
             query=query,
@@ -62,7 +63,6 @@ class TraceCollector:
             reason=reason,
         )
         self._trace.status = TraceStatus.RUNNING
-        self._write_pending()
 
     def record_tool_call(
         self,
@@ -80,7 +80,6 @@ class TraceCollector:
             ToolCallTraceRecord(tool_name=tool_name, input=input, output=output)
         )
         self._trace.tools.total_rounds = total_rounds
-        self._write_pending()
 
     def record_response(
         self,

@@ -1,0 +1,47 @@
+{
+  "trace_id": "eb8fb2bdde4d48a785c5920912dbea40",
+  "created_at": "2026-05-28T07:29:23.824026+00:00",
+  "status": "success",
+  "query": "执行命令 echo test",
+  "session_id": "default",
+  "route": {
+    "decision": "agent",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-28T07:29:29.705235+00:00"
+  },
+  "tools": {
+    "calls": [
+      {
+        "tool_name": "run_command",
+        "input": {
+          "command": "echo test"
+        },
+        "output": "[MCP 降级] "
+      },
+      {
+        "tool_name": "shell__run_shell_command",
+        "input": {
+          "command": "echo test"
+        },
+        "output": "test"
+      }
+    ],
+    "total_rounds": 0,
+    "started_at": "2026-05-28T07:31:01.008987+00:00",
+    "finished_at": "2026-05-28T07:31:06.572571+00:00"
+  },
+  "response": {
+    "answer": "已执行 `echo test`，输出：\n\n```\ntest\n```\n\n命令正常完成。",
+    "mode": "agent",
+    "latency_ms": 96866.77140003303,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 21153,
+      "completion_tokens": 133,
+      "total_tokens": 21286
+    },
+    "timestamp": "2026-05-28T07:31:06.572571+00:00"
+  }
+}

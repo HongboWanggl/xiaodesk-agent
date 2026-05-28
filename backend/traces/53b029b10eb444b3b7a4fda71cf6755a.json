@@ -1,0 +1,27 @@
+{
+  "trace_id": "53b029b10eb444b3b7a4fda71cf6755a",
+  "created_at": "2026-05-27T15:24:03.930567+00:00",
+  "status": "success",
+  "query": "需要",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-27T15:24:11.103024+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "抱歉，我无法访问或删除桌面路径下的文件（超出工作区范围）。请手动删除：\n\n- `C:\\Users\\19367\\Desktop\\KRP第二次作业.pdf`\n- `C:\\Users\\19367\\Desktop\\作业集合\\KRP第二次作业.pdf`",
+    "mode": "direct",
+    "latency_ms": 2613.757399987662,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-27T15:24:13.717557+00:00"
+  }
+}

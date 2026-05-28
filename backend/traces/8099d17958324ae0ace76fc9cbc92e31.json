@@ -1,0 +1,27 @@
+{
+  "trace_id": "8099d17958324ae0ace76fc9cbc92e31",
+  "created_at": "2026-05-27T14:26:16.655208+00:00",
+  "status": "success",
+  "query": "你现在的阅读权限范围是什么",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-27T14:26:21.614612+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "根据当前运行时快照，XiaoDesk 能读取的文件范围来自两个渠道：\n\n1. **本地技能 `read_file`**  \n   - 可以读取本机任意完整路径的文件（只读）。  \n   - 限制：仅返回前 5000 字符，超过 1MB 的文件会报错。\n\n2. **MCP 文件系统工具**（共 17 个已就绪）  \n   - 包括 `read_file`、`read_text_file`、`read_media_file`、`read_multiple_files`、`list_directory`、`search_files`、`get_file_info` 等。  \n   - 可能存在目录白名单，具体可调 `filesystem__list_allowed_directories` 查看允许的范围。  \n   - 通过 MCP 读写均受后端配置约束，不会越权。\n\n所以总体上是**本地文件系统只读 + MCP 可控读写**，实际能接触的范围可通过 `list_allowed_directories` 动态确认。需要我现在帮你查一下当前允许的目录吗？",
+    "mode": "direct",
+    "latency_ms": 14831.51029999135,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-27T14:26:36.448333+00:00"
+  }
+}

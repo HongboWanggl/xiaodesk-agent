@@ -1,0 +1,45 @@
+{
+  "trace_id": "4cc3b5c009474223b7b337b504ea2d97",
+  "created_at": "2026-05-26T20:43:27.238650+00:00",
+  "status": "success",
+  "query": "在workspace下创建testt.txt, 写入555333\"。",
+  "session_id": "default",
+  "route": {
+    "decision": "mcp_tool",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-26T20:43:28.162600+00:00"
+  },
+  "tools": {
+    "calls": [
+      {
+        "tool_name": "filesystem__list_allowed_directories",
+        "input": {},
+        "output": "[MCP 降级] "
+      },
+      {
+        "tool_name": "shell__run_shell_command",
+        "input": {
+          "command": "echo 555333 > workspace\\testt.txt"
+        },
+        "output": "[MCP 降级] "
+      }
+    ],
+    "total_rounds": 0,
+    "started_at": "2026-05-26T20:44:59.167242+00:00",
+    "finished_at": "2026-05-26T20:46:34.313436+00:00"
+  },
+  "response": {
+    "answer": "两个工具都返回了 **MCP 降级**，无法执行。\n\n建议你手动操作：\n\n```cmd\necho 555333 > %USERPROFILE%\\Desktop\\XiaoDesk\\testt.txt\n```\n\n或者如果你告诉我 workspace 的具体路径，我可以换一种方式重试。",
+    "mode": "mcp_tool",
+    "latency_ms": 186149.2522000044,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 13406,
+      "completion_tokens": 255,
+      "total_tokens": 13661
+    },
+    "timestamp": "2026-05-26T20:46:34.313436+00:00"
+  }
+}

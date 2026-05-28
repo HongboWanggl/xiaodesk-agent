@@ -1,0 +1,27 @@
+{
+  "trace_id": "158c01b0f713442b85f71c291068d745",
+  "created_at": "2026-05-28T07:52:23.402960+00:00",
+  "status": "success",
+  "query": "什么是 FastAPI",
+  "session_id": "default",
+  "route": {
+    "decision": "agent",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-28T07:52:28.440253+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "### Summary\n\nFastAPI 是一个基于 Python 的现代高性能 Web 框架，专为构建 API 而设计，核心特点是**自动生成 OpenAPI 文档**和**类型校验**。\n\n### Evidence\n\n- 基于 Starlette（高性能 ASGI 框架）和 Pydantic（数据校验库）\n- 自动生成交互式 API 文档（Swagger UI + ReDoc）\n- 原生支持异步（async/await），性能接近 Node.js 和 Go\n- 使用 Python 类型注解声明请求/响应模型，自动校验和序列化\n- 内置 OAuth2、CORS、WebSocket 等支持\n\n### Final Answer\n\nFastAPI 是 2018 年开源的 Python Web 框架，核心优势：\n\n1. **高性能** — 基于 Starlette，异步原生，吞吐量接近 Node.js\n2. **自动文档** — 代码即文档，自动生成 Swagger UI 和 ReDoc\n3. **类型安全** — 利用 Pydantic v2 + Python 类型注解，请求校验、序列化、IDE 补全都自动完成\n4. **开箱即用** — 内置 CORS、OAuth2、JWT、WebSocket、后台任务等\n\n简单示例：\n\n```python\nfrom fastapi import FastAPI\nfrom pydantic import BaseModel\n\napp = FastAPI()\n\nclass Item(BaseModel):\n    name: str\n    price: float\n\n@app.post(\"/items/\")\nasync def create_item(item: Item):\n    return {\"item_name\": item.name, \"price\": item.price}\n```\n\n访问 `/docs` 即可看到自动生成的 API 文档。适合构建 RESTful API、微服务、实时应用等场景。",
+    "mode": "agent",
+    "latency_ms": 6702.979399997275,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 8027,
+      "completion_tokens": 360,
+      "total_tokens": 8387
+    },
+    "timestamp": "2026-05-28T07:52:35.144320+00:00"
+  }
+}

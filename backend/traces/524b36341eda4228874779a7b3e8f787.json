@@ -1,0 +1,27 @@
+{
+  "trace_id": "524b36341eda4228874779a7b3e8f787",
+  "created_at": "2026-05-26T07:39:18.252705+00:00",
+  "status": "success",
+  "query": "总结我上传的文档",
+  "session_id": "default",
+  "route": {
+    "decision": "rag",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-26T07:39:19.338383+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "你的文档是一段 **R 代码**，使用 `ggplot2` 绘制**箱型图**，分析分类变量 `Y` 与四个占比变量（`X15占比`、`X23占比`、`X28占比`、`X36占比`）的关系，每张图加了均值标记，不过最后一张图的代码不完整。",
+    "mode": "rag",
+    "latency_ms": 14303.324500011513,
+    "rag_hit": true,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-26T07:39:33.643825+00:00"
+  }
+}

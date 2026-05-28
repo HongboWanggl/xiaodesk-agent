@@ -22,6 +22,7 @@ export default function ChatPage() {
     kbNotice,
     fileInputRef,
     handleSend,
+    handleStop,
     handlePickFile,
     handleFileChange,
   } = useChatPage();
@@ -137,23 +138,42 @@ export default function ChatPage() {
             }
           }}
         />
-        <button
-          type="button"
-          disabled={loading || uploading || !input.trim()}
-          onClick={() => void handleSend()}
-          style={{
-            width: 96,
-            height: 44,
-            borderRadius: 10,
-            border: "1px solid #3a3f55",
-            background: loading || uploading || !input.trim() ? "#2a2c38" : "#2c5cff",
-            color: "#fff",
-            cursor: loading || uploading || !input.trim() ? "not-allowed" : "pointer",
-            fontWeight: 600,
-          }}
-        >
-          {loading ? UI_COPY.sendBusy : UI_COPY.sendButton}
-        </button>
+        {loading ? (
+          <button
+            type="button"
+            onClick={() => handleStop()}
+            style={{
+              width: 96,
+              height: 44,
+              borderRadius: 10,
+              border: "1px solid #ff4444",
+              background: "#442222",
+              color: "#ff6666",
+              cursor: "pointer",
+              fontWeight: 600,
+            }}
+          >
+            ⏹ 停止
+          </button>
+        ) : (
+          <button
+            type="button"
+            disabled={uploading || !input.trim()}
+            onClick={() => void handleSend()}
+            style={{
+              width: 96,
+              height: 44,
+              borderRadius: 10,
+              border: "1px solid #3a3f55",
+              background: uploading || !input.trim() ? "#2a2c38" : "#2c5cff",
+              color: "#fff",
+              cursor: uploading || !input.trim() ? "not-allowed" : "pointer",
+              fontWeight: 600,
+            }}
+          >
+            {uploading ? UI_COPY.sendBusy : UI_COPY.sendButton}
+          </button>
+        )}
       </footer>
     </div>
   );

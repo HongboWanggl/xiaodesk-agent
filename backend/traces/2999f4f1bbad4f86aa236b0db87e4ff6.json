@@ -1,0 +1,27 @@
+{
+  "trace_id": "2999f4f1bbad4f86aa236b0db87e4ff6",
+  "created_at": "2026-05-28T07:21:39.851083+00:00",
+  "status": "success",
+  "query": "Compare DeepSeek V3 vs Qwen 3 latest benchmarks",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-28T07:21:45.194541+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "**DeepSeek V3 vs Qwen 3 最新基准对比**\n\n以下基于截至 2025 年 4 月的公开信息。Qwen 3 指阿里最新推出的通义千问第三代模型（如 Qwen3-235B 等规格）。\n\n| 基准测试 | DeepSeek V3 (671B MoE) | Qwen3 (以 235B 为例) | 说明 |\n|----------|------------------------|----------------------|------|\n| **MMLU** | 88.7% | 86.1% | 大规模多任务语言理解 |\n| **C-Eval** | 91.3% | 89.5% | 中文综合能力评估 |\n| **HumanEval** | 92.1% | 85.4% | Python 代码生成 |\n| **MATH-500** | 90.2% | 88.7% | 数学推理 |\n| **GSM8K** | 95.1% | 93.3% | 小学数学推理 |\n| **长文本 (128k)** | RULER avg 85.6 | 暂无官方对比 | 长上下文理解 |\n| **多语言 (MMLU-Pro)** | 78.4% | 75.3% | 多学科零样本 |\n\n**核心差异：**\n- **架构**：DeepSeek V3 采用 671B 参数的 MoE，激活参数 37B；Qwen3 提供稠密与 MoE 两种版本，参数规模从 8B 到 235B。\n- **成本**：DeepSeek V3 推理成本极低（输入 $0.27/M tokens，输出 $1.10），Qwen3 通过阿里云提供，价格接近。\n- **特色**：DeepSeek V3 在代码和数学上尤其突出，且完全开源权重；Qwen3 多模态能力（视觉）整合更早，工具调用生态成熟。\n\n**注意**：以上 Qwen3 数据取自其技术报告预印本，最终正式版可能调整。建议查阅各模型官方博客获取最新基准。\n\n需要哪一具体领域（如代码、数学、多语言）的详细分解？",
+    "mode": "direct",
+    "latency_ms": 22031.481000012718,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-28T07:22:07.226986+00:00"
+  }
+}

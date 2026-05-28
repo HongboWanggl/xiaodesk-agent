@@ -1,0 +1,40 @@
+{
+  "trace_id": "20f5df710d8b41f5b0acb240cf024335",
+  "created_at": "2026-05-28T02:56:58.426915+00:00",
+  "status": "success",
+  "query": "Delete the temp directory",
+  "session_id": "default",
+  "route": {
+    "decision": "agent",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-28T03:18:38.102911+00:00"
+  },
+  "tools": {
+    "calls": [
+      {
+        "tool_name": "search_files",
+        "input": {
+          "query": "temp"
+        },
+        "output": "搜索 'temp' 找到 30 项：\n  [DIR] C:\\Users\\19367\\Templates\n  [DIR] C:\\Users\\19367\\.cursor\\projects\\C-Users-19367-AppData-Local-Temp-04d84d01-e1fa-4810-ac47-b6f5a4c11aa6\n  [DIR] C:\\Users\\19367\\.cursor\\projects\\C-Users-19367-AppData-Local-Temp-256560e8-a677-4a6c-86c5-3b79a96ef579\n  [DIR] C:\\Users\\19367\\.cursor\\projects\\C-Users-19367-AppData-Local-Temp-3ccd6b3a-d79f-4c10-838f-cd7875eb01e9\n  [DIR] C:\\Users\\19367\\.cursor\\projects\\C-Users-19367-AppData-Local-Temp-565874d5-74d7-40c1-9b5d-3ed9bed0127a\n  [DIR] C:\\Users\\19367\\.cursor\\projects\\C-Users-19367-AppData-Local-Temp-57d5bb85-7b7b-48d1-87b0-bc95ebf66f14\n  [DIR] C:\\Users\\19367\\.cursor\\projects\\C-Users-19367-AppData-Local-Temp-5d34ae94-aaea-480a-b839-2f372d2edd6b\n  [DIR] C:\\Users\\19367\\.cursor\\projects\\C-Users-19367-AppData-Local-Temp-72dff891-39f9-4c6a-bab5-12c89297e0ee\n  [DIR] C:\\Users\\19367\\.cursor\\projects\\C-Users-19367-AppData-Local-Temp-8ea43843-b315-458e-b0be-a08738afeddc\n  [DIR] C:\\Users\\19367\\.cursor\\projects\\C-Users-19367-AppData-Local-Temp-97125133-8b3a-4f82-a285-26bd35748b7f\n  [DIR] C:\\Users\\19367\\.cursor\\projects\\C-Users-19367-AppData-Local-Temp-9ad8854f-330b-462b-88c7-6d8fbc889a65\n  [DIR] C:\\Users\\19367\\.cursor\\projects\\C-Users-19367-AppData-Local-Temp-c31ec9ef-c50c-48e7-ab10-89aa173bffbe\n  [DIR] C:\\Users\\19367\\.cursor\\projects\\C-Users-19367-AppData-Local-Temp-ceda56b8-bbfd-4543-8c90-beafb544b5da\n  [DIR] C:\\Users\\19367\\.cursor\\projects\\C-Users-19367-AppData-Local-Temp-d40cb122-dc83-4470-8507-da9f3024ad51\n  [DIR] C:\\Users\\19367\\.cursor\\projects\\C-Users-19367-AppData-Local-Temp-d9e09c20-2f75-4085-95aa-755a31b42249\n  [DIR] C:\\Users\\19367\\.cursor\\projects\\C-Users-19367-AppData-Local-Temp-e2bf2d00-f65f-40ac-bc59-f29472309dd2\n  [DIR] C:\\Users\\19367\\.cursor\\projects\\C-Users-19367-AppData-Local-Temp-e98d9e15-b958-4a6a-b5c5-e8944b667630\n  [DIR] C:\\Users\\19367\\.cursor\\projects\\C-Users-19367-AppData-Local-Temp-ea61a9c6-1683-42f7-a94e-66c11ce9f000\n  [DIR] C:\\Users\\19367\\.cursor\\projects\\C-Users-19367-AppData-Local-Temp-f40258c8-ca3e-4870-9be5-ab3e634ee0c8\n  [DIR] C:\\Users\\19367\\.cursor\\projects\\C-Users-19367-AppData-Local-Temp-f4fd182d-6138-41a2-ab39-e35790337c10\n  [DIR] C:\\Users\\19367\\.cursor\\projects\\C-Users-19367-AppData-Local-Temp-fad65530-4e92-439c-b50f-08a96ab4fa30\n  [DIR] C:\\Users\\19367\\AppData\\Local\\SynidoTempoKEYK25\n  [DIR] C:\\Users\\19367\\AppData\\Local\\Temp\n  [DIR] C:\\Users\\19367\\AppData\\Local\\Temporary Internet Files\n  [DIR] C:\\Users\\19367\\AppData\\LocalLow\\Temp\n  [DIR] C:\\Users\\19367\\CMB\\PB40\\Temp\n  [FILE] C:\\Users\\19367\\Desktop\\XiaoDesk\\tempCodeRunnerFile.python\n  [FILE] C:\\Users\\19367\\miniconda3\\Lib\\tempfile.py\n  [FILE] C:\\Users\\19367\\OneDrive\\GoodNotes\\temp.pdf\n  [DIR] C:\\Users\\19367\\xwechat_files\\wxid_etxn82gm8bu922_1e89\\temp"
+      }
+    ],
+    "total_rounds": 0,
+    "started_at": "2026-05-28T03:19:16.298603+00:00",
+    "finished_at": "2026-05-28T03:19:24.869863+00:00"
+  },
+  "response": {
+    "answer": "\"temp\" 这个名称比较泛，我先确认当前工作区里是否有 temp 目录，同时看看 `C:\\Users\\19367\\AppData\\Local\\Temp` 的情况。",
+    "mode": "agent",
+    "latency_ms": 46766.595599998254,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 13256,
+      "completion_tokens": 541,
+      "total_tokens": 13797
+    },
+    "timestamp": "2026-05-28T03:19:24.869863+00:00"
+  }
+}

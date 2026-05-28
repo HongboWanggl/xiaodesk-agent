@@ -1,0 +1,27 @@
+{
+  "trace_id": "004401a720384f2b8e6242be06cbcf29",
+  "created_at": "2026-05-26T06:47:00.689884+00:00",
+  "status": "success",
+  "query": "从知识库里检索关于用户认证的内容",
+  "session_id": "default",
+  "route": {
+    "decision": "rag",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-26T06:47:02.133114+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "知识库中未检索到用户认证相关内容（检索结果为空）。  \n若需一般性参考，常见的用户认证方案包括 **JWT**、**OAuth2**、**Session-based** 等，但这些并非来自你的知识库。",
+    "mode": "rag",
+    "latency_ms": 10351.927899988368,
+    "rag_hit": true,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-26T06:47:12.487064+00:00"
+  }
+}

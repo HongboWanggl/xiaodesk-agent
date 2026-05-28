@@ -1,0 +1,47 @@
+{
+  "trace_id": "90a2e115ec5d447eacd73867a95edd5e",
+  "created_at": "2026-05-27T09:12:48.005773+00:00",
+  "status": "success",
+  "query": "帮我搜一下上海明天天气",
+  "session_id": "default",
+  "route": {
+    "decision": "agent",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-27T09:12:53.206847+00:00"
+  },
+  "tools": {
+    "calls": [
+      {
+        "tool_name": "search_web",
+        "input": {
+          "query": "上海 2025年4月30日 天气"
+        },
+        "output": "共 5 条结果：\n\n[1] 标题: 上海4月30日天气_上海2025年4月30日历史天气查询_阿城天气网\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Flishi.tianqi.com%2Fshanghai%2F20250430.html&amp;rut=1cd676169bfae0c3a49e18932684264e4d79b2ef46a901fd583331ac746787cd\n摘要: ★上海天气网★（www.tianqi.com/shanghai）提供上海2025年04月历史天气查询，上海2025年4月30日天气预报：多云，1~8， 。\n\n[2] 标题: 上海2025年4月份历史天气 - IP.cn\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Fip.cn%2Ftianqi%2Fshanghai%2F202504.html&amp;rut=d769e28f282209d8bae8fa70cf3617e1aafa5cfec54c38940d93ec4ed69ba3d3\n摘要: 为你提供快速准确的上海市天气历史记录,2025年4月份的天气记录和气象趋势追踪,主要指标包括每天最高气温、最低气温、天气 ...\n\n[3] 标题: 4月30日上海天气_上海2025年4月30日天气预报_天气后报\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Fwww.tianqihoubao.com%2Flishi%2Fshanghai%2F20250430.html&amp;rut=a4a35664719115d3779060f8c7ab7778ed0cdc801cc91d6e7b0077e1fdc71cb0\n摘要: 天气后报网提供上海上海4月30日天气查询,2025年4月30日上海天气预报查询,天气记录包含往年4月30日天气最高温度、最低气温、天气情况、风力风向等天气预报指标\n\n[4] 标题: 上海天气预报_2025年04月30日上海市天气_上海最高气温_上海最低气温 - 东方天气\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Ftianqi.eastday.com%2Ftianqi%2Fshanghai%2F20250430.html&amp;rut=5ab14ff10f01eb05efaac318423a066992e023380af1317c10dd421d7353eb71\n摘要: 未来24小时天气预报详情（www.tianqi24.com）提供上海市2025年04月份历史天气数据查询，统计了上海2025年04月份每天的气温数据、风向数据、空气质量等天气历史数据。\n\n[5] 标题: 上海市2025年04月份历史天气数据查询 - 上海气温\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Fwww.tianqi24.com%2Fshanghai%2Fhistory202504.html&amp;rut=3a785e9d0910e44249db971ab28e5fcf5cc54ada639c3fad6fead28975996524\n摘要: 此报告的数据来自上海虹桥国际机场。 查看附近所有的气象站 此报告显示中国上海的过去天气，提供了2025年4月的天气历史。 它突出了我们所有的可用历史天气数据序列，包括中国上海2025年4月的温度历史。"
+      },
+      {
+        "tool_name": "search_web",
+        "input": {
+          "query": "上海天气预报 明天 2025年4月30日"
+        },
+        "output": "共 5 条结果：\n\n[1] 标题: 4月30日上海天气预报:多云到阴最高30度\nURL: https://m.sh.bendibao.com/news/193203.html\n摘要: 多云，今天午后有分散性短时阵雨，明天多云到阴有时有阵雨，今天早晨前后沿江沿海地区有雾，今天中午以前有轻度霾。偏南风3-4级。今天最高温度30度，明天最低温度21度。今天相对\n\n[2] 标题: 中国上海2025年4月的历史天气数据（中国） - Weather Spark\nURL: https://zh.weatherspark.com/h/m/137446/2025/4/2025%E5%B9%B44%E6%9C%88-%E4%B8%AD%E5%9B%BD%E3%80%81%E4%B8%AD%E5%9B%BD%E4%B8%8A%E6%B5%B7-%E7%9A%84%E5%8E%86%E5%8F%B2%E5%A4%A9%E6%B0%94\n摘要: 此报告显示中国上海的过去天气，提供了2025年4月的天气历史。 它突出了我们所有的可用历史天气数据序列，包括中国上海2025年4月的温度历史。 您可以通过点击图表，从\n\n[3] 标题: 上海 - 百度\nURL: https://weathernew.pae.baidu.com/weathernew/pc?query=%E4%B8%8A%E6%B5%B7%E5%A4%A9%E6%B0%94&srcid=4982\n摘要: 今天. 23 ~ 30°C 中雨. 南风2级. 优 · 26. 23 ~ 29°C 中雨. 西南风2级. 优 · 27. 23 ~ 28°C 多云. 西北风3级. 良 · 28. 21 ~ 30°C 小雨. 西北风2级. 轻度 · 29. 20 ~ 30°C.\n\n[4] 标题: 上海-天气预报 - 中央气象台\nURL: https://www.nmc.cn/publish/forecast/ASH/shanghai.html\n摘要: 北京  18.3℃ 西南风 微风. 发布时间：05-22 12:00. 国家气象中心 版权所有 Copyright©2009-2026. 制作维护：国家气象中心预报系统开放实验室 地址：北京市中关村南大街46号 邮编：100081.\n\n[5] 标题: 上海, 上海市, 中國每月天氣 - AccuWeather\nURL: https://www.accuweather.com/zh/cn/shanghai/106577/april-weather/106577\n摘要: # 上海, 上海市. 今天 WinterCast 當地{stormName}追蹤 每小時 十天賽 雷達 MinuteCast® 每月 空氣品質 健康與活動. ### 颶風 ### 惡劣天氣 ### 雷達與氣象圖 ### 視訊. 今天   每小時   十天賽   雷達   MinuteCast®  ## 每月  空氣品質   健康與活動. ## 四月. 一月   二月   三月   四月   五月   六月   七月   八月   九月   十月   十一月   十二月. ### 五月 2026 ### 六月 2026 ### 七月 2026. 世界 亞洲 中國 上海市 上海. ## 附近地方:. © 2026 AccuWeather, Inc. 版權所有。「AccuWeather」和太陽商標設計是 AccuWeather, Inc. 的註冊商標。保留所有權利。. 使用條款  |  隱私權政策  |  Cookie 政策  |  資料來源."
+      }
+    ],
+    "total_rounds": 0,
+    "started_at": "2026-05-27T09:12:56.959833+00:00",
+    "finished_at": "2026-05-27T09:13:10.190003+00:00"
+  },
+  "response": {
+    "answer": "抱歉，我暂时无法处理这个请求，请稍后重试。",
+    "mode": "agent",
+    "latency_ms": 16983.319999999367,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 26610,
+      "completion_tokens": 509,
+      "total_tokens": 27119
+    },
+    "timestamp": "2026-05-27T09:13:10.190003+00:00"
+  }
+}

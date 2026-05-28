@@ -1,0 +1,27 @@
+{
+  "trace_id": "1a5f20e37ce24f069e96f34d319b5743",
+  "created_at": "2026-05-28T07:51:55.556503+00:00",
+  "status": "success",
+  "query": "Describe the CAP theorem and its implications for distributed systems",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-28T07:52:01.477441+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "**CAP 定理**（布鲁尔定理）指出：任何分布式数据系统最多只能同时满足以下三个特性中的两个：\n\n- **一致性**：所有节点在同一时刻看到的数据完全一致。\n- **可用性**：每个非故障节点都能接收并响应请求（不一定是最新数据）。\n- **分区容错性**：系统即使出现网络分区（节点间通信中断）仍能继续运行。\n\n### 核心矛盾\n网络分区是分布式系统的天然风险，因此 **P 通常必须保留**。于是设计者只能在 **C** 和 **A** 之间做抉择：\n\n- **CP 系统**（分区时放弃可用性）：保证数据强一致，但部分节点不可用时可能拒绝请求。典型：etcd、ZooKeeper、HBase。\n- **AP 系统**（分区时放弃一致性）：系统始终可用，但返回的可能不是最新数据，后续通过异步复制最终一致。典型：Cassandra、DynamoDB、CouchDB。\n- **CA 系统**：仅存在于无分区的单机或局域网理想环境，对真实分布式系统无实际意义（如传统单机关系型数据库）。\n\n### 对分布式系统设计的启示\n- **没有完美方案**，只能根据业务目标权衡。比如金融账务需要强一致（CP），社交动态可以接受短暂不一致（AP）。\n- **现代系统常采用混合策略**：核心写链路走 CP，读链路或非关键数据走 AP + 缓存，如 Spanner 通过 TrueTime 实现外部一致。\n- **误解澄清**：CAP 中的一致性是线性一致性（强一致），与 ACID 中的 C 不同；可用性指非故障节点必须响应，而非系统整体可用。\n- **实际工程中**，更关注延迟、吞吐、容错等附加维度，CAP 是简化模型，但仍是设计分布式存储的重要起点。",
+    "mode": "direct",
+    "latency_ms": 15807.946100016125,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-28T07:52:17.286441+00:00"
+  }
+}

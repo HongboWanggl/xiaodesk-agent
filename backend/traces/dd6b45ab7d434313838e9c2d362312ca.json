@@ -1,0 +1,27 @@
+{
+  "trace_id": "dd6b45ab7d434313838e9c2d362312ca",
+  "created_at": "2026-05-28T07:15:40.911405+00:00",
+  "status": "success",
+  "query": "Summarize the document I just uploaded",
+  "session_id": "default",
+  "route": {
+    "decision": "rag",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-28T07:15:46.050685+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "Here's an English summary of the document you uploaded:\n\n1. **Political theory review points**  \n   - **8th CPC National Congress**: Identified the principal contradiction as the advanced industrial nation's demand vs. backward agrarian reality, and shifted the task to concentrated economic development.  \n   - **Reform and Opening‑up**: A decisive move for contemporary China, greatly liberating productive forces, strengthening the nation, and raising living standards.  \n   - **First KMT‑CPC United Front**: Causes (need for a united front, Sun Yat‑sen's willingness, Comintern's push); the 3rd CPC Congress (1923) adopted the “inner‑party cooperation” method; the 1st KMT National Congress (1924) formalized the alliance with the policies of alliance with Russia, cooperation with the Communists, and support for peasants and workers. Its goal was to overthrow the Beiyang warlords and achieve unity and independence.\n\n2. **Modern Chinese history exam guide**  \n   - **Answer formulas**: For “名词解释” (term explanations) use “time + event + significance”. For “如何认识”‑type questions, structure as “what → why → outcome and significance”.  \n   - **Example**: Treaty of Nanjing (1842, unequal treaty ending the First Opium War: cession of Hong Kong, opening of five treaty ports, indemnity, fixed tariff, etc.).\n\nIn short, it’s a review handout combining key party‑history milestones and exam technique tips for a “近代史纲要” (Outline of Modern Chinese History) final exam.",
+    "mode": "rag",
+    "latency_ms": 36537.20499994233,
+    "rag_hit": true,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-28T07:16:22.587547+00:00"
+  }
+}

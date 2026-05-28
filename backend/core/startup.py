@@ -44,6 +44,16 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     except Exception as exc:
         _logger.warning("Self-awareness startup refresh skipped: %s", exc)
 
+    # 清理过期温记忆
+    try:
+        from backend.memory.hybrid_store import get_hybrid_memory_store
+
+        purged = get_hybrid_memory_store().purge_expired()
+        if purged:
+            _logger.info("Purged %d expired warm memories", purged)
+    except Exception as exc:
+        _logger.warning("Memory purge skipped: %s", exc)
+
     yield
 
     try:

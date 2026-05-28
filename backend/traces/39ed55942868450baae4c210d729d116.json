@@ -1,0 +1,45 @@
+{
+  "trace_id": "39ed55942868450baae4c210d729d116",
+  "created_at": "2026-05-26T20:58:13.177777+00:00",
+  "status": "success",
+  "query": "在workspace下创建testt.txt, 写入555333",
+  "session_id": "default",
+  "route": {
+    "decision": "mcp_tool",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-26T20:58:14.170015+00:00"
+  },
+  "tools": {
+    "calls": [
+      {
+        "tool_name": "filesystem__list_allowed_directories",
+        "input": {},
+        "output": "[MCP 降级] "
+      },
+      {
+        "tool_name": "shell__run_shell_command",
+        "input": {
+          "command": "echo %USERPROFILE%\\Desktop\\XiaoDesk"
+        },
+        "output": "[MCP 降级] "
+      }
+    ],
+    "total_rounds": 0,
+    "started_at": "2026-05-26T20:59:45.139683+00:00",
+    "finished_at": "2026-05-26T21:01:20.085896+00:00"
+  },
+  "response": {
+    "answer": "两个工具都返回了「MCP 降级」，我先尝试直接定位 workspace 路径。",
+    "mode": "mcp_tool",
+    "latency_ms": 185913.7962999812,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 12349,
+      "completion_tokens": 317,
+      "total_tokens": 12666
+    },
+    "timestamp": "2026-05-26T21:01:20.085896+00:00"
+  }
+}

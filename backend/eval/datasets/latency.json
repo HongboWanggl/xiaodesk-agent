@@ -10,7 +10,7 @@
   {"query": "Open bilibili.com in browser", "expected_route": "agent"},
   {"query": "搜一下今天的科技新闻", "expected_route": "agent"},
   {"query": "What's the latest version of React and its new features", "expected_route": "agent"},
-  {"query": "查看 git status", "expected_route": "mcp_tool"},
-  {"query": "List the files in my Downloads folder", "expected_route": "mcp_tool"},
-  {"query": "帮我创建目录 test/data", "expected_route": "mcp_tool"}
+  {"query": "查看 git status", "expected_route": "agent"},
+  {"query": "List the files in my Downloads folder", "expected_route": "agent"},
+  {"query": "帮我创建目录 test/data", "expected_route": "agent"}
 ]

@@ -1,0 +1,27 @@
+{
+  "trace_id": "1c13d5cc8ccc464ea6ef46e07933534e",
+  "created_at": "2026-05-28T08:35:27.684159+00:00",
+  "status": "success",
+  "query": "你的搜索策略是什么",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-28T08:35:32.100515+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "当前搜索策略基于 **selective_hybrid** 模式，核心流程如下：\n\n1. **路由决策** — 由 `QueryRouter` 根据问题类型分派：\n   - `direct`：无需检索，直接对话\n   - `rag`：仅向量检索知识库\n   - `hybrid`：结合向量检索与 LLM 补充知识\n   - `agent` / `mcp_tool`：触发本地技能或外部工具\n\n2. **检索机制** — 调用 `backend/rag/pipeline.query_selective_hybrid`\n   - 使用 **Chroma** 向量库（集合 `xiaodesk_kb`）\n   - 嵌入模型：`BAAI/bge-small-zh-v1.5`（CPU 运行）\n   - 每次检索 **top 4** 个最相关片段\n   - **相关性阈值**：0.35，低于此值的结果会被丢弃\n   - 分块方案：1000 字符/块，重叠 200 字符，通过规则路由选择递归/层级/语义切分\n\n3. **上下文整合** — 通过 `prompt.py` 的 LCEL 模板，将检索到的文档片段注入 LLM 对话上下文。\n\n简言之：**问题先路由，重知识库时跑混合检索（向量 + 阈值过滤），再将相关文档塞进提示词辅助回答**。若问题在本系统能力范围外，仍然如实告知。",
+    "mode": "direct",
+    "latency_ms": 9077.373399981298,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-28T08:35:41.178422+00:00"
+  }
+}

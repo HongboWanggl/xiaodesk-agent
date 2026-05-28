@@ -1,0 +1,27 @@
+{
+  "trace_id": "a5bc011fcec644d3a83418d96540dc07",
+  "created_at": "2026-05-27T03:25:32.696115+00:00",
+  "status": "success",
+  "query": "你的检索 top_k 设置是多少",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-27T03:25:37.030432+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "检索召回 `top_k` 设为 **4**，即每次从 Chroma 向量库返回最相关的 4 个 Chunk。\n\n对应 Rust 侧配置示意：\n\n```rust\nlet retrieval_config = RetrievalConfig {\n    top_k: 4,\n    hybrid_threshold: 0.35,\n};\n```",
+    "mode": "direct",
+    "latency_ms": 2826.5685999940615,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-27T03:25:39.860871+00:00"
+  }
+}

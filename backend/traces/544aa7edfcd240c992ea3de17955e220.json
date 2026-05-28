@@ -1,0 +1,27 @@
+{
+  "trace_id": "544aa7edfcd240c992ea3de17955e220",
+  "created_at": "2026-05-28T08:46:49.000917+00:00",
+  "status": "success",
+  "query": "Describe your memory architecture",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-28T08:46:53.048690+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "记忆架构由 `backend/memory/` 的 **10 个模块** 组成，核心是 **混合存储 + 异步提取 + 上下文注入**：\n\n### 存储层\n- **SQLiteMemoryStore**：全量对话历史持久化，当前热数据 3323 条、温数据 64 条（按时间与重要性分层）。\n- **Vector Memory**：通过嵌入模型（当前 CPU 上的 bge-small-zh）将记忆片段转为向量，支持语义相似检索。\n- **HybridStore**：封装 SQLite + 向量记忆，统一对外提供「最近对话」与「语义相关」两种查询。\n\n### 记忆提取\n- **AsyncExtractor**：后台异步分析对话，自动提取用户偏好、事实等结构化记忆，存储到 `preferences` 和记忆库，不阻塞回复流程。\n\n### 上下文构建\n- **ContextBuilder**：每次对话开始时，从混合存储检索相关记忆，格式化后注入 LLM 提示。\n- **注入路径**：`backend/rag/prompt.py` 中的 LCEL 链通过 `assign(context|...)` 将记忆片段拼接到 ChatPromptTemplate，与系统提示、检索结果、对话历史一同送入大模型。\n\n### 运行事实\n当前快照：`SQLiteMemoryStore(hot=3325, warm=64)`；用户手册的长期记忆事实（如嵌入模型信息）已被提取并作为 `<memory-context>` 注入本次对话。",
+    "mode": "direct",
+    "latency_ms": 16580.313400016166,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-28T08:47:09.629028+00:00"
+  }
+}

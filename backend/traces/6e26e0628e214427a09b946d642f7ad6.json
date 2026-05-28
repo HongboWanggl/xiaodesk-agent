@@ -1,0 +1,47 @@
+{
+  "trace_id": "6e26e0628e214427a09b946d642f7ad6",
+  "created_at": "2026-05-27T09:55:24.462228+00:00",
+  "status": "success",
+  "query": "Search for the latest Python 3.14 release notes",
+  "session_id": "default",
+  "route": {
+    "decision": "agent",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-27T09:55:28.898530+00:00"
+  },
+  "tools": {
+    "calls": [
+      {
+        "tool_name": "search_web",
+        "input": {
+          "query": "Python 3.14 release notes"
+        },
+        "output": "共 5 条结果：\n\n[1] 标题: What&#x27;s new in Python 3.14 — Python 3.14.5 documentation\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Fdocs.python.org%2F3%2Fwhatsnew%2F3.14.html&amp;rut=b892106ef63e98f7f3a8ff864d49091ba5079de7c810073ba54460a26e96b734\n摘要: What&#x27;s new in Python 3.14 — Python 3.14.5 documentation\n\n[2] 标题: cpython/Doc/whatsnew/3.14.rst at main · python/cpython\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Fgithub.com%2Fpython%2Fcpython%2Fblob%2Fmain%2FDoc%2Fwhatsnew%2F3.14.rst&amp;rut=0883e178b62bee4a0768adf2d2d541f136f4e347ed0766317ff257777537bfbf\n摘要: cpython/Doc/whatsnew/3.14.rst at main · python/cpython\n\n[3] 标题: Python 3.14 Released and Other Python News for November 2025\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Frealpython.com%2Fpython%2Dnews%2Dnovember%2D2025%2F&amp;rut=e844787070189aced41e35744421e6e309ceed05592ca300085a576ee897a172\n摘要: Python 3.14 Released and Other Python News for November 2025\n\n[4] 标题: Python 3.14 — New Features, Internal Changes &amp; Migration Guide\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Fwww.c%2Dsharpcorner.com%2Farticle%2Fwhats%2Dnew%2Din%2Dpython%2D3%2D14%2Ddeep%2Ddive%2Dfor%2Ddevelopers%2F&amp;rut=62307975dd816c3f4df2d4d992e11b74022b01d640699b47115de1eb8635c476\n摘要: Python 3.14 — New Features, Internal Changes &amp; Migration Guide\n\n[5] 标题: Python 3.14 - What&#x27;s New, Support Lifecycle &amp; EOL\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Fversionlog.com%2Fpython%2F3.14%2F&amp;rut=bdc8d91a924e5a2a6271b7b417b65f5a106facaeaae855ad88c99b97eada2b44\n摘要: Python 3.14 - What&#x27;s New, Support Lifecycle &amp; EOL"
+      },
+      {
+        "tool_name": "search_web",
+        "input": {
+          "query": "Python 3.14 new features 2025"
+        },
+        "output": "共 5 条结果：\n\n[1] 标题: An Intro to Python 3.14's New Features - Mouse Vs Python\nURL: https://blog.pythonlibrary.org/2025/10/09/an-intro-to-python-3-14s-new-features\n摘要: # An Intro to Python 3.14’s New Features. Python 3.14 came out this week and has many new features and improvements. For the full details behind the release, the documentation is the best source. However, you will find a quick overview of the major changes here. However, there has been a push to clean up the standard library, so be sure to check out what was removed and what has been deprecated. The biggest change to come to Python in a long time is the **free-threaded build of Python.** While free-threaded Python existed in 3.13, it was considered experimental at that time. Free-threaded Python is a build option in Python. There is still debate about turning free-threading on by default, but that has not been decided at the time of writing of this article. Another new change in 3.14 is an\n\n[2] 标题: Python 3.14 Released and Other Python News for November 2025\nURL: https://realpython.com/python-news-november-2025\n摘要: *   [Learn Python](https://realpython.com/python-news-november-2025#)###### Start Learning. *   [Python Releases](https://realpython.com/python-news-november-2025#python-releases). *   [Python 3.14 Final Released](https://realpython.com/python-news-november-2025#python-314-final-released). *   [Python 3.15 Alpha 1 Released](https://realpython.com/python-news-november-2025#python-315-alpha-1-released). *   [Django 6.0 Beta 1 Released](https://realpython.com/python-news-november-2025#django-60-beta-1-released). *   [PEP Highlights](https://realpython.com/python-news-november-2025#pep-highlights). *   [PEP 679 Rejected: New Assert Syntax](https://realpython.com/python-news-november-2025#pep-679-rejected-new-assert-syntax). *   [Python Releases](https://realpython.com/python-news-november-2025\n\n[3] 标题: What's new for Python in 2025? - Jumping Rivers\nURL: https://www.jumpingrivers.com/blog/whats-new-py314\n摘要: [Skip to main content](https://www.jumpingrivers.com/blog/whats-new-py314). *   [Overview](https://www.jumpingrivers.com/about). *   [Contact](https://www.jumpingrivers.com/contact). *   [Overview](https://www.jumpingrivers.com/data-science). *   [Gallery](https://www.jumpingrivers.com/data-science/gallery). *   [Blog](https://www.jumpingrivers.com/blog). **tags:**[r](https://www.jumpingrivers.com/tags/r/), [python](https://www.jumpingrivers.com/tags/python/). ![Image 2](https://www.jumpingrivers.com/blog/whats-new-py314/featured.png). Whether you want to start from scratch, or improve your skills, [Jumping Rivers has a training course for you](https://www.jumpingrivers.com/training/?utm_source=blog&utm_medium=banner&utm_campaign=2025-whats-new-py314). Python is used for the data preparati\n\n[4] 标题: Python 3.14 – What you need to know - Cloudsmith\nURL: https://cloudsmith.com/blog/python-3-14-what-you-need-to-know\n摘要: # Python 3.14 – What you need to know. **Python 3.14** is right around the corner, and there are 11 clear new Python Enhancement Proposals (PEPs) added to the Python project! So, what’s new in Python 3.14? Python 3.14 brings a whole bunch of useful build improvements, including discontinuation of PGP signatures in **PEP 761**. Python versions 3.14 and onwards will no longer provide PGP signatures for release artifacts. The implementations outlined in this enhancement are now complete, incorporating updates to the C API, and the interpreter’s earlier temporary fixes have been replaced with long-term solutions. Knowing that, let’s jump into all of the new features and improvements in Python 3.14. While the CPython runtime has supported running multiple interpreters, which are independent cop\n\n[5] 标题: Python 3.14: Seven Cool New Features You Should Know\nURL: https://mskadu.medium.com/python-3-14-seven-cool-new-features-you-should-know-0a79e6afaae5\n摘要: [![Image 11: Mayuresh K](https://miro.medium.com/v2/resize:fill:20:20/1*tVixc7hz67tNbp8CkR2Hig.jpeg)](https://mskadu.medium.com/?source=post_page---author_recirc--0a79e6afaae5----0---------------------99e3ce3c_eb18_495c_99fb_8d50c7deb242--------------). [![Image 13: Mayuresh K](https://miro.medium.com/v2/resize:fill:20:20/1*tVixc7hz67tNbp8CkR2Hig.jpeg)](https://mskadu.medium.com/?source=post_page---author_recirc--0a79e6afaae5----1---------------------99e3ce3c_eb18_495c_99fb_8d50c7deb242--------------). [29](https://mskadu.medium.com/python-3-15-cool-new-features-that-actually-matter-ac7f29a161f1?source=post_page---author_recirc--0a79e6afaae5----2---------------------99e3ce3c_eb18_495c_99fb_8d50c7deb242--------------). [![Image 19: AI Advances](https://miro.medium.com/v2/resize:fill:20:20/1"
+      }
+    ],
+    "total_rounds": 0,
+    "started_at": "2026-05-27T09:55:32.220801+00:00",
+    "finished_at": "2026-05-27T09:55:59.726314+00:00"
+  },
+  "response": {
+    "answer": "### Summary\n\nPython 3.14 已于 2025 年 10 月发布，最重要的变化是 **自由线程（free-threaded）构建** 从实验性走向成熟，同时标准库进行了大规模清理。\n\n---\n\n### Evidence\n\n| # | 来源 | 关键信息 |\n|---|------|----------|\n| 1 | [Python 官方文档](https://docs.python.org/3/whatsnew/3.14.html) | 当前稳定版为 **Python 3.14.5**，官方 What's New 页面完整记录了所有变更 |\n| 2 | [GitHub CPython 仓库](https://github.com/python/cpython/blob/main/Doc/whatsnew/3.14.rst) | 源码级 release notes，可追溯所有 PEP 和具体改动 |\n| 3 | [Mouse Vs Python](https://blog.pythonlibrary.org/2025/10/09/an-intro-to-python-3-14s-new-features) | 3.14 于 **2025 年 10 月上旬** 发布；最大变更是 **free-threaded build**（无 GIL 构建选项），3.13 中还是实验性，3.14 中趋于稳定；是否默认开启仍在讨论中 |\n| 4 | [Real Python](https://realpython.com/python-news-november-2025) | 2025 年 11 月 Python 新闻中重点覆盖了 3.14 发布 |\n\n---\n\n### Final Answer\n\n**Python 3.14 已于 2025 年 10 月发布，当前最新版本为 3.14.5。**\n\n核心亮点：\n\n1. **Free-threaded Python（无 GIL 构建）**：这是 Python 近年最大的架构变化。自由线程构建在 3.13 中作为实验性功能引入，3.14 中已趋于稳定。不过社区仍在讨论是否将其设为默认构建方式。\n\n2. **标准库大清理**：3.14 移除了大量已弃用的模块和 API，升级前建议检查 `DeprecationWarning`。\n\n3. **其他改进**：包括新的语言特性、性能优化和 CPython 内部改动，详见 [官方 What's New 文档](https://docs.python.org/3/whatsnew/3.14.html)。\n\n> ⚠️ 你当前使用 Python 3.10.11，如需体验 free-threaded 构建，建议直接升级到 3.14 并使用 `--disable-gil` 编译选项（或安装官方 free-threaded 二进制）。",
+    "mode": "agent",
+    "latency_ms": 30827.401000016835,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 21556,
+      "completion_tokens": 1275,
+      "total_tokens": 22831
+    },
+    "timestamp": "2026-05-27T09:55:59.726314+00:00"
+  }
+}

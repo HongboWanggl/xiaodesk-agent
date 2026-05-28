@@ -1,0 +1,27 @@
+{
+  "trace_id": "ddf6abfd44b34b108c710b89f7315edc",
+  "created_at": "2026-05-28T08:47:39.678548+00:00",
+  "status": "success",
+  "query": "你的 API 后端端口是多少",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-28T08:47:44.039670+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "后端端口为 **8000**。",
+    "mode": "direct",
+    "latency_ms": 2150.421800033655,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-28T08:47:46.190046+00:00"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "trace_id": "0178c58913694bdfbd7f12f1b94bbfd4",
+  "created_at": "2026-05-27T09:03:17.086392+00:00",
+  "status": "success",
+  "query": "如何在 FastAPI 中处理 CORS",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-27T09:03:21.722241+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "在 FastAPI 中处理 CORS，使用内置的 `CORSMiddleware`。最简配置（全放通）如下：\n\n```python\nfrom fastapi import FastAPI\nfrom fastapi.middleware.cors import CORSMiddleware\n\napp = FastAPI()\n\napp.add_middleware(\n    CORSMiddleware,\n    allow_origins=[\"*\"],          # 允许所有来源\n    allow_credentials=True,\n    allow_methods=[\"*\"],          # 允许所有方法\n    allow_headers=[\"*\"],          # 允许所有头\n)\n```\n\n生产环境建议限定具体来源，例如：\n\n```python\nallow_origins=[\"https://your-frontend.com\"]\n```\n\n你的 XiaoDesk 项目正是这样在 `backend/main.py` 里全放通 CORS 的。",
+    "mode": "direct",
+    "latency_ms": 4915.156899980502,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-27T09:03:26.637884+00:00"
+  }
+}

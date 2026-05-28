@@ -1,0 +1,134 @@
+{
+  "generated_at": "2026-05-26T08:02:00.736784+00:00",
+  "meta": {
+    "base_url": "http://127.0.0.1:8000"
+  },
+  "wall_time_ms": 1429916.0528000067,
+  "summary": {
+    "overall_score": 22.9,
+    "grade": "C",
+    "route_accuracy": "91.5%",
+    "route_accuracy_local": "96.6%",
+    "avg_latency_ms": null,
+    "p95_latency_ms": null,
+    "self_awareness_score": null,
+    "mcp_success_rate": null,
+    "mcp_skipped": false,
+    "preference_f1": null,
+    "avg_tokens_per_request": null,
+    "total_tokens": null
+  },
+  "score_breakdown": {
+    "routing": 22.88135593220339,
+    "quality": 0.0,
+    "latency": 0.0,
+    "self_awareness": 0.0,
+    "mcp": 0.0,
+    "overall": 22.88135593220339,
+    "grade": "C",
+    "weights": {
+      "routing": 25.0,
+      "quality": 20.0,
+      "latency": 15.0,
+      "self_awareness": 20.0,
+      "mcp": 20.0
+    }
+  },
+  "routing": {
+    "total": 59,
+    "correct": 54,
+    "accuracy": 0.9152542372881356,
+    "confusion": {
+      "direct": {
+        "direct": 10
+      },
+      "rag": {
+        "rag": 8
+      },
+      "hybrid": {
+        "hybrid": 6,
+        "direct": 1,
+        "rag": 1
+      },
+      "agent": {
+        "agent": 19,
+        "direct": 2
+      },
+      "mcp_tool": {
+        "mcp_tool": 9,
+        "error": 3
+      }
+    },
+    "mismatches": [
+      {
+        "query": "Claude 3.5 和 GPT-4o 对比",
+        "expected": "agent",
+        "actual": "direct"
+      },
+      {
+        "query": "React 19 新特性",
+        "expected": "agent",
+        "actual": "direct"
+      },
+      {
+        "query": "查看 git status",
+        "expected": "mcp_tool",
+        "actual": "error"
+      },
+      {
+        "query": "Show me the git log of this repo",
+        "expected": "mcp_tool",
+        "actual": "error"
+      },
+      {
+        "query": "查看当前项目的 git diff",
+        "expected": "mcp_tool",
+        "actual": "error"
+      }
+    ]
+  },
+  "routing_local": {
+    "total": 59,
+    "correct": 57,
+    "accuracy": 0.9661016949152542,
+    "confusion": {
+      "direct": {
+        "direct": 10
+      },
+      "rag": {
+        "rag": 8
+      },
+      "hybrid": {
+        "hybrid": 6,
+        "direct": 1,
+        "rag": 1
+      },
+      "agent": {
+        "agent": 19,
+        "direct": 2
+      },
+      "mcp_tool": {
+        "mcp_tool": 12
+      }
+    },
+    "mismatches": [
+      {
+        "query": "Claude 3.5 和 GPT-4o 对比",
+        "expected": "agent",
+        "actual": "direct"
+      },
+      {
+        "query": "React 19 新特性",
+        "expected": "agent",
+        "actual": "direct"
+      }
+    ]
+  },
+  "quality": null,
+  "latency": null,
+  "self_awareness": null,
+  "mcp": null,
+  "preferences": null,
+  "tokens": null,
+  "stability": null
+}

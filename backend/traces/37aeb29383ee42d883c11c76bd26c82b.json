@@ -1,0 +1,40 @@
+{
+  "trace_id": "37aeb29383ee42d883c11c76bd26c82b",
+  "created_at": "2026-05-27T08:10:49.217817+00:00",
+  "status": "success",
+  "query": "执行 python --version 查看 Python 版本",
+  "session_id": "default",
+  "route": {
+    "decision": "agent",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-27T08:10:53.615695+00:00"
+  },
+  "tools": {
+    "calls": [
+      {
+        "tool_name": "shell__run_shell_command",
+        "input": {
+          "command": "python --version"
+        },
+        "output": "Python 3.10.11\n'DOSKEY' �����ڲ����ⲿ���Ҳ���ǿ����еĳ���\n���������ļ���"
+      }
+    ],
+    "total_rounds": 0,
+    "started_at": "2026-05-27T08:10:54.826721+00:00",
+    "finished_at": "2026-05-27T08:10:59.280123+00:00"
+  },
+  "response": {
+    "answer": "Python 版本是 **3.10.11**。\n\n（后面的乱码是 Windows 终端中 DOSKEY 的编码问题，不影响结果。）",
+    "mode": "agent",
+    "latency_ms": 5663.3605000097305,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 16057,
+      "completion_tokens": 178,
+      "total_tokens": 16235
+    },
+    "timestamp": "2026-05-27T08:10:59.280123+00:00"
+  }
+}

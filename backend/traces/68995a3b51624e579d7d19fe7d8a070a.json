@@ -1,0 +1,27 @@
+{
+  "trace_id": "68995a3b51624e579d7d19fe7d8a070a",
+  "created_at": "2026-05-28T07:16:37.204552+00:00",
+  "status": "success",
+  "query": "知识库里关于部署的内容是什么",
+  "session_id": "default",
+  "route": {
+    "decision": "rag",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-28T07:16:42.236854+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "你上传的文档（知识库）中**没有关于“部署”的内容**。\n\n文档全部是近代史纲要和政治理论的复习提纲，如第一次国共合作、中共八大、改革开放的意义等，不涉及技术部署或系统运维等概念。\n\n如果你需要我基于通用知识讲解“部署”相关内容，可以告诉我。",
+    "mode": "rag",
+    "latency_ms": 5710.18189995084,
+    "rag_hit": true,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-28T07:16:47.947285+00:00"
+  }
+}

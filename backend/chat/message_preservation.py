@@ -132,9 +132,19 @@ def message_to_debug_dict(message: BaseMessage) -> dict[str, Any]:
 
 
 def invoke_llm(llm: Any, messages: list[BaseMessage], *, tag: str = "agent") -> AIMessage:
-    """invoke 前记录 assistant 字段；返回 AIMessage（不剥离 reasoning）。"""
+    """同步 invoke 前记录 assistant 字段；返回 AIMessage（不剥离 reasoning）。"""
     log_assistant_messages_before_invoke(messages, tag)
     result = llm.invoke(messages)
+    if isinstance(result, AIMessage):
+        return result
+    _logger.warning("%s: LLM returned non-AIMessage type=%s", tag, type(result).__name__)
+    return AIMessage(content=_content_to_str(result))
+
+
+async def invoke_llm_async(llm: Any, messages: list[BaseMessage], *, tag: str = "agent") -> AIMessage:
+    """异步 invoke；返回 AIMessage。"""
+    log_assistant_messages_before_invoke(messages, tag)
+    result = await llm.ainvoke(messages)
     if isinstance(result, AIMessage):
         return result
     _logger.warning("%s: LLM returned non-AIMessage type=%s", tag, type(result).__name__)

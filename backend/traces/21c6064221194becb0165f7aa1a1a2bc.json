@@ -1,0 +1,27 @@
+{
+  "trace_id": "21c6064221194becb0165f7aa1a1a2bc",
+  "created_at": "2026-05-28T07:53:28.759086+00:00",
+  "status": "success",
+  "query": "Analyze this code against the uploaded architecture doc",
+  "session_id": "default",
+  "route": {
+    "decision": "rag",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-28T07:53:34.504381+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "你上传的是《近代史纲要》复习笔记，并非软件或系统架构文档，因此无法将代码与它进行对比分析。\n\n若要完成此任务，请提供实际的架构设计文档。",
+    "mode": "rag",
+    "latency_ms": 3501.400500012096,
+    "rag_hit": true,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-28T07:53:38.006321+00:00"
+  }
+}

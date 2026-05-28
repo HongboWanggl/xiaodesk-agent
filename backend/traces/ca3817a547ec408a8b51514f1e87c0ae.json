@@ -1,0 +1,27 @@
+{
+  "trace_id": "ca3817a547ec408a8b51514f1e87c0ae",
+  "created_at": "2026-05-28T08:10:32.783856+00:00",
+  "status": "success",
+  "query": "知识库里关于部署的内容是什么",
+  "session_id": "default",
+  "route": {
+    "decision": "rag",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-28T08:10:36.902131+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "检索了你上传的《近代史纲要期末复习》笔记，其中**没有关于“部署”的内容**。笔记覆盖的是鸦片战争、洋务运动、中共八大、改革开放等历史知识点，未涉及现代系统部署相关话题。\n\n如果你指的是代码或服务的部署技术，当前知识库是历史复习资料，不包含此类信息；如需，我可以帮你整理通用部署知识。",
+    "mode": "rag",
+    "latency_ms": 6294.833599997219,
+    "rag_hit": true,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-28T08:10:43.197525+00:00"
+  }
+}

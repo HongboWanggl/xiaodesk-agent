@@ -1,0 +1,27 @@
+{
+  "trace_id": "8496ed1f50944bee8c70eb706d6f914e",
+  "created_at": "2026-05-26T06:45:58.746600+00:00",
+  "status": "success",
+  "query": "总结我上传的文档",
+  "session_id": "default",
+  "route": {
+    "decision": "rag",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-26T06:46:00.383058+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "Your uploaded document is an R script that:\n- Uses **ggplot2** to create boxplots\n- Analyzes how a categorical variable `Y` relates to four proportion variables: `X15`, `X23`, `X28`, `X36`\n- Marks **mean points** on each plot\n- The last plot is **incomplete**/truncated.",
+    "mode": "rag",
+    "latency_ms": 16315.5390000029,
+    "rag_hit": true,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-26T06:46:16.700369+00:00"
+  }
+}

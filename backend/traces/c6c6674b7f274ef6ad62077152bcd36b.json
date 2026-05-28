@@ -1,0 +1,27 @@
+{
+  "trace_id": "c6c6674b7f274ef6ad62077152bcd36b",
+  "created_at": "2026-05-28T07:10:38.548714+00:00",
+  "status": "success",
+  "query": "解释一下什么是向量数据库，它和传统数据库有什么不同",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-28T07:10:44.935638+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "**向量数据库** 是一种专门存储和检索高维向量（embedding）的数据库，核心能力是基于向量相似度（如余弦相似度、欧氏距离）快速找到“语义相近”的数据，而非精确匹配。\n\n### 与传统数据库的关键区别\n\n| 维度 | 传统数据库（SQL/NoSQL） | 向量数据库（如 Chroma、Pinecone） |\n|------|------------------------|----------------------------------|\n| 数据形式 | 结构化数据、文本、数字 | 高维浮点数向量（embedding） |\n| 查询方式 | 精确匹配、范围查询、关键字 | 近似最近邻（ANN）搜索，语义相似度 |\n| 典型操作 | `WHERE name = 'Alice'` | `SELECT * ORDER BY similarity DESC LIMIT 10` |\n| 索引机制 | B-Tree、哈希、倒排索引 | 向量索引（HNSW、IVF、PQ） |\n| 主要用途 | 事务处理、业务数据存储 | RAG、语义搜索、推荐系统、图片/视频检索 |\n| 召回特点 | 精确、确定性 | 近似、概率性，返回最相似的 Top-K |\n\n### 简单类比\n- **传统数据库**：像图书馆的目录卡片，按书名/作者精确查找。\n- **向量数据库**：像一位懂你意图的图书管理员，你描述大致主题，它就能找出内容最相关的那几本书。\n\n在 XiaoDesk 中，我就用 Chroma 向量库存储你的记忆事实和文档片段，检索时用当前问题的 embedding 去查语义最接近的历史信息，喂给 LLM 作为上下文。",
+    "mode": "direct",
+    "latency_ms": 8778.176099993289,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 14985,
+      "completion_tokens": 311,
+      "total_tokens": 15296
+    },
+    "timestamp": "2026-05-28T07:12:15.922426+00:00"
+  }
+}

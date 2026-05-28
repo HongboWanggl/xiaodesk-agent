@@ -1,0 +1,40 @@
+{
+  "trace_id": "106c82c8930a42b6a0b447d83e06ca25",
+  "created_at": "2026-05-28T08:39:41.809159+00:00",
+  "status": "success",
+  "query": "搜一下今天的科技新闻",
+  "session_id": "default",
+  "route": {
+    "decision": "agent",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-28T08:39:45.987655+00:00"
+  },
+  "tools": {
+    "calls": [
+      {
+        "tool_name": "search_web",
+        "input": {
+          "query": "2026年5月28日 科技新闻"
+        },
+        "output": "共 5 条结果：\n\n[1] 标题: 2026年5月科技领域大事频发，从半导体底层规则革新到太空探索突破，以下是本月值得关注的科技动态：---一、半导体与硬核... - 雪球\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Fxueqiu.com%2F1077174092%2F391065618&amp;rut=fff620ba2689476da95fa67e9eec872044de19d2cd43da528054ca63ef66726b\n摘要: 2026年5月科技领域大事频发，从半导体底层规则革新到太空探索突破，以下是本月值得关注的科技动态：---一、半导体与硬核科技：中国首次提出产业新定律1. 华为发布&quot;韬（τ）定律&quot; — 中国首次在全球半导体领域提出指导产业发展的新原则。\n\n[2] 标题: 2026年5月重大事件与对应受益板块/概念股的前瞻清单，我帮你按日期、事件、主题和标的做了结构化拆解，并补充了关键背景信息\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Fcaifuhao.eastmoney.com%2Fnews%2F20260502112514384648320&amp;rut=2656b4fa76d6ff274cac8e1d6d5f06df9aaa94400a9b28c0c99a166adccf583d\n摘要: 5月27日 CSCME苏州国际高性能复合材料展 新材料、低空 光威复材、中简科技、中航高科、拓普集团、比亚迪 5月28日 2026世界智能产业博览会 智能制造 中科曙光、千方科技、绿的谐波、汇川技术、优必选 关键事件深度解读 1. 5月1日 硫酸出口暂停\n\n[3] 标题: 2026 年 5 月科技圈四大爆炸事件， Ai、量子、航天多赛道|卫星|太空|爆炸事件|科技圈|空间科学|航天|量子计算原型机_手机网易网\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Fm.163.com%2Fnews%2Farticle%2FKTAP9DV005566XKW.html&amp;rut=7de46187633d25d46d7cf4925f7d0768f26ed415e1415f6bebf68a83de49b63f\n摘要: 大家好，这里是「慧聊科技」!很高兴以一篇聚焦2026年5月全球最新最热硬核科技事件的深度报道，正式和大家见面。首期内容全部基于权威公开数据与官方发布，涵盖AI、量子计算、航天、通信四大领域，带你一次性看懂当前科技浪潮的核心突破与格局变化。\n\n[4] 标题: 2026 年 5 月科技事件日历一览表 - It之家\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Fwww.ithome.com%2F0%2F945%2F284.htm&amp;rut=d84cb965e36c423a1f9e20a6a96ea217361655c0b34fe76911a52d6aa8a6e02d\n摘要: IT之家的观众老爷们好，小泵来给大家做汇报了 。下面是 2026 年 5 月科技事件的预告汇总，请查收! 小泵友情提示，很多活动可能在开始前几天才能确定具体时间，所以这个日历会随时更新，大家可以到IT之家 App 首页右上角的 ...\n\n[5] 标题: 探馆2026世界智能产业博览会 - 光明网\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Fnews.gmw.cn%2F2026%2D05%2F27%2Fcontent_38791638.htm&amp;rut=753b7685d44735c95f3f51cd6b223d73861f003e731093ad05cae610c655db12\n摘要: 2026世界智能产业博览会将于5月28日至31日在天津举办，本届博览会以&quot;智行天下能动未来&quot;为主题，设置1个综合展区和人工智能核心技术、具身智能、智能网联车等6个主题展区，并设有2个智能赛事馆。图为5月26日，工作人员在国家会展中心（天津）布展。 新华社记者 李然摄 《光明日报》（2026年05 ..."
+      }
+    ],
+    "total_rounds": 0,
+    "started_at": "2026-05-28T08:39:49.278057+00:00",
+    "finished_at": "2026-05-28T08:40:02.045697+00:00"
+  },
+  "response": {
+    "answer": "抱歉，我暂时无法处理这个请求，请稍后重试。",
+    "mode": "agent",
+    "latency_ms": 16058.12199995853,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 21114,
+      "completion_tokens": 670,
+      "total_tokens": 21784
+    },
+    "timestamp": "2026-05-28T08:40:02.045697+00:00"
+  }
+}

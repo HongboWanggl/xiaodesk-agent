@@ -1,0 +1,27 @@
+{
+  "trace_id": "a43827352fb44eb2a81be8c1674f1a8e",
+  "created_at": "2026-05-28T07:14:13.422011+00:00",
+  "status": "success",
+  "query": "如何在 FastAPI 中处理 CORS",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-28T07:14:18.526182+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "在 FastAPI 中处理 CORS（跨域资源共享）非常简单，底层依赖 Starlette 的 `CORSMiddleware`，只需要在应用上挂载这个中间件即可。\n\n**核心代码**：\n\n```python\nfrom fastapi import FastAPI\nfrom fastapi.middleware.cors import CORSMiddleware\n\napp = FastAPI()\n\napp.add_middleware(\n    CORSMiddleware,\n    allow_origins=[\"*\"],          # 允许所有来源，生产环境应改为具体域名列表\n    allow_credentials=True,       # 是否支持携带 Cookie\n    allow_methods=[\"*\"],          # 允许的 HTTP 方法，如 [\"GET\", \"POST\"]\n    allow_headers=[\"*\"],          # 允许的请求头\n)\n```\n\n**关键参数**：\n- `allow_origins`：前端域名列表，`\"*\"` 表示开放所有来源（调试用，不安全）。\n- `allow_methods`：允许跨域的请求方法，默认 `[\"GET\"]`，通常至少增加 `POST`、`PUT`、`DELETE`。\n- `allow_headers`：允许跨域请求携带的头字段，`\"*\"` 接受任意头。\n- `allow_credentials`：若为 `True`，`allow_origins` 不能为 `\"*\"`，必须明确指定域名，否则浏览器会拒绝。\n\n这样 FastAPI 就会自动处理预检请求（OPTIONS）并返回正确的 CORS 响应头。\n\n如果你希望我把这个示例代码保存到工作区文件里，随时告诉我。",
+    "mode": "direct",
+    "latency_ms": 15400.687400018796,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-28T07:14:33.927188+00:00"
+  }
+}

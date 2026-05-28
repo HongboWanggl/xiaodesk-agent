@@ -1,0 +1,27 @@
+{
+  "trace_id": "d985e3133bdc4e31b72c6b88a0871bf9",
+  "created_at": "2026-05-28T07:52:58.532730+00:00",
+  "status": "success",
+  "query": "Summarize my uploaded documents",
+  "session_id": "default",
+  "route": {
+    "decision": "rag",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-28T07:53:03.852916+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "你的文档是《近代史纲要》期末复习笔记，主要内容包括：\n\n**答题方法**：名词解释按“时间 + 人物 + 事件 + 意义”回答；“如何认识”题按“是什么 → 为什么 → 结果与意义”三段式。\n\n**复习要点**：\n- 《南京条约》（1842）割让香港岛、开五口通商、赔款、协定关税，鸦片战争结束标志\n- 洋务运动“中体西用”、京师同文馆、留美幼童、戊戌变法、公车上书、《马关条约》、《天演论》\n- 中共八大主要矛盾变化与工业化任务\n- 改革开放的重大意义\n- 第一次国共合作的背景、任务及意义\n\n笔记还提示部分答案来自课后习题，使用前需甄别。",
+    "mode": "rag",
+    "latency_ms": 8880.010800028685,
+    "rag_hit": true,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-28T07:53:12.733253+00:00"
+  }
+}

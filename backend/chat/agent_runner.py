@@ -56,7 +56,35 @@ _AGENT_SYSTEM_PREFIX = """你是 XiaoDesk 桌面智能助手，当前处于 **Ag
 
 - **open_url_in_browser** / **get_system_status**：本地浏览器与本机状态。
 
+- **delete_file**：删除文件（workspace 外返回确认 ID）。
+- **write_file_anywhere**：写入文件（workspace 外返回确认 ID）。
+- **confirm_action**：传入确认 ID 执行待确认的删/写/命令操作。
+- **run_command**：执行 terminal 命令（安全命令直接执行，危险命令返回确认 ID）。
+- **read_file**：读取任意路径的文件内容（全盘可用）。
+- **list_directory**：列出任意目录的内容（全盘可用）。
+- **search_files**：全盘搜索文件/目录（全盘可用）。
 
+- **filesystem__***：仅限 workspace 内操作（沙箱）。外部的文件请用上述工具。
+
+- **shell__run_shell_command**：执行终端命令。
+
+- **git__git_status** / **git__git_log**：Git 仓库状态与提交记录。
+
+
+
+## 文件操作策略（重要）
+
+- 操作用户桌面/文档/下载等**任何路径**的文件 → 必须使用 `delete_file`、`write_file_anywhere`、`read_file`、`list_directory`、`search_files`
+- 这些工具**全盘可用**，不受 workspace 限制
+- 禁止使用 MCP filesystem__* 工具操作外部文件
+- 禁止说"超出工作区范围"——上述工具不存在此限制
+
+## 工具结果解读（防止幻觉）
+
+- 工具返回 `[SUCCESS]` 开头 → 操作确实成功 → 可以告诉用户"已完成"
+- 工具返回 `[FAILURE]` 开头 → 操作失败 → **必须如实报告失败原因**，禁止虚构成功
+- 工具返回 `[CONFIRM_REQUIRED]` 开头 → 需要用户确认 → 展示确认内容，等用户回复后调用 confirm_action
+- **绝对禁止**：工具返回失败，你却告诉用户"已删除 ✅"。文件删没删以工具返回为准，不以你的推测为准
 
 ## 搜索策略（Level 2 Web Search Agent）
 
@@ -240,6 +268,51 @@ def run_agent(
 
 
 
+async def run_agent_async(
+    question: str,
+    *,
+    self_awareness: str = "",
+    memory: MemoryContext | None = None,
+    max_tool_rounds: int = MAX_AGENT_TOOL_ROUNDS,
+    collector: TraceCollector | None = None,
+) -> ToolRunResult:
+    """异步版 run_agent。"""
+    from backend.chat.agent_tool_loop import run_tool_loop_async
+
+    q = (question or "").strip()
+    if not q:
+        return ToolRunResult(answer="请输入有效问题。")
+
+    mem = memory or MemoryContext()
+    rounds = max(1, min(max_tool_rounds, MAX_AGENT_TOOL_ROUNDS))
+    try:
+        config = RAGConfig()
+        llm = LLMFactory().create(config)
+        tools = get_all_tools()
+        if not tools:
+            return ToolRunResult(answer="当前未注册任何技能，无法执行 Agent 模式。")
+        llm_with_tools = llm.bind_tools(tools)
+        fast_model = config.LLM_MODEL_FAST
+        llm_fast = (
+            LLMFactory().create(config, model=fast_model).bind_tools(tools)
+            if fast_model else None
+        )
+        messages = _build_messages(q, self_awareness=self_awareness, memory=mem, max_rounds=rounds)
+        answer, tool_records = await run_tool_loop_async(
+            llm_with_tools, messages, tools,
+            max_rounds=rounds, final_nudge=_AGENT_FINAL_NUDGE,
+            collector=collector, llm_fast=llm_fast,
+        )
+        answer = sanitize_agent_answer(answer) or answer
+        return ToolRunResult(answer=answer, tool_calls=tool_records)
+    except RAGInitializationError as exc:
+        _logger.warning("agent_runner async LLM unavailable: %s", exc)
+        return ToolRunResult(answer=f"Agent 模式无法调用大模型。（{exc}）")
+    except Exception as exc:
+        _logger.warning("agent_runner async failed: %s", exc)
+        return ToolRunResult(answer=f"Agent 执行遇到问题。（{exc}）")
+
+
 def _build_messages(
 
     question: str,
@@ -254,7 +327,9 @@ def _build_messages(
 
 ) -> list[BaseMessage]:
 
-    warm_block = format_warm_memory_block(memory.warm_facts)
+    warm_block = format_warm_memory_block(
+        memory.warm_facts, memories=memory.retrieved_memories
+    )
 
     prefix = _AGENT_SYSTEM_PREFIX.format(max_rounds=max_rounds).strip()
 
@@ -263,6 +338,19 @@ def _build_messages(
     if self_awareness.strip():
 
         parts.append(self_awareness.strip())
+
+    # 注入匹配的 Skill prose
+    try:
+        from backend.skills.skill_retriever import (
+            format_active_skills_block,
+            retrieve_active_prose,
+        )
+
+        active_skills = retrieve_active_prose(question)
+        if active_skills:
+            parts.append(format_active_skills_block(active_skills))
+    except Exception:
+        pass
 
     if warm_block:
 

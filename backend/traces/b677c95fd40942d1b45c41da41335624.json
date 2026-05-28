@@ -1,0 +1,27 @@
+{
+  "trace_id": "b677c95fd40942d1b45c41da41335624",
+  "created_at": "2026-05-26T22:10:27.035729+00:00",
+  "status": "success",
+  "query": "React 19 新特性",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-26T22:10:31.103255+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "### React 19 核心新特性\n\nReact 19 已正式发布，主打**服务端组件、Actions 和新 Hooks**，简化全栈开发。\n\n- **Server Components (RSC)**  \n  直接编写在有服务器环境下运行的组件，减少客户端 JS 体积。\n\n- **Actions**  \n  用 `async` 函数处理表单提交、数据变更，自动管理 pending 状态和错误。\n\n- **新 Hooks**\n  - `use()` —— 读取 Promise 和 Context（可中断渲染）\n  - `useFormStatus()` —— 获取表单提交状态\n  - `useOptimistic()` —— 实现乐观更新\n\n- **Ref 简化**  \n  直接通过 `ref` 属性传回调，不再需要 `forwardRef`。\n\n- **文档与元数据**  \n  原生支持 `<title>`、`<meta>` 等标签，无需 `react-helmet`。\n\n- **样式与预加载**  \n  内置 `<style>` 和 `<link rel=\"stylesheet\">` 支持，及资源预加载 API。\n\n- **改进的错误报告**  \n  服务端渲染错误信息更清晰。\n\nReact 19 向前兼容，多数老项目可平滑升级。详细发布说明见 [react.dev](https://react.dev/blog/2024/12/05/react-19)。",
+    "mode": "direct",
+    "latency_ms": 14075.027699989732,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-26T22:10:45.179154+00:00"
+  }
+}

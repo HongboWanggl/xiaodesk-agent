@@ -1,0 +1,27 @@
+{
+  "trace_id": "10f850de24e7473c9a32ca51d1ba94c0",
+  "created_at": "2026-05-27T02:30:46.227506+00:00",
+  "status": "success",
+  "query": "什么是 FastAPI",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-27T02:30:50.414337+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "FastAPI 是一个现代化的 Python Web 框架，用于构建高性能的 REST API。它的核心特点：\n\n- 基于 **Python 类型提示**自动生成交互式 API 文档（OpenAPI/Swagger）\n- 内置数据验证（通过 Pydantic）\n- 异步支持（`async/await`）\n- 极高的执行性能（基于 Starlette + Pydantic，性能接近 Node.js/Go）\n\n你之前偏好 **Pydantic v2 风格**，而 FastAPI 正是 Pydantic 的天然搭档，常用于原型设计或快速开发，不过你的主要项目栈是 **Rust + axum**。",
+    "mode": "direct",
+    "latency_ms": 5595.985699997982,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-27T02:30:56.011311+00:00"
+  }
+}

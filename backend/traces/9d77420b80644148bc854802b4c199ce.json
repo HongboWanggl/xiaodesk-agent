@@ -1,0 +1,27 @@
+{
+  "trace_id": "9d77420b80644148bc854802b4c199ce",
+  "created_at": "2026-05-26T07:40:45.194334+00:00",
+  "status": "success",
+  "query": "帮我把索引里的内容总结一下",
+  "session_id": "default",
+  "route": {
+    "decision": "rag",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-26T07:40:46.420592+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "索引里目前只有两份文档：\n\n1. **`.env` 配置示例**  \n   - 嵌入模型默认为本地 HuggingFace 的 `all-MiniLM-L6-v2`，CPU 运行  \n   - 上传/索引不需要 OpenAI Key，仅聊天需要  \n   - 若之前用 OpenAI 嵌入建过 `chroma_db`，需删除或改集合名重新上传，因为维度不一致  \n   - 首次运行需联网下载模型（或配镜像）\n\n2. **R 语言箱型图代码**（不完整）  \n   - 用 `ggplot2` 画 `Y`（因子）与 `X15占比`、`X23占比`、`X28占比`、`X36占比` 的箱型图  \n   - 每个图上叠加均值点（`stat_summary`）  \n   - 最后一张图代码未写完\n\n这些就是从向量数据库里检索到的全部内容。",
+    "mode": "rag",
+    "latency_ms": 18072.155700006988,
+    "rag_hit": true,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-26T07:41:04.494252+00:00"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "trace_id": "406c4c144ef44fa6884fa918da98fc09",
+  "created_at": "2026-05-27T16:17:01.982466+00:00",
+  "status": "success",
+  "query": "确认",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "confirmation",
+    "timestamp": "2026-05-27T16:17:01.984465+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "[SUCCESS] 已删除：C:\\Users\\19367\\Desktop\\作业集合\\第1页.docx",
+    "mode": "direct",
+    "latency_ms": 0.0,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {},
+    "timestamp": "2026-05-27T16:17:01.984465+00:00"
+  }
+}

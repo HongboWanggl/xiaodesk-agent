@@ -1,0 +1,38 @@
+{
+  "trace_id": "48b90e53b87c41db8bfbe829babffa22",
+  "created_at": "2026-05-28T02:35:54.977033+00:00",
+  "status": "success",
+  "query": "帮我查一下现在系统状态",
+  "session_id": "default",
+  "route": {
+    "decision": "agent",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-28T02:35:59.995461+00:00"
+  },
+  "tools": {
+    "calls": [
+      {
+        "tool_name": "get_system_status",
+        "input": {},
+        "output": "本地时间: 2026-05-28 10:36:01 中国标准时间\n操作系统: Windows 10 (10.0.26200)\n机器类型: AMD64\nPython: 3.10.11\n主机名: Hambobo\nCPU 使用率: 0.7%\n内存: 91.7% 已用 (14GB / 15GB)\n磁盘: 57.4% 已用 (213GB 可用)"
+      }
+    ],
+    "total_rounds": 0,
+    "started_at": "2026-05-28T02:36:02.228285+00:00",
+    "finished_at": "2026-05-28T02:36:11.485469+00:00"
+  },
+  "response": {
+    "answer": "当前系统状态如下：\n\n| 项目 | 详情 |\n|------|------|\n| 🕐 本地时间 | 2026-05-28 10:36:01 CST |\n| 💻 操作系统 | Windows 10 (10.0.26200) |\n| 🖥 架构 | AMD64 |\n| 🐍 Python | 3.10.11 |\n| 🏷 主机名 | Hambobo |\n| 📊 CPU | 0.7% |\n| 🧠 内存 | **91.7%**（14GB / 15GB）🔴 |\n| 💾 磁盘 | 57.4%（213GB 可用） |\n\n⚠️ 内存几乎打满，只剩约 1GB 可用，建议检查一下是否有进程泄漏或者该关几个 Chrome 标签页了。",
+    "mode": "agent",
+    "latency_ms": 11490.226999972947,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 19335,
+      "completion_tokens": 507,
+      "total_tokens": 19842
+    },
+    "timestamp": "2026-05-28T02:36:11.485469+00:00"
+  }
+}

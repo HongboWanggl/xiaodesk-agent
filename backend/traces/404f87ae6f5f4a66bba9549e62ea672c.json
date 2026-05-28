@@ -1,0 +1,27 @@
+{
+  "trace_id": "404f87ae6f5f4a66bba9549e62ea672c",
+  "created_at": "2026-05-28T07:17:01.822863+00:00",
+  "status": "success",
+  "query": "What does my uploaded file say about the architecture",
+  "session_id": "default",
+  "route": {
+    "decision": "rag",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-28T07:17:06.944331+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "您上传的文件（近代史纲要复习资料）中**没有关于“architecture”（架构）的内容**，全部都是中国近代史的知识点整理。",
+    "mode": "rag",
+    "latency_ms": 7580.088499991689,
+    "rag_hit": true,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-28T07:17:14.524305+00:00"
+  }
+}

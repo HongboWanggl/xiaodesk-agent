@@ -1,0 +1,27 @@
+{
+  "trace_id": "e8d4caff3d924a209cfd3599c5b0caff",
+  "created_at": "2026-05-27T09:05:24.738718+00:00",
+  "status": "success",
+  "query": "帮我分析下这段逻辑有什么改进空间，最好参考一下知识库",
+  "session_id": "default",
+  "route": {
+    "decision": "rag",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-27T09:05:29.704257+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "Knowledge base unavailable",
+    "mode": "direct",
+    "latency_ms": 15.500999987125397,
+    "rag_hit": false,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-27T09:05:29.721267+00:00"
+  }
+}

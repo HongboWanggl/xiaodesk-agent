@@ -51,28 +51,83 @@ _GIT_COMMAND = re.compile(
 # ---------------------------------------------------------------------------
 
 _ROUTER_SYSTEM = (
-    "You are a query router. Classify the user message into exactly one route.\n"
-    "Output ONLY a JSON object with fields: route, is_self_awareness, confidence, reason.\n"
-    "No other text.\n\n"
-    "Routes:\n"
-    '- direct: chit-chat, greetings, general knowledge, programming concepts. '
-    "No tools or external info needed.\n"
-    '- rag: user explicitly references "uploaded documents", "knowledge base", '
-    '"my files", "检索文档", "上传资料".\n'
-    '- hybrid: engineering analysis that combines uploaded docs/knowledge base '
-    "with code review, architecture optimization, or refactoring advice.\n"
-    '- agent: needs web search for news/current events/prices/real-time data, '
-    "open browser, check system time/status. News, trends, comparisons, "
-    '"what happened today", "latest updates", stock/crypto prices.\n'
-    '- mcp_tool: file operations, shell commands, git operations. '
-    '"list files", "create directory", "run command", "git status".\n\n'
-    "is_self_awareness: true ONLY if the user asks about YOUR OWN architecture, "
-    "capabilities, model, provider, memory system, tools, embedding, retrieval "
-    "strategy, routing, chunking, internal implementation, or how YOU work. "
+    "You are a strict, highly accurate query router for an AI Agent. "
+    "Your sole task is to classify the user message into exactly one route "
+    "and detect self-awareness.\n"
+    "Return ONLY a raw JSON object. Do NOT wrap it in markdown code blocks "
+    "(e.g., no ```json). No preamble, no postscript. "
+    "Ensure the JSON is valid and easily parseable.\n\n"
+
+    "<json_schema>\n"
+    "{\n"
+    '  "reason": "Brief 1-sentence explanation. CRITICAL: Never use unescaped '
+    'double quotes or physical newlines inside this string.",\n'
+    '  "route": "direct | rag | hybrid | agent",\n'
+    '  "is_self_awareness": true/false,\n'
+    '  "confidence": 0.0-1.0\n'
+    "}\n"
+    "</json_schema>\n\n"
+
+    "<routes>\n"
+    '  <route id="direct">\n'
+    "    <definition>Chit-chat, greetings, general knowledge, math, definitions, "
+    "or generic programming concepts. No tools, file access, or document search "
+    "required.</definition>\n"
+    "    <fallback>This is the default fallback route if no other route criteria "
+    "are met.</fallback>\n"
+    "  </route>\n"
+    '  <route id="rag">\n'
+    "    <definition>Explicit Document Retrieval. The user explicitly references "
+    "uploaded materials, local files, or their knowledge base. The system MUST "
+    "retrieve facts from documents to answer this specific query.</definition>\n"
+    '    <trigger_keywords>"uploaded documents", "knowledge base", "my files", '
+    '"检索文档", "上传资料", "知识库", "我的文档", "刚才上传的"</trigger_keywords>\n'
+    "  </route>\n"
+    '  <route id="hybrid">\n'
+    "    <definition>Adaptive Document Retrieval. The user asks for complex "
+    "analysis, domain-specific optimization, code review, or architectural "
+    "advice. The query does NOT explicitly mention documents, but the system "
+    "SHOULD search the knowledge base dynamically to see if there is relevant "
+    "context available.</definition>\n"
+    '    <example>"结合代码给我优化建议", "如何重构这个接口", "分析一下我们目前的业务设计", '
+    '"Review this code against best practices", "Optimize this architecture '
+    'based on our documents"</example>\n'
+    "  </route>\n"
+    '  <route id="agent">\n'
+    "    <definition>Tool-using Route. The user query requires interacting with "
+    "the external world or the local system via tools. This includes web "
+    "searches, checking real-time data/time, system operations, terminal "
+    "executions, git actions, or local file I/O.</definition>\n"
+    '    <trigger_keywords>"搜索", "新闻", "today", "latest", "price", "时间", "几点", '
+    '"打开", "列出", "读取", "写入", "创建", "删除", "执行", "git", '
+    '"list", "read", "write", "run", "exec"</trigger_keywords>\n'
+    "  </route>\n"
+    "</routes>\n\n"
+
+    "<boundary_rules>\n"
+    "  <rule>Explicit doc mention -> RAG (even if it involves code or analysis).</rule>\n"
+    "  <rule>No doc mention, but needs potential domain context for high-quality "
+    "analysis -> HYBRID.</rule>\n"
+    "  <rule>Requires Web/System/File/Shell actions -> AGENT (higher priority "
+    "than HYBRID if action commands are explicit).</rule>\n"
+    '  <rule>"打开/open" + URL -> AGENT (Web/Browser action).</rule>\n'
+    '  <rule>"打开/open" + Local File -> AGENT (File system action).</rule>\n'
+    "</boundary_rules>\n\n"
+
+    "<self_awareness_rule>\n"
+    "Set is_self_awareness to true ONLY if the user asks about YOUR specific "
+    "system design, LLM model name, provider, memory architecture, routing "
+    "logic, retrieval strategy, or internal tools. Otherwise false.\n"
     'Examples: "你是什么模型", "what model are you", "你的检索策略", '
-    '"how does your memory work", "你有哪些工具", "你的 embedding 是什么". '
-    "Otherwise false.\n\n"
-    "Confidence: 0.85-1.0 for clear cases, 0.6-0.85 for ambiguous.\n"
+    '"你的知识库是怎么实现的".\n'
+    "</self_awareness_rule>\n\n"
+
+    "<confidence_scoring>\n"
+    "- 0.9-1.0: Explicit keyword match or highly deterministic intent.\n"
+    "- 0.75-0.9: Clear semantic intent match without exact trigger keywords.\n"
+    '- 0.6-0.75: Ambiguous intent (default to "direct" if totally unsure, '
+    "never guess below 0.6).\n"
+    "</confidence_scoring>"
 )
 
 
@@ -121,7 +176,7 @@ def _parse_route_response(raw: str, query: str) -> tuple[str, bool, float, str]:
 
 _VALID_ROUTES = frozenset(
     [QueryRoute.DIRECT.value, QueryRoute.RAG.value, QueryRoute.HYBRID.value,
-     QueryRoute.AGENT.value, QueryRoute.MCP_TOOL.value]
+     QueryRoute.AGENT.value]
 )
 
 
@@ -165,14 +220,10 @@ def classify_detailed(
     # Step 2: LLM 语义分类
     route_str, is_self_aware, confidence, reason = _classify_via_llm(text)
 
-    # Step 3: 校验 + fallback
+    # Step 3: 校验 + fallback（mcp_tool 已合并到 agent）
+    if route_str == "mcp_tool":
+        route_str = QueryRoute.AGENT.value
     if route_str in _VALID_ROUTES and confidence >= 0.6:
-        if route_str == QueryRoute.MCP_TOOL.value and not _mcp_enabled():
-            _logger.info(
-                "[semantic_router] LLM chose mcp_tool but MCP disabled → fallback agent "
-                "confidence=%.2f query=%r", confidence, text[:80],
-            )
-            return QueryRoute.AGENT, is_self_aware
         _logger.info(
             "[semantic_router] route=%s self_aware=%s confidence=%.2f reason=%s query=%r",
             route_str, is_self_aware, confidence, reason, text[:80],
@@ -215,15 +266,3 @@ def _classify_via_llm(query: str) -> tuple[str, bool, float, str]:
 # 向后兼容
 # ---------------------------------------------------------------------------
 
-class QueryRouter:
-    @staticmethod
-    def classify(message: str) -> QueryRoute:
-        return classify(message)
-
-
-def _mcp_enabled() -> bool:
-    try:
-        from backend.mcp.config import MCPConfig
-        return bool(MCPConfig().MCP_ENABLED)
-    except Exception:
-        return False

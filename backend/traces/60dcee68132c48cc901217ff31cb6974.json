@@ -1,0 +1,27 @@
+{
+  "trace_id": "60dcee68132c48cc901217ff31cb6974",
+  "created_at": "2026-05-27T03:23:36.864062+00:00",
+  "status": "success",
+  "query": "当前 embedding model 是什么",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-27T03:23:41.642896+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "当前嵌入模型是 **`BAAI/bge-small-zh-v1.5`**，运行在 **CPU** 上，用于将文本转换为向量并存入 Chroma 向量库。",
+    "mode": "direct",
+    "latency_ms": 2660.088899981929,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-27T03:23:44.304592+00:00"
+  }
+}

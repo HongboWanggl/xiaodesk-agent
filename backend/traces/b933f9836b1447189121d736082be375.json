@@ -1,0 +1,47 @@
+{
+  "trace_id": "b933f9836b1447189121d736082be375",
+  "created_at": "2026-05-28T09:00:16.120228+00:00",
+  "status": "success",
+  "query": "执行 python --version 查看 Python 版本",
+  "session_id": "default",
+  "route": {
+    "decision": "agent",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-28T09:00:20.427143+00:00"
+  },
+  "tools": {
+    "calls": [
+      {
+        "tool_name": "run_command",
+        "input": {
+          "command": "python --version"
+        },
+        "output": "[MCP 降级] "
+      },
+      {
+        "tool_name": "shell__run_shell_command",
+        "input": {
+          "command": "python --version"
+        },
+        "output": "Python 3.10.11"
+      }
+    ],
+    "total_rounds": 0,
+    "started_at": "2026-05-28T09:01:51.994307+00:00",
+    "finished_at": "2026-05-28T09:01:57.273168+00:00"
+  },
+  "response": {
+    "answer": "当前 Python 版本为 **Python 3.10.11**。",
+    "mode": "agent",
+    "latency_ms": 96846.00100002717,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 20636,
+      "completion_tokens": 114,
+      "total_tokens": 20750
+    },
+    "timestamp": "2026-05-28T09:01:57.273168+00:00"
+  }
+}

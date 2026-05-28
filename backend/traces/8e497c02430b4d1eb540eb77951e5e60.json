@@ -1,0 +1,27 @@
+{
+  "trace_id": "8e497c02430b4d1eb540eb77951e5e60",
+  "created_at": "2026-05-27T09:04:36.409328+00:00",
+  "status": "success",
+  "query": "从知识库里检索关于用户认证的内容",
+  "session_id": "default",
+  "route": {
+    "decision": "rag",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-27T09:04:41.038644+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "Knowledge base unavailable",
+    "mode": "direct",
+    "latency_ms": 7.354500005021691,
+    "rag_hit": false,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-27T09:04:41.047001+00:00"
+  }
+}

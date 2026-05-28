@@ -1,0 +1,27 @@
+{
+  "trace_id": "06b3eea5551e490dbe5c817d2f8dbaca",
+  "created_at": "2026-05-27T14:17:22.570982+00:00",
+  "status": "success",
+  "query": "你现在为什么还没有中断功能",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-27T14:17:31.772443+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "目前 XiaoDesk 还没有中断功能，主要是因为助手的工作方式是**一次性生成完整回复**再返回，并没有在生成过程中持续监听用户新输入。\n\n如果要支持中断（比如生成到一半按停止），技术上需要实现**流式输出 + 中断信号检测**，这在当前架构里还没加进来。不过它属于后续可以迭代的功能点，如果对你很重要，我可以记下来优先排期 👌",
+    "mode": "direct",
+    "latency_ms": 7048.39740000898,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-27T14:17:38.821508+00:00"
+  }
+}

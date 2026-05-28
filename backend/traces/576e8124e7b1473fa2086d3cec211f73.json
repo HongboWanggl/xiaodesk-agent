@@ -1,0 +1,27 @@
+{
+  "trace_id": "576e8124e7b1473fa2086d3cec211f73",
+  "created_at": "2026-05-27T09:02:53.387578+00:00",
+  "status": "success",
+  "query": "什么是 Python 列表",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-27T09:02:58.321750+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "Python 列表（list）是一种有序、可变、可存放任意类型元素的容器，用方括号 `[]` 定义，支持索引、切片、增删等操作。\n\n举个例子：\n\n```python\nfruits = [\"苹果\", \"香蕉\", \"橘子\"]\nprint(fruits[0])   # 苹果\nfruits.append(\"西瓜\")\n```\n\n列表是 Python 最常用的数据结构之一。需要更深入的解释吗？",
+    "mode": "direct",
+    "latency_ms": 5719.816800003173,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-27T09:03:04.043284+00:00"
+  }
+}

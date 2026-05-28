@@ -1,0 +1,27 @@
+{
+  "trace_id": "a257d6c0f90b45b6bfae426c7a1836dd",
+  "created_at": "2026-05-27T09:02:37.781006+00:00",
+  "status": "success",
+  "query": "Hello, how are you",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-27T09:02:42.207230+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "你好！我随时待命，有什么需要帮忙的吗？",
+    "mode": "direct",
+    "latency_ms": 3276.701199996751,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-27T09:02:45.484875+00:00"
+  }
+}

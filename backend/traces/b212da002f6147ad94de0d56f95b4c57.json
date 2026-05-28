@@ -1,0 +1,27 @@
+{
+  "trace_id": "b212da002f6147ad94de0d56f95b4c57",
+  "created_at": "2026-05-27T02:28:44.073988+00:00",
+  "status": "success",
+  "query": "你的搜索策略是什么",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-27T02:28:48.266188+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "当前运行时快照显示搜索策略基于 `backend/rag/pipeline.py` 实现，采用**选择性混合检索** (`query_selective_hybrid`)：先用向量检索召回 top-4，若相关度低于阈值 (0.35) 则补充关键词检索，最终合并去重后返回。具体逻辑需查看对应源码。",
+    "mode": "direct",
+    "latency_ms": 5208.800699998392,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-27T02:28:53.475598+00:00"
+  }
+}

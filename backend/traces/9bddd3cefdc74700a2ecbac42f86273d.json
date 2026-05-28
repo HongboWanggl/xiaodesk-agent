@@ -1,0 +1,27 @@
+{
+  "trace_id": "9bddd3cefdc74700a2ecbac42f86273d",
+  "created_at": "2026-05-27T09:48:07.931670+00:00",
+  "status": "success",
+  "query": "根据知识库解释RAG",
+  "session_id": "default",
+  "route": {
+    "decision": "rag",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-27T09:48:12.217754+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "根据知识库的检索结果，未找到与“RAG”直接相关的内容（知识库目前仅包含中国近现代史纲要的复习笔记）。\n\n因此，以下解释来自**通用人工智能知识**（非知识库内容）：\n\n**RAG**（Retrieval-Augmented Generation，检索增强生成）是一种结合信息检索与语言模型生成的技术框架。其核心流程：\n\n1. **检索**：将用户查询在外部知识源（如文档库、向量数据库）中检索最相关的上下文。\n2. **增强**：将检索到的上下文连同原始问题一并提供给大语言模型。\n3. **生成**：模型基于检索到的上下文生成答案，从而提升事实准确性和知识时效性。\n\n**举例**：XiaoDesk 本身就是一种 RAG 应用——我先从 `xiaodesk_kb` 集合中检索相关文档片段，再结合这些上下文回答你的问题。这让我能回答超出训练数据或需要本地知识的问题。\n\n**优势**：缓解大模型“幻觉”问题，支持动态更新知识库，无需重新训练模型。当前主流实现常结合向量数据库（如 Chroma）和嵌入模型（如 bge-small-zh-v1.5）完成语义检索。",
+    "mode": "rag",
+    "latency_ms": 11457.843300013337,
+    "rag_hit": true,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-27T09:48:23.675951+00:00"
+  }
+}

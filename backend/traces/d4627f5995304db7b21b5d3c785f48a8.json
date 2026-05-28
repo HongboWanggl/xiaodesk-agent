@@ -1,0 +1,27 @@
+{
+  "trace_id": "d4627f5995304db7b21b5d3c785f48a8",
+  "created_at": "2026-05-27T03:24:13.780032+00:00",
+  "status": "success",
+  "query": "Describe your memory architecture",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-27T03:24:18.165350+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "XiaoDesk 的记忆架构设计为**双层混合存储 + 异步摘要提取**：\n\n## 层级结构\n- **Hot 记忆**（约 2351 条）  \n  当前会话的完整上下文，快速访问，存于 SQLite。\n- **Warm 记忆**（约 64 条）  \n  跨会话的关键事实、偏好、习惯等，持久化存储，用于个性化注入。\n\n## 核心流程\n1. **异步提取**  \n   对话结束后，`async_extractor` 异步分析并提取有价值的事实（如技术栈、习惯、偏好），存入 SQLite 关系表。\n2. **混合检索**  \n   - `sqlite_store` 提供精确键值查询（分类标签、时间戳）  \n   - `vector_memory` 利用当前嵌入模型（`BAAI/bge-small-zh-v1.5`）将事实转为向量，支持语义搜索\n3. **上下文注入**  \n   每次对话开始时，`context_builder` 根据当前查询检索相关 Warm 记忆和用户偏好，组合成系统提示，随请求一起送入 LLM。\n\n## 模块一览（10 个）\n- `async_extractor` – 异步识别重要信息\n- `context_builder` – 构建个性化上下文\n- `conversation` – 会话生命周期管理\n- `hybrid_store` – 协调 SQLite 与向量存储的检索聚合\n- `preferences` – 偏好解析与优先级\n- `retriever` – 记忆检索接口\n- `schema` – SQLite 表结构定义\n- `sqlite_store` – 关系型元数据存储\n- `vector_memory` – 语义向量存储与检索\n\n这种设计既保留了近期对话的毫秒级响应（Hot），又能通过长期记忆（Warm）实现类似 “用户喜欢 Rust、Pydantic v2” 的个性化行为，而无需每次都重新询问。",
+    "mode": "direct",
+    "latency_ms": 18426.301800005604,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-27T03:24:36.591953+00:00"
+  }
+}

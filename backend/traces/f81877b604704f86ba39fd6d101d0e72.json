@@ -1,0 +1,27 @@
+{
+  "trace_id": "f81877b604704f86ba39fd6d101d0e72",
+  "created_at": "2026-05-28T07:18:11.266803+00:00",
+  "status": "success",
+  "query": "参考上传的文档分析这个接口的设计问题",
+  "session_id": "default",
+  "route": {
+    "decision": "rag",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-28T07:18:16.671794+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "你的请求中缺少可分析的具体内容：当前对话里看不到你上传的文档，也没有贴出接口代码。\n\n请把需要分析的接口代码和参考文档内容贴出来（或告知文档名称与关键段落），我会结合 Rust 后端设计、pydantic v2 模式等给出改进建议。",
+    "mode": "rag",
+    "latency_ms": 4200.904399971478,
+    "rag_hit": true,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-28T07:18:20.872825+00:00"
+  }
+}

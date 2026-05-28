@@ -1,0 +1,27 @@
+{
+  "trace_id": "ed830042b39c4795932084e130d16f92",
+  "created_at": "2026-05-27T03:20:35.792371+00:00",
+  "status": "success",
+  "query": "总结知识库中的内容",
+  "session_id": "default",
+  "route": {
+    "decision": "rag",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-27T03:20:40.148695+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "Knowledge base unavailable",
+    "mode": "direct",
+    "latency_ms": 1.851900015026331,
+    "rag_hit": false,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-27T03:20:40.151578+00:00"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "trace_id": "106f7c44f70e4df7bc17a72d750fed0d",
+  "created_at": "2026-05-28T08:48:08.429562+00:00",
+  "status": "success",
+  "query": "你的向量数据库用的是什么",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-28T08:48:12.448564+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "**Chroma**，集合名 `xiaodesk_kb`，持久化存储于 `C:\\Users\\19367\\Desktop\\XiaoDesk\\chroma_db`。",
+    "mode": "direct",
+    "latency_ms": 3053.477300039958,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-28T08:48:15.502015+00:00"
+  }
+}

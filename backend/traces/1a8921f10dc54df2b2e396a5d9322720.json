@@ -1,0 +1,27 @@
+{
+  "trace_id": "1a8921f10dc54df2b2e396a5d9322720",
+  "created_at": "2026-05-28T07:44:11.905400+00:00",
+  "status": "success",
+  "query": "How do you handle context and memory in conversations",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-28T07:44:16.755408+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "当前对话的上下文与记忆处理分两层：\n\n**1. 短期上下文（对话历史）**  \n`chat_service` 管理每轮会话，`conversation_invoke` / `memory_context` 将最近的消息序列注入提示词，确保模型记得当前对话脉络。\n\n**2. 长期记忆**  \n- 存储：`SQLiteMemoryStore`（热数据 3059 条 + 温数据 64 条） + 向量记忆（`vector_memory`）。  \n- 提取：`async_extractor` 自动从对话中提炼事实、偏好，存入混合存储。  \n- 注入：每次对话开头自动嵌入 `<memory-context>` 和 `<user-preferences>` 块（如你当前看到的），让模型在回答时优先遵守长期偏好与记忆事实。\n\n**3. RAG 检索上下文**（仅在需要知识库时触发）  \n通过 `backend/rag/prompt.py` 与 LCEL `assign(context|retriever)` 将检索到的文档片段拼入提示词，与记忆层独立。",
+    "mode": "direct",
+    "latency_ms": 14097.023000009358,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-28T07:44:30.852636+00:00"
+  }
+}

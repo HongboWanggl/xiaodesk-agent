@@ -1,0 +1,27 @@
+{
+  "trace_id": "f0894ee63d814af89276822e1dbfd313",
+  "created_at": "2026-05-28T02:28:27.304787+00:00",
+  "status": "success",
+  "query": "如何在 FastAPI 中处理 CORS",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-28T02:28:32.187858+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "在 FastAPI 中使用内置的 `CORSMiddleware` 即可：\n\n```python\nfrom fastapi import FastAPI\nfrom fastapi.middleware.cors import CORSMiddleware\n\napp = FastAPI()\n\napp.add_middleware(\n    CORSMiddleware,\n    allow_origins=[\"http://localhost:3000\"],  # 生产环境请指定具体域名\n    allow_credentials=True,\n    allow_methods=[\"*\"],\n    allow_headers=[\"*\"],\n)\n```\n\n就这一串中间件，配置好允许的源、方法和头即可。需要我把示例保存成文件吗？",
+    "mode": "direct",
+    "latency_ms": 9797.874199983198,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-28T02:28:41.986212+00:00"
+  }
+}

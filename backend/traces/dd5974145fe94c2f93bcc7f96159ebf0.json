@@ -1,0 +1,38 @@
+{
+  "trace_id": "dd5974145fe94c2f93bcc7f96159ebf0",
+  "created_at": "2026-05-28T08:39:21.945704+00:00",
+  "status": "success",
+  "query": "现在几点",
+  "session_id": "default",
+  "route": {
+    "decision": "agent",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-28T08:39:24.752700+00:00"
+  },
+  "tools": {
+    "calls": [
+      {
+        "tool_name": "get_system_status",
+        "input": {},
+        "output": "本地时间: 2026-05-28 16:39:25 中国标准时间\n操作系统: Windows 10 (10.0.26200)\n机器类型: AMD64\nPython: 3.10.11\n主机名: Hambobo\nCPU 使用率: 1.1%\n内存: 73.6% 已用 (11GB / 15GB)\n磁盘: 57.5% 已用 (212GB 可用)"
+      }
+    ],
+    "total_rounds": 0,
+    "started_at": "2026-05-28T08:39:26.905877+00:00",
+    "finished_at": "2026-05-28T08:39:30.793861+00:00"
+  },
+  "response": {
+    "answer": "现在是 **2026 年 5 月 28 日 16:39**，中国标准时间（CST）。",
+    "mode": "agent",
+    "latency_ms": 6040.851900004782,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 20190,
+      "completion_tokens": 88,
+      "total_tokens": 20278
+    },
+    "timestamp": "2026-05-28T08:39:30.793861+00:00"
+  }
+}

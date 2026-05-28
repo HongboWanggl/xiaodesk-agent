@@ -1,0 +1,27 @@
+{
+  "trace_id": "4565f80b22f84039a8ce5fcca42abb08",
+  "created_at": "2026-05-27T14:25:54.704917+00:00",
+  "status": "cancelled",
+  "query": "是",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-27T14:26:01.832600+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "好的，已经记下了。**中断功能**会列入 XiaoDesk 的优先待办项，后续迭代会重点考虑：\n\n- **中断信号检测**：生成过程中监听用户取消指令\n- **流式输出**：边生成边推送，不再等完整回复\n- **前端按钮**：提供显式的“停止生成”入口\n\n有具体的使用场景或期望的行为，随时告诉我，我一起整理进需求 👌",
+    "mode": "direct",
+    "latency_ms": 9747.469399997499,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-27T14:26:11.580385+00:00"
+  }
+}

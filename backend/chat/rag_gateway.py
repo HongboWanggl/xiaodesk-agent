@@ -13,7 +13,6 @@ from langchain_core.output_parsers import StrOutputParser
 from backend.chat.agent_runner import run_agent
 from backend.chat.conversation_invoke import invoke_with_memory
 from backend.chat.memory_context import MemoryContext, format_warm_memory_block
-from backend.chat.mcp_tool_runner import run_mcp_tool
 from backend.chat.query_router import QueryRoute
 from backend.chat.response_contract import (
     AgentResponse,
@@ -74,7 +73,10 @@ def execute(
     """按初始路由执行并计时。"""
     q = (query or "").strip()
     mem = memory or MemoryContext()
-    warm_block = format_warm_memory_block(mem.warm_facts)
+    warm_block = format_warm_memory_block(
+        mem.warm_facts,
+        memories=mem.retrieved_memories,
+    )
 
     if not q:
         resp = build_fallback_response(
@@ -90,10 +92,8 @@ def execute(
         return (time.perf_counter() - t0) * 1000
 
     try:
-        if route is QueryRoute.AGENT:
+        if route is QueryRoute.AGENT or route is QueryRoute.MCP_TOOL:
             result = _run_agent(q, self_awareness=self_awareness, memory=mem, latency_ms=_elapsed(), collector=collector)
-        elif route is QueryRoute.MCP_TOOL:
-            result = _run_mcp_tool(q, self_awareness=self_awareness, memory=mem, latency_ms=_elapsed(), collector=collector)
         elif route is QueryRoute.DIRECT:
             result = _run_direct(
                 q,
@@ -138,42 +138,6 @@ def execute(
     if result.response.metadata:
         result.response.metadata.latency_ms = _elapsed()
     return result
-
-
-def _run_mcp_tool(
-    q: str,
-    *,
-    self_awareness: str,
-    memory: MemoryContext,
-    latency_ms: float,
-    collector: TraceCollector | None = None,
-) -> GatewayResult:
-    run = run_mcp_tool(q, self_awareness=self_awareness, memory=memory, collector=collector)
-    if run is None:
-        _logger.info("[MCP] fallback triggered route=mcp_tool → direct")
-        direct = _run_direct(
-            q,
-            self_awareness=self_awareness,
-            warm_block=format_warm_memory_block(memory.warm_facts),
-            memory=memory,
-            latency_ms=0.0,
-        )
-        note = direct.response.answer + "\n\n（提示：MCP 工具服务未就绪，已改为普通对话回答。）"
-        resp = build_direct_response(
-            note,
-            route=QueryRoute.MCP_TOOL.value,
-            latency_ms=latency_ms,
-        )
-        return GatewayResult(response=resp, rag_hit=None)
-
-    resp = build_tool_response(
-        run.answer,
-        mode="mcp_tool",
-        route=QueryRoute.MCP_TOOL.value,
-        tool_calls=run.tool_calls,
-        latency_ms=latency_ms,
-    )
-    return GatewayResult(response=resp, rag_hit=None)
 
 
 def _run_agent(
@@ -288,6 +252,59 @@ def _run_selective_hybrid(
             rag_hit=selective.rag_hit,
         )
     return GatewayResult(response=resp, rag_hit=selective.rag_hit)
+
+
+async def execute_async(
+    query: str,
+    route: QueryRoute,
+    *,
+    self_awareness: str = "",
+    memory: MemoryContext | None = None,
+    collector: TraceCollector | None = None,
+) -> GatewayResult:
+    """异步版 execute：agent/mcp 路径走原生 async，其他路径用 asyncio.to_thread。"""
+    import asyncio as _asyncio
+    from backend.chat.agent_runner import run_agent_async
+
+    q = (query or "").strip()
+    mem = memory or MemoryContext()
+    warm_block = format_warm_memory_block(mem.warm_facts, memories=mem.retrieved_memories)
+
+    if not q:
+        resp = build_fallback_response(RAG_QUERY_FALLBACK_MESSAGE, route=route.value, mode="direct")
+        return GatewayResult(response=resp, rag_hit=None)
+
+    t0 = time.perf_counter()
+
+    def _elapsed() -> float:
+        return (time.perf_counter() - t0) * 1000
+
+    try:
+        if route is QueryRoute.AGENT or route is QueryRoute.MCP_TOOL:
+            run = await run_agent_async(q, self_awareness=self_awareness, memory=mem, collector=collector)
+            resp = build_tool_response(run.answer, mode="agent", route=route.value,
+                                       tool_calls=run.tool_calls, latency_ms=_elapsed())
+        else:
+            # DIRECT / RAG / HYBRID — 同步路径，用 to_thread
+            result = await _asyncio.to_thread(
+                execute, q, route,
+                self_awareness=self_awareness,
+                memory=mem,
+                collector=collector,
+            )
+            return result
+    except RAGInitializationError as exc:
+        _logger.warning("网关 RAG/LLM 未就绪: %s", exc)
+        resp = build_fallback_response(RAG_QUERY_FALLBACK_MESSAGE, route=route.value, latency_ms=_elapsed())
+        return GatewayResult(response=resp, rag_hit=False)
+    except Exception as exc:
+        _logger.warning("execute_async failed route=%s: %s", route.value, exc)
+        resp = build_fallback_response(RAG_QUERY_FALLBACK_MESSAGE, route=route.value, latency_ms=_elapsed())
+        return GatewayResult(response=resp, rag_hit=False)
+
+    if resp.metadata:
+        resp.metadata.latency_ms = _elapsed()
+    return GatewayResult(response=resp, rag_hit=None)
 
 
 def query_direct(query: str) -> str:

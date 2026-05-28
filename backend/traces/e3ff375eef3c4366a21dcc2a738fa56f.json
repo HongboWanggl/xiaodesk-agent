@@ -1,0 +1,27 @@
+{
+  "trace_id": "e3ff375eef3c4366a21dcc2a738fa56f",
+  "created_at": "2026-05-28T07:42:51.000734+00:00",
+  "status": "success",
+  "query": "什么是 REST API",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-28T07:42:56.311788+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "REST API 是一套基于 HTTP 协议、以资源为中心的接口设计风格，它用 GET/POST/PUT/DELETE 等方法操作资源，返回 JSON 等数据，通信无状态，是后端服务的常见设计方式。",
+    "mode": "direct",
+    "latency_ms": 3458.872399991378,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-28T07:42:59.770938+00:00"
+  }
+}

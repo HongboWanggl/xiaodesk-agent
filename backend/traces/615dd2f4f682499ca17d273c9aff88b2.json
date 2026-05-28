@@ -1,0 +1,40 @@
+{
+  "trace_id": "615dd2f4f682499ca17d273c9aff88b2",
+  "created_at": "2026-05-26T06:53:34.990016+00:00",
+  "status": "success",
+  "query": "最近 Tesla 股价多少",
+  "session_id": "default",
+  "route": {
+    "decision": "agent",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-26T06:53:36.158792+00:00"
+  },
+  "tools": {
+    "calls": [
+      {
+        "tool_name": "search_web",
+        "input": {
+          "query": "Tesla TSLA stock price today 2026"
+        },
+        "output": "共 5 条结果：\n\n[1] 标题: Tesla: TSLA Stock Price Quote & News | Robinhood\nURL: https://robinhood.com/us/en/stocks/TSLA\n摘要: As of 2026-05-25, Tesla(TSLA) stock has fluctuated between $417.46 and $431.08. The current price stands at $423.67, placing the stock +1.5% above today's low\n\n[2] 标题: Tesla - 16 Year Stock Price History | TSLA - Macrotrends\nURL: https://www.macrotrends.net/stocks/charts/TSLA/tesla/stock-price-history\n摘要: The latest closing stock price for Tesla as of May 22, 2026 is 426.01. An investor who bought $1,000 worth of Tesla stock at the IPO in 2010 would have $266,477\n\n[3] 标题: Top $TSLA Levels To Watch for May 26th, 2026 - YouTube\nURL: https://www.youtube.com/watch?v=EE_D-mZeOpk\n摘要: Tesla Stock Price Analysis | Top $TSLA Levels To Watch for May 26th, 2026. 3K views · 12 hours ago. #tesla #tsla #stockscanner ...more. Wicked\n\n[4] 标题: Tesla | TSLA - Stock Price | Live Quote | Historical Chart\nURL: https://tradingeconomics.com/tsla:us\n摘要: Tesla shares increased to 409.80 USD, the highest since March 2026. Over the past 4 weeks, Tesla gained 15.02%, and in the last 12 months, it increased 44.35%.\n\n[5] 标题: Tesla (TSLA) Stock Forecast: Analyst Ratings, Predictions & Price ...\nURL: https://public.com/stocks/tsla/forecast-price-target\n摘要: 26 analysts have given Tesla (TSLA) a consensus rating of Hold while the Tesla (TSLA) price prediction in 2026 is $406.65."
+      }
+    ],
+    "total_rounds": 0,
+    "started_at": "2026-05-26T06:53:40.158532+00:00",
+    "finished_at": "2026-05-26T06:53:54.394319+00:00"
+  },
+  "response": {
+    "answer": "### Summary\n\nTesla（TSLA）近期股价在 $410–$430 区间波动，最新交易价约 **$423.67**。\n\n### Evidence\n\n- Robinhood 数据显示，截至 2026-05-25，TSLA 当前价 **$423.67**，日内波动范围 $417.46–$431.08 [1]\n- Macrotrends 记录 2026-05-22 收盘价为 **$426.01** [2]\n- Trading Economics 显示 TSLA 涨至 **$409.80**（2026年3月以来最高），近4周涨幅 15.02%，近12个月涨幅 44.35% [4]\n\n### Final Answer\n\n截至 2026 年 5 月 25 日，Tesla 股价约 **$423.67**，日内涨幅 +1.5%。近期整体走势偏强，过去 4 周上涨约 15%，12 个月涨幅逾 44%。",
+    "mode": "agent",
+    "latency_ms": 18233.121299999766,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-26T06:53:54.394319+00:00"
+  }
+}

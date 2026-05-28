@@ -1,0 +1,40 @@
+{
+  "trace_id": "07f8944f0f5348928ce8de6e7c68e269",
+  "created_at": "2026-05-28T02:38:02.383771+00:00",
+  "status": "success",
+  "query": "现在的比特币价格",
+  "session_id": "default",
+  "route": {
+    "decision": "agent",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-28T02:38:07.566654+00:00"
+  },
+  "tools": {
+    "calls": [
+      {
+        "tool_name": "search_web",
+        "input": {
+          "query": "比特币价格 2026年5月"
+        },
+        "output": "共 5 条结果：\n\n[1] 标题: 币界网消息，预测市场显示，比特币在2026年5月的价格预测结果为\nURL: https://www.binance.com/zh-CN/square/post/318591960413937\n摘要: 币界网消息，预测市场显示，比特币在2026年5月的价格预测结果为：上涨至80,000美元的概率为82.0%，下跌至75,000美元的概率为69.0%，上涨至85,000美元的概率\n\n[2] 标题: 比特币将在2026年达到什么价格？ - Polymarket\nURL: https://polymarket.com/zh/event/what-price-will-bitcoin-hit-before-2027\n摘要: 截至2026年5月27日，\"比特币将在2026年达到什么价格？\"已交易$38280513。查看实时赔率或在全球最大的预测市场™上交易.\n\n[3] 标题: 2026年5月20日比特幣行情分析操作建議 - 鉅亨網\nURL: https://news.cnyes.com/news/id/6465349\n摘要: ### 人氣排行. GPU將被取代？高盛：ASIC將成AI資料中心主流 「這兩檔」股票值得關注. 美光飆141%、SK海力士漲186% 投行示警：勿忘記憶體業宿命──景氣循環. 美伊談判再加碼 川普要求多國綁定《亞伯拉罕協議》同步承認以色列 巴基斯坦已拒絕. ### 鉅亨熱AI. ### 主編精選. ### 熱門時事. ### ‌. ### 台股專家觀點. # 2026年5月20日比特幣行情分析操作建議. 金色財經2026-05-20 21:00. · 均線系統（7日、25日、99日MA）：當前價格（約76,300-77,100 USDT）已跌破MA7（約76,787）和MA25（約77,661），且MA99（約79,787）在上方形成壓制。三條均線呈空頭排列，中長期趨勢偏向空頭。. · MACD指標：DIF（-717.7）與DEA（-726.0）位於零軸下方且雙線粘連，MACD柱狀值僅為16.7，顯示多空處於僵持狀態。MACD在零軸附近粘連是典型的變盤信號，一旦金叉或死叉確認，短線走勢將快速明朗。. · BOLL（布林帶）：上軌82,347、中軌80,239、下軌78,131。當前價格已跌破布林帶下軌，處於嚴重超賣區域，技術上有回歸布林帶通道內部的反彈需求。. · 量能（VOL）及其他指標：成交量回落至較低水平，場外觀望情緒濃厚。KDJ與RSI均處於低位弱勢區域，WR指標-993.4也顯示超賣狀態。. 這輪迴調受多重宏觀利空疊加影響。4月CPI飆升至3.8%、PPI達6%，徹底擊碎了市場對年內降息的預期，升息機率攀升至約39%。聯準會換屆帶來的政策不確定性疊加中東地緣緊張局勢，令市場避險情緒升溫。美國現貨比特幣ETF上周單周凈流出約10億美元，市場風險偏好持續被壓制。. 同時也需注意：長期持有者在過去30天內增持了31.6萬枚BTC，交易所儲備處於多年低位，機構長期看好邏\n\n[4] 标题: Current price of Bitcoin for May 20, 2026 | Fortune\nURL: https://fortune.com/article/price-of-bitcoin-05-20-2026\n摘要: [Subscribe for $1 Subscribe for $1](https://fortune.com/subscribe/?itm_source=Site_0_HCL_NAV_CTA_0_2025_ZZ&redirect=%2Farticle%2Fprice-of-bitcoin-05-20-2026%2F). [Sign in](https://fortune.com/signin/?signin_redirect=%2Farticle%2Fprice-of-bitcoin-05-20-2026%2F). *   [Multimedia](https://fortune.com/article/price-of-bitcoin-05-20-2026#). ![Image 52: Current price of Bitcoin for May 20, 2026](https://fortune.com/img-assets/wp-content/uploads/2026/05/Price-of-Bitcoin-May-20.jpg?format=webp&w=1440&q=100). *   **[Investor](https://fortune.com/company/investor/) speculation:** Similar to many other speculative assets, Bitcoin’s price often reflects investor mood and buzz. Bitcoin’s price, for example, moved higher after announcements from companies like [Tesla](https://fortune.com/company/tesla/)\n\n[5] 标题: 比特币\nURL: https://polymarket.com/zh/crypto/bitcoin\n摘要: # 比特币. ### 比特币什么时候会达到$ 150k ？. Bitcoin above ___ on May 27? ### 比特币将在5月份达到什么价格？. What price will Bitcoin hit May 25-31? Bitcoin price on May 27? ### BTC每日上涨或下跌. ### 中本聪会在2026年转移任何比特币吗？. ### 比特币上涨或下跌4小时. ### 比特币一直高至\\_\\_\\_ ？. ### 比特币会先达到70,000美元还是90,000美元？. ### 2026年比特币与黄金对比标准普尔500指数. ### 中国会在2027年前解除对比特币的禁令吗？. ### 比特币在2026年会跑赢黄金吗？. ### 比特币会在2027年前更换SHA-256算法吗？. ### 哪些公司在2027年之前宣布破产？. ### 比特币在2026年的最佳月份？. ### 2027年前美国国家比特币储备？. ### 比特币 预测市场价格受什么因素影响？. ## 常见问题解答. ### 什么是综合市场？. ### 什么是 比特币 预测市场？. ### 我可以在 加密货币 类别中交易哪些主题？. ### Polymarket 的 加密货币 赔率如何运作？. ### 目前哪些 比特币 市场最活跃？. ### 加密货币 预测市场是如何解决的？. ### 为什么 加密货币 赔率变化如此频繁？. ### Polymarket 上有多少个 加密货币 市场？. ### 我可以在未来的 加密货币 事件发生之前进行交易吗？. ### Polymarket 的 加密货币 赔率比民意调查或预测更准确吗？. ### 我如何开始在 Polymarket 上交易 加密货币 市场？. ### 我在哪里可以看到实时 加密货币 赔率和交易量？. ### 加密货币 热门盘口"
+      }
+    ],
+    "total_rounds": 0,
+    "started_at": "2026-05-28T02:38:11.123852+00:00",
+    "finished_at": "2026-05-28T02:38:25.218178+00:00"
+  },
+  "response": {
+    "answer": "根据搜索结果，目前能获取到的最新行情数据如下：",
+    "mode": "agent",
+    "latency_ms": 17651.704299962148,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 23134,
+      "completion_tokens": 758,
+      "total_tokens": 23892
+    },
+    "timestamp": "2026-05-28T02:38:25.218178+00:00"
+  }
+}

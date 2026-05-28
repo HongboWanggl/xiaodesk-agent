@@ -1,0 +1,40 @@
+{
+  "trace_id": "759b56f1c55144b3b0677042bd133a66",
+  "created_at": "2026-05-28T07:27:11.975471+00:00",
+  "status": "success",
+  "query": "列出backend目录",
+  "session_id": "default",
+  "route": {
+    "decision": "agent",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-28T07:27:17.479474+00:00"
+  },
+  "tools": {
+    "calls": [
+      {
+        "tool_name": "list_directory",
+        "input": {
+          "dirpath": "backend"
+        },
+        "output": "C:\\Users\\19367\\Desktop\\XiaoDesk\\backend （17 项）：\n\n  [FILE] __init__.py 0KB\n  [DIR] __pycache__\n  [DIR] api\n  [DIR] chat\n  [FILE] constants.py 1KB\n  [DIR] core\n  [DIR] eval\n  [DIR] llm\n  [FILE] main.py 2KB\n  [DIR] mcp\n  [DIR] memory\n  [DIR] rag\n  [FILE] requirements.txt 1KB\n  [DIR] self_awareness\n  [DIR] skills\n  [DIR] trace\n  [DIR] traces"
+      }
+    ],
+    "total_rounds": 0,
+    "started_at": "2026-05-28T07:27:18.385126+00:00",
+    "finished_at": "2026-05-28T07:27:27.190379+00:00"
+  },
+  "response": {
+    "answer": "`backend` 目录结构如下（共 17 项）：\n\n### 📁 子目录（12 个）\n| 目录 | 说明 |\n|------|------|\n| `api/` | API 路由层 |\n| `chat/` | 对话处理 |\n| `core/` | 核心逻辑 |\n| `eval/` | 评估模块 |\n| `llm/` | LLM 调用封装 |\n| `mcp/` | MCP 协议/工具 |\n| `memory/` | 记忆/长期存储 |\n| `rag/` | RAG 检索增强 |\n| `self_awareness/` | 自我感知 |\n| `skills/` | 技能模块 |\n| `trace/` | 追踪/日志 |\n| `traces/` | 追踪数据 |\n\n### 📄 文件（5 个）\n| 文件 | 大小 |\n|------|------|\n| `main.py` | 2 KB（入口） |\n| `requirements.txt` | 1 KB |\n| `constants.py` | 1 KB |\n| `__init__.py` | 0 KB |\n\n### 🛠️ 其他\n- `__pycache__/`（Python 缓存）\n\n模块划分很清晰，是按功能领域拆分的典型 FastAPI 项目结构。",
+    "mode": "agent",
+    "latency_ms": 9710.764999967068,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 21664,
+      "completion_tokens": 600,
+      "total_tokens": 22264
+    },
+    "timestamp": "2026-05-28T07:27:27.190379+00:00"
+  }
+}

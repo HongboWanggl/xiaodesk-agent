@@ -1,0 +1,27 @@
+{
+  "trace_id": "ce3e9d481b9e407e936efe106d1f609d",
+  "created_at": "2026-05-26T06:48:38.755899+00:00",
+  "status": "success",
+  "query": "结合代码和资料评估一下这个重构方案",
+  "session_id": "default",
+  "route": {
+    "decision": "hybrid",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-26T06:48:40.431884+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "请提供你要评估的重构方案（描述或代码片段），以及需要参考的代码上下文，我才能结合资料进行具体分析。",
+    "mode": "hybrid",
+    "latency_ms": 3632.838899997296,
+    "rag_hit": true,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-26T06:48:44.067742+00:00"
+  }
+}

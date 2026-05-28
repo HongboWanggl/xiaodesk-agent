@@ -1,0 +1,41 @@
+{
+  "trace_id": "e570fce6cf4d4b6b9e01a684c90a126e",
+  "created_at": "2026-05-26T07:52:27.321045+00:00",
+  "status": "success",
+  "query": "Show me the git log of this repo",
+  "session_id": "default",
+  "route": {
+    "decision": "mcp_tool",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-26T07:52:28.678816+00:00"
+  },
+  "tools": {
+    "calls": [
+      {
+        "tool_name": "git__git_log",
+        "input": {
+          "repo_path": "C:\\Users\\19367\\Desktop\\XiaoDesk\\workspace",
+          "limit": 10
+        },
+        "output": "Command '['git', 'log', '-10', '--oneline', '--decorate']' timed out after 30 seconds"
+      }
+    ],
+    "total_rounds": 0,
+    "started_at": "2026-05-26T07:53:31.705809+00:00",
+    "finished_at": "2026-05-26T07:53:34.744861+00:00"
+  },
+  "response": {
+    "answer": "Git 日志查询超时了（30 秒限制），仓库可能比较大或者 git 操作卡住了。\n\n你可以手动在项目目录下运行：\n\n```bash\ngit log --oneline -10\n```\n\n来查看最近的提交记录。",
+    "mode": "mcp_tool",
+    "latency_ms": 66064.69780000043,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-26T07:53:34.744861+00:00"
+  }
+}

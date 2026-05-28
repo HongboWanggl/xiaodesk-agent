@@ -1,0 +1,27 @@
+{
+  "trace_id": "c0f2822bf2324944805b56b1bc089e85",
+  "created_at": "2026-05-28T08:36:23.411150+00:00",
+  "status": "success",
+  "query": "Write a shell command to find all .log files larger than 10MB",
+  "session_id": "default",
+  "route": {
+    "decision": "agent",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-28T08:36:27.533014+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "```bash\nfind / -type f -name \"*.log\" -size +10M 2>/dev/null\n```\n\n说明：\n- `find /` — 从根目录开始搜索\n- `-type f` — 只找文件\n- `-name \"*.log\"` — 匹配 `.log` 后缀\n- `-size +10M` — 大于 10MB\n- `2>/dev/null` — 忽略权限拒绝等错误输出\n\n若只想搜当前目录，把 `/` 换成 `.` 即可。",
+    "mode": "agent",
+    "latency_ms": 1879.2384999687783,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 7243,
+      "completion_tokens": 119,
+      "total_tokens": 7362
+    },
+    "timestamp": "2026-05-28T08:36:29.411898+00:00"
+  }
+}

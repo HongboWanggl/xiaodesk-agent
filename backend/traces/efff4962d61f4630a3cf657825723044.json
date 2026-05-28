@@ -1,0 +1,40 @@
+{
+  "trace_id": "efff4962d61f4630a3cf657825723044",
+  "created_at": "2026-05-28T02:58:28.578162+00:00",
+  "status": "success",
+  "query": "帮我看下 workspace 下面有什么文件",
+  "session_id": "default",
+  "route": {
+    "decision": "agent",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-28T03:18:38.193196+00:00"
+  },
+  "tools": {
+    "calls": [
+      {
+        "tool_name": "filesystem__list_directory",
+        "input": {
+          "path": "C:\\Users\\19367\\Desktop\\XiaoDesk\\workspace"
+        },
+        "output": "[DIR] data\n[FILE] package-lock.json\n[FILE] report.txt\n[FILE] sales.csv\n[DIR] skills\n[DIR] test\n[FILE] testt.txt\n[FILE] test_hello.txt"
+      }
+    ],
+    "total_rounds": 0,
+    "started_at": "2026-05-28T03:19:16.363134+00:00",
+    "finished_at": "2026-05-28T03:19:24.313584+00:00"
+  },
+  "response": {
+    "answer": "### 使用的工具\n\n`filesystem__list_directory`，列出 workspace 根目录的内容。\n\n---\n\n### 结果\n\n| 类型 | 名称 |\n|------|------|\n| 📁 目录 | `data` |\n| 📁 目录 | `skills` |\n| 📁 目录 | `test` |\n| 📄 文件 | `package-lock.json` |\n| 📄 文件 | `report.txt` |\n| 📄 文件 | `sales.csv` |\n| 📄 文件 | `testt.txt` |\n| 📄 文件 | `test_hello.txt` |\n\n共 3 个目录、5 个文件。需要进一步查看哪个文件或子目录的内容吗？",
+    "mode": "agent",
+    "latency_ms": 46120.98549999064,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 6374,
+      "completion_tokens": 260,
+      "total_tokens": 6634
+    },
+    "timestamp": "2026-05-28T03:19:24.313584+00:00"
+  }
+}

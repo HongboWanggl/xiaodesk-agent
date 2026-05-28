@@ -1,0 +1,41 @@
+{
+  "trace_id": "2de4a62068a044799b9bf65e51a190e7",
+  "created_at": "2026-05-27T08:09:56.383295+00:00",
+  "status": "success",
+  "query": "帮我创建一个测试文件 workspace/test_hello.txt 内容为 Hello",
+  "session_id": "default",
+  "route": {
+    "decision": "agent",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-27T08:10:00.646456+00:00"
+  },
+  "tools": {
+    "calls": [
+      {
+        "tool_name": "filesystem__write_file",
+        "input": {
+          "path": "workspace/test_hello.txt",
+          "content": "Hello"
+        },
+        "output": "Successfully wrote to workspace/test_hello.txt"
+      }
+    ],
+    "total_rounds": 0,
+    "started_at": "2026-05-27T08:10:02.410428+00:00",
+    "finished_at": "2026-05-27T08:10:06.821016+00:00"
+  },
+  "response": {
+    "answer": "已创建 `workspace/test_hello.txt`，内容为 `Hello`。",
+    "mode": "agent",
+    "latency_ms": 6173.925200011581,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 15608,
+      "completion_tokens": 130,
+      "total_tokens": 15738
+    },
+    "timestamp": "2026-05-27T08:10:06.821016+00:00"
+  }
+}

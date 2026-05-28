@@ -1,0 +1,27 @@
+{
+  "trace_id": "b0cf841466804d5696ef1c6339c50500",
+  "created_at": "2026-05-27T09:47:01.689999+00:00",
+  "status": "success",
+  "query": "Who are you and what can you do",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-27T09:47:05.975265+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "我是 XiaoDesk，你的桌面智能助手。我可以：\n\n- **自然对话**：回答问题、解释概念、辅助编程\n- **长期记忆**：记住你告诉我的重要事实，下次聊天可调用\n- **知识库检索**：结合你本地 Chroma 向量库（集合 `xiaodesk_kb`）回答问题\n- **代码辅助**：擅长 Rust 后端等开发场景，提供简洁可执行的示例\n- **文件/工具**：按需执行本地脚本或调用外部服务\n\n简单、高效，随时帮忙 😊",
+    "mode": "direct",
+    "latency_ms": 7684.394699987024,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-27T09:47:13.659745+00:00"
+  }
+}

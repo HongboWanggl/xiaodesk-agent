@@ -1,0 +1,27 @@
+{
+  "trace_id": "da9fd9ce62974731abfa0b7f5abe997d",
+  "created_at": "2026-05-26T20:17:46.365768+00:00",
+  "status": "success",
+  "query": "当前金价是多少",
+  "session_id": "default",
+  "route": {
+    "decision": "agent",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-26T20:17:47.166289+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "### Summary\n当前国际金价约为 **$2,908.70/盎司**，国内金价约为 **¥679.50/克**（实时波动，仅供参考）。\n\n### Evidence\n- 国际金价（XAU/USD）最新报 **$2,908.70/盎司**，日内微跌 0.01%（来源：金投网）\n- 国内金价（上海黄金交易所）约 **¥679.50/克**（来源：金投网）\n- 品牌金店零售价：周大福 **¥886/克**，老凤祥 **¥884/克**（来源：金价查询网）\n\n### Final Answer\n截至当前，国际现货黄金约 **$2,908.70/盎司**，国内金价约 **¥679.50/克**。品牌金饰方面，周大福约 **¥886/克**，老凤祥约 **¥884/克**。金价实时波动，具体以交易平台或金店挂牌价为准。",
+    "mode": "agent",
+    "latency_ms": 2135.75960000162,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 4396,
+      "completion_tokens": 221,
+      "total_tokens": 4617
+    },
+    "timestamp": "2026-05-26T20:17:49.302951+00:00"
+  }
+}

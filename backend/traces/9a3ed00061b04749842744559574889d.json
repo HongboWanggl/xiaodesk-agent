@@ -1,0 +1,49 @@
+{
+  "trace_id": "9a3ed00061b04749842744559574889d",
+  "created_at": "2026-05-27T10:03:51.509087+00:00",
+  "status": "success",
+  "query": "Read the content of config.json file",
+  "session_id": "default",
+  "route": {
+    "decision": "agent",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-27T10:03:55.757187+00:00"
+  },
+  "tools": {
+    "calls": [
+      {
+        "tool_name": "filesystem__search_files",
+        "input": {
+          "pattern": "**/config.json",
+          "path": "C:\\Users\\19367\\Desktop\\XiaoDesk\\workspace"
+        },
+        "output": "No matches found"
+      },
+      {
+        "tool_name": "filesystem__search_files",
+        "input": {
+          "pattern": "**/config.json",
+          "path": "C:\\Users\\19367\\Desktop\\XiaoDesk"
+        },
+        "output": "Access denied - path outside allowed directories: C:\\Users\\19367\\Desktop\\XiaoDesk not in C:\\Users\\19367\\Desktop\\XiaoDesk\\workspace"
+      }
+    ],
+    "total_rounds": 0,
+    "started_at": "2026-05-27T10:03:56.971573+00:00",
+    "finished_at": "2026-05-27T10:04:04.818805+00:00"
+  },
+  "response": {
+    "answer": "抱歉，我暂时无法处理这个请求，请稍后重试。",
+    "mode": "agent",
+    "latency_ms": 9061.49789999472,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 18904,
+      "completion_tokens": 444,
+      "total_tokens": 19348
+    },
+    "timestamp": "2026-05-27T10:04:04.818805+00:00"
+  }
+}

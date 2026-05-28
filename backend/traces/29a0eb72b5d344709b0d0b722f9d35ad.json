@@ -1,0 +1,27 @@
+{
+  "trace_id": "29a0eb72b5d344709b0d0b722f9d35ad",
+  "created_at": "2026-05-28T07:42:59.782942+00:00",
+  "status": "success",
+  "query": "Explain what a REST API is and give an example",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-28T07:43:05.359578+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "REST API 是一种基于 HTTP、以资源为中心的接口设计风格，使用标准方法（GET/POST/PUT/DELETE）操作资源，无状态且常用 JSON 交换数据。\n\n示例（用 Rust 的 `axum` 框架定义一个简单的 GET 端点）：\n\n```rust\nuse axum::{Router, routing::get, Json};\nuse serde::Serialize;\n\n#[derive(Serialize)]\nstruct User {\n    id: u32,\n    name: String,\n}\n\nasync fn get_user() -> Json<User> {\n    Json(User { id: 1, name: \"Alice\".into() })\n}\n\n#[tokio::main]\nasync fn main() {\n    let app = Router::new().route(\"/user\", get(get_user));\n    axum::Server::bind(&\"0.0.0.0:3000\".parse().unwrap())\n        .serve(app.into_make_service())\n        .await\n        .unwrap();\n}\n```\n\n这段代码创建了一个 REST 风格的 `/user` 端点，返回 JSON 资源。需要我把代码保存到工作区吗？",
+    "mode": "direct",
+    "latency_ms": 18216.577199986205,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-28T07:43:23.577105+00:00"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "trace_id": "b1e7079359d74757a3a29595c18ed632",
+  "created_at": "2026-05-27T13:34:43.968949+00:00",
+  "status": "success",
+  "query": "你现在都有哪些skill",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-27T13:34:50.140169+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "当前 XiaoDesk 具备的主要能力：\n\n- **语义路由** — 根据意图自动选择回复策略（直接、RAG、Agent、MCP 等）\n- **知识库检索 (RAG)** — 基于 Chroma + bge-small-zh-v1.5 的本地文档问答\n- **双层记忆** — SQLite 记录对话摘要与长期事实，自动提取用户偏好\n- **Planner-Synthesizer 工具链** — 快模型调度工具（联网搜索、文件读写等），主模型生成回答\n- **Shell 命令执行** — 运行本地命令（自动适配 Windows/Linux）\n- **文件操作** — 读/写/分析 CSV、TXT、代码等\n- **Git 集成** — 查看 diff、log、状态等版本控制操作\n- **代码生成与重构** — 基于项目上下文提供 Rust/Python 建议\n- **可扩展 MCP 工具** — 接入外部工具服务（可选）\n\n如果你有具体任务，我可以即刻执行。",
+    "mode": "direct",
+    "latency_ms": 12408.251300017582,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-27T13:35:02.548447+00:00"
+  }
+}

@@ -12,6 +12,7 @@ class TraceStatus(str, Enum):
     RUNNING = "running"
     SUCCESS = "success"
     ERROR = "error"
+    CANCELLED = "cancelled"
 
 
 class RouteStage(BaseModel):

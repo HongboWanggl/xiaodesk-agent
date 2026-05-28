@@ -1,0 +1,40 @@
+{
+  "trace_id": "d510cf4ba5a748eb8ee7a292ed509b72",
+  "created_at": "2026-05-28T02:50:44.569476+00:00",
+  "status": "success",
+  "query": "Show me the git log of this repo",
+  "session_id": "default",
+  "route": {
+    "decision": "agent",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-28T02:50:49.621965+00:00"
+  },
+  "tools": {
+    "calls": [
+      {
+        "tool_name": "git__git_log",
+        "input": {
+          "limit": 10
+        },
+        "output": "72f7b26 (HEAD -> main, origin/main) 2026/5/26\n3c2a632 version 2\n4aee382 chore: add gitignore and clean tracked files"
+      }
+    ],
+    "total_rounds": 0,
+    "started_at": "2026-05-28T02:50:51.412402+00:00",
+    "finished_at": "2026-05-28T02:50:56.771352+00:00"
+  },
+  "response": {
+    "answer": "当前仓库的提交记录如下：\n\n| 提交哈希 | 说明 |\n|----------|------|\n| `72f7b26` | 2026/5/26（HEAD → main, origin/main） |\n| `3c2a632` | version 2 |\n| `4aee382` | chore: add gitignore and clean tracked files |\n\n共 3 次提交，当前位于 `main` 分支，与远程 `origin/main` 同步。",
+    "mode": "agent",
+    "latency_ms": 7149.264000006951,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 52506,
+      "completion_tokens": 682,
+      "total_tokens": 53188
+    },
+    "timestamp": "2026-05-28T02:50:56.771352+00:00"
+  }
+}

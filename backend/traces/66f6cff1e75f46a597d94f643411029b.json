@@ -1,0 +1,27 @@
+{
+  "trace_id": "66f6cff1e75f46a597d94f643411029b",
+  "created_at": "2026-05-27T09:09:16.451642+00:00",
+  "status": "success",
+  "query": "React 19 新特性",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-27T09:09:21.628178+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "### Summary\n\nReact 19 是 2024 年底发布的重大版本，核心围绕 **Actions、Server Components、新的 Hooks**，大幅简化数据变更和异步处理。\n\n---\n\n### 核心新特性\n\n1. **Actions & 新 Hooks**\n   - `useActionState` —— 管理表单提交状态（loading、error、data），替代手动管理\n   - `useFormStatus` —— 读取父表单 pending 状态\n   - `useOptimistic` —— 乐观更新 UI，等待异步结果时立即更新界面\n\n2. **Server Components 稳定**\n   - 可以在服务端渲染组件，零客户端 JS\n   - 通过 `\"use server\"` 标记服务器函数，直接在组件中调用后端逻辑（无需 API 层）\n\n3. **`use()` Hook**\n   - 可在组件中直接读取 Promise 或 Context，支持 Suspense\n   - 替代了传统的数据获取库的胶水代码\n\n4. **ref 直接作为 prop**\n   - 不再需要 `forwardRef`，直接传递 `ref` 属性即可获取子组件 DOM/实例\n\n5. **文档元数据原生支持**\n   - 直接在组件中使用 `<title>`、`<meta>`、`<link>` 等标签，React 会自动插入 `<head>`\n\n6. **Context 简化**\n   - 无需 `<Context.Provider>`，直接使用 `<Context>` 即可\n\n7. **更多改进**\n   - 改进的错误报告（更清晰的堆栈）\n   - 更好的 TypeScript 支持\n   - 支持资源预加载 API（`preload`、`preconnect`）\n\n---\n\n### 对现有项目的影响\n\n- 升级成本低：React 19 向后兼容，老代码无需大改，只需逐步采用新 API\n- 强烈推荐：新项目直接用 `useActionState` + `useOptimistic` 处理表单，搭配 Server Components 获得极致性能\n\n> 如果需要可运行的 Rust 后端 + React 19 前端的全栈示例，可以进一步讨论集成方案。",
+    "mode": "direct",
+    "latency_ms": 22597.819199989317,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-27T09:09:44.226831+00:00"
+  }
+}

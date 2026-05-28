@@ -1,0 +1,40 @@
+{
+  "trace_id": "d642b29dd27c455e855987ddfd470aca",
+  "created_at": "2026-05-28T07:19:11.613277+00:00",
+  "status": "success",
+  "query": "帮我打开 https://www.baidu.com",
+  "session_id": "default",
+  "route": {
+    "decision": "agent",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-28T07:19:17.212143+00:00"
+  },
+  "tools": {
+    "calls": [
+      {
+        "tool_name": "open_url_in_browser",
+        "input": {
+          "url": "https://www.baidu.com"
+        },
+        "output": "已在默认浏览器中打开：https://www.baidu.com"
+      }
+    ],
+    "total_rounds": 0,
+    "started_at": "2026-05-28T07:19:18.525051+00:00",
+    "finished_at": "2026-05-28T07:19:21.830933+00:00"
+  },
+  "response": {
+    "answer": "已在默认浏览器中打开了 **https://www.baidu.com**，请查看浏览器窗口。",
+    "mode": "agent",
+    "latency_ms": 4618.550700019114,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 19818,
+      "completion_tokens": 92,
+      "total_tokens": 19910
+    },
+    "timestamp": "2026-05-28T07:19:21.830933+00:00"
+  }
+}

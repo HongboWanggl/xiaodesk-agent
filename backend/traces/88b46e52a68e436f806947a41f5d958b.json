@@ -1,0 +1,27 @@
+{
+  "trace_id": "88b46e52a68e436f806947a41f5d958b",
+  "created_at": "2026-05-26T22:05:40.649517+00:00",
+  "status": "success",
+  "query": "什么是 Python 列表",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-26T22:05:44.559630+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "Python 列表是一种**有序、可变**的容器，可存放任意类型的元素，用方括号表示，如 `[1, 2, 3]`。\n\n对应 Rust 中类似的结构是 `Vec`（动态数组），示例：\n\n```rust\nlet mut v: Vec<i32> = vec![1, 2, 3];\nv.push(4);\nprintln!(\"{:?}\", v); // [1, 2, 3, 4]\n```",
+    "mode": "direct",
+    "latency_ms": 6303.698200004874,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-26T22:05:50.863689+00:00"
+  }
+}

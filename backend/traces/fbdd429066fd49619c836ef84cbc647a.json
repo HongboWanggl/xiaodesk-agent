@@ -1,0 +1,27 @@
+{
+  "trace_id": "fbdd429066fd49619c836ef84cbc647a",
+  "created_at": "2026-05-28T08:39:12.638111+00:00",
+  "status": "success",
+  "query": "Analyze this code against the uploaded architecture doc",
+  "session_id": "default",
+  "route": {
+    "decision": "rag",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-28T08:39:17.842488+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "我没有看到你提供的代码。请将需要分析的代码段发过来，我会对照你上传的近代史复习文档中的架构来点评。",
+    "mode": "rag",
+    "latency_ms": 4084.289600024931,
+    "rag_hit": true,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-28T08:39:21.927274+00:00"
+  }
+}

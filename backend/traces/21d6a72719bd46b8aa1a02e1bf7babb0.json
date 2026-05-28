@@ -1,0 +1,47 @@
+{
+  "trace_id": "21d6a72719bd46b8aa1a02e1bf7babb0",
+  "created_at": "2026-05-27T09:58:48.690059+00:00",
+  "status": "success",
+  "query": "今天股市行情怎么样",
+  "session_id": "default",
+  "route": {
+    "decision": "agent",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-27T09:58:53.775326+00:00"
+  },
+  "tools": {
+    "calls": [
+      {
+        "tool_name": "search_web",
+        "input": {
+          "query": "A股 今日行情 2025年6月20日"
+        },
+        "output": "共 5 条结果：\n\n[1] 标题: 上证指数(000001)_股票行情_走势图—东方财富网\nURL: https://quote.eastmoney.com/zs000001.html?jump_to_web=true\n摘要: *   [焦点](http://finance.eastmoney.com/yaowen.html). *   [行情](http://quote.eastmoney.com/flash/sz300059.html). *   [指数](http://quote.eastmoney.com/center/hszs.html). *   [期权](http://quote.eastmoney.com/center/qqsc.html). *   [板块](http://quote.eastmoney.com/center/hsbk.html). *   [新股](http://quote.eastmoney.com/center/gridlist.html#newshares). *   [基金](http://quote.eastmoney.com/center/jjsc.html). *   [港股](http://quote.eastmoney.com/center/ggsc.html). *   [美股](http://quote.eastmoney.com/center/mgsc.html). *   [期货](http://quote.eastmoney.com/center/futures.html). *   [外汇](http://quote.eastmoney.com/center/whsc.html). *   [黄金](http://quote.eastmoney.com/center/hjsc.html). [**上证**](https://quote.eastmoney.com/unify/r/1.000001)：4140.15 ↑27.25 0.66% 1.268万亿 元(涨:[**888**](https://quote.eastmoney.c\n\n[2] 标题: 中国股市：过山车行情、“00后”入场与撒钱悬念 - BBC\nURL: https://www.bbc.com/zhongwen/simp/business-69406315\n摘要: 在节前经历多日连涨后，10月8日中国A股出现历史性的一幕——沪指高开10.13%，创业板指甚至高开18.44%；全天收盘上证指数上涨4.59%。第二天，沪指暴跌6.62%，\n\n[3] 标题: 上证指数(000001) - 历史行情- 股票行情中心- 搜狐证券\nURL: https://q.stock.sohu.com/zs/000001/lshq.shtml\n摘要: # 上证指数(000001) - 历史行情 - 股票行情中心 - 搜狐证券. [![Image 1: 搜狐网站](https://s1.biz.itc.cn/cn/pic/sohu_logo2.gif)](https://www.sohu.com/)[![Image 2: 搜狐证券](https://s2.biz.itc.cn/cn/pic//stock_logo2.gif)](https://stock.sohu.com/). *   [搜狐首页](https://www.sohu.com/). *   [新闻](https://news.sohu.com/). *   [体育](https://sports.sohu.com/). *   [S](https://s.sohu.com/). *   [娱乐](https://yule.sohu.com/). *   [V](https://v.sohu.com/). *   [财经](https://business.sohu.com/). *   [IT](https://it.sohu.com/). *   [汽车](https://auto.sohu.com/). *   [房产](https://house.sohu.com/). *   [家居](https://home.sohu.com/). *   [女人](https://women.sohu.com/). *   [视频](https://tv.sohu.com/). *   [播客](https://v.blog.sohu.com/). *   [ChinaRen](https://www.chinaren.com/). *   [邮件](https://login.mail.sohu.com/). *   [博客](https://blog.soh\n\n[4] 标题: 上证指数历史数据 - 英为财情\nURL: https://cn.investing.com/indices/shanghai-composite-historical-data\n摘要: # 上证指数 (SSEC). |  | 4,112.90 | 4,096.17 | 4,120.09 | 4,067.75 | 58.95B | +0.87% |. 在过去52周内，上证指数的价格区间为3,332.49至4,258.86。. 上证指数 的当前成交量为58,945,964,400 。. | 天孚通信 | 372.50 | +10.47% | 5,729.16万 |. | 新易盛 | 606.77 | +7.20% | 4,042.78万 |. | 中际旭创 | 1,037.98 | +4.49% | 2,093.38万 |. | 瑞丰高材 | 20.87 | +20.01% | 4,356.26万 |. | 金利华电 | 52.87 | +20.00% | 480.74万 |. | ST仁智 | 6.200 | -10.01% | 4,915.26万 |. | 利仁科技 | 79.20 | -10.00% | 240.84万 |. | 德展健康 | 3.44 | -9.71% | 1.09亿 |. | Beijing Victory Electric | 83.07 | -9.58% | 1,822.35万 |. | 融捷股份 | 85.54 | -0.29% | 1,798.52万 |. | 星展集团控股DBS | 62.10 | +0.57% | 378.66万 |. | 新电信SingTel | 4.590 | -2.34% | 7,442.84万 |. | Aaaaaa | 2.780 | +58.88% | 4.417 |. | Aa Aaa Aaaa | 128.25 | +58.12% | 202.79 |. | Aaaaaaaaaaaa Aaaaaa | 51.81 | +57.77% | 81.74 |.\n\n[5] 标题: 興櫃股票當日行情表 - 證券櫃檯買賣中心\nURL: https://www.tpex.org.tw/zh-tw/esb/trading/info/pricing.html\n摘要: 註:本行情表每分鐘更新乙次，有關興櫃股票之即時交易狀況，可至「興櫃股票市況報導網站」查閱。 註:外國興櫃公司簡稱於屬性部分出現「*-註冊地簡稱」者，表示該股票為無"
+      },
+      {
+        "tool_name": "search_web",
+        "input": {
+          "query": "上证指数 深证成指 2025-06-20"
+        },
+        "output": "共 5 条结果：\n\n[1] 标题: 上证指数 (000001)_股票行情_走势图—东方财富网\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Fquote.eastmoney.com%2FZS000001.html&amp;rut=f0ab24e099cf19942acecd910dc15d0fb4a4a8ff46ce646e005ceb96df436732\n摘要: 提供上证指数 (000001)的行情走势、资金流向、行业概念板块排行、成份股排行、大盘分析、证券聚焦、市场总貌、股吧互动等与上证指数 (000001)有关的信息和服务。\n\n[2] 标题: 2025年6月20日，中国股市收盘情况如下：一、指数收盘点位 上证指数 ：报3359.90点，微跌0.07%， 深证成指... - 雪球\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Fxueqiu.com%2F1672864898%2F339562327&amp;rut=9de9986b96ffc815bf48b401dd2b5ab13a240e01d04a2ce454e5fd88b93bb8cf\n摘要: 2025年6月20日，中国股市收盘情况如下： 一、指数收盘点位 上证指数：报3359.90点，微跌0.07%， 深证成指：报10005.03点，跌0.47%， 创业板指：报2009.89点，跌0.84%， 科创50指数：报957.87点，跌0.53%， 二、成交量 两市合计成交额：1.07万亿元（部分数据源显示为1.09万亿元），较前一交易日缩量约1829-1892亿元 ...\n\n[3] 标题: 上证指数历史数据：指数历史行情，走势图_英为财情\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Fcn.investing.com%2Findices%2Fshanghai%2Dcomposite%2Dhistorical%2Ddata&amp;rut=ebde81efbaf05de7f8b426df1ed859191eae98bcf9ef22196b571001f6f8a452\n摘要: 上证指数历史数据包括近期和往年上证综合指数的历史行情，每日交易价格点数和指数涨跌走势图表。选择日期范围，可按每日、每周或每月周期查看上证指数的收盘价、开盘价、最高价、最低价、价格变动以及涨跌幅。 2026年 ...\n\n[4] 标题: 今日（2025年6月20日）上证指数最新行情走势查询-金投网 (手机金投网 m.cngold.org)\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Fm.cngold.org%2Fstock%2Fjg9937846.html&amp;rut=91e3202d2e41f7a7eafab1ab5a15d130128768a04b55dfba81ba11c4b4c5a445\n摘要: 甘肃省公积金查询_甘肃省住房公积金查询_甘肃省住房公积金管理中心_甘肃省个人公积金余额查询_甘肃省公积金查询个人账户 上一篇： kdj指标的意义和作用是什么 下一篇： 今日（2025年6月20日）深证成指最新行情走势查询\n\n[5] 标题: 深证成指 (399001) - 历史行情 - 股票行情中心 - 搜狐证券\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Fq.stock.sohu.com%2Fzs%2F399001%2Flshq.shtml&amp;rut=4f7ad12ff19d20d7465ec7d0051878b075548bd32ec4e1e05c49eb4458da3e4d\n摘要: 深交所官网 市场数据 市场总貌 深市指数 指数总览 指数与样本股 国证指数系列 中证指数系列 中华指数系列 股票数据 基本概况 成交概况 日度概况 周度概况 月度概况 年度概况 指标排名 行业统计 存托凭证成交 日度概况 周度概况 月度概况 年度概况 优先股成交 日度概况 周度概况 月度概况 年度 ..."
+      }
+    ],
+    "total_rounds": 0,
+    "started_at": "2026-05-27T09:58:57.492520+00:00",
+    "finished_at": "2026-05-27T09:59:12.543156+00:00"
+  },
+  "response": {
+    "answer": "抱歉，我暂时无法处理这个请求，请稍后重试。",
+    "mode": "agent",
+    "latency_ms": 18768.441899999743,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 18356,
+      "completion_tokens": 719,
+      "total_tokens": 19075
+    },
+    "timestamp": "2026-05-27T09:59:12.543156+00:00"
+  }
+}

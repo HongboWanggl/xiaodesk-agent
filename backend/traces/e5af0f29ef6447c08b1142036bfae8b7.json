@@ -1,0 +1,40 @@
+{
+  "trace_id": "e5af0f29ef6447c08b1142036bfae8b7",
+  "created_at": "2026-05-28T08:19:11.702557+00:00",
+  "status": "success",
+  "query": "列出backend目录",
+  "session_id": "default",
+  "route": {
+    "decision": "agent",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-28T08:19:16.227552+00:00"
+  },
+  "tools": {
+    "calls": [
+      {
+        "tool_name": "list_directory",
+        "input": {
+          "dirpath": "backend"
+        },
+        "output": "C:\\Users\\19367\\Desktop\\XiaoDesk\\backend （17 项）：\n\n  [FILE] __init__.py 0KB\n  [DIR] __pycache__\n  [DIR] api\n  [DIR] chat\n  [FILE] constants.py 1KB\n  [DIR] core\n  [DIR] eval\n  [DIR] llm\n  [FILE] main.py 1KB\n  [DIR] mcp\n  [DIR] memory\n  [DIR] rag\n  [FILE] requirements.txt 1KB\n  [DIR] self_awareness\n  [DIR] skills\n  [DIR] trace\n  [DIR] traces"
+      }
+    ],
+    "total_rounds": 0,
+    "started_at": "2026-05-28T08:19:17.333150+00:00",
+    "finished_at": "2026-05-28T08:19:24.846763+00:00"
+  },
+  "response": {
+    "answer": "`XiaoDesk\\backend` 目录内容如下（共 17 项）：\n\n| 类型 | 名称 |\n|------|------|\n| 📄 | `__init__.py`（0 KB） |\n| 📁 | `__pycache__` |\n| 📁 | `api` |\n| 📁 | `chat` |\n| 📄 | `constants.py`（1 KB） |\n| 📁 | `core` |\n| 📁 | `eval` |\n| 📁 | `llm` |\n| 📄 | `main.py`（1 KB） |\n| 📁 | `mcp` |\n| 📁 | `memory` |\n| 📁 | `rag` |\n| 📄 | `requirements.txt`（1 KB） |\n| 📁 | `self_awareness` |\n| 📁 | `skills` |\n| 📁 | `trace` |\n| 📁 | `traces` |\n\n共 **11 个目录 + 4 个文件**（`__init__.py`、`constants.py`、`main.py`、`requirements.txt`），结构清晰，涵盖了 LLM、RAG、Memory、MCP、Skills、API 等核心模块。",
+    "mode": "agent",
+    "latency_ms": 8619.545300025493,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 21748,
+      "completion_tokens": 504,
+      "total_tokens": 22252
+    },
+    "timestamp": "2026-05-28T08:19:24.846763+00:00"
+  }
+}

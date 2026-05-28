@@ -1,0 +1,27 @@
+{
+  "trace_id": "2d1dcbea1b434fd6abd49dbceb849711",
+  "created_at": "2026-05-27T03:23:44.328512+00:00",
+  "status": "success",
+  "query": "你现在用的是什么大模型",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-27T03:23:48.457278+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "当前使用的大模型是 **`deepseek-v4-pro`**，通过 DeepSeek 提供的 OpenAI 兼容接口调用（`https://api.deepseek.com/v1`）。",
+    "mode": "direct",
+    "latency_ms": 3218.1534999981523,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-27T03:23:51.675807+00:00"
+  }
+}

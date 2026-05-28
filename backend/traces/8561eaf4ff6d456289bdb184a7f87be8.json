@@ -1,0 +1,45 @@
+{
+  "trace_id": "8561eaf4ff6d456289bdb184a7f87be8",
+  "created_at": "2026-05-28T08:24:45.613621+00:00",
+  "status": "success",
+  "query": "查看 git status",
+  "session_id": "default",
+  "route": {
+    "decision": "agent",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-28T08:24:50.201796+00:00"
+  },
+  "tools": {
+    "calls": [
+      {
+        "tool_name": "git__git_status",
+        "input": {},
+        "output": "Command '['git', 'status', '-sb']' timed out after 30 seconds"
+      },
+      {
+        "tool_name": "shell__run_shell_command",
+        "input": {
+          "command": "git status -sb"
+        },
+        "output": "错误：命令执行超时 (30s)"
+      }
+    ],
+    "total_rounds": 0,
+    "started_at": "2026-05-28T08:25:51.377162+00:00",
+    "finished_at": "2026-05-28T08:27:00.114223+00:00"
+  },
+  "response": {
+    "answer": "两个工具调用都超时了，让我换个方式再试一下：",
+    "mode": "agent",
+    "latency_ms": 129912.14420000324,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 25907,
+      "completion_tokens": 345,
+      "total_tokens": 26252
+    },
+    "timestamp": "2026-05-28T08:27:00.114223+00:00"
+  }
+}

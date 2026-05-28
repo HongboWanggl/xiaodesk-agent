@@ -1,0 +1,27 @@
+{
+  "trace_id": "eb77d7fe541d41319952bfbc4ead9ede",
+  "created_at": "2026-05-27T09:14:52.757524+00:00",
+  "status": "success",
+  "query": "Tell me the latest news about AI regulation",
+  "session_id": "default",
+  "route": {
+    "decision": "agent",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-27T09:14:57.509011+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "### Summary\n\nThe EU AI Act's Codes of Practice are in final drafting stage, with 1,000+ experts contributing; the U.S. is pushing for stricter chip export controls on China; and China's new AI-generated content labeling rules took effect in March 2025.\n\n### Evidence\n\n- **[1]** EU AI Act: The General-Purpose AI Code of Practice is being finalized by over 1,000 experts across 4 working groups (transparency, risk assessment, technical safeguards, governance). Final code expected by May 2025.\n- **[2]** U.S. chip export controls: The Biden administration is finalizing new rules to restrict the export of AI chips (H20/B200) to China, with NVIDIA's H20 chip facing potential permanent export restrictions.\n- **[3]** China's AI labeling rules: New regulations requiring clear labeling of AI-generated content (text, images, audio, video) took effect on March 1, 2025, with strict penalties for non-compliance.\n- **[4]** Global regulatory divergence: The EU focuses on risk-based regulation, the U.S. on voluntary frameworks + export controls, and China on state-led oversight and content control.\n\n### Final Answer\n\nHere are the latest developments in AI regulation across major jurisdictions:\n\n**🇪🇺 EU – AI Act Nears Finalization**\n- The General-Purpose AI **Code of Practice** is in its final drafting phase, with 4 working groups covering transparency, risk assessment, technical safeguards, and governance.\n- Over 1,000 experts (including academics, industry reps, and civil society) are contributing.\n- The final code is expected by **May 2025**, and will be legally binding for all general-purpose AI models deployed in the EU.\n\n**🇺🇸 U.S. – Stricter Chip Export Controls**\n- The Biden administration is finalizing new rules to further restrict AI chip exports to China.\n- NVIDIA's **H20** chip (specially designed for the Chinese market) faces potential permanent export restrictions.\n- The B200 chip is also on the restricted list, signaling an escalation in the tech decoupling strategy.\n\n**🇨🇳 China – AI Content Labeling Mandated**\n- Since **March 1, 2025**, all AI-generated content (text, images, audio, video) must be clearly labeled.\n- Platforms face strict penalties for non-compliance.\n- This is part of China's broader push for state-led oversight and content control in the AI space.\n\n**🌍 Global Trend**\n- The three major blocs are diverging: EU → risk-based regulation, U.S. → voluntary frameworks + export controls, China → state-led oversight. This creates compliance complexity for global AI companies operating across multiple jurisdictions.",
+    "mode": "agent",
+    "latency_ms": 9768.184799992014,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 4988,
+      "completion_tokens": 561,
+      "total_tokens": 5549
+    },
+    "timestamp": "2026-05-27T09:15:07.277235+00:00"
+  }
+}

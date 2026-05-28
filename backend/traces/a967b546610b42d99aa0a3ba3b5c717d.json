@@ -1,0 +1,27 @@
+{
+  "trace_id": "a967b546610b42d99aa0a3ba3b5c717d",
+  "created_at": "2026-05-27T09:48:23.692582+00:00",
+  "status": "success",
+  "query": "知识库里关于部署的内容是什么",
+  "session_id": "default",
+  "route": {
+    "decision": "rag",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-27T09:48:27.988380+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "根据检索到的知识库内容，当前 `xiaodesk_kb` 集合中仅包含《近代史纲要期末复习》的文档，内容涉及《南京条约》、中共八大、改革开放、国共合作等历史知识点，**没有关于“部署”的任何内容**。\n\n如果你希望补充部署相关文档到知识库，可以随时提供材料，我会帮你存入 Chroma 向量库以便后续检索使用。",
+    "mode": "rag",
+    "latency_ms": 6165.500700008124,
+    "rag_hit": true,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-27T09:48:34.153936+00:00"
+  }
+}

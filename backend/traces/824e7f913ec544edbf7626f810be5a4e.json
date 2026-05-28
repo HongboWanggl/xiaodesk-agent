@@ -1,0 +1,27 @@
+{
+  "trace_id": "824e7f913ec544edbf7626f810be5a4e",
+  "created_at": "2026-05-28T08:11:02.901137+00:00",
+  "status": "success",
+  "query": "What does my uploaded file say about the architecture",
+  "session_id": "default",
+  "route": {
+    "decision": "rag",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-28T08:11:06.908455+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "你的笔记中**没有直接出现“架构”（architecture）这个词**，但如果是指之前提到的那个“方案”，那么**“中体西用”**本身就可以理解为一种**文化/政治架构**：\n\n- **主体架构**（体）：中国传统的封建制度、儒家思想  \n- **工具层**（用）：西方的先进技术（军事、工业等）  \n- **目标**：在保持原有社会架构不变的前提下，通过“嫁接”西方技术来维护清朝统治。\n\n这种“中学为体、西学为用”的二元架构，就是洋务运动时期的核心思想框架。如果你指的“architecture”不是这个，可以再具体描述一下，我帮你进一步定位。",
+    "mode": "rag",
+    "latency_ms": 17300.84690003423,
+    "rag_hit": true,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-28T08:11:24.209541+00:00"
+  }
+}

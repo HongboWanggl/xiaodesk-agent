@@ -1,0 +1,48 @@
+{
+  "trace_id": "30d691c292774e4c8c73ad8d9338dc66",
+  "created_at": "2026-05-26T21:14:15.331537+00:00",
+  "status": "success",
+  "query": "将workspace下的testt.txt的数字加一起，覆盖testt里的内容",
+  "session_id": "default",
+  "route": {
+    "decision": "mcp_tool",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-26T21:14:19.729472+00:00"
+  },
+  "tools": {
+    "calls": [
+      {
+        "tool_name": "filesystem__read_text_file",
+        "input": {
+          "path": "C:\\Users\\19367\\Desktop\\XiaoDesk\\workspace\\testt.txt"
+        },
+        "output": "555333"
+      },
+      {
+        "tool_name": "filesystem__write_file",
+        "input": {
+          "path": "C:\\Users\\19367\\Desktop\\XiaoDesk\\workspace\\testt.txt",
+          "content": "24"
+        },
+        "output": "Successfully wrote to C:\\Users\\19367\\Desktop\\XiaoDesk\\workspace\\testt.txt"
+      }
+    ],
+    "total_rounds": 0,
+    "started_at": "2026-05-26T21:14:20.664859+00:00",
+    "finished_at": "2026-05-26T21:14:29.695925+00:00"
+  },
+  "response": {
+    "answer": "（模型未返回文本）",
+    "mode": "mcp_tool",
+    "latency_ms": 9966.310899995733,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 12480,
+      "completion_tokens": 481,
+      "total_tokens": 12961
+    },
+    "timestamp": "2026-05-26T21:14:29.695925+00:00"
+  }
+}

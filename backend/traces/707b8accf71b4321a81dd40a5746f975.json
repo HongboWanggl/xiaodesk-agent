@@ -1,0 +1,45 @@
+{
+  "trace_id": "707b8accf71b4321a81dd40a5746f975",
+  "created_at": "2026-05-28T02:33:21.688358+00:00",
+  "status": "success",
+  "query": "帮我把索引里的内容总结一下",
+  "session_id": "default",
+  "route": {
+    "decision": "agent",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-28T02:33:26.799698+00:00"
+  },
+  "tools": {
+    "calls": [
+      {
+        "tool_name": "filesystem__list_allowed_directories",
+        "input": {},
+        "output": "Allowed directories:\nC:\\Users\\19367\\Desktop\\XiaoDesk\\workspace"
+      },
+      {
+        "tool_name": "filesystem__directory_tree",
+        "input": {
+          "path": "C:\\Users\\19367\\Desktop\\XiaoDesk\\workspace"
+        },
+        "output": "[\n  {\n    \"name\": \"data\",\n    \"type\": \"directory\",\n    \"children\": []\n  },\n  {\n    \"name\": \"package-lock.json\",\n    \"type\": \"file\"\n  },\n  {\n    \"name\": \"report.txt\",\n    \"type\": \"file\"\n  },\n  {\n    \"name\": \"sales.csv\",\n    \"type\": \"file\"\n  },\n  {\n    \"name\": \"skills\",\n    \"type\": \"directory\",\n    \"children\": [\n      {\n        \"name\": \"sandbox\",\n        \"type\": \"directory\",\n        \"children\": []\n      }\n    ]\n  },\n  {\n    \"name\": \"test\",\n    \"type\": \"directory\",\n    \"children\": []\n  },\n  {\n    \"name\": \"testt.txt\",\n    \"type\": \"file\"\n  },\n  {\n    \"name\": \"test_hello.txt\",\n    \"type\": \"file\"\n  }\n]"
+      }
+    ],
+    "total_rounds": 0,
+    "started_at": "2026-05-28T02:33:28.161569+00:00",
+    "finished_at": "2026-05-28T02:33:36.956943+00:00"
+  },
+  "response": {
+    "answer": "好的，让我先看看这些文件的内容，才能给你有意义的总结。",
+    "mode": "agent",
+    "latency_ms": 10157.023099949583,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 27274,
+      "completion_tokens": 462,
+      "total_tokens": 27736
+    },
+    "timestamp": "2026-05-28T02:33:36.956943+00:00"
+  }
+}

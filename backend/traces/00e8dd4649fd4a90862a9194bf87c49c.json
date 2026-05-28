@@ -1,0 +1,40 @@
+{
+  "trace_id": "00e8dd4649fd4a90862a9194bf87c49c",
+  "created_at": "2026-05-27T09:21:07.985538+00:00",
+  "status": "success",
+  "query": "帮我看下 workspace 下面有什么文件",
+  "session_id": "default",
+  "route": {
+    "decision": "agent",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-27T09:21:12.938117+00:00"
+  },
+  "tools": {
+    "calls": [
+      {
+        "tool_name": "filesystem__list_directory",
+        "input": {
+          "path": "C:\\Users\\19367\\Desktop\\XiaoDesk\\workspace"
+        },
+        "output": "[DIR] data\n[FILE] package-lock.json\n[DIR] test\n[FILE] testt.txt\n[FILE] test_hello.txt"
+      }
+    ],
+    "total_rounds": 0,
+    "started_at": "2026-05-27T09:21:14.419773+00:00",
+    "finished_at": "2026-05-27T09:21:19.932635+00:00"
+  },
+  "response": {
+    "answer": "### workspace 根目录内容\n\n```\n[DIR]  data/\n[DIR]  test/\n[FILE] package-lock.json\n[FILE] testt.txt\n[FILE] test_hello.txt\n```\n\n共 **2 个目录**、**3 个文件**。需要我进一步查看某个子目录或文件内容吗？",
+    "mode": "agent",
+    "latency_ms": 6994.660500000464,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 14032,
+      "completion_tokens": 360,
+      "total_tokens": 14392
+    },
+    "timestamp": "2026-05-27T09:21:19.932635+00:00"
+  }
+}

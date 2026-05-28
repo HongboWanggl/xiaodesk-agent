@@ -1,0 +1,40 @@
+{
+  "trace_id": "3f08fdab963245e4aaca3040570a41ef",
+  "created_at": "2026-05-27T09:21:19.951677+00:00",
+  "status": "success",
+  "query": "Read the content of config.json file",
+  "session_id": "default",
+  "route": {
+    "decision": "agent",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-27T09:21:24.889144+00:00"
+  },
+  "tools": {
+    "calls": [
+      {
+        "tool_name": "filesystem__read_text_file",
+        "input": {
+          "path": "workspace/config.json"
+        },
+        "output": "ENOENT: no such file or directory, open 'C:\\Users\\19367\\Desktop\\XiaoDesk\\workspace\\config.json'"
+      }
+    ],
+    "total_rounds": 0,
+    "started_at": "2026-05-27T09:21:26.429503+00:00",
+    "finished_at": "2026-05-27T09:21:32.143590+00:00"
+  },
+  "response": {
+    "answer": "文件未找到。让我帮你在工作区内搜索一下 `config.json` 的位置。",
+    "mode": "agent",
+    "latency_ms": 7254.212700005155,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 13791,
+      "completion_tokens": 285,
+      "total_tokens": 14076
+    },
+    "timestamp": "2026-05-27T09:21:32.143590+00:00"
+  }
+}

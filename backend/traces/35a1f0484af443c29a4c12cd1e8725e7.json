@@ -1,0 +1,47 @@
+{
+  "trace_id": "35a1f0484af443c29a4c12cd1e8725e7",
+  "created_at": "2026-05-28T02:52:44.552142+00:00",
+  "status": "success",
+  "query": "运行 npm install 安装依赖",
+  "session_id": "default",
+  "route": {
+    "decision": "agent",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-28T02:54:17.247487+00:00"
+  },
+  "tools": {
+    "calls": [
+      {
+        "tool_name": "run_command",
+        "input": {
+          "command": "npm install"
+        },
+        "output": "[MCP 降级] "
+      },
+      {
+        "tool_name": "shell__run_shell_command",
+        "input": {
+          "command": "npm install"
+        },
+        "output": "错误：命令执行超时 (30s)"
+      }
+    ],
+    "total_rounds": 0,
+    "started_at": "2026-05-28T02:55:48.928815+00:00",
+    "finished_at": "2026-05-28T03:19:16.347030+00:00"
+  },
+  "response": {
+    "answer": "`npm install` 两次都失败了，我先探查下工作目录的情况。",
+    "mode": "agent",
+    "latency_ms": 1499099.3191000307,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 41804,
+      "completion_tokens": 730,
+      "total_tokens": 42534
+    },
+    "timestamp": "2026-05-28T03:19:16.347030+00:00"
+  }
+}

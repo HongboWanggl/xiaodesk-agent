@@ -1,0 +1,27 @@
+{
+  "trace_id": "81f8a29788cf46e2adfb7b9856d70ebc",
+  "created_at": "2026-05-26T20:03:30.827177+00:00",
+  "status": "success",
+  "query": "总结我刚才上传的内容",
+  "session_id": "default",
+  "route": {
+    "decision": "rag",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-26T20:03:31.644977+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "您上传的是一份 **《近代史纲要期末复习》笔记**（作者朱士杭，2025年1月1日），核心内容：\n\n1. **考试答题技巧**  \n   - 名词解释：某年某月某人某事 + 意义  \n   - 论述题：参考课后思考题形式  \n   - “如何认识”类：事件本身 → 原因 → 结果与意义\n\n2. **核心知识点梳理**  \n   - 《南京条约》（1842年）、第一次鸦片战争  \n   - 中共八大（主要矛盾、主要任务）  \n   - 改革开放的伟大意义  \n   - 第一次国共合作（起因、经过、内容、任务）\n\n主要用途：近代史纲要的期末复习参考。",
+    "mode": "rag",
+    "latency_ms": 14924.033999996027,
+    "rag_hit": true,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-26T20:03:46.572588+00:00"
+  }
+}

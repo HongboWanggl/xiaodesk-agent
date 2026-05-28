@@ -1,0 +1,27 @@
+{
+  "trace_id": "f7dd9d8769be458dac2f417da11317f9",
+  "created_at": "2026-05-28T07:43:55.100559+00:00",
+  "status": "success",
+  "query": "你的搜索策略是什么",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-28T07:44:00.253262+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "XiaoDesk 的搜索策略分两层：\n\n### 1. 查询路由（`QueryRouter`）\n根据意图将用户请求分流到五种模式：\n- **direct**：直接对话，不检索知识库。\n- **rag**：纯向量检索（Chroma），匹配知识库内容。\n- **hybrid**：混合检索，结合向量相似度与关键词匹配（阈值 ≥0.35 才采纳）。\n- **agent**：调用本地技能（如 `search_web`、`search_files`）完成操作。\n- **mcp_tool**：委托 MCP 工具（如文件系统、Shell）执行任务。\n\n### 2. RAG 检索流程（`search_strategy`）\n当路由到 `rag` 或 `hybrid` 时：\n- 用户问题 → 嵌入模型（`BAAI/bge-small-zh-v1.5`）生成向量。\n- 在 Chroma `xiaodesk_kb` 集合中检索 **top_k=4** 个最相关文档块。\n- 块策略：递归→层次→语义分块（大小 1000，重叠 200）。\n- 混合模式额外用规则或关键词过滤，最终结果通过相关性阈值（0.35）筛选。\n\n长话短说：**先看意图，决定要不要查库；若查库就用向量+阈值把关，确保返回可靠片段。**",
+    "mode": "direct",
+    "latency_ms": 11638.517299958039,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-28T07:44:11.891656+00:00"
+  }
+}

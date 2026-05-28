@@ -1,0 +1,27 @@
+{
+  "trace_id": "652325a8e9a84a52995e0cc646f16c1c",
+  "created_at": "2026-05-27T02:30:23.312621+00:00",
+  "status": "success",
+  "query": "Describe the CAP theorem and its implications for distributed systems",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-27T02:30:27.558959+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "**CAP 定理**指分布式系统无法同时满足一致性（C）、可用性（A）和分区容错性（P），最多只能保证两项。\n\n- **一致性（C）**：所有节点同一时刻看到相同数据。\n- **可用性（A）**：每个请求都能获得非错误的响应（但不保证数据最新）。\n- **分区容错性（P）**：系统在网络分区（节点间通信故障）时仍能持续运行。\n\n由于网络分区在分布式环境中不可避免，实际选择落在 **CP** 或 **AP** 之间：\n\n- **CP 系统**：分区时放弃可用性，优先保证数据一致（如银行转账、分布式锁）。\n- **AP 系统**：分区时放弃强一致性，优先保证系统响应（如社交平台点赞计数、DNS）。\n\n**对系统设计的影响**：\n- 需根据业务容忍度决定一致性模型（强/最终/因果一致性）。\n- 选用恰当的共识算法（Raft/Paxos 用于 CP，Gossip 用于 AP）。\n- 限流、降级、熔断等机制在 AP 系统中更关键。\n- 在 Rust 生态中，使用 `tokio` + `sled`/`etcd` 实现 CP 存储，或用 CRDT 构建 AP 系统。",
+    "mode": "direct",
+    "latency_ms": 13373.038199992152,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-27T02:30:40.933510+00:00"
+  }
+}

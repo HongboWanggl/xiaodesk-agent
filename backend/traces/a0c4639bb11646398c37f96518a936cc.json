@@ -1,0 +1,27 @@
+{
+  "trace_id": "a0c4639bb11646398c37f96518a936cc",
+  "created_at": "2026-05-28T07:15:08.450801+00:00",
+  "status": "success",
+  "query": "Who are you and what can you do",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-28T07:15:13.724296+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "我是 XiaoDesk，你的桌面智能助手。我可以帮你解答技术问题、写 Rust 代码、解释概念，也能辅助开发、搜索资料等。随时问我。",
+    "mode": "direct",
+    "latency_ms": 2876.4902999973856,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-28T07:15:16.601007+00:00"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "trace_id": "a20eccc2ae1244f4a060a8a9dee1f270",
+  "created_at": "2026-05-27T09:48:54.320545+00:00",
+  "status": "success",
+  "query": "What does my uploaded file say about the architecture",
+  "session_id": "default",
+  "route": {
+    "decision": "rag",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-27T09:48:58.398390+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "您上传的《近代史纲要期末复习》文档完全没有涉及“architecture”（架构）相关内容。该文档内容全部为中国近现代史知识点，包括《南京条约》、洋务运动、戊戌变法、中共八大等，没有任何关于建筑或系统架构的描述。",
+    "mode": "rag",
+    "latency_ms": 10388.108499988448,
+    "rag_hit": true,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-27T09:49:08.786458+00:00"
+  }
+}

@@ -9,7 +9,7 @@
 import { useCallback, useRef, useState, type ChangeEvent } from "react";
 
 import { UI_COPY } from "../constants/copy";
-import { sendMessage, uploadFile } from "../services/api";
+import { cancelRequest, sendMessage, uploadFile } from "../services/api";
 import type { ChatLine } from "../types/chat";
 
 export function useChatPage() {
@@ -20,6 +20,8 @@ export function useChatPage() {
   const [error, setError] = useState<string | null>(null);
   const [kbNotice, setKbNotice] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const abortRef = useRef<AbortController | null>(null);
+  const requestIdRef = useRef<string>("");
 
   const handleSend = useCallback(async () => {
     const text = input.trim();
@@ -29,11 +31,16 @@ export function useChatPage() {
     setLoading(true);
     setInput("");
 
+    const requestId = crypto.randomUUID().slice(0, 12);
+    requestIdRef.current = requestId;
+    const controller = new AbortController();
+    abortRef.current = controller;
+
     const userLine: ChatLine = { id: crypto.randomUUID(), role: "user", content: text };
     setMessages((prev) => [...prev, userLine]);
 
     try {
-      const response = await sendMessage(text);
+      const response = await sendMessage(text, requestId, controller.signal);
       setMessages((prev) => [
         ...prev,
         {
@@ -44,11 +51,31 @@ export function useChatPage() {
         },
       ]);
     } catch (e) {
-      setError(e instanceof Error ? e.message : String(e));
+      if ((e as Error).name === "AbortError") {
+        setMessages((prev) => [
+          ...prev,
+          {
+            id: crypto.randomUUID(),
+            role: "assistant",
+            content: "（已取消）",
+          },
+        ]);
+      } else {
+        setError(e instanceof Error ? e.message : String(e));
+      }
     } finally {
       setLoading(false);
+      abortRef.current = null;
+      requestIdRef.current = "";
     }
   }, [input, loading]);
+
+  const handleStop = useCallback(() => {
+    abortRef.current?.abort();
+    if (requestIdRef.current) {
+      cancelRequest(requestIdRef.current).catch(() => {});
+    }
+  }, []);
 
   const handlePickFile = useCallback(() => {
     setKbNotice(null);
@@ -82,6 +109,7 @@ export function useChatPage() {
     kbNotice,
     fileInputRef,
     handleSend,
+    handleStop,
     handlePickFile,
     handleFileChange,
   };

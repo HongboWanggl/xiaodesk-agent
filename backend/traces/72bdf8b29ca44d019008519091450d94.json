@@ -1,0 +1,27 @@
+{
+  "trace_id": "72bdf8b29ca44d019008519091450d94",
+  "created_at": "2026-05-28T08:46:04.067156+00:00",
+  "status": "success",
+  "query": "你有哪些工具",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-28T08:46:08.779463+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "**本地 Skills（10 项）**\n\n| 工具 | 功能 |\n|------|------|\n| `open_url_in_browser` | 在默认浏览器打开 URL |\n| `get_system_status` | 查询本机时间/系统信息 |\n| `search_web` | 搜索互联网实时信息 |\n| `read_file` | 读取本地文件前 5000 字符 |\n| `list_directory` | 列出目录内容 |\n| `search_files` | 按关键词搜索文件 |\n| `delete_file` | 删除文件（workspace 外需确认） |\n| `write_file_anywhere` | 写入文件（workspace 外需确认） |\n| `confirm_action` | 执行待确认的删除/写入操作 |\n| `run_command` | 执行 shell 命令（危险命令需确认） |\n\n**MCP Tools（17 项）**\n\n| 工具 | 功能 |\n|------|------|\n| `filesystem__*` (13 个) | 文件读写、编辑、目录操作、搜索等 |\n| `shell__run_shell_command` | 执行 shell 命令 |\n| `git__git_status` | 查看工作区状态 |\n| `git__git_log` | 查看提交日志 |\n\n需要我详细介绍某个工具的参数吗？",
+    "mode": "direct",
+    "latency_ms": 6168.281699996442,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-28T08:46:14.948158+00:00"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "trace_id": "9b8bef881e4140aba52ab3779bc9e2fc",
+  "created_at": "2026-05-26T07:00:24.374905+00:00",
+  "status": "success",
+  "query": "查看当前项目的 git diff",
+  "session_id": "default",
+  "route": {
+    "decision": "mcp_tool",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-26T07:00:26.044107+00:00"
+  },
+  "tools": {
+    "calls": [
+      {
+        "tool_name": "shell__run_shell_command",
+        "input": {
+          "command": "git diff",
+          "cwd": "C:\\Users\\19367\\Desktop\\XiaoDesk\\workspace"
+        },
+        "output": "错误：命令执行超时 (30s)"
+      }
+    ],
+    "total_rounds": 0,
+    "started_at": "2026-05-26T07:01:28.319994+00:00",
+    "finished_at": "2026-05-26T07:01:34.219996+00:00"
+  },
+  "response": {
+    "answer": "`git diff` 超时了，可能改动较多。让我换个方式，加上 `--stat` 先看概览：",
+    "mode": "mcp_tool",
+    "latency_ms": 68172.96290000377,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-26T07:01:34.219996+00:00"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "trace_id": "d7ab3150371148c6bc5d501d5133e238",
+  "created_at": "2026-05-28T07:49:46.926900+00:00",
+  "status": "success",
+  "query": "解释一下什么是向量数据库，它和传统数据库有什么不同",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-28T07:49:52.729613+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "向量数据库是一种专门用来存储、索引和查询**高维向量数据**的数据库。向量是对非结构化数据（文本、图像、音频）的数学表示，由嵌入模型生成。\n\n**核心区别：**\n\n| 维度 | 传统数据库 | 向量数据库 |\n|------|-----------|-----------|\n| 查询方式 | 精确匹配（SELECT WHERE name='张三'） | 相似性搜索（找与查询向量最接近的 top_k 个结果） |\n| 数据组织 | 行列结构，B-Tree/Hash 索引 | 向量空间，ANN 索引（HNSW、IVF 等） |\n| 返回结果 | 精确命中或空 | 始终返回近似结果，附带相似度分数 |\n| 适用场景 | 结构化数据、事务处理 | 语义搜索、推荐系统、RAG 知识库 |\n\n**与你的 XiaoDesk 的关系：** 你用的 Chroma 就是向量数据库，存储的是文档块经 `bge-small-zh-v1.5` 嵌入后的向量，RAG 检索时通过余弦相似度找出 top_k=4 的相关片段。",
+    "mode": "direct",
+    "latency_ms": 14274.453599995468,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-28T07:50:07.004746+00:00"
+  }
+}

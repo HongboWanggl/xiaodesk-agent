@@ -1,0 +1,27 @@
+{
+  "trace_id": "ac356603d98d4b319d70caab7543780e",
+  "created_at": "2026-05-27T03:22:59.008316+00:00",
+  "status": "success",
+  "query": "你如何处理上下文",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-27T03:23:03.842134+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "### 上下文处理机制\n\n我通过 **两层上下文注入** 来保证回答的准确性和个性化：\n\n---\n\n#### 1. 架构自省上下文（当前对话强制注入）\n- 每次提问时，系统自动将我自己的 **运行时架构快照** 注入到消息开头。\n- 这份快照包含：代码拓扑、激活配置、可用工具清单、用户偏好、长期记忆事实等。\n- 这样一来，我不用凭空猜测自己能做什么，而是直接根据这份“自省文档”来回答。\n- 当前对话为 **`DIRECT` 路由**，不会额外触发 Chroma 向量检索，仅依赖此文档。\n\n#### 2. 长期记忆上下文（来自 SQLite 持久化）\n- 历史对话中被 `async_extractor.py` 异步提取的关键事实存储在 `SQLiteMemoryStore`。\n- 这些记忆会在对话时由 `backend/memory/context_builder.py` 按相关度自动召回，并以 `<memory-context>` 标签注入。\n- 例如我知道你的操作系统是 Windows、项目根目录位置、以及你关注金价等偏好。\n- 这些记忆仅作为个性化参考，不会覆盖你当前的原话。\n\n#### 3. 知识库检索上下文（仅在 rag/hybrid 路由下触发）\n- 当用户问题需要本地文档知识时，通过 **selective_hybrid** 策略从 Chroma 向量库召回相关分块（top_k=4，阈值 0.35）。\n- 最终由 `prompt.py` 将检索到的片段嵌入对话模板，作为辅助信息附在系统提示后。\n- 当前为自省模式且路由为 `DIRECT`，因此不会发生此步。\n\n---\n\n综合起来：**先看自省文档（能力边界） → 看长期记忆（个性化） → 必要时查知识库（本地文档）**，每一步都避免编造。如果需要实时信息，我会主动调用 `search_web` 工具。",
+    "mode": "direct",
+    "latency_ms": 12089.021399995545,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-27T03:23:15.931878+00:00"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "trace_id": "82eb147e75ab420ebabcc14dac515ab2",
+  "created_at": "2026-05-26T07:38:45.928040+00:00",
+  "status": "success",
+  "query": "What's the difference between TCP and UDP",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-26T07:38:47.280045+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "TCP 面向连接、可靠、有序，需三次握手；UDP 无连接、不可靠、无序，只管发包。\n\n| 特性 | TCP | UDP |\n|------|-----|-----|\n| 连接 | 需建立连接 | 无连接 |\n| 可靠性 | 确认重传，保证送达 | 尽力而为，丢包不管 |\n| 顺序 | 有序 | 无序 |\n| 速度 | 慢，有流量控制 | 快，低开销 |\n| 头部 | 20 字节 | 8 字节 |\n| 适用 | 网页、文件、邮件 | 直播、游戏、DNS |",
+    "mode": "direct",
+    "latency_ms": 6168.567400003667,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-26T07:38:53.450097+00:00"
+  }
+}

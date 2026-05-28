@@ -1,0 +1,27 @@
+{
+  "trace_id": "b9336122ba96403789a6aaa0d2d188ae",
+  "created_at": "2026-05-28T02:35:06.428348+00:00",
+  "status": "success",
+  "query": "Review this system design against best practices in the knowledge base",
+  "session_id": "default",
+  "route": {
+    "decision": "hybrid",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-28T02:35:11.545126+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "我无法完成审查，因为你还没有提供需要审查的系统设计内容。\n\n请将以下内容一起发过来：\n\n1. **系统设计文档**（架构图、组件描述、接口定义等）\n2. **审查关注点**（例如性能、可扩展性、安全性等，可选）\n\n我会结合知识库中的最佳实践（如 Rust 后端开发规范）给出审查意见。",
+    "mode": "hybrid",
+    "latency_ms": 4400.2642999985255,
+    "rag_hit": true,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-28T02:35:15.945088+00:00"
+  }
+}

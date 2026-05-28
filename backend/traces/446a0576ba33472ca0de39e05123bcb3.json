@@ -1,0 +1,27 @@
+{
+  "trace_id": "446a0576ba33472ca0de39e05123bcb3",
+  "created_at": "2026-05-26T20:04:03.347201+00:00",
+  "status": "success",
+  "query": "你现在可以调用哪些工具",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-26T20:04:04.235680+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "当前可用工具：\n\n- **文件操作**：`read_file`、`write_file`、`replace_in_file`、`delete_file`、`list_directory`、`search_files`\n- **命令执行**：`run_command`\n- **代码检查**：`read_lints`\n- **规则管理**：`create_rule`\n- **记忆管理**：`chat_memory`\n\n需要执行具体操作告诉我即可。",
+    "mode": "direct",
+    "latency_ms": 3725.8932999975514,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-26T20:04:07.962845+00:00"
+  }
+}

@@ -47,16 +47,16 @@
     {"query": "查看当前系统状态", "expected_route": "agent"},
     {"query": "今天股市行情怎么样", "expected_route": "agent"},
     {"query": "新能源行业最近有什么动态", "expected_route": "agent"},
-    {"query": "列出当前目录下的所有文件", "expected_route": "mcp_tool"},
-    {"query": "List all files recursively under the workspace", "expected_route": "mcp_tool"},
-    {"query": "读取 config.json 文件的内容", "expected_route": "mcp_tool"},
-    {"query": "运行 npm install 安装依赖", "expected_route": "mcp_tool"},
-    {"query": "执行 git status 查看仓库状态", "expected_route": "mcp_tool"},
-    {"query": "Show me git log for this repository", "expected_route": "mcp_tool"},
-    {"query": "创建一个新的文件夹 data", "expected_route": "mcp_tool"},
-    {"query": "删除 temp 目录下的临时文件", "expected_route": "mcp_tool"},
-    {"query": "Create a directory named output", "expected_route": "mcp_tool"},
-    {"query": "帮我执行 ls -la 列出详细文件信息", "expected_route": "mcp_tool"},
-    {"query": "Read the content of .env file", "expected_route": "mcp_tool"}
+    {"query": "列出当前目录下的所有文件", "expected_route": "agent"},
+    {"query": "List all files recursively under the workspace", "expected_route": "agent"},
+    {"query": "读取 config.json 文件的内容", "expected_route": "agent"},
+    {"query": "运行 npm install 安装依赖", "expected_route": "agent"},
+    {"query": "执行 git status 查看仓库状态", "expected_route": "agent"},
+    {"query": "Show me git log for this repository", "expected_route": "agent"},
+    {"query": "创建一个新的文件夹 data", "expected_route": "agent"},
+    {"query": "删除 temp 目录下的临时文件", "expected_route": "agent"},
+    {"query": "Create a directory named output", "expected_route": "agent"},
+    {"query": "帮我执行 ls -la 列出详细文件信息", "expected_route": "agent"},
+    {"query": "Read the content of .env file", "expected_route": "agent"}
   ]
 }

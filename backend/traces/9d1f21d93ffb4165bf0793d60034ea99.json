@@ -1,0 +1,27 @@
+{
+  "trace_id": "9d1f21d93ffb4165bf0793d60034ea99",
+  "created_at": "2026-05-26T06:57:40.920619+00:00",
+  "status": "success",
+  "query": "Show me the git log of this repo",
+  "session_id": "default",
+  "route": {
+    "decision": "mcp_tool",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-26T06:57:42.067957+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "MCP Git 工具当前不可用，无法自动获取 git log。请在终端手动运行：\n\n```bash\ngit log --oneline\n```\n\n（提示：MCP 服务未就绪，已改为普通对话回答。）",
+    "mode": "mcp_tool",
+    "latency_ms": 1549.3082000029972,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-26T06:57:43.618906+00:00"
+  }
+}

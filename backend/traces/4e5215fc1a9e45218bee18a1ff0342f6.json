@@ -1,0 +1,47 @@
+{
+  "trace_id": "4e5215fc1a9e45218bee18a1ff0342f6",
+  "created_at": "2026-05-28T08:17:50.706560+00:00",
+  "status": "success",
+  "query": "帮我搜一下上海明天天气",
+  "session_id": "default",
+  "route": {
+    "decision": "agent",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-28T08:17:54.321482+00:00"
+  },
+  "tools": {
+    "calls": [
+      {
+        "tool_name": "search_web",
+        "input": {
+          "query": "上海 2026年5月25日 天气"
+        },
+        "output": "共 5 条结果：\n\n[1] 标题: 上海天气预报_2026年05月25日上海市天气_上海最高气温_上海最低气温 - 天气网\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Fwww.tianqi.com%2Ftianqi%2Fshanghai%2F20260525.html&amp;rut=73c741925f89e55fb6bf8e04e2723fefe677f1fb97a3cfbc3a25aab9daa06d11\n摘要: 天气后报网提供上海上海5月25日天气查询,2026年5月25日上海天气预报查询,天气记录包含往年5月25日天气最高温度、最低气温、天气情况、风力风向等天气预报指标\n\n[2] 标题: 5月25日上海天气_上海2026年5月25日天气预报_天气后报\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Fwww.tianqihoubao.com%2Flishi%2Fshanghai%2F20260525.html&amp;rut=20d4f2b49ed7dcd57ec60f23080f27f16fc347a085fd1e3d945e5e9adfdbb336\n摘要: 为你提供快速准确的上海市天气历史记录,2026年5月份的天气记录和气象趋势追踪,主要指标包括每天最高气温、最低气温、天气 ...\n\n[3] 标题: 上海2026年5月份历史天气 - IP.cn\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Fip.cn%2Ftianqi%2Fshanghai%2Fshanghai%2F202605.html&amp;rut=70cb4a001fedbbccbae9464fa9875c11856ad909d9cbb02f2c073f779f8a8985\n摘要: 本地宝上海天气栏目提供上海天气预报、上海市天气、上海市天气预报、上海市区天气、上海景点天气、上海未来天气、上海 ...\n\n[4] 标题: 上海5月25日天气预报-2026年5月25日上海天气-上海本地宝\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Fm.sh.bendibao.com%2Ftianqi%2Flishi%2F20260525.shtm&amp;rut=b5ede65046f335f08b202ab3ed65d3a5992693de8947cc928c914d24d0f7bb65\n摘要: 镜像地球提供上海历史天气查询，历史80年天气查询，包括日照时长、最高温、最低温、风速风向、月降雨量数据，上海历史气温数据，上海历史降雨数据，上海历史风向数据，上海历史日照时长。\n\n[5] 标题: 上海历史天气查询_历史天气数据_上海2026年05月历史天气_历史天气记录_镜像地球AI天气搜索引擎\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Fmirror%2Dearth.com%2Fwea_history%2F310000%2F2026%2D05&amp;rut=9c0d4008a1b925b6bb98b3b49eb7101edd8a08bffb408adfaa7f409859a119b3\n摘要: 最新报告 — 上午8:00 2026年5月27日周三 33分钟之前 UTC 00:00 呼号 ZSSS 温度 26°C 暖和 露点 21°C 闷热 相对湿度 74% 降水 无报告 刮风 14.4每小时公里 三级风 风向 320°, NW 云量 阴天 1,219米 大部分多云 488米 能见度 10.00公里 海拔 1,005毫巴 原始：ZSSS 270000Z 32004MPS 290V360 9999 BKN016 OVC040 26/21 Q1005 NOSIG"
+      },
+      {
+        "tool_name": "open_url_in_browser",
+        "input": {
+          "url": "https://www.tianqi.com/tianqi/shanghai/"
+        },
+        "output": "已在默认浏览器中打开：https://www.tianqi.com/tianqi/shanghai/"
+      }
+    ],
+    "total_rounds": 0,
+    "started_at": "2026-05-28T08:17:57.575485+00:00",
+    "finished_at": "2026-05-28T08:18:07.528626+00:00"
+  },
+  "response": {
+    "answer": "抱歉，我暂时无法处理这个请求，请稍后重试。",
+    "mode": "agent",
+    "latency_ms": 13207.154800009448,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 32194,
+      "completion_tokens": 456,
+      "total_tokens": 32650
+    },
+    "timestamp": "2026-05-28T08:18:07.528626+00:00"
+  }
+}

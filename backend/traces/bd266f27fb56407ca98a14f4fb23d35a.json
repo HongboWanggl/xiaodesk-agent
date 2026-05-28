@@ -1,0 +1,27 @@
+{
+  "trace_id": "bd266f27fb56407ca98a14f4fb23d35a",
+  "created_at": "2026-05-28T02:32:01.579837+00:00",
+  "status": "success",
+  "query": "知识库里关于部署的内容是什么",
+  "session_id": "default",
+  "route": {
+    "decision": "rag",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-28T02:32:06.771682+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "根据检索到的知识库上下文（你上传的近代史纲要复习笔记），**没有任何与“部署”相关的内容**。文档中涉及的都是近代史知识点，如《南京条约》、中共八大、改革开放、第一次国共合作等，完全没有提到技术部署。\n\n如果你指的是 XiaoDesk 项目的部署方案，那需要查看项目文档或代码，当前知识库中不存在这部分信息。需要我帮你查找工作区中的部署相关文件吗？",
+    "mode": "rag",
+    "latency_ms": 7107.969900011085,
+    "rag_hit": true,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-28T02:32:13.879734+00:00"
+  }
+}

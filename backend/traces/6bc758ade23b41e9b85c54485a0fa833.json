@@ -1,0 +1,27 @@
+{
+  "trace_id": "6bc758ade23b41e9b85c54485a0fa833",
+  "created_at": "2026-05-27T03:25:39.878659+00:00",
+  "status": "success",
+  "query": "你的 embedding 用的是 CPU 还是 GPU",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-27T03:25:44.107333+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "当前嵌入模型 `BAAI/bge-small-zh-v1.5` 运行在 **CPU** 上。\n\n```rust\n// 类似于在 embedding 后端指定设备\nlet device = EmbedDevice::Cpu; // 未启用 GPU 加速\n```",
+    "mode": "direct",
+    "latency_ms": 2682.8500000119675,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-27T03:25:46.791663+00:00"
+  }
+}

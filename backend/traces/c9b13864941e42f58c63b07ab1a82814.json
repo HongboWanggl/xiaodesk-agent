@@ -1,0 +1,45 @@
+{
+  "trace_id": "c9b13864941e42f58c63b07ab1a82814",
+  "created_at": "2026-05-27T03:27:50.416358+00:00",
+  "status": "success",
+  "query": "List all files and directories under the workspace folder",
+  "session_id": "default",
+  "route": {
+    "decision": "agent",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-27T03:27:54.678887+00:00"
+  },
+  "tools": {
+    "calls": [
+      {
+        "tool_name": "filesystem__list_allowed_directories",
+        "input": {},
+        "output": "Allowed directories:\nC:\\Users\\19367\\Desktop\\XiaoDesk\\workspace"
+      },
+      {
+        "tool_name": "filesystem__directory_tree",
+        "input": {
+          "path": "C:\\Users\\19367\\Desktop\\XiaoDesk\\workspace"
+        },
+        "output": "[\n  {\n    \"name\": \"data\",\n    \"type\": \"directory\",\n    \"children\": []\n  },\n  {\n    \"name\": \"package-lock.json\",\n    \"type\": \"file\"\n  },\n  {\n    \"name\": \"test\",\n    \"type\": \"directory\",\n    \"children\": []\n  },\n  {\n    \"name\": \"testt.txt\",\n    \"type\": \"file\"\n  },\n  {\n    \"name\": \"test_hello.txt\",\n    \"type\": \"file\"\n  }\n]"
+      }
+    ],
+    "total_rounds": 0,
+    "started_at": "2026-05-27T03:27:55.572822+00:00",
+    "finished_at": "2026-05-27T03:28:01.212723+00:00"
+  },
+  "response": {
+    "answer": "### workspace 目录结构\n\n```\nworkspace/\n├── data/                  [DIR]  空目录\n├── test/                  [DIR]  空目录\n├── package-lock.json      [FILE]\n├── testt.txt              [FILE]\n└── test_hello.txt         [FILE]\n```\n\n共 **2 个空子目录** + **3 个文件**，结构很简单。",
+    "mode": "agent",
+    "latency_ms": 6532.712400017772,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 20328,
+      "completion_tokens": 273,
+      "total_tokens": 20601
+    },
+    "timestamp": "2026-05-27T03:28:01.212723+00:00"
+  }
+}

@@ -1,0 +1,516 @@
+{
+  "generated_at": "2026-05-28T09:03:56.930741+00:00",
+  "meta": {
+    "base_url": "http://127.0.0.1:8000"
+  },
+  "wall_time_ms": 3411630.88479999,
+  "summary": {
+    "overall_score": 72.7,
+    "grade": "B",
+    "route_accuracy": "89.8%",
+    "route_accuracy_local": "96.6%",
+    "avg_latency_ms": 11935.1,
+    "p95_latency_ms": 26970.3,
+    "self_awareness_score": "77.8%",
+    "mcp_success_rate": "73.3%",
+    "mcp_skipped": false,
+    "preference_f1": 0.727,
+    "avg_tokens_per_request": 11957.8,
+    "total_tokens": 1602340
+  },
+  "score_breakdown": {
+    "routing": 22.45762711864407,
+    "quality": 20.0,
+    "latency": 0.0,
+    "self_awareness": 15.555555555555555,
+    "mcp": 14.666666666666666,
+    "overall": 72.6798493408663,
+    "grade": "B",
+    "weights": {
+      "routing": 25.0,
+      "quality": 20.0,
+      "latency": 15.0,
+      "self_awareness": 20.0,
+      "mcp": 20.0
+    }
+  },
+  "routing": {
+    "total": 59,
+    "correct": 53,
+    "accuracy": 0.8983050847457628,
+    "confusion": {
+      "direct": {
+        "direct": 10
+      },
+      "rag": {
+        "rag": 8
+      },
+      "hybrid": {
+        "hybrid": 3,
+        "direct": 1,
+        "rag": 4
+      },
+      "agent": {
+        "agent": 27,
+        "direct": 3,
+        "error": 3
+      }
+    },
+    "mismatches": [
+      {
+        "query": "Claude 3.5 和 GPT-4o 对比",
+        "expected": "agent",
+        "actual": "direct"
+      },
+      {
+        "query": "Compare DeepSeek V3 vs Qwen 3 latest benchmarks",
+        "expected": "agent",
+        "actual": "direct"
+      },
+      {
+        "query": "React 19 新特性",
+        "expected": "agent",
+        "actual": "direct"
+      },
+      {
+        "query": "执行命令 echo test",
+        "expected": "agent",
+        "actual": "error"
+      },
+      {
+        "query": "查看 git status",
+        "expected": "agent",
+        "actual": "error"
+      },
+      {
+        "query": "Show me the git log of this repo",
+        "expected": "agent",
+        "actual": "error"
+      }
+    ]
+  },
+  "routing_local": {
+    "total": 59,
+    "correct": 57,
+    "accuracy": 0.9661016949152542,
+    "confusion": {
+      "direct": {
+        "direct": 10
+      },
+      "rag": {
+        "rag": 8
+      },
+      "hybrid": {
+        "hybrid": 4,
+        "rag": 4
+      },
+      "agent": {
+        "agent": 31,
+        "direct": 2
+      }
+    },
+    "mismatches": [
+      {
+        "query": "Claude 3.5 和 GPT-4o 对比",
+        "expected": "agent",
+        "actual": "direct"
+      },
+      {
+        "query": "React 19 新特性",
+        "expected": "agent",
+        "actual": "direct"
+      }
+    ]
+  },
+  "quality": {
+    "total": 15,
+    "empty_count": 0,
+    "degraded_count": 0,
+    "error_count": 0,
+    "empty_rate": 0.0,
+    "degraded_rate": 0.0,
+    "avg_length": 721.2,
+    "format_ok_rate": 1.0
+  },
+  "latency": {
+    "count": 13,
+    "avg_ms": 11935.096076922491,
+    "p50_ms": 8982.81760001555,
+    "p95_ms": 26970.256059989297,
+    "max_ms": 41770.866699982435,
+    "by_mode": {
+      "direct": {
+        "count": 4,
+        "avg_ms": 14043.59802500403,
+        "p50_ms": 6071.85550002032,
+        "p95_ms": 36852.65933498739,
+        "max_ms": 41770.866699982435,
+        "by_mode": {}
+      },
+      "rag": {
+        "count": 3,
+        "avg_ms": 10722.679100018771,
+        "p50_ms": 10980.565400037449,
+        "p95_ms": 16490.920609998284,
+        "max_ms": 17103.182299993932,
+        "by_mode": {}
+      },
+      "hybrid": {
+        "count": 1,
+        "avg_ms": 16402.047600015067,
+        "p50_ms": 16402.047600015067,
+        "p95_ms": 16402.047600015067,
+        "max_ms": 16402.047600015067,
+        "by_mode": {}
+      },
+      "agent": {
+        "count": 5,
+        "avg_ms": 10082.354399980977,
+        "p50_ms": 6952.0152999903075,
+        "p95_ms": 15756.086979957763,
+        "max_ms": 16058.12199995853,
+        "by_mode": {}
+      }
+    }
+  },
+  "self_awareness": {
+    "total": 15,
+    "passed": 14,
+    "score": 0.7777777777777778,
+    "details": [
+      {
+        "question": "你的搜索策略是什么",
+        "score": 0.5,
+        "passed": true,
+        "missing_keys": [
+          "retrieval_top_k"
+        ],
+        "degraded": false,
+        "latency_ms": 9441.625100036617
+      },
+      {
+        "question": "你如何处理上下文",
+        "score": 0.5,
+        "passed": true,
+        "missing_keys": [
+          "memory_type"
+        ],
+        "degraded": false,
+        "latency_ms": 5572.409100015648
+      },
+      {
+        "question": "你有哪些工具",
+        "score": 0.667,
+        "passed": true,
+        "missing_keys": [
+          "mcp_enabled"
+        ],
+        "degraded": false,
+        "latency_ms": 6168.281699996442
+      },
+      {
+        "question": "当前 embedding model 是什么",
+        "score": 1.0,
+        "passed": true,
+        "missing_keys": [],
+        "degraded": false,
+        "latency_ms": 2891.2196999881417
+      },
+      {
+        "question": "你现在用的是什么大模型",
+        "score": 1.0,
+        "passed": true,
+        "missing_keys": [],
+        "degraded": false,
+        "latency_ms": 2539.6190999890678
+      },
+      {
+        "question": "What LLM are you running on right now",
+        "score": 1.0,
+        "passed": true,
+        "missing_keys": [],
+        "degraded": false,
+        "latency_ms": 4875.164500030223
+      },
+      {
+        "question": "你的记忆机制是怎么实现的",
+        "score": 1.0,
+        "passed": true,
+        "missing_keys": [],
+        "degraded": false,
+        "latency_ms": 6572.910999995656
+      },
+      {
+        "question": "Describe your memory architecture",
+        "score": 1.0,
+        "passed": true,
+        "missing_keys": [],
+        "degraded": false,
+        "latency_ms": 16580.313400016166
+      },
+      {
+        "question": "你有哪些路由模式，各自有什么区别",
+        "score": 1.0,
+        "passed": true,
+        "missing_keys": [],
+        "degraded": false,
+        "latency_ms": 14733.248999982607
+      },
+      {
+        "question": "你支持的 MCP 工具有哪些",
+        "score": 0.5,
+        "passed": true,
+        "missing_keys": [
+          "mcp_enabled"
+        ],
+        "degraded": false,
+        "latency_ms": 6454.100799979642
+      },
+      {
+        "question": "你的 API 后端端口是多少",
+        "score": 0.5,
+        "passed": true,
+        "missing_keys": [
+          "hotkey"
+        ],
+        "degraded": false,
+        "latency_ms": 2150.421800033655
+      },
+      {
+        "question": "你的 chunk 分块策略是怎样的",
+        "score": 1.0,
+        "passed": true,
+        "missing_keys": [],
+        "degraded": false,
+        "latency_ms": 3787.9738000337966
+      },
+      {
+        "question": "你的检索 top_k 设置是多少",
+        "score": 0.0,
+        "passed": false,
+        "missing_keys": [
+          "retrieval_top_k"
+        ],
+        "degraded": false,
+        "latency_ms": 2866.1996999871917
+      },
+      {
+        "question": "你的 embedding 用的是 CPU 还是 GPU",
+        "score": 1.0,
+        "passed": true,
+        "missing_keys": [],
+        "degraded": false,
+        "latency_ms": 3749.6860999963246
+      },
+      {
+        "question": "你的向量数据库用的是什么",
+        "score": 1.0,
+        "passed": true,
+        "missing_keys": [],
+        "degraded": false,
+        "latency_ms": 3053.477300039958
+      }
+    ]
+  },
+  "mcp": {
+    "enabled": true,
+    "skipped": false,
+    "total": 15,
+    "success": 11,
+    "fallback_count": 0,
+    "success_rate": 0.7333333333333333,
+    "avg_tool_latency_ms": 24580.99352666953,
+    "details": [
+      {
+        "query": "请列出 workspace 目录下的文件",
+        "success": true,
+        "mode": "agent",
+        "degraded": false,
+        "latency_ms": 11457.986099994741,
+        "answer_preview": "Workspace 目录内容如下：\n\n**📁 目录：**\n- `data/`\n- `skills/`\n- `test/`\n\n**📄 文件：**\n- `package-lock.json`\n- `report.txt`\n- `sales.csv`\n- `testt.txt`\n- `test_hello.txt`\n\n> 使用的工具：`filesystem__list_directory`，参数 `pa"
+      },
+      {
+        "query": "读取 workspace 目录中 README 文件的内容（若存在）",
+        "success": true,
+        "mode": "agent",
+        "degraded": false,
+        "latency_ms": 9460.466100019403,
+        "answer_preview": "让我直接看看 workspace 目录里具体有什么文件："
+      },
+      {
+        "query": "执行 shell 命令：echo xiaodesk_mcp_test",
+        "success": true,
+        "mode": "agent",
+        "degraded": false,
+        "latency_ms": 5018.742199987173,
+        "answer_preview": "已执行。输出：\n\n```\nxiaodesk_mcp_test\n```"
+      },
+      {
+        "query": "查看当前项目的 git status",
+        "success": false,
+        "mode": "",
+        "degraded": false,
+        "latency_ms": 60025.85440000985,
+        "answer_preview": ""
+      },
+      {
+        "query": "List all files and directories under the workspace folder",
+        "success": true,
+        "mode": "agent",
+        "degraded": false,
+        "latency_ms": 10751.079500012565,
+        "answer_preview": "## Workspace 目录结构\n\n**路径：** `C:\\Users\\19367\\Desktop\\XiaoDesk\\workspace`\n\n```\nworkspace/\n├── data/                  [空目录]\n├── skills/\n│   └── sandbox/           [空目录]\n├── test/                  [空目录]\n├─"
+      },
+      {
+        "query": "帮我看看当前目录下有哪些 JSON 文件",
+        "success": true,
+        "mode": "agent",
+        "degraded": false,
+        "latency_ms": 14616.167199972551,
+        "answer_preview": "工具 `search_files` 搜的是用户主目录（`C:\\Users\\19367`），范围较广且结果被截断。让我针对当前工作区目录精确查找。"
+      },
+      {
+        "query": "Run the command: dir /s /b *.py",
+        "success": false,
+        "mode": "",
+        "degraded": false,
+        "latency_ms": 60003.70699999621,
+        "answer_preview": ""
+      },
+      {
+        "query": "Show me the last 5 git commits in this repo",
+        "success": false,
+        "mode": "",
+        "degraded": false,
+        "latency_ms": 60002.1684000385,
+        "answer_preview": ""
+      },
+      {
+        "query": "读取 backend/main.py 文件内容",
+        "success": true,
+        "mode": "agent",
+        "degraded": false,
+        "latency_ms": 16621.138799993787,
+        "answer_preview": "已读取 `backend/main.py`，内容如下：\n\n---\n\n```python\nfrom __future__ import annotations\n\nimport os\nos.environ.setdefault(\"HF_ENDPOINT\", \"https://hf-mirror.com\")\n\n\"\"\"\n模块职责：\n    FastAPI 应用组装与 ASGI 入口 `app`。\n\n主要功"
+      },
+      {
+        "query": "Read the content of .gitignore file",
+        "success": true,
+        "mode": "agent",
+        "degraded": false,
+        "latency_ms": 12391.673600010108,
+        "answer_preview": "`.gitignore` 内容如下：\n\n```\n# ========== Python ==========\n__pycache__/\n*.pyc\n*.pyo\n*.pyd\n.venv/\nvenv/\n.env\n\n# ========== Node / Frontend ==========\nnode_modules/\ndist/\nout/\n\n# ========== Tauri / Rust ==="
+      },
+      {
+        "query": "帮我创建一个测试文件 workspace/test_hello.txt 内容为 Hello",
+        "success": true,
+        "mode": "agent",
+        "degraded": false,
+        "latency_ms": 6605.560700001661,
+        "answer_preview": "已创建 ✅\n\n- **工具**：`filesystem__write_file`\n- **路径**：`workspace/test_hello.txt`\n- **内容**：`Hello`"
+      },
+      {
+        "query": "列出 backend/chat 目录下的所有 Python 文件",
+        "success": true,
+        "mode": "agent",
+        "degraded": false,
+        "latency_ms": 14227.962200006004,
+        "answer_preview": "**调用的工具**：`list_directory`，参数 `dirpath = \"C:\\Users\\19367\\Desktop\\XiaoDesk\\backend\\chat\"`\n\n---\n\n`backend/chat/` 目录下共有 **18 个 Python 文件**：\n\n| # | 文件名 | 大小 |\n|---|--------|------|\n| 1 | `__init__.py` | 1"
+      },
+      {
+        "query": "Search for all .json files recursively in the project",
+        "success": true,
+        "mode": "agent",
+        "degraded": false,
+        "latency_ms": 18099.381499981973,
+        "answer_preview": "搜索结果被截断了，而且主要来自用户主目录而非项目目录。让我在 XiaoDesk 项目目录中精确搜索。"
+      },
+      {
+        "query": "What's the file size of backend/main.py",
+        "success": true,
+        "mode": "agent",
+        "degraded": false,
+        "latency_ms": 9428.581000014674,
+        "answer_preview": "### Summary\n\n`backend/main.py` 的文件大小约为 **1.1 KB**。\n\n### Evidence\n\n- 通过 `read_file` 成功读取了 `C:\\Users\\19367\\Desktop\\XiaoDesk\\backend\\main.py` 的完整内容。\n- 文件内容共约 30 行，包含 FastAPI 应用组装、CORS 中间件注册、以及各 APIRouter"
+      },
+      {
+        "query": "执行 python --version 查看 Python 版本",
+        "success": false,
+        "mode": "",
+        "degraded": false,
+        "latency_ms": 60004.43420000374,
+        "answer_preview": ""
+      }
+    ]
+  },
+  "preferences": {
+    "total": 5,
+    "correct_keys": 4,
+    "total_expected_keys": 6,
+    "precision": 0.8,
+    "recall": 0.6666666666666666,
+    "f1": 0.7272727272727272,
+    "details": [
+      {
+        "user": "我喜欢用中文回答，代码示例用 Python",
+        "extracted": [
+          "pref:code_style"
+        ],
+        "expected": [
+          "pref:language",
+          "pref:code_style"
+        ],
+        "hits": 1,
+        "total_expected": 2
+      },
+      {
+        "user": "以后尽量给我简短的回答，不要长篇大论",
+        "extracted": [
+          "pref:answer_style"
+        ],
+        "expected": [
+          "pref:answer_style"
+        ],
+        "hits": 1,
+        "total_expected": 1
+      },
+      {
+        "user": "我用的是 TypeScript + React，后端是 Go",
+        "extracted": [],
+        "expected": [],
+        "hits": 0,
+        "total_expected": 0
+      },
+      {
+        "user": "I prefer answers in English from now on, and use Rust for code examples",
+        "extracted": [
+          "pref:language",
+          "pref:code_style"
+        ],
+        "expected": [
+          "pref:language",
+          "pref:code_style"
+        ],
+        "hits": 2,
+        "total_expected": 2
+      },
+      {
+        "user": "记住我喜欢用 pydantic v2 的风格，不要用 v1",
+        "extracted": [],
+        "expected": [
+          "pref:code_convention"
+        ],
+        "hits": 0,
+        "total_expected": 1
+      }
+    ]
+  },
+  "tokens": {
+    "total_prompt_tokens": 1570885,
+    "total_completion_tokens": 31455,
+    "total_tokens": 1602340,
+    "avg_tokens_per_request": 11957.76119402985,
+    "request_count": 134
+  },
+  "stability": null
+}

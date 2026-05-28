@@ -1,0 +1,38 @@
+{
+  "trace_id": "d7ee5eee92fa4ea88713856456e902d4",
+  "created_at": "2026-05-26T06:57:36.434058+00:00",
+  "status": "success",
+  "query": "查看 git status",
+  "session_id": "default",
+  "route": {
+    "decision": "mcp_tool",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-26T06:57:38.051906+00:00"
+  },
+  "tools": {
+    "calls": [
+      {
+        "tool_name": "git__git_status",
+        "input": {},
+        "output": "[MCP 降级] "
+      }
+    ],
+    "total_rounds": 0,
+    "started_at": "2026-05-26T06:59:09.483850+00:00",
+    "finished_at": "2026-05-26T06:59:13.223494+00:00"
+  },
+  "response": {
+    "answer": "Git 状态查询返回了 **MCP 降级**，工具暂时无法正常执行。\n\n你可以手动在项目目录 `C:\\Users\\19367\\Desktop\\XiaoDesk\\workspace` 下运行：\n\n```bash\ngit status -sb\n```\n\n来查看当前仓库状态。需要我帮你检查其他内容吗？",
+    "mode": "mcp_tool",
+    "latency_ms": 95169.61559999618,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-26T06:59:13.223494+00:00"
+  }
+}

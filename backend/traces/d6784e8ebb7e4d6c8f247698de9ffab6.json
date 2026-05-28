@@ -1,0 +1,27 @@
+{
+  "trace_id": "d6784e8ebb7e4d6c8f247698de9ffab6",
+  "created_at": "2026-05-28T08:22:53.419700+00:00",
+  "status": "success",
+  "query": "执行命令 echo test",
+  "session_id": "default",
+  "route": {
+    "decision": "agent",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-28T08:22:58.090786+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "已执行 `echo test`，输出：\n\n```\ntest\n```",
+    "mode": "agent",
+    "latency_ms": 1163.4106999845244,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 28511,
+      "completion_tokens": 145,
+      "total_tokens": 28656
+    },
+    "timestamp": "2026-05-28T08:22:59.254496+00:00"
+  }
+}

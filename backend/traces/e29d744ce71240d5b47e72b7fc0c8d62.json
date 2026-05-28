@@ -1,0 +1,47 @@
+{
+  "trace_id": "e29d744ce71240d5b47e72b7fc0c8d62",
+  "created_at": "2026-05-28T07:32:37.872995+00:00",
+  "status": "success",
+  "query": "查看 git status",
+  "session_id": "default",
+  "route": {
+    "decision": "agent",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-28T07:32:43.316213+00:00"
+  },
+  "tools": {
+    "calls": [
+      {
+        "tool_name": "git__git_status",
+        "input": {
+          "repo_path": "C:\\Users\\19367\\Desktop\\XiaoDesk"
+        },
+        "output": "Command '['git', 'status', '-sb']' timed out after 30 seconds"
+      },
+      {
+        "tool_name": "run_command",
+        "input": {
+          "command": "cd /d C:\\Users\\19367\\Desktop\\XiaoDesk && git status -sb"
+        },
+        "output": "[CONFIRM_REQUIRED id=fcb23953]\n即将执行命令：cd /d C:\\Users\\19367\\Desktop\\XiaoDesk && git status -sb\n询问用户是否确认。确认后调用 confirm_action 工具传入此 id 执行。"
+      }
+    ],
+    "total_rounds": 0,
+    "started_at": "2026-05-28T07:33:57.318347+00:00",
+    "finished_at": "2026-05-28T07:34:07.075187+00:00"
+  },
+  "response": {
+    "answer": "`git__git_status` 在 `C:\\Users\\19367\\Desktop\\XiaoDesk` 下执行超时（30s），`run_command` 也返回了需要确认的状态：\n\n> **待确认操作**（ID: `fcb23953`）：\n> ```bash\n> cd /d C:\\Users\\19367\\Desktop\\XiaoDesk && git status -sb\n> ```\n\n可能是仓库较大或文件数量多导致 git status 耗时较长。需要我执行吗？回复「确认」即可继续。",
+    "mode": "agent",
+    "latency_ms": 83759.17229999322,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 39876,
+      "completion_tokens": 624,
+      "total_tokens": 40500
+    },
+    "timestamp": "2026-05-28T07:34:07.075187+00:00"
+  }
+}

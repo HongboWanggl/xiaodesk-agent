@@ -1,0 +1,27 @@
+{
+  "trace_id": "b8f714b730e649b5bd91344f52fdd156",
+  "created_at": "2026-05-28T03:26:02.438832+00:00",
+  "status": "success",
+  "query": "你的搜索策略是什么",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-28T03:26:08.201976+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "我的搜索策略由 **`backend/rag/pipeline.py`** 的 `query_selective_hybrid` 方法实现，核心逻辑如下：\n\n1. **路由判断**  \n   `QueryRouter` 先分析用户意图，选择模式：\n   - `direct` — 直接对话，不检索知识库（如当前问题）  \n   - `rag` / `hybrid` — 对知识库做语义或关键词检索  \n   - `agent` — 调用本地技能（如 `search_web`）  \n   - `mcp_tool` — 调用 MCP 工具（如文件系统操作）\n\n2. **混合检索**  \n   若路由为 `hybrid`，同时执行：\n   - **语义检索**（向量相似度，`retrieval_top_k=4`）\n   - **关键词检索**（基于 BM25 等）\n   结果按 `hybrid_relevance_threshold=0.35` 合并重排，取最相关的片段交给 LLM。\n\n3. **上下文装配**  \n   `prompt.py` 通过 LCEL 的 `assign` 将检索到的上下文注入提示模板，确保回答有据可依。\n\n简单说：**先判断意图，再按需从 Chroma 向量库取相关文档，不相关的问题直接对话，避免强行检索**。",
+    "mode": "direct",
+    "latency_ms": 9645.06850001635,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-28T03:26:17.847752+00:00"
+  }
+}

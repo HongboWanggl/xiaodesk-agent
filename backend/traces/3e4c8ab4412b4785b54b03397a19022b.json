@@ -1,0 +1,27 @@
+{
+  "trace_id": "3e4c8ab4412b4785b54b03397a19022b",
+  "created_at": "2026-05-28T07:13:55.540391+00:00",
+  "status": "success",
+  "query": "Explain the concept of recursion in programming",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-28T07:14:00.552931+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "递归是一种编程技巧，指函数直接或间接调用自身，把一个大问题分解成同类的更小子问题，直到遇到 **基准情形（base case）** 不再递归，从而逐层返回结果。\n\n**Rust 示例：计算阶乘**\n\n```rust\nfn factorial(n: u64) -> u64 {\n    if n <= 1 {          // 基准情形\n        1\n    } else {\n        n * factorial(n - 1) // 递归调用\n    }\n}\n\nfn main() {\n    println!(\"5! = {}\", factorial(5)); // 输出 120\n}\n```\n\n**要点**：\n- 必须有一个或多个基准情形，防止无限递归（栈溢出）。\n- 每次递归应让问题规模缩小，最终收敛到基准情形。\n- 递归代码通常简洁清晰，但可能占用较多栈空间；深度计算时 Rust 中可考虑 `Box` 转为堆分配或改写为迭代。\n\n需要我把这个示例代码保存到工作区吗？",
+    "mode": "direct",
+    "latency_ms": 12854.806000017561,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-28T07:14:13.407514+00:00"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "trace_id": "1660f5e369fd40c791b5554e7c55d3c4",
+  "created_at": "2026-05-26T06:54:39.352733+00:00",
+  "status": "success",
+  "query": "查看 git status",
+  "session_id": "default",
+  "route": {
+    "decision": "mcp_tool",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-26T06:54:40.817561+00:00"
+  },
+  "tools": {
+    "calls": [
+      {
+        "tool_name": "git__git_status",
+        "input": {},
+        "output": "Command '['git', 'status', '-sb']' timed out after 30 seconds"
+      }
+    ],
+    "total_rounds": 0,
+    "started_at": "2026-05-26T06:55:42.830047+00:00",
+    "finished_at": "2026-05-26T06:55:45.964881+00:00"
+  },
+  "response": {
+    "answer": "MCP Git 工具当前不可用，无法直接运行 `git status`。你可以在终端手动执行：\n\n```bash\ngit status\n```\n\n或等 MCP 服务恢复后再让我帮你查。\n\n（提示：MCP 工具服务未就绪，已改为普通对话回答。）",
+    "mode": "direct",
+    "latency_ms": 65145.178000006126,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-26T06:55:45.965842+00:00"
+  }
+}

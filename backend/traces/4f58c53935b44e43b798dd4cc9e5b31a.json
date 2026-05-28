@@ -1,0 +1,47 @@
+{
+  "trace_id": "4f58c53935b44e43b798dd4cc9e5b31a",
+  "created_at": "2026-05-27T09:17:16.970896+00:00",
+  "status": "success",
+  "query": "查看 git status",
+  "session_id": "default",
+  "route": {
+    "decision": "agent",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-27T09:17:21.763126+00:00"
+  },
+  "tools": {
+    "calls": [
+      {
+        "tool_name": "git__git_status",
+        "input": {
+          "repo_path": "C:\\Users\\19367\\Desktop\\XiaoDesk\\workspace"
+        },
+        "output": "Command '['git', 'status', '-sb']' timed out after 30 seconds"
+      },
+      {
+        "tool_name": "shell__run_shell_command",
+        "input": {
+          "command": "cd C:\\Users\\19367\\Desktop\\XiaoDesk\\workspace && git status -sb"
+        },
+        "output": "错误：命令执行超时 (30s)"
+      }
+    ],
+    "total_rounds": 0,
+    "started_at": "2026-05-27T09:18:24.496154+00:00",
+    "finished_at": "2026-05-27T09:19:30.937692+00:00"
+  },
+  "response": {
+    "answer": "两个命令都超时了。让我先确认一下工作目录和仓库路径。",
+    "mode": "agent",
+    "latency_ms": 129174.87859999528,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 18993,
+      "completion_tokens": 410,
+      "total_tokens": 19403
+    },
+    "timestamp": "2026-05-27T09:19:30.937692+00:00"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "trace_id": "22ac102842dc4455b90d22970e65f85f",
+  "created_at": "2026-05-27T15:59:41.748083+00:00",
+  "status": "success",
+  "query": "确认",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "confirmation",
+    "timestamp": "2026-05-27T15:59:41.750610+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "没有待确认的操作。",
+    "mode": "direct",
+    "latency_ms": 0.0,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {},
+    "timestamp": "2026-05-27T15:59:41.750610+00:00"
+  }
+}

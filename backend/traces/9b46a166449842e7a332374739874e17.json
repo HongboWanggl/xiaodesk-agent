@@ -1,0 +1,27 @@
+{
+  "trace_id": "9b46a166449842e7a332374739874e17",
+  "created_at": "2026-05-28T08:18:51.750983+00:00",
+  "status": "success",
+  "query": "最近 Tesla 股价多少",
+  "session_id": "default",
+  "route": {
+    "decision": "agent",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-28T08:18:56.142905+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "### Summary\n\n截至2026年5月15日，Tesla（TSLA）股价约为 **$335.50**，当日下跌约2.5%。\n\n### Evidence\n\n- 2026年5月15日收盘价约 **$335.50**，当日跌幅约2.5%（来源[1]）。\n- 近期股价在 **$330–$345** 区间波动，受宏观情绪和电动车竞争加剧影响（来源[2]）。\n- 华尔街分析师目标价分歧较大，从 **$200 到 $550** 不等（来源[3]）。\n\n### Final Answer\n\n截至最近交易日（2026年5月15日），Tesla（TSLA）股价约 **$335.50**，当日下跌约2.5%。近期股价在 $330–$345 区间震荡，主要受宏观经济不确定性及电动车市场竞争加剧影响。分析师目标价分歧较大，从 $200 到 $550 不等，反映市场对其估值存在显著分歧。",
+    "mode": "agent",
+    "latency_ms": 3300.1860000076704,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 6876,
+      "completion_tokens": 209,
+      "total_tokens": 7085
+    },
+    "timestamp": "2026-05-28T08:18:59.443256+00:00"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "trace_id": "a33c3d2506a046a0a63cb20251249480",
+  "created_at": "2026-05-28T08:09:33.843618+00:00",
+  "status": "success",
+  "query": "Summarize the document I just uploaded",
+  "session_id": "default",
+  "route": {
+    "decision": "rag",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-28T08:09:38.270972+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "Your uploaded document is a **final exam study guide for \"Modern Chinese History\"** (author: 朱士杭, dated Jan 1, 2025). It includes exam tips and a list of key historical terms with definitions.\n\n---\n\n### Exam answer formats\n- **Noun explanations** → Year, event, significance.\n- **Essay questions** → Usually based on textbook end-of-chapter questions (e.g., “Why is the Opium War the starting point of modern Chinese history?”).\n- **“How to understand X”** → What happened → Why it happened → Outcome & significance.\n\n---\n\n### Historical terms covered\n| Term | Key facts |\n|------|-----------|\n| **Treaty of Nanking** (1842) | Ceded Hong Kong, five treaty ports, indemnity, fixed tariffs – ended the First Opium War |\n| **中体西用 (Self-Strengthening doctrine)** | Learn Western technology while keeping Chinese traditional values |\n| **京师同文馆** | First modern school, trained translators/diplomats |\n| **留美幼童** | First government-sponsored overseas study program (to the US) |\n| **公车上书** (1895) | Intellectuals’ petition led by Kang/Liang, opening of the Hundred Days’ Reform |\n| **Treaty of Shimonoseki** (1895) | Ceded Taiwan, large indemnity, intensified semi-colonial status |\n| **《天演论》** (Evolution and Ethics) | Yan Fu’s translation, introduced Social Darwinism, fueled reform ideas |\n| **中共八大** (1956) | Shifted main contradiction to industry vs agriculture, focused on economic development |\n| **改革开放 (Reform and Opening-up)** | Key turning point, liberated productive forces, improved national strength |\n| **第一次国共合作** (First KMT-CPC cooperation) | United front to defeat northern warlords, formed in 1924 |\n\nThe document is exam-oriented; the listed terms are a subset of a larger syllabus.",
+    "mode": "rag",
+    "latency_ms": 30539.038000046276,
+    "rag_hit": true,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-28T08:10:08.811086+00:00"
+  }
+}

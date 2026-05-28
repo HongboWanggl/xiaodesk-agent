@@ -1,0 +1,40 @@
+{
+  "trace_id": "6626761e984544c7b2f66502aa8d67d3",
+  "created_at": "2026-05-28T07:20:53.941970+00:00",
+  "status": "success",
+  "query": "Search for the latest Python 3.14 release notes",
+  "session_id": "default",
+  "route": {
+    "decision": "agent",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-28T07:20:59.947509+00:00"
+  },
+  "tools": {
+    "calls": [
+      {
+        "tool_name": "search_web",
+        "input": {
+          "query": "Python 3.14 release notes"
+        },
+        "output": "共 5 条结果：\n\n[1] 标题: Python Release Python 3.14.4\nURL: https://www.python.org/downloads/release/python-3144\n摘要: # Python 3.14.4. Note: Python 3.14.4 has been superseded by Python 3.14.5. # This is fourth maintenance release of Python 3.14. Python 3.14.4 is the fourth maintenance release of 3.14, containing around 337 bugfixes, build improvements and documentation changes since 3.14.3. ## Major new features of the 3.14 series, compared to 3.13. Some of the major new features and changes in Python 3.14 are:. For more details on the changes to Python 3.14, see What’s new in Python 3.14. * PEP 761: Python 3.14 and onwards no longer provides PGP signatures for release artifacts. The installer we offer for Windows is being replaced by our new install manager, which can be installed from the Windows Store or from its download page. The JSON file available for download contains the list of all the installab\n\n[2] 标题: Python 3.14 release: what's new? - YouTube\nURL: https://www.youtube.com/watch?v=yYUZRjf94qY\n摘要: Python 3.14 release: what's new?\nCarberra\n24900 subscribers\n889 likes\n27334 views\n7 Oct 2025\nHehe, π-thon (never gets old).\n\n0:00 - Intro\n0:23 - Free-threading is now officially supported\n1:08 - Deferred evaluation of annotations\n2:07 - New interpreter and garbage collector\n3:28 - Template strings\n4:26 - PyREPL's new syntax highlighing and auto-completion\n5:08 - Error message improvements\n5:42 - Remotely attaching to processes using PDB\n6:00 - Asyncio introspection\n6:20 - Cool new features\n7:02 - Neat optimisations\n7:39 - Outro\n\n[1] https://docs.python.org/3.14/whatsnew/3.14.html\n[2] https://peps.python.org/pep-0779/\n[3] https://github.com/python/cpython/issues/128002\n[4] https://peps.python.org/pep-0649/\n[5] https://peps.python.org/pep-0749/\n[6] https://www.phoronix.com/news/Python-3.13-r\n\n[3] 标题: Python 3.14 Released and Other Python News for November 2025\nURL: https://realpython.com/python-news-november-2025\n摘要: *   [Learn Python](https://realpython.com/python-news-november-2025#)###### Start Learning. *   [Python Releases](https://realpython.com/python-news-november-2025#python-releases). *   [Python 3.14 Final Released](https://realpython.com/python-news-november-2025#python-314-final-released). *   [Python 3.15 Alpha 1 Released](https://realpython.com/python-news-november-2025#python-315-alpha-1-released). *   [Django 6.0 Beta 1 Released](https://realpython.com/python-news-november-2025#django-60-beta-1-released). *   [PEP Highlights](https://realpython.com/python-news-november-2025#pep-highlights). *   [PEP 679 Rejected: New Assert Syntax](https://realpython.com/python-news-november-2025#pep-679-rejected-new-assert-syntax). *   [Python Releases](https://realpython.com/python-news-november-2025\n\n[4] 标题: Python 3.14: A Deep Dive into the Next Big Release | by Adel Basli\nURL: https://medium.com/pythoneers/python-3-14-a-deep-dive-into-the-next-big-release-478516462fef\n摘要: ## [The Pythoneers](https://medium.com/pythoneers?source=post_page---publication_nav-7a8fb64b42eb-478516462fef---------------------------------------). [![Image 2: The Pythoneers](https://miro.medium.com/v2/resize:fill:38:38/1*cwlpT_-EPnUAgQxQRVZAvQ.png)](https://medium.com/pythoneers?source=post_page---post_publication_sidebar-7a8fb64b42eb-478516462fef---------------------------------------). [Python](https://medium.com/tag/python?source=post_page-----478516462fef---------------------------------------). [Python Programming](https://medium.com/tag/python-programming?source=post_page-----478516462fef---------------------------------------). [![Image 5: The Pythoneers](https://miro.medium.com/v2/resize:fill:48:48/1*cwlpT_-EPnUAgQxQRVZAvQ.png)](https://medium.com/pythoneers?source=post_page-\n\n[5] 标题: What's new in Python 3.14 — Python 3.14.5 documentation\nURL: https://docs.python.org/3/whatsnew/3.14.html\n摘要: *   [New modules](https://docs.python.org/3/whatsnew/3.14.html#new-modules). *   [asyncio](https://docs.python.org/3/whatsnew/3.14.html#asyncio). *   [re](https://docs.python.org/3/whatsnew/3.14.html#re). *   [threading](https://docs.python.org/3/whatsnew/3.14.html#threading). *   [types](https://docs.python.org/3/whatsnew/3.14.html#types). *   [typing](https://docs.python.org/3/whatsnew/3.14.html#typing). *   [asyncio](https://docs.python.org/3/whatsnew/3.14.html#id2). *   [io](https://docs.python.org/3/whatsnew/3.14.html#id4). *   [Removed](https://docs.python.org/3/whatsnew/3.14.html#removed). *   [ast](https://docs.python.org/3/whatsnew/3.14.html#id9). *   [asyncio](https://docs.python.org/3/whatsnew/3.14.html#id10). *   [Deprecated](https://docs.python.org/3/whatsnew/3.14.html#depreca"
+      }
+    ],
+    "total_rounds": 0,
+    "started_at": "2026-05-28T07:21:03.542403+00:00",
+    "finished_at": "2026-05-28T07:21:16.252605+00:00"
+  },
+  "response": {
+    "answer": "抱歉，我暂时无法处理这个请求，请稍后重试。",
+    "mode": "agent",
+    "latency_ms": 16305.701099976432,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 21757,
+      "completion_tokens": 826,
+      "total_tokens": 22583
+    },
+    "timestamp": "2026-05-28T07:21:16.252605+00:00"
+  }
+}

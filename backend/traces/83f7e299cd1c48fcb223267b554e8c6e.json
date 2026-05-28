@@ -1,0 +1,27 @@
+{
+  "trace_id": "83f7e299cd1c48fcb223267b554e8c6e",
+  "created_at": "2026-05-27T03:20:48.871616+00:00",
+  "status": "success",
+  "query": "Analyze this code against the uploaded architecture doc",
+  "session_id": "default",
+  "route": {
+    "decision": "hybrid",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-27T03:20:53.090288+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "Knowledge base unavailable",
+    "mode": "direct",
+    "latency_ms": 1.6491999849677086,
+    "rag_hit": false,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-27T03:20:53.092288+00:00"
+  }
+}

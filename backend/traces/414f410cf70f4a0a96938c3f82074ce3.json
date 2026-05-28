@@ -1,0 +1,27 @@
+{
+  "trace_id": "414f410cf70f4a0a96938c3f82074ce3",
+  "created_at": "2026-05-28T08:48:00.509057+00:00",
+  "status": "success",
+  "query": "你的 embedding 用的是 CPU 还是 GPU",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-28T08:48:04.663184+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "使用的是 **CPU**。当前嵌入模型 `BAAI/bge-small-zh-v1.5` 配置的 device 为 `cpu`。",
+    "mode": "direct",
+    "latency_ms": 3749.6860999963246,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-28T08:48:08.412805+00:00"
+  }
+}

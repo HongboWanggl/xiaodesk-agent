@@ -100,6 +100,11 @@ class LLMClient:
         """无状态调用，仅返回最终 assistant 文本（丢弃 reasoning）。"""
         return self.complete(messages, tools=tools).content
 
+    async def invoke_async(self, messages: list[dict[str, Any]], *, tools: list[dict[str, Any]] | None = None) -> str:
+        """异步调用，返回 assistant 文本。"""
+        result = await self.complete_async(messages, tools=tools)
+        return result.content
+
     def complete(
         self,
         messages: list[dict[str, Any]],
@@ -161,6 +166,51 @@ class LLMClient:
 
         return _parse_completion_response(data)
 
+    async def complete_async(
+        self,
+        messages: list[dict[str, Any]],
+        *,
+        tools: list[dict[str, Any]] | None = None,
+    ) -> ChatCompletionResult:
+        """异步调用 chat/completions（httpx）。"""
+        import httpx
+
+        cleaned = strip_reasoning_from_messages(messages)
+        payload: dict[str, Any] = {
+            "model": self._model,
+            "messages": cleaned,
+            "temperature": self._temperature,
+            "stream": False,
+        }
+        if tools:
+            payload["tools"] = tools
+            payload["tool_choice"] = "auto"
+
+        url = f"{self._base_url}/chat/completions"
+        headers = {
+            "Authorization": f"Bearer {self._api_key}",
+            "Content-Type": "application/json",
+        }
+
+        try:
+            async with httpx.AsyncClient(timeout=self._timeout) as client:
+                resp = await client.post(url, headers=headers, json=payload)
+        except Exception as exc:
+            raise RAGInitializationError(f"LLM HTTP 请求失败: {exc}") from exc
+
+        if resp.status_code >= 400:
+            detail = _safe_error_body_httpx(resp)
+            raise RAGInitializationError(
+                f"LLM API 错误 HTTP {resp.status_code}: {detail}"
+            )
+
+        try:
+            data = resp.json()
+        except json.JSONDecodeError as exc:
+            raise RAGInitializationError(f"LLM 响应非 JSON: {exc}") from exc
+
+        return _parse_completion_response(data)
+
 
 def normalize_chat_model(model: str) -> str:
     """避免使用会进入 reasoning/thinking 模式的模型名。"""
@@ -177,7 +227,8 @@ def normalize_chat_model(model: str) -> str:
 
 
 def strip_reasoning_from_messages(messages: list[dict[str, Any]], *, preserve_reasoning: bool = True) -> list[dict[str, Any]]:
-    """从出站 API 消息中移除 reasoning_content 等 thinking 字段。"""
+    """清洗出站消息。默认 保留 reasoning_content（thinking 模型需要回传）。
+    设置 preserve_reasoning=False 显式移除。"""
     cleaned: list[dict[str, Any]] = []
     for msg in messages:
         if not isinstance(msg, dict):
@@ -285,5 +336,16 @@ def _safe_error_body(resp: requests.Response) -> str:
         if isinstance(err, dict):
             return str(err.get("message", err))
         return str(err)[:500]
+    except Exception:
+        return (resp.text or "")[:500]
+
+
+def _safe_error_body_httpx(resp: Any) -> str:
+    try:
+        body = resp.json()
+        err = body.get("error") if isinstance(body, dict) else body
+        if isinstance(err, dict):
+            return str(err.get("message", err))[:300]
+        return str(err)[:300]
     except Exception:
         return (resp.text or "")[:500]

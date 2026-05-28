@@ -1,0 +1,27 @@
+{
+  "trace_id": "8a4d581a635f4b3e905e47f5f9b8afe8",
+  "created_at": "2026-05-26T07:41:54.465046+00:00",
+  "status": "success",
+  "query": "参考上传的文档分析这个接口的设计问题",
+  "session_id": "default",
+  "route": {
+    "decision": "rag",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-26T07:41:55.832360+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "当前对话中没有上传任何接口设计文档，知识库中也没有相关内容，无法进行针对性分析。\n\n如果能提供接口定义（如 OpenAPI、代码或文字描述），我可以帮忙检查常见设计问题，比如：\n- 资源命名是否符合 REST 规范\n- 请求/响应体结构是否冗余或不一致\n- 鉴权与错误码是否统一\n- 分页、过滤、排序参数是否标准\n- 是否返回过多数据（无分页）导致性能问题\n\n请在下一轮给出接口信息，我会结合你的偏好（Rust 风格）给出具体优化建议。",
+    "mode": "rag",
+    "latency_ms": 9086.01670000644,
+    "rag_hit": true,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-26T07:42:04.920342+00:00"
+  }
+}

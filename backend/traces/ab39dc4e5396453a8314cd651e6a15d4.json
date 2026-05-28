@@ -1,0 +1,27 @@
+{
+  "trace_id": "ab39dc4e5396453a8314cd651e6a15d4",
+  "created_at": "2026-05-27T09:52:25.659592+00:00",
+  "status": "success",
+  "query": "这个模块的架构有没有可以优化的地方，结合文档看看",
+  "session_id": "default",
+  "route": {
+    "decision": "rag",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-27T09:52:30.118625+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "您没有贴出模块代码，所以我只能基于 **XiaoDesk 项目约定（Rust + Chroma + bge-small-zh-v1.5）** 和 **这份《近代史纲要》资料的结构**，分析检索模块架构可能的优化点。如果您指的是其他模块（如嵌入、存储），请补充代码。\n\n---\n\n## 一、当前架构推测及问题\n\n假设检索流程为：\n1. 用户 query 转为向量（bge-small-zh-v1.5）\n2. 用 Chroma 检索 top-k\n3. 返回文本列表给后端，拼接后送给 LLM\n\n### 与知识库结构不匹配的问题：\n| 问题 | 对问答质量的影响 | 资料里的例子 |\n|------|----------------|--------------|\n| **缺少题型区分** | 问“如何认识戊戌维新”时，可能召回名词解释而非论述题，导致回答肤浅 | 资料里同一事件有名词解释（80字）和论述题（500字） |\n| **分块粒度不合理** | 固定 500 字分块，常把因果、意义切断，检索出的片断不完整 | “洋务运动的失败原因”被切成两段，第一段没提“根本原因” |\n| **元数据未利用** | 检索无法按章节过滤，导致不同历史时期内容混淆 | 问“第一次国共合作”可能召回“第二次国共合作”文本 |\n| **无重排序** | 将向量相似度最高的 chunk 直接返回，可能不是用户所需的题型或深度 | — |\n\n---\n\n## 二、优化建议（按优先级）\n\n### 1. 引入“知识点”分块策略\n**做法**：预处理资料时，按标题（如 `1.4.1 公车上书`）切分，每个完整知识点为一个 chunk，避免割裂。  \n**架构改动**：\n- 增加 parser 模块，识别 Markdown 层级\n- chunk 入库时携带元数据 `{title, chapter, type}`\n\n### 2. 实现“题型感知”的重排序\n**做法**：在检索后，根据 query 的判断（是否含“如何认识”“试述”“简答”等）提升对应类型 chunk 的权重。  \n**架构改动**：\n- 增加轻量级 query 分类器（规则或小模型）\n- 在检索管道中插入 reranking 阶段\n\n### 3. 支持基于元数据的精确过滤\n**做法**：当用户明确指定范围时（如“鸦片战争前的中国”，应过滤 chapter），用 Chroma 的 `where_metadata` 限定检索范围。  \n**架构改动**：\n- API 增加可选 `filters` 参数\n- 检索时构建 metadata filter\n\n### 4. 检索结果结构化\n**做法**：返回结果不只是文本，还应包含 `title`, `chapter`, `type`, `original`（完整知识点文本），方便后端做更好的 prompt 组装。  \n**架构改动**：\n- 定义 `SearchResult` 结构体，包含完整元数据\n- 最终送给 LLM 的 prompt 可组织成：`【知识点1】{title}: {full_text}`，保证上下文完整\n\n---\n\n## 三、对应的 Rust 设计（伪代码）\n\n```rust\n// 知识点结构\nstruct KnowledgeChunk {\n    id: String,\n    text: String,         // 完整知识点文本\n    title: String,\n    chapter: String,\n    chunk_type: ChunkType, // 名词解释 / 论述题\n}\n\nenum ChunkType { Definition, Essay }\n\n// 检索请求\nstruct QueryRequest {\n    query: String,\n    limit: usize,\n    filters: Option<QueryFilters>,  // 可选章节过滤\n    type_preference: Option<ChunkType>, // 题型偏好\n}\n\nstruct QueryFilters {\n    chapter: Option<String>,\n}\n\n// 检索结果\nstruct SearchResult {\n    chunk: KnowledgeChunk,\n    score: f32,\n}\n\n// 检索流程\nasync fn search(req: QueryRequest) -> Vec<SearchResult> {\n    let embedding = embed(&req.query).await;\n    \n    // 1. 初始向量检索\n    let mut results = chroma.query(\n        query_vector=embedding,\n        n_results=req.limit * 2,\n        where_metadata=req.filters.map(|f| json!({\"chapter\": f.chapter})),\n    ).await?;\n    \n    // 2. 题型重排序\n    if let Some(pref) = req.type_preference {\n        rerank_by_type(&mut results, pref);\n    } else {\n        // 自动判断题型\n        let inferred = infer_type(&req.query);\n        rerank_by_type(&mut results, inferred);\n    }\n    \n    results.truncate(req.limit);\n    results\n}\n```\n\n---\n\n**您可以将代码贴出来，我会给出更具体的重构方案和性能/质量对比。**",
+    "mode": "rag",
+    "latency_ms": 32010.434499999974,
+    "rag_hit": true,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-27T09:53:02.128968+00:00"
+  }
+}

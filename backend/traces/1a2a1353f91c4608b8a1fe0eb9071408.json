@@ -1,0 +1,27 @@
+{
+  "trace_id": "1a2a1353f91c4608b8a1fe0eb9071408",
+  "created_at": "2026-05-28T02:38:46.982384+00:00",
+  "status": "success",
+  "query": "React 19 新特性",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-28T02:38:51.927044+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "React 19（2025 年发布）主要新特性：\n\n| 特性 | 说明 |\n|------|------|\n| **React Server Components (RSC)** | 官方稳定支持，服务端渲染组件，零客户端 JS |\n| **Actions (表单 Actions)** | `<form action>` 支持异步函数，内置 pending 状态管理 |\n| **新 Hooks** | `useActionState`、`useFormStatus`、`useOptimistic`，简化表单和乐观更新 |\n| **`use` API** | 在渲染中直接读取 Promise 和 Context |\n| **ref 作为 prop** | 无需 `forwardRef`，直接传 `ref` |\n| **`<DocumentHead>`** | 原生支持文档头部元数据管理 |\n| **Web Components 改进** | 更好的自定义元素支持 |\n| **预加载 API** | `prefetchDNS`、`preconnect`、`preload`、`preinit` 用于资源优化 |\n\n**向后兼容性**：删除了部分老旧 API（`forwardRef`、`memo` 的某些用法简化），但整体兼容良好。\n\n若你在 Rust 中做 SSR 或与 React 集成（例如通过 V8/QuickJS），RSC 和服务端流式渲染值得重点关注。",
+    "mode": "direct",
+    "latency_ms": 9327.818299992941,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-28T02:39:01.255672+00:00"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "trace_id": "1ae5f7d00c82478c99ed2294cedda2cf",
+  "created_at": "2026-05-27T09:05:00.146740+00:00",
+  "status": "success",
+  "query": "Based on the knowledge base and my code, suggest optimizations",
+  "session_id": "default",
+  "route": {
+    "decision": "hybrid",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-27T09:05:05.138915+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "Knowledge base unavailable",
+    "mode": "direct",
+    "latency_ms": 6.91309999092482,
+    "rag_hit": false,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-27T09:05:05.145918+00:00"
+  }
+}

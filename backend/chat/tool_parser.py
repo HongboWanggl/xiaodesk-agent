@@ -141,7 +141,7 @@ def sanitize_agent_answer(text: str) -> str:
     """移除可能泄露给用户的工具调用标记与 JSON 块。"""
     out = (text or "").strip()
     if not out:
-        return "（模型未返回文本）"
+        return "抱歉，我暂时无法处理这个请求，请稍后重试。"
     for pat in _STRIP_PATTERNS:
         out = pat.sub("", out)
     # 剥离工具参数残留 JSON（如 <local> 标签去掉后剩 {"query": "..."}）

@@ -1,0 +1,27 @@
+{
+  "trace_id": "785306dd42b84ace8757a90813e92ba2",
+  "created_at": "2026-05-28T07:14:42.955738+00:00",
+  "status": "success",
+  "query": "What's the difference between TCP and UDP",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-28T07:14:47.960158+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "TCP 和 UDP 都是传输层协议，核心区别：\n\n- **连接**：TCP 面向连接（需三次握手），UDP 无连接直接发送。\n- **可靠性**：TCP 保证数据可靠送达（确认、重传、校验），UDP 不保证，可能丢包。\n- **顺序**：TCP 保证数据按序到达，UDP 不保证顺序。\n- **开销**：TCP 头部更大、有拥塞控制等机制，速度较慢；UDP 头部小、速度快。\n- **适用场景**：TCP 适合需要可靠传输的应用（网页、文件、邮件）；UDP 适合实时性高、可容忍少量丢包的场景（视频直播、DNS、在线游戏）。\n\n简单说：TCP 像打电话，先接通后可靠传话；UDP 像发信件，直接扔出去不管是否收到。",
+    "mode": "direct",
+    "latency_ms": 7532.629800029099,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-28T07:14:55.492797+00:00"
+  }
+}

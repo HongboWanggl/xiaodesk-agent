@@ -1,0 +1,40 @@
+{
+  "trace_id": "72bec4b661604a1389cf2eeb7919474e",
+  "created_at": "2026-05-26T06:51:10.130706+00:00",
+  "status": "success",
+  "query": "What's the current exchange rate of USD to CNY",
+  "session_id": "default",
+  "route": {
+    "decision": "agent",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-26T06:51:11.731936+00:00"
+  },
+  "tools": {
+    "calls": [
+      {
+        "tool_name": "search_web",
+        "input": {
+          "query": "USD CNY exchange rate today"
+        },
+        "output": "共 5 条结果：\n\n[1] 标题: USD CNY | US Dollar Chinese Yuan - Investing.com\nURL: https://www.investing.com/currencies/usd-cny\n摘要: The current USD/CNY exchange rate is 6.7855, with a previous close of 6.7842. What Is the Daily Range for USD/CNY? Today's\n\n[2] 标题: US dollars to Chinese yuan rmb Exchange Rate. Convert USD/CNY\nURL: https://wise.com/us/currency-converter/usd-to-cny-rate\n摘要: USD to CNY exchange rates today ; 1 USD, 6.78 CNY ; 5 USD, 33.92 CNY ; 10 USD, 67.83 CNY ; 20 USD, 135.67 CNY.\n\n[3] 标题: 1 USD to CNY - Convert US Dollars to Chinese Yuan Renminbi\nURL: https://www.xe.com/en-us/currencyconverter/convert?Amount=1&From=USD&To=CNY\n摘要: 1 USD equals 6.79 CNY using the current mid-market exchange rate of ¥6.7911. If you're looking to send 1 USD to CNY, check if Xe could save you money on your\n\n[4] 标题: USD to CNY Exchange Rate - Bloomberg.com\nURL: https://www.bloomberg.com/quote/USDCNY:CUR\n摘要: USD-CNY X-RATE. Following Follow Follow. USDCNY:CUR. Following Follow Follow. (CNY). 6.7867. 0.00+0.05%. As of 11:04 PM EDT 05/25/26 .\n\n[5] 标题: USD/CNY Currency Exchange Rate & News - Google Finance\nURL: https://www.google.com/finance/beta/quote/USD-CNY\n摘要: United States Dollar / Chinese Yuan. 6.7948. 0.00%. (0.0000) 1D. May 25, 8:54:00 PM UTC. area_chartArea. stacked_line_chartCompare."
+      }
+    ],
+    "total_rounds": 0,
+    "started_at": "2026-05-26T06:51:16.985357+00:00",
+    "finished_at": "2026-05-26T06:51:28.006521+00:00"
+  },
+  "response": {
+    "answer": "### Summary\n\n当前美元兑人民币汇率约 **6.78 ~ 6.79**。\n\n### Evidence\n\n- Investing.com：**6.7855**，前收盘 6.7842 [1]\n- Wise：1 USD ≈ **6.78 CNY** [2]\n- XE：中间市场汇率 **6.7911** [3]\n- Bloomberg：**6.7867**（2026-05-25 数据）[4]\n\n### Final Answer\n\n目前 USD/CNY 大约在 **6.785 ~ 6.791** 之间，不同平台略有差异，属于正常波动范围。",
+    "mode": "agent",
+    "latency_ms": 16272.561299992958,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-26T06:51:28.006521+00:00"
+  }
+}

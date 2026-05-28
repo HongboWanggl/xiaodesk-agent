@@ -1,0 +1,27 @@
+{
+  "trace_id": "9f519629f2e047038195f16d0f0959fa",
+  "created_at": "2026-05-28T08:47:46.207204+00:00",
+  "status": "success",
+  "query": "你的 chunk 分块策略是怎样的",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-28T08:47:49.957547+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "当前分块策略为 **RuleBasedChunkRouter**，按优先级依次尝试：\n\n1. **recursive** — 递归字符分割（默认分隔符 `[\"\\n\\n\", \"\\n\", \"。\", \".\", \"！\", \"？\"]`）\n2. **hierarchical** — 按标题层级分割\n3. **semantic** — 语义分块（基于嵌入相似度边界切分）\n\n参数：`chunk_size=1000`，`chunk_overlap=200`。路由器会根据文档结构自动选择最合适的分块方式。",
+    "mode": "direct",
+    "latency_ms": 3787.9738000337966,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-28T08:47:53.746289+00:00"
+  }
+}

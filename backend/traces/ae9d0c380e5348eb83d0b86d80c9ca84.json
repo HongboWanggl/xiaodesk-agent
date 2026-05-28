@@ -1,0 +1,40 @@
+{
+  "trace_id": "ae9d0c380e5348eb83d0b86d80c9ca84",
+  "created_at": "2026-05-26T07:50:26.760254+00:00",
+  "status": "success",
+  "query": "查看 git status",
+  "session_id": "default",
+  "route": {
+    "decision": "mcp_tool",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-26T07:50:27.952868+00:00"
+  },
+  "tools": {
+    "calls": [
+      {
+        "tool_name": "git__git_status",
+        "input": {
+          "repo_path": "C:\\Users\\19367\\Desktop\\XiaoDesk\\workspace"
+        },
+        "output": "Command '['git', 'status', '-sb']' timed out after 30 seconds"
+      }
+    ],
+    "total_rounds": 0,
+    "started_at": "2026-05-26T07:51:29.806736+00:00",
+    "finished_at": "2026-05-26T07:51:32.738021+00:00"
+  },
+  "response": {
+    "answer": "Git status 命令执行超时（超过 30 秒未响应）。\n\n这通常意味着仓库很大、网络操作卡住（比如 LFS 或子模块），或者 git 进程被阻塞。你可以手动在终端执行 `git status -sb` 试试看具体卡在哪里。",
+    "mode": "mcp_tool",
+    "latency_ms": 64783.57469999173,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-26T07:51:32.738021+00:00"
+  }
+}

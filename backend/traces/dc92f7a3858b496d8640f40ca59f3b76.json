@@ -1,0 +1,27 @@
+{
+  "trace_id": "dc92f7a3858b496d8640f40ca59f3b76",
+  "created_at": "2026-05-27T03:25:08.397585+00:00",
+  "status": "success",
+  "query": "你的 API 后端端口是多少",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-27T03:25:12.890602+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "API 后端默认运行在 **端口 3000**，可在 `backend/.env` 或 `config.toml` 中修改 `SERVER_PORT` 调整。",
+    "mode": "direct",
+    "latency_ms": 7419.444700004533,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-27T03:25:20.310687+00:00"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "trace_id": "908500504981477a947bc0a57b0b03fd",
+  "created_at": "2026-05-26T06:48:44.113211+00:00",
+  "status": "success",
+  "query": "这个模块的架构有没有可以优化的地方，结合文档看看",
+  "session_id": "default",
+  "route": {
+    "decision": "hybrid",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-26T06:48:45.775114+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "没有检索到需要分析的具体模块架构文档或代码。请说明你想评估的是哪个模块（例如记忆系统、RAG检索、工具路由等），或补充相关代码/文档片段，我才能结合资料给出具体优化建议。",
+    "mode": "hybrid",
+    "latency_ms": 9892.755399996531,
+    "rag_hit": true,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-26T06:48:55.671112+00:00"
+  }
+}

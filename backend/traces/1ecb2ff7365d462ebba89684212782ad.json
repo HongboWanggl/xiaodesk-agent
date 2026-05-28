@@ -1,0 +1,27 @@
+{
+  "trace_id": "1ecb2ff7365d462ebba89684212782ad",
+  "created_at": "2026-05-28T08:47:53.764009+00:00",
+  "status": "success",
+  "query": "你的检索 top_k 设置是多少",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-28T08:47:57.625869+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "检索 top_k 为 **4**，每次检索返回最相关的 4 个文档块。",
+    "mode": "direct",
+    "latency_ms": 2866.1996999871917,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-28T08:48:00.492225+00:00"
+  }
+}

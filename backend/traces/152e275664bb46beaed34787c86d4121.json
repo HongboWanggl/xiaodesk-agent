@@ -1,0 +1,41 @@
+{
+  "trace_id": "152e275664bb46beaed34787c86d4121",
+  "created_at": "2026-05-26T20:07:09.840379+00:00",
+  "status": "success",
+  "query": "C:\\Users\\19367\\Desktop\\newtest.txt\n帮我创建这个目录， 并写入如下内容“21321312”",
+  "session_id": "default",
+  "route": {
+    "decision": "mcp_tool",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-26T20:07:10.676693+00:00"
+  },
+  "tools": {
+    "calls": [
+      {
+        "tool_name": "filesystem__write_file",
+        "input": {
+          "path": "C:\\Users\\19367\\Desktop\\newtest.txt",
+          "content": "21321312"
+        },
+        "output": "[MCP 降级] "
+      }
+    ],
+    "total_rounds": 0,
+    "started_at": "2026-05-26T20:08:41.627977+00:00",
+    "finished_at": "2026-05-26T20:08:45.908498+00:00"
+  },
+  "response": {
+    "answer": "工具 `filesystem__write_file` 返回了降级错误，无法直接写入。让我换个方式——先确认权限范围，然后用 shell 命令来完成。",
+    "mode": "mcp_tool",
+    "latency_ms": 95231.99299999396,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 8369,
+      "completion_tokens": 216,
+      "total_tokens": 8585
+    },
+    "timestamp": "2026-05-26T20:08:45.908498+00:00"
+  }
+}

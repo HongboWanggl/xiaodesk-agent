@@ -1,0 +1,54 @@
+{
+  "trace_id": "24d2548a43b8455e9a7a4c112ed61957",
+  "created_at": "2026-05-27T09:14:10.750195+00:00",
+  "status": "success",
+  "query": "今天股市行情怎么样",
+  "session_id": "default",
+  "route": {
+    "decision": "agent",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-27T09:14:16.047790+00:00"
+  },
+  "tools": {
+    "calls": [
+      {
+        "tool_name": "search_web",
+        "input": {
+          "query": "2025年4月29日 A股 股市行情"
+        },
+        "output": "共 5 条结果：\n\n[1] 标题: 4月29日a股分析：沪指震荡微跌0.05%，市场成交额小幅缩量至1.02万亿，汽车零部件获12亿资金青睐，电力行业承压\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Ffinance.sina.com.cn%2Fcj%2F2025%2D04%2D29%2Fdoc%2Dineuvnxs4184853.shtml&amp;rut=73ee71e50977337a3f5b8ac9b693c53d553da23fc23fd06f68fe7cca700def27\n摘要: 4月29日A股分析：沪指震荡微跌0.05%，市场成交额小幅缩量至1.02万亿，汽车零部件获12亿资金青睐，电力行业承压 2025年04月29日 15:29 钛媒体APP\n\n[2] 标题: 2025年4月29日收盘股市分析_财富号_东方财富网\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Fcaifuhao.eastmoney.com%2Fnews%2F20250429163211957946140&amp;rut=9d710d2b3c3d3b383c7f152d286a7937fc5d825e2e3759d95d6d971acac617c6\n摘要: 总体而言，4月29日A股市场在五一假期前呈现出缩量震荡的格局，市场谨慎情绪浓厚，多空双方处于相对平衡状态，等待更多明确信号来指引方向。 #收盘点评# #股市怎么看# 股市如棋局，开户先布局，随时把握投资机遇!\n\n[3] 标题: 2025年4月29日及4月30日a股走势分析与预测 一、2025年4月29日a股走势分析1. 指数表现与量能特征震荡收跌： 沪指 微跌0.05 ...\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Fxueqiu.com%2F2875123182%2F333643119&amp;rut=ae6309a8d0f1b1dbd30a26245360c584b854b9f4e37729a1ab6e02dada8f6c24\n摘要: 二、4月30日（节前最后一个交易日）走势预测 1. 技术面与量能判断 关键点位： 沪指 短期压力位3300点（缺口阻力），支撑位3250点（20日均线）。 若量能突破1.2万亿元且政策利好落地，有望冲击3300点；若缩量至9000亿以下，可能回踩支撑。\n\n[4] 标题: 上证指数历史数据：指数历史行情，走势图_英为财情\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Fcn.investing.com%2Findices%2Fshanghai%2Dcomposite%2Dhistorical%2Ddata&amp;rut=ebde81efbaf05de7f8b426df1ed859191eae98bcf9ef22196b571001f6f8a452\n摘要: 上证指数历史数据包括近期和往年上证综合指数的历史行情，每日交易价格点数和指数涨跌走势图表。选择日期范围，可按每日、每周或每月周期查看上证指数的收盘价、开盘价、最高价、最低价、价格变动以及涨跌幅。 2026年 ...\n\n[5] 标题: 2025年4月29日a股走势总结与下周展望 - 今日头条\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Fwww.toutiao.com%2Farticle%2F7498723904349798927%2F&amp;rut=607b99a94d72483ef0d74c04ffe4c29dbbccf0990346c77baec74db0eaf4076d\n摘要: 52岁男子沙滩持刀伤人致3死，警方通报 12月6日，三亚市公安局吉阳分局发布警情通报：2025年12月6日12时许，在我市大东海沙滩发生一起故意伤害案件，犯罪嫌疑人任某某 (男，52岁)被当场抓获。经初查，任某某与被害人陶某、李某、韩某均为外省来我市务工人员，双方曾于2023年在三亚因车辆刮蹭 ..."
+      },
+      {
+        "tool_name": "search_web",
+        "input": {
+          "query": "2025年4月29日 美股 股市行情"
+        },
+        "output": "共 5 条结果：\n\n[1] 标题: 东方财经网：2025年4月29日美股三大股指收盘播报\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Fwww.eastfi.com%2Fm%2Fview.php%3Faid%3D29406&amp;rut=929739bcd16d6968d0c351e7baaef068340e878e52bbd62dabfb98ce39b3e7ad\n摘要: 中国财经资讯门户东方财富网 (www.eastmoney.com)美股频道：提供全方位24小时全球股票行情、股市直播、大盘分析、板块聚焦、焦点点评、报刊头条 ...\n\n[2] 标题: 美股频道 - 东方财富网\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Fstock.eastmoney.com%2Famerica.html&amp;rut=09554559803821d9c4c0421c487e15e25b43fc60c550bd4e0373d6d1aad4ed17\n摘要: 包括今天美国股市最新行情、美国债券、外汇、期权、股指和股指期货行情，及实时热门美股行情、涨跌走势。\n\n[3] 标题: 美国金融市场_美股行情_今天美国股市最新行情_英为财情 ...\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Fcn.investing.com%2Fmarkets%2Funited%2Dstates&amp;rut=ac1bab5fb7e4c54f5de5a691e310cf88d2d41bdda7a843f1a352d863c384c41e\n摘要: 鉅亨網美股頻道，提供您完整的美股、指數、ETF、ADR情報，即時新聞、大盤走勢、歷史股價、個股財報與技術線圖，協助您制定投資策略，是您瀏覽美股資訊的網站首選。\n\n[4] 标题: 美股股市 - 鉅亨網\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Fwww.cnyes.com%2Fusstock&amp;rut=21ee08fc109f8498823be5dce09fc6c5903ecc956f71648ff4863dc5d7e2951b\n摘要: 新浪财经美股频道为投资者提供美国股市,纽约交易所,纳斯达克上市公司实时股价行情,24小时滚动美股新闻,财报数据,中国概念股动态等信息。\n\n[5] 标题: 美股|美股行情|美股新闻_新浪财经_新浪网\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Ffinance.sina.com.cn%2Fstock%2Fusstock%2F&amp;rut=204ff077842201e7becc18d2f2c87dfdedb4a0bdbb049abf33545b34ff11c9ea\n摘要: NYSE（ニューヨーク証券取引所）とNASDAQに上場している全銘柄の株価やチャート、業績などを網羅。 ADR日本株やランキングも充実しています。 Yahoo!ファイナンスでは株価速報、チャート、ランキング、ポートフォリオ、ニュース、掲示板など投資判断に役立つ情報を掲載しています。"
+      },
+      {
+        "tool_name": "search_web",
+        "input": {
+          "query": "4月29日 美股收盘 道指 纳指"
+        },
+        "output": "共 5 条结果：\n\n[1] 标题: 4月29日收盘：美股收跌纳指跌0.9% OpenAI增长不及预期令科技股承压\nURL: https://i.ifeng.com/c/8shloZyXjxV\n摘要: 4月29日收盘：美股收跌纳指跌0.9% OpenAI增长不及预期令科技股承压. 新浪财经 ... 道指跌25.86点，跌幅为0.05%，报49141.93点；纳指跌223.30点，跌幅为0.90%，报\n\n[2] 标题: 4月29日收盘：美股收跌纳指跌0.9% OpenAI增长不及预期令科技股承压\nURL: https://finance.sina.cn/usstock/mggd/2026-04-29/detail-inhwaxzu7011678.d.html?vt=4\n摘要: 道指跌25.86点，跌幅为0.05%，报49141.93点；纳指跌223.30点，跌幅为0.90%，报24663.80点；标普500指数跌35.11点，跌幅为0.49%，报7138.80点。 据报道\n\n[3] 标题: 美股收盘：道指五连跌，纳指微涨，标普500指微跌，芯片股普涨 - 搜狐\nURL: https://www.sohu.com/a/1016614677_121123850\n摘要: 美东时间4月29日16：00（北京时间4月30日4：00），道指收跌280.12点，报48861.81点，跌幅为0.57%；纳指收涨9.44点，报24673.24点，涨幅为0.04%；标普500指数收跌2.85\n\n[4] 标题: 美股收盘：道指收跌0.54% 纳指下滑0.49% - 新京报\nURL: https://m.bjnews.com.cn/detail/155144654914690.html\n摘要: 北京时间3月29日凌晨消息，周三美国股市收跌，道指盘中一度下挫超过110点。能源及资源等与全球经济增长关系密切的板块普遍下滑。\n\n[5] 标题: 4.29美股收盘全景：表面风平浪静，内部暗流涌动 - Moomoo\nURL: http://www.moomoo.com/hans/community/feed/april-29-u-s-stock-market-closing-overview-calm-on-116490625417222\n摘要: 4.29美股收盘全景：表面风平浪静，内部暗流涌动 · 一、三大指数：横盘震荡，内部严重分化 道琼斯指数：-0.57%，收48,861（连续多日下跌） · 二、市场三大主线（看懂"
+      }
+    ],
+    "total_rounds": 0,
+    "started_at": "2026-05-27T09:14:20.201489+00:00",
+    "finished_at": "2026-05-27T09:14:52.737590+00:00"
+  },
+  "response": {
+    "answer": "### Summary\n\n4月29日A股缩量震荡，沪指微跌0.05%；美股三大指数收跌，纳指跌0.9%，OpenAI增长不及预期拖累科技股。\n\n### Evidence\n\n- **[1][2]** 沪指微跌0.05%，成交额缩至1.02万亿，汽车零部件获12亿资金青睐，电力承压，节前观望情绪浓厚。\n- **[3]** 技术面看，沪指压力位3300点（缺口阻力），支撑位3250点（20日均线）。\n- **[1][2]（美股）** 道指跌25.86点（-0.05%）报49141.93，纳指跌0.90%报24663.80，标普500跌0.49%报7138.80，OpenAI增长不及预期令科技股承压。\n\n### Final Answer\n\n今天（4月29日）股市整体偏弱：\n\n**A股**：沪指微跌0.05%，成交额缩量至1.02万亿。汽车零部件板块获12亿资金青睐，电力板块承压。五一节前最后一个交易日，市场谨慎观望，多空平衡。\n\n**美股**：三大指数集体收跌，纳指跌0.9%领跌，主因OpenAI增长不及预期拖累科技股情绪。道指微跌0.05%，标普500跌0.49%。\n\n整体来看，A股节前缩量震荡等待方向，美股则受科技股情绪压制。",
+    "mode": "agent",
+    "latency_ms": 36689.337299991166,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 33580,
+      "completion_tokens": 1973,
+      "total_tokens": 35553
+    },
+    "timestamp": "2026-05-27T09:14:52.737590+00:00"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "trace_id": "b8bfff84f4074bf68c7332c0c1c91e52",
+  "created_at": "2026-05-26T07:45:39.921084+00:00",
+  "status": "success",
+  "query": "React 19 新特性",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-26T07:45:41.106133+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "React 19 于 2024 年底发布，核心新特性（稳定版）：\n\n- **React Server Components (RSC)**：组件可在服务端直接渲染，减少客户端 JS 体积，现已内置支持。\n- **Actions**：通过 `useActionState` / `useFormStatus` 等处理异步操作，简化表单提交和状态管理。\n- **新的 `use()` Hook**：可读取 Promise/Context，支持条件调用，不再需 useMemo 替代。\n- **`useOptimistic`**：乐观更新，先更新 UI 再等待服务器响应，提升交互流畅度。\n- **Document Metadata**：`<title>`、`<meta>` 等标签可直接写在组件 JSX 中，自动提升到 head。\n- **改进错误报告**：`onCaughtError` 等新边界，提供更细粒度的错误处理。\n- **Ref 作为普通 prop**：不再需要 `forwardRef`，直接在组件内通过 props 获取 ref。\n\n> 注：React 20 已在开发中（预计 2026 下半年），但 React 19 仍是当前稳定主流版本。",
+    "mode": "direct",
+    "latency_ms": 12729.199299996253,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-26T07:45:53.837533+00:00"
+  }
+}

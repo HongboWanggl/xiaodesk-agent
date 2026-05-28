@@ -1,0 +1,27 @@
+{
+  "trace_id": "9180c93cb1664f699071b393b45cbccf",
+  "created_at": "2026-05-28T07:44:30.864234+00:00",
+  "status": "success",
+  "query": "请用 Markdown 表格列出常见的排序算法及其时间复杂度",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-28T07:44:36.154936+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "| 算法 | 平均时间复杂度 | 最坏时间复杂度 | 最好时间复杂度 | 空间复杂度 | 稳定性 |\n|------|---------------|---------------|---------------|------------|--------|\n| 冒泡排序 | O(n²) | O(n²) | O(n) | O(1) | 稳定 |\n| 选择排序 | O(n²) | O(n²) | O(n²) | O(1) | 不稳定 |\n| 插入排序 | O(n²) | O(n²) | O(n) | O(1) | 稳定 |\n| 希尔排序 | O(n log n) ~ O(n^1.3) | O(n²) | O(n) | O(1) | 不稳定 |\n| 归并排序 | O(n log n) | O(n log n) | O(n log n) | O(n) | 稳定 |\n| 快速排序 | O(n log n) | O(n²) | O(n log n) | O(log n) | 不稳定 |\n| 堆排序   | O(n log n) | O(n log n) | O(n log n) | O(1) | 不稳定 |\n| 计数排序 | O(n + k) | O(n + k) | O(n + k) | O(k) | 稳定 |\n| 桶排序   | O(n + k) | O(n²) | O(n + k) | O(n + k) | 稳定 |\n| 基数排序 | O(nk) | O(nk) | O(nk) | O(n + k) | 稳定 |\n\n注：`n` 为元素数量，`k` 为桶数或基数范围；稳定性指相等元素的相对顺序是否保持。",
+    "mode": "direct",
+    "latency_ms": 6905.752199993003,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-28T07:44:43.060791+00:00"
+  }
+}

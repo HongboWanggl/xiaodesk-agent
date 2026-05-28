@@ -1,0 +1,38 @@
+{
+  "trace_id": "8159fb32c879467b963d508b6310b92d",
+  "created_at": "2026-05-26T22:08:33.374350+00:00",
+  "status": "success",
+  "query": "帮我查一下现在系统状态",
+  "session_id": "default",
+  "route": {
+    "decision": "agent",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-26T22:08:37.298641+00:00"
+  },
+  "tools": {
+    "calls": [
+      {
+        "tool_name": "get_system_status",
+        "input": {},
+        "output": "本地时间: 2026-05-27 06:08:38 中国标准时间\n操作系统: Windows 10 (10.0.26200)\n机器类型: AMD64\nPython: 3.10.11\n主机名: Hambobo"
+      }
+    ],
+    "total_rounds": 0,
+    "started_at": "2026-05-26T22:08:38.121238+00:00",
+    "finished_at": "2026-05-26T22:08:42.418747+00:00"
+  },
+  "response": {
+    "answer": "### 系统状态\n\n| 项目 | 详情 |\n|------|------|\n| **时间** | 2026-05-27 06:08:38（中国标准时间） |\n| **操作系统** | Windows 10（版本 10.0.26200） |\n| **架构** | AMD64 |\n| **Python** | 3.10.11 |\n| **主机名** | Hambobo |\n\n一切正常，早上好！🖥️",
+    "mode": "agent",
+    "latency_ms": 5119.595600001048,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 13209,
+      "completion_tokens": 272,
+      "total_tokens": 13481
+    },
+    "timestamp": "2026-05-26T22:08:42.418747+00:00"
+  }
+}

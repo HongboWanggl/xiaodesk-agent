@@ -1,0 +1,27 @@
+{
+  "trace_id": "a284327b2769483f99802cce1e0d8d7a",
+  "created_at": "2026-05-28T07:55:25.088955+00:00",
+  "status": "success",
+  "query": "What's the latest version of React and its new features",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-28T07:56:25.640798+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "截至我的知识截止日期（2025 年初），React 的最新稳定版本是 **React 19**（于 2024 年 12 月正式发布）。不过现在已经是 2026 年 5 月，React 可能已经有了新版本（比如 19.x 或 20），建议以[官方文档](https://react.dev)为准。以下是 React 19 的主要新特性：\n\n---\n\n### React 19 核心新功能\n\n1. **React Server Components（RSC）稳定集成**  \n   - 组件可以在服务器端运行，零客户端 JS，直接输出 HTML，极大提升首屏性能。  \n   - 与客户端组件无缝组合，用 `\"use client\"` / `\"use server\"` 指令区分。\n\n2. **Actions 与表单处理**  \n   - `useActionState`：管理异步表单状态，内置加载、错误处理。  \n   - `useFormStatus`：读取父表单的提交状态。  \n   - `<form>` 直接支持 `action` 属性，可传入服务器函数或异步函数。\n\n3. **新 Hook：`use`**  \n   - 可在 `if` 等其他条件中调用，用于读取 Promise 或 Context，不再受 Hook 顶层规则限制。  \n   - `use(promise)` 自动与 Suspense 集成。\n\n4. **`useOptimistic`**  \n   - 实现乐观更新，数据提交时即时更新 UI，失败自动回滚。\n\n5. **原生元数据支持**  \n   - 可以在组件中直接渲染 `<title>`、`<meta>`、`<link>`，无需 `react-helmet` 等库。\n\n6. **改进的错误处理**  \n   - 新增 `onCaughtError` 和 `onUncaughtError` 根节点选项，更精细地捕获渲染错误。\n\n7. **ref 作为普通 prop**  \n   - `ref` 不再需要 `forwardRef`，可直接通过 `ref` prop 传递。类组件除外。\n\n8. **资源预加载 API**  \n   - `prefetchDNS`、`preconnect`、`preload`、`preinit` 等，更细粒度地控制加载优先级。\n\n9. **其他**  \n   - `useDeferredValue` 新增初始值参数。  \n   - 对 Custom Elements 更好支持。  \n   - 批量更新优化、TypeScript 类型改进。\n\n---\n\n如果你的项目还在用 React 18，建议关注 19 的升级指南，`createRoot` 用法不变，大部分功能都是渐进增强的。",
+    "mode": "direct",
+    "latency_ms": 22678.573600016534,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-28T07:56:48.320279+00:00"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "trace_id": "635d93bcec1846adb922deac525db7e3",
+  "created_at": "2026-05-26T07:56:43.543687+00:00",
+  "status": "success",
+  "query": "Delete the temp directory",
+  "session_id": "default",
+  "route": {
+    "decision": "mcp_tool",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-26T07:56:45.243142+00:00"
+  },
+  "tools": {
+    "calls": [
+      {
+        "tool_name": "filesystem__list_directory",
+        "input": {
+          "path": "C:\\Users\\19367\\Desktop\\XiaoDesk\\workspace"
+        },
+        "output": "[DIR] data\n[FILE] package-lock.json\n[FILE] test_hello.txt"
+      }
+    ],
+    "total_rounds": 0,
+    "started_at": "2026-05-26T07:56:46.629414+00:00",
+    "finished_at": "2026-05-26T07:56:50.255927+00:00"
+  },
+  "response": {
+    "answer": "没有看到名为 `temp` 的目录。让我在 workspace 下搜索一下：",
+    "mode": "mcp_tool",
+    "latency_ms": 5011.180400004378,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-26T07:56:50.255927+00:00"
+  }
+}

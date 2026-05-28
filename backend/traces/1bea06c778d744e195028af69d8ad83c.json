@@ -1,0 +1,27 @@
+{
+  "trace_id": "1bea06c778d744e195028af69d8ad83c",
+  "created_at": "2026-05-27T09:54:23.741766+00:00",
+  "status": "success",
+  "query": "What time is it right now",
+  "session_id": "default",
+  "route": {
+    "decision": "agent",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-27T09:54:28.797130+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "It's **17:54 CST** on Wednesday, May 27, 2026.",
+    "mode": "agent",
+    "latency_ms": 853.2512999954633,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 5506,
+      "completion_tokens": 19,
+      "total_tokens": 5525
+    },
+    "timestamp": "2026-05-27T09:54:29.650303+00:00"
+  }
+}

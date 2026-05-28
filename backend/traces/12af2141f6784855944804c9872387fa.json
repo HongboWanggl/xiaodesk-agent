@@ -1,0 +1,27 @@
+{
+  "trace_id": "12af2141f6784855944804c9872387fa",
+  "created_at": "2026-05-28T08:45:40.561984+00:00",
+  "status": "success",
+  "query": "你的搜索策略是什么",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-28T08:45:44.498893+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "我的搜索策略是 **selective_hybrid** 模式：\n\n- **路由层** `QueryRouter` 将请求分派为 `direct` / `rag` / `hybrid` / `agent` / `mcp_tool`\n- **检索层** 当触发检索时，使用 **Chroma** 向量库（`xiaodesk_kb`），嵌入模型 `BAAI/bge-small-zh-v1.5`（CPU），top‑4，相关度阈值 0.35，分块 1000 字/重叠 200 字\n- **当前对话** 为直接模式，未绑定知识库检索",
+    "mode": "direct",
+    "latency_ms": 9441.625100036617,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-28T08:45:53.941620+00:00"
+  }
+}

@@ -176,7 +176,7 @@ def _render_markdown(
 
 
 def _section_direct_rag_hybrid(result: EvalRunResult) -> list[str]:
-    lines = ["### direct / rag / hybrid / agent / mcp_tool", ""]
+    lines = ["### direct / rag / hybrid / agent", ""]
     if result.latency and result.latency.by_mode:
         lines.append("| mode | count | avg_ms | p50 | p95 | max |")
         lines.append("|------|-------|--------|-----|-----|-----|")

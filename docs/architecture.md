@@ -14,13 +14,13 @@ flowchart TB
   API[api.ts]
   FastAPI[FastAPI backend.main]
   CS[ChatService]
-  SR[语义路由器\nclassify_detailed\nLLM 意图分类 + 3 条规则]
+  SR[语义路由器\nclassify_detailed\nLLM 分类 + 3 条规则 + 自省]
   GW[rag_gateway.execute]
   Direct[Direct LLM]
   RAG[RAGPipeline]
   Hybrid[selective_hybrid]
-  Agent[agent_runner\n快模型决策 → 主模型回答]
-  MCP[mcp_tool_runner\n快模型决策 → 主模型回答]
+  Agent[agent_runner\nPlanner: 快模型多轮工具\nSynthesizer: 主模型总结]
+  MCP[mcp_tool_runner\nPlanner: 快模型决策\nSynthesizer: 主模型总结]
   Resp[AgentResponse v1]
 
   User --> Tauri --> React --> API --> FastAPI --> CS
@@ -29,19 +29,19 @@ flowchart TB
   Direct & RAG & Hybrid & Agent & MCP --> Resp
 ```
 
-**横切能力（每条对话路径均可能注入）**
+**横切能力**
 
 | 能力 | 机制 | 路径 |
 |------|------|------|
-| 语义路由 | LLM 意图分类 + 3 条确定性规则，同时检测自省问题 | `query_router.py:classify_detailed` |
-| 双模型分工 | `LLM_MODEL_FAST` 工具决策，`LLM_MODEL` 最终回答 | `agent_runner.py`, `agent_tool_loop.py` |
-| 自我认知 | 语义路由自动检测自省问题 → `DIRECT` + 注入 Architect 蓝图 | `query_router.py`, `self_awareness/` |
+| 语义路由 | LLM 分类 + 3 条确定性规则 + 自省检测，XML 结构化 prompt | `query_router.py:classify_detailed` |
+| Planner-Synthesizer | 快模型工具决策，主模型干净上下文总结。消息隔离防止 thinking/non-thinking 混用 | `agent_tool_loop.py`, `mcp_tool_runner.py` |
+| 消息隔离 | Synthesizer 只收 system + 原始问题 + 工具结果，不收 Planner 的 assistant 历史 | `agent_tool_loop.py:_build_synthesizer_context` |
+| 自我认知 | 语义路由自动检测自省问题 → `DIRECT` + Architect 蓝图 | `query_router.py`, `self_awareness/` |
 | 温记忆 | `warm_facts` → `<user-preferences>`（强约束）+ `<memory-context>`（弱参考） | `memory_context.py` |
-| 偏好处理 | `pref:` 前缀键自动提取，注入 system prompt 顶部强约束块 | `memory/preferences.py`, `memory_extractor.py` |
-| 热记忆 | `chat_history` → `history_to_messages` | `sqlite_store.py`, `conversation_invoke.py` |
+| 偏好处理 | `pref:` 前缀键自动提取，注入 system prompt 顶部 | `memory/preferences.py`, `memory_extractor.py` |
+| 热记忆 | `chat_history` → `history_to_messages` | `sqlite_store.py` |
 | Token 追踪 | 线程级累加器，每次请求结束写入 trace | `llm_client.py`, `trace/` |
-| MCP 生命周期 | `lifespan` → `mcp_startup` / `mcp_shutdown` | `core/startup.py` |
-| 配置加载 | 仅项目根 `.env` | `core/env_loader.py`, `rag/config.py` |
+| 嵌入模型 | `BAAI/bge-small-zh-v1.5`（512 维，中英双语） | `rag/config.py` |
 
 ---
 
@@ -61,6 +61,7 @@ sequenceDiagram
 
   FE->>API: {"message"}
   API->>CS: ask(message)
+  CS->>CS: reset_token_accumulator
   CS->>MEM: get_recent_history / get_all_facts (asyncio.to_thread)
   CS->>SR: classify_detailed(message) → (route, is_self_aware)
   alt is_self_aware
@@ -69,20 +70,12 @@ sequenceDiagram
   CS->>GW: execute(route, self_awareness, memory, collector)
   GW->>LLM: 按路由 invoke / tool loop
   GW-->>CS: GatewayResult(AgentResponse)
+  CS->>CS: get_cumulative_tokens → collector.record_response
   CS->>MEM: append user + assistant (asyncio.to_thread)
   CS-->>API: ChatResult
   API-->>FE: AgentResponse v1
   Note over CS: asyncio.create_task memory_extractor
 ```
-
-| 步骤 | 文件 | 说明 |
-|------|------|------|
-| HTTP | `backend/api/chat.py` | 入参 `ChatInbound`；出参 `AgentResponse` |
-| 编排 | `backend/chat/chat_service.py` | `asyncio.to_thread` 隔离同步操作 |
-| 路由 + 自省 | `backend/chat/query_router.py` | LLM 语义分类 + 3 条确定性规则 + 自省检测，一次调用完成 |
-| 执行 | `backend/chat/rag_gateway.py` | 分支 + `build_*_response` |
-| 出站协议 | `backend/chat/response_contract.py` | v1 统一 JSON |
-| 温记忆提取 | `backend/chat/memory_extractor.py` | 每轮结束后异步 LLM 提取（含 `pref:` 偏好） |
 
 ---
 
@@ -104,138 +97,87 @@ sequenceDiagram
       └─ 否则 → fallback agent
 ```
 
-与旧版的区别：
-- **旧**：40 条正则表达式，线性优先级匹配，keyword 覆盖率不足
-- **新**：LLM 意图理解，中英文统一处理，自省检测在同一调用中完成
-
-| 路由 | 执行模块 | HTTP `mode` 典型值 |
-|------|----------|-------------------|
-| `rag` | `RAGPipeline.query_with_chunks` | `rag` |
-| `hybrid` | `query_selective_hybrid` | `rag` 或 `direct` |
-| `agent` | `run_agent` → `run_tool_loop`（快模型决策 + 主模型回答） | `agent` |
-| `mcp_tool` | `run_mcp_tool`（快模型决策 + 主模型回答） | `mcp_tool` |
-| `direct` | `build_direct_prompt` / `invoke_with_memory` | `direct` |
+路由 prompt 使用 XML 结构化分区（`<json_schema>` / `<routes>` / `<boundary_rules>` / `<confidence_scoring>`），显式禁止 markdown 代码块包裹。与旧版 40 条正则相比，LLM 意图理解覆盖中英文，自省检测在同一调用中完成。
 
 ---
 
-### 2.3 RAG 入库与问答
-
-```mermaid
-flowchart LR
-  UP[POST /upload] --> TMP[tempfile]
-  TMP --> ING[RAGPipeline.ingest]
-  ING --> LD[DocumentLoaderService]
-  LD --> SP[TextSplitterService]
-  SP --> VS[VectorStoreService Chroma]
-```
-
-| 阶段 | 模块 |
-|------|------|
-| 上传 | `backend/api/upload.py` |
-| 单例 | `get_rag_pipeline()`（`threading.Lock`） |
-| 嵌入 | `EmbeddingFactory` → HuggingFace |
-| 问答链 | LCEL：`retriever → format_docs → build_rag_prompt → LLM` |
-
----
-
-### 2.4 Agent 工具链（多轮 ReAct）
+### 2.3 Agent 工具链（Planner-Synthesizer）
 
 ```mermaid
 flowchart TD
   AR[run_agent] --> BIND[llm.bind_tools + llm_fast.bind_tools]
   BIND --> LOOP[run_tool_loop max 3 rounds]
-  LOOP --> INV_FAST[LLM_MODEL_FAST.invoke\n工具决策]
-  INV_FAST --> PARSE[extract_tool_calls]
+  LOOP --> INV_PLAN[Planner: LLM_MODEL_FAST\n多轮工具决策]
+  INV_PLAN --> PARSE[extract_tool_calls]
   PARSE -->|有工具| EXEC[execute_tool / ToolMessage]
-  EXEC --> INV_FAST
+  EXEC --> INV_PLAN
   PARSE -->|无工具| CHECK{tool_records 非空\n且 llm_fast 非空?}
-  CHECK -->|是| INV_MAIN[LLM_MODEL.invoke\n最终回答]
+  CHECK -->|是| CTX[_build_synthesizer_context\nSystem + 原始问题 + 工具结果]
+  CTX --> INV_SYNTH[Synthesizer: LLM_MODEL\n最终回答]
   CHECK -->|否| OUT[sanitize → answer]
-  INV_MAIN --> OUT
+  INV_SYNTH --> OUT
 ```
 
-**双模型分工**：
-- `LLM_MODEL_FAST`（默认 `deepseek-chat`）：工具决策轮次，不产生 reasoning_content
-- `LLM_MODEL`（默认 `deepseek-chat`，可配 `deepseek-v4-pro`）：最终回答生成
-- thinking 模型的 `reasoning_content` 在 7 层 preservation 链路中完整回传
+**消息隔离机制**：
+
+- **Planner**（快模型）：多轮工具调用，拥有完整对话历史。每轮产出 assistant 消息和工具结果，用于下一轮决策
+- **Synthesizer**（主模型）：新建干净上下文，只含 `[SystemMessage, HumanMessage(原始问题), HumanMessage(格式化工具结果)]`。不接收 Planner 的任何 assistant 消息
+- **为什么需要**：thinking 模型（如 `deepseek-v4-pro`）要求所有 assistant 消息携带 `reasoning_content`。非 thinking 模型（如 `deepseek-chat`）不产生此字段。消息隔离从根源消除混用冲突
 
 | 组件 | 路径 | 职责 |
 |------|------|------|
+| Planner | `agent_tool_loop.py:run_tool_loop` | 多轮 LLM 工具决策 |
+| Synthesizer 上下文 | `agent_tool_loop.py:_build_synthesizer_context` | 构建干净上下文 |
 | 本地工具 | `skills/desktop_skills.py` | `search_web`, `open_url_in_browser`, `get_system_status` |
-| 搜索实现 | `skills/search_engine.py` | 并发 failover：Tavily / Brave / DuckDuckGo，取最先返回 |
-| 注册 | `skills/base.py` | `get_all_tools()` 合并 MCP LangChain tools |
-| 解析 | `chat/tool_parser.py` | 兼容 `<tool_call>`、`<function_calls>`、`<search_web>` 等格式 |
-| 消息保留 | `chat/message_preservation.py` | reasoning_content 原样回传 + as-is 追加 |
-| 出站 | `build_tool_response` | **不向前端暴露** `tool_calls` |
+| 搜索实现 | `skills/search_engine.py` | 并发 failover：Tavily / Brave / DuckDuckGo |
+| 解析 | `chat/tool_parser.py` | 兼容 `<tool_call>`、`<function_calls>`、`<search_web>` |
+| reasoning 回传 | `chat/message_preservation.py` | Planner 内部 preservation 链路 |
 
 ---
 
-### 2.5 MCP 执行
-
-> 仅 `MCP_ENABLED=true` 时激活。
+### 2.4 MCP 执行
 
 ```mermaid
 flowchart TD
   LIFE[lifespan mcp_startup] --> MGR[MCPManager]
   MGR --> REG[ToolRegistry]
-  ROUTE[mcp_tool] --> RUN[mcp_tool_runner]
-  RUN --> TC_FAST[LLM_MODEL_FAST → tool_calls]
+  ROUTE[mcp_tool] --> RUN[run_mcp_tool]
+  RUN --> TC_FAST[Planner: LLM_MODEL_FAST → tool_calls]
   TC_FAST --> EXEC[_run_single_tool_call\n→ collector.record_tool_call]
-  EXEC --> FIN[LLM_MODEL → 最终回答]
+  EXEC --> SYNTH[Synthesizer: LLM_MODEL\n_build_mcp_synthesizer_context]
   FAIL[未就绪] --> FB[rag_gateway → direct]
 ```
 
-MCP 工具调用完整记录到 trace（与 agent 路径对称）。
+MCP 路径同样使用消息隔离——Synthesizer 接收干净上下文，不含 Planner assistant 历史。
 
 ---
 
-### 2.6 对话 LLM 层
-
-主链路**不使用** `langchain_openai.ChatOpenAI`：
+### 2.5 对话 LLM 层
 
 | 组件 | 路径 | 说明 |
 |------|------|------|
-| HTTP 客户端 | `rag/llm_client.py` | `POST {base}/chat/completions`，无状态，线程级 token 累加 |
+| HTTP 客户端 | `rag/llm_client.py` | `POST {base}/chat/completions`，线程级 token 累加 |
 | LangChain 适配 | `rag/stateless_chat_model.py` | `StatelessChatModel(BaseChatModel)`，`bind_tools` |
 | 工厂 | `rag/llm_setup.py` | `LLMFactory.create(model=...)` |
-
-**thinking 模型处理**：`reasoning_content` 在 7 层 preservation 链路中完整回传。`normalize_chat_model` 拦截已知 thinking 模型名（`reasoner`/`r1`/`thinking`），替换为安全默认值。
-
----
-
-### 2.7 Self-awareness 与偏好
-
-```mermaid
-flowchart TD
-  ROUTE[classify_detailed] -->|is_self_aware=true| DIRECT[route=DIRECT\n注入 Architect 蓝图]
-  DIRECT --> LLM[LLM 基于快照回答]
-  
-  CHAT[对话结束] --> EXT[extract_warm_facts_sync]
-  EXT --> PREF{含偏好?}
-  PREF -->|是| PREF_STORE[upsert_fact pref:xxx]
-  PREF -->|否| FACT_STORE[upsert_fact 普通键]
-  PREF_STORE --> NEXT[下次对话]
-  FACT_STORE --> NEXT
-  NEXT --> INJECT[format_warm_memory_block\n分离偏好与事实]
-  INJECT --> SYS[system prompt: <user-preferences> + <memory-context>]
-```
-
-- **自省检测**：语义路由器在一次 LLM 调用中同时完成路由分类和自省判断（`is_self_awareness` 字段）
-- **偏好提取**：`memory_extractor` 自动提取用户偏好，键名以 `pref:` 前缀标记
-- **偏好注入**：`format_warm_memory_block` 分离 `<user-preferences>`（强约束）和 `<memory-context>`（弱参考）
-- **快照**：`refresh_snapshot()` 启动时刷新，写入 `snapshot.json`
+| thinking 拦截 | `rag/llm_client.py:normalize_chat_model` | 已知 thinking 模型名自动替换为安全默认值 |
 
 ---
 
-### 2.8 Evaluation
+### 2.6 记忆系统
 
-```mermaid
-flowchart LR
-  BENCH[benchmark.py] --> CLIENT[AgentEvalClient]
-  CLIENT --> CHAT & SELF & TOOLS
-  RUNNER[runner.py] --> METRICS --> REPORT[JSON+MD]
-  OFFLINE[compute_metrics.py] --> TRACES[backend/traces/]
 ```
+SQLiteMemoryStore
+├── chat_history (热记忆)
+│   └── 每轮消息存一行 → 下次取最近 6 条 → 注入消息列表
+│
+└── warm_facts (温记忆)
+    ├── 后台 LLM 从对话提取 → upsert(key, value)
+    ├── pref:* 键 = 偏好（强约束 <user-preferences> 注入）
+    ├── 其他键 = 事实（弱参考 <memory-context> 注入）
+    └── format_warm_memory_block() 自动分离两类
+```
+
+### 2.7 评测
 
 | 维度 | 数据集 | 说明 |
 |------|--------|------|
@@ -245,100 +187,66 @@ flowchart LR
 | Self-awareness | `self_awareness.json` | 回答 vs 快照字段命中 |
 | MCP | `mcp.json` | 成功率 / fallback |
 | Preferences | `preferences.json` | `pref:` 键提取 precision/recall/F1 |
-| Token Usage | trace 文件 | 总 token / 平均每请求，时间窗过滤 |
+| Token Usage | trace 文件 | 总 token / 平均每请求，since 时间窗过滤 |
 | Stability | `--stability` | 压力测试与延迟漂移 |
 
 ---
 
-## 3. AgentResponse v1（出站协议）
-
-定义：`backend/chat/response_contract.py`。
-
-| 字段 | 含义 |
-|------|------|
-| `mode` | `direct` \| `rag` \| `hybrid` \| `agent` \| `mcp_tool` |
-| `answer` | 面向用户的 Markdown 正文 |
-| `format` | `markdown` / `text` / `structured` |
-| `sections` | RAG 时含「检索上下文」 |
-| `tool_calls` | 协议保留；agent/mcp **当前实现为 null**（不泄露工具过程） |
-| `metadata` | `latency_ms`, `route`, `retrieved_chunks`, `rag_hit` |
-
----
-
-## 4. 模块职责索引
+## 3. 模块职责索引
 
 ### `backend/chat/`
 
 | 文件 | 职责 |
 |------|------|
-| `chat_service.py` | 编排、记忆、语义路由调用、trace、token |
-| `query_router.py` | 语义路由：LLM 意图分类 + 3 条确定性规则 + 自省检测 |
-| `rag_gateway.py` | 统一执行与降级 |
+| `chat_service.py` | 编排、记忆、路由调用、trace、token |
+| `query_router.py` | 语义路由：LLM 意图分类 + 3 条规则 + 自省检测，XML 结构化 prompt |
+| `rag_gateway.py` | 路由分发 + 降级 |
 | `agent_runner.py` | Agent system prompt + 双模型创建 |
-| `agent_tool_loop.py` | 多轮 tool ReAct + 主模型最终回答 |
-| `mcp_tool_runner.py` | MCP 单轮 tool + 双模型分工 |
-| `tool_parser.py` | 工具调用正文解析（多格式兼容） |
+| `agent_tool_loop.py` | Planner-Synthesizer 多轮 ReAct + `_build_synthesizer_context` |
+| `mcp_tool_runner.py` | MCP Planner-Synthesizer + `_build_mcp_synthesizer_context` |
+| `tool_parser.py` | 多格式工具调用解析 |
 | `message_preservation.py` | reasoning_content 回传 + as-is 追加 |
 | `response_contract.py` | AgentResponse v1 |
 | `memory_context.py` | 热/温记忆格式化（偏好分离） |
-| `memory_extractor.py` | 异步温记忆 LLM 提取（含 `pref:` 偏好） |
-| `conversation_invoke.py` | 多轮 messages 调用 |
+| `memory_extractor.py` | 异步温记忆 LLM 提取 |
 
 ### `backend/rag/`
 
 | 文件 | 职责 |
 |------|------|
-| `pipeline.py` | ingest / query / selective hybrid 单例 |
-| `config.py` | `.env` 只读配置（含 `LLM_MODEL_FAST`） |
-| `llm_client.py` | HTTP 客户端 + token 累加 + thinking 模型拦截 |
-| `stateless_chat_model.py` | LangChain 适配 + reasoning_content 回传 |
-| `llm_setup.py` | `LLMFactory`（支持 `model` 覆盖参数） |
+| `pipeline.py` | ingest / query / selective hybrid |
+| `config.py` | `.env` 配置（`LLM_MODEL_FAST` / `EMBEDDING_MODEL`） |
+| `llm_client.py` | HTTP 客户端 + token 累加 + thinking 拦截 |
+| `stateless_chat_model.py` | LangChain 适配 + reasoning 回传 |
 
 ### `backend/memory/`
 
 | 文件 | 职责 |
 |------|------|
 | `sqlite_store.py` | `chat_history` + `warm_facts` |
-| `preferences.py` | 偏好读写 API（`get_preferences` / `set_preference`） |
+| `preferences.py` | 偏好读写 API |
 | `conversation.py` | `MemoryStore` 协议 |
-
-### `backend/trace/`
-
-| 文件 | 职责 |
-|------|------|
-| `collector.py` | `TraceCollector`：route / tool / response / token |
-| `schema.py` | `RuntimeTrace`：含 `token_usage` 字段 |
 
 ---
 
-## 5. 性能与瓶颈
+## 4. 性能与瓶颈
 
 | 瓶颈 | 原因 | 位置 |
 |------|------|------|
-| 语义路由 LLM 调用 | 每次请求 ~1s 额外延迟 | `query_router.py:_classify_via_llm` |
-| Agent 多轮 LLM | 最多 3 轮 + 最终回答（快模型 + 主模型） | `agent_tool_loop.py` |
+| 语义路由 LLM 调用 | 每次请求 ~1s | `query_router.py:_classify_via_llm` |
+| Agent 多轮 LLM | Planner N 轮 + Synthesizer 1 轮 | `agent_tool_loop.py` |
 | 搜索并发 failover | ThreadPoolExecutor + FIRST_COMPLETED | `search_engine.py` |
-| SQLite 已异步化 | `asyncio.to_thread` 包裹 | `chat_service.py` |
-| Pipeline 锁 | `RAGPipeline` `RLock` 串行 | `pipeline.py` |
-| MCP stdio | 子进程 + 跨线程 async bridge | `mcp/manager.py` |
-| Token 累加 | 线程级，零开销 | `llm_client.py` |
+| SQLite 已异步化 | `asyncio.to_thread` | `chat_service.py` |
+| MCP stdio | 子进程 + 跨线程 bridge | `mcp/manager.py` |
 
 ---
 
-## 6. 扩展点
+## 5. 扩展点
 
 | 扩展 | 做法 |
 |------|------|
-| 新 MCP Server | `.env` `MCP_SERVERS` 或 `mcp/servers/*` |
-| 新本地技能 | `skills/desktop_skills.py` `@tool` + `base._load_tools` |
-| 新搜索源 | 扩展 `search_engine.py` 并发池 |
+| 新工具 | `skills/desktop_skills.py` `@tool` |
+| 新搜索源 | `search_engine.py` 并发池 |
+| Embedding 路由 | `query_router.py` 替换 LLM 分类为语义相似度 |
 | 流式输出 | HTTP SSE + `llm_client` 流式解析 |
-| 偏好 API | `preferences.py` 已提供 `get/set/delete`，可接 `/api/preferences` |
-| 新评测集 | `eval/datasets/*.json` + `runner.py` 新增 `run_*_eval` |
-
----
-
-## 7. 相关文档
-
-- [README.md](../README.md) — 快速启动、配置、评测
-- [backend/rag/README.md](../backend/rag/README.md) — RAG 管线细节
+| 语义记忆检索 | 向量化 `warm_facts` → Chroma 相似度过滤 |

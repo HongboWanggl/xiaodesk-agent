@@ -4,8 +4,13 @@
 
 from __future__ import annotations
 
+from __future__ import annotations
+
 from dataclasses import dataclass, field
-from typing import Any
+from typing import Any, TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from backend.memory.hybrid_store import WarmMemory
 
 
 @dataclass
@@ -13,7 +18,8 @@ class MemoryContext:
     """单次 ask 使用的记忆切片。"""
 
     hot_history: list[dict[str, Any]] = field(default_factory=list)
-    warm_facts: dict[str, str] = field(default_factory=dict)
+    warm_facts: dict[str, str] = field(default_factory=dict)  # 旧版兼容
+    retrieved_memories: list[WarmMemory] | None = None        # 新版：检索结果
 
     @property
     def has_hot(self) -> bool:
@@ -21,14 +27,25 @@ class MemoryContext:
 
     @property
     def has_warm(self) -> bool:
+        if self.retrieved_memories is not None:
+            return bool(self.retrieved_memories)
         return bool(self.warm_facts)
 
 
-def format_warm_memory_block(facts: dict[str, str]) -> str:
+def format_warm_memory_block(
+    facts: dict[str, str] | None = None,
+    *,
+    memories: list[Any] | None = None,
+) -> str:
     """
-    将温记忆封装为 prompt 块。偏好（``pref:`` 前缀）使用强约束语言；
-    一般事实保留防御性说明。
+    将温记忆封装为 prompt 块。偏好使用强约束语言，一般事实保留防御性说明。
+
+    ``memories`` 非空时优先使用（新版 HybridMemoryStore），否则回退 ``facts``。
     """
+    if memories is not None:
+        from backend.memory.context_builder import build_memory_context
+        return build_memory_context(memories)
+
     if not facts:
         return ""
 

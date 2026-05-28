@@ -1,0 +1,27 @@
+{
+  "trace_id": "a658529a5b4348ae9de2c889e6bd121a",
+  "created_at": "2026-05-26T07:40:08.970941+00:00",
+  "status": "success",
+  "query": "我上传的资料里提到的那个方案是什么",
+  "session_id": "default",
+  "route": {
+    "decision": "rag",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-26T07:40:10.447427+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "根据记忆，你最近上传的资料是 **R 语言代码**，用 `ggplot2` 绘制箱型图来分析 `Y` 与占比变量的关系。里面并没有提到某个特定的“方案”名称或完整的分析方案，可能只是可视化探索的一部分。若你指的是其他资料，可以再明确一下内容。",
+    "mode": "rag",
+    "latency_ms": 6722.972199990181,
+    "rag_hit": true,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-26T07:40:17.172100+00:00"
+  }
+}

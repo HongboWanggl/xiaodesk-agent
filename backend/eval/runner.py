@@ -13,7 +13,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
-from backend.chat.query_router import QueryRouter
+from backend.chat.query_router import classify as route_classify
 from backend.eval.client import AgentEvalClient, ChatResponse
 from backend.eval.metrics import (
     LatencyMetrics,
@@ -93,7 +93,7 @@ def run_routing_eval(
         for item in cases:
             query = str(item.get("query") or item.get("question", ""))
             expected = str(item.get("expected_route", "")).lower()
-            predicted = QueryRouter.classify(query).value
+            predicted = route_classify(query).value
             local_pairs.append((query, expected, predicted))
         local_metrics = compute_routing_metrics(local_pairs)
 
@@ -210,7 +210,7 @@ def run_mcp_eval(client: AgentEvalClient) -> McpMetrics:
         success = (
             resp.ok
             and not resp.empty
-            and resp.mode == "mcp_tool"
+            and resp.mode in ("mcp_tool", "agent")
             and not resp.degraded
         )
         if resp.degraded:

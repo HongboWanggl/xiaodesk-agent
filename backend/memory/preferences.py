@@ -1,12 +1,12 @@
 """
-用户偏好持久化：基于 warm_facts 表，以 ``pref:`` 前缀区分配好与一般事实。
+用户偏好持久化：基于 HybridMemoryStore，以 ``pref:`` 前缀标签区分。
 
-偏好是无免责声明的约束项，注入 system prompt 顶部；一般事实是弱参考项。
+向后兼容：外部 API 不变，内部操作 hybrid_store。
 """
 
 from __future__ import annotations
 
-from backend.memory.sqlite_store import SQLiteMemoryStore, get_sqlite_memory_store
+from backend.memory.schema import CATEGORY_PREFERENCE
 
 _PREF_PREFIX = "pref:"
 
@@ -15,29 +15,31 @@ def _strip_prefix(key: str) -> str:
     return key[len(_PREF_PREFIX) :] if key.startswith(_PREF_PREFIX) else key
 
 
+def _get_store():
+    from backend.memory.hybrid_store import get_hybrid_memory_store
+    return get_hybrid_memory_store()
+
+
 # ---------------------------------------------------------------------------
 # 读取
 # ---------------------------------------------------------------------------
 
 
-def get_preferences(store: SQLiteMemoryStore | None = None) -> dict[str, str]:
-    """读取所有用户偏好（去掉 ``pref:`` 前缀）。"""
-    mem = store or get_sqlite_memory_store()
-    all_facts = mem.get_all_facts()
-    return {
-        _strip_prefix(k): v
-        for k, v in all_facts.items()
-        if k.startswith(_PREF_PREFIX)
-    }
+def get_preferences(store=None) -> dict[str, str]:
+    """读取所有用户偏好（去 ``pref:`` 前缀）。"""
+    mem = store or _get_store()
+    prefs = mem.list_by_category(CATEGORY_PREFERENCE)
+    return {_strip_prefix(p.tags): p.content for p in prefs if p.tags}
 
 
-def get_facts_without_preferences(store: SQLiteMemoryStore | None = None) -> dict[str, str]:
-    """读取所有非偏好 warm fact（供 format_warm_memory_block 使用）。"""
-    mem = store or get_sqlite_memory_store()
+def get_facts_without_preferences(store=None) -> dict[str, str]:
+    """读取所有非偏好事实。"""
+    mem = store or _get_store()
+    all_mems = mem.list_all()
     return {
-        k: v
-        for k, v in mem.get_all_facts().items()
-        if not k.startswith(_PREF_PREFIX)
+        m.tags or m.id: m.content
+        for m in all_mems
+        if m.category != CATEGORY_PREFERENCE
     }
 
 
@@ -46,36 +48,38 @@ def get_facts_without_preferences(store: SQLiteMemoryStore | None = None) -> dic
 # ---------------------------------------------------------------------------
 
 
-def set_preference(key: str, value: str, store: SQLiteMemoryStore | None = None) -> None:
-    """显式设置一项用户偏好。key 不需要带 ``pref:`` 前缀，内部自动添加。"""
-    mem = store or get_sqlite_memory_store()
+def set_preference(key: str, value: str, store=None) -> None:
+    """显式设置偏好。key 无需 ``pref:`` 前缀。"""
+    mem = store or _get_store()
     k = (key or "").strip()
     v = (value or "").strip()
     if not k or not v:
         return
-    if not k.startswith(_PREF_PREFIX):
-        k = f"{_PREF_PREFIX}{k}"
-    mem.upsert_fact(k, v)
+    tag = f"{_PREF_PREFIX}{k}" if not k.startswith(_PREF_PREFIX) else k
+    mem.upsert(content=v, category=CATEGORY_PREFERENCE, tags=tag, importance=9)
 
 
-def delete_preference(key: str, store: SQLiteMemoryStore | None = None) -> bool:
-    """删除一项用户偏好。"""
-    mem = store or get_sqlite_memory_store()
+def delete_preference(key: str, store=None) -> bool:
+    """删除偏好（按 key 匹配 tags）。"""
+    mem = store or _get_store()
     k = (key or "").strip()
     if not k:
         return False
-    if not k.startswith(_PREF_PREFIX):
-        k = f"{_PREF_PREFIX}{k}"
-    return mem.delete_fact(k)
+    tag = f"{_PREF_PREFIX}{k}" if not k.startswith(_PREF_PREFIX) else k
+    prefs = mem.list_by_category(CATEGORY_PREFERENCE)
+    for p in prefs:
+        if p.tags == tag:
+            return mem.delete(p.id)
+    return False
 
 
 # ---------------------------------------------------------------------------
-# Prompt 注入
+# Prompt 注入（向后兼容）
 # ---------------------------------------------------------------------------
 
 
 def format_preferences_block(prefs: dict[str, str]) -> str:
-    """将偏好格式化为 system prompt 块（强约束语言，无免责声明）。"""
+    """将偏好格式化为 system prompt 强约束块。"""
     if not prefs:
         return ""
     lines = [

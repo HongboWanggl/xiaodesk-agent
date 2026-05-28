@@ -1,0 +1,27 @@
+{
+  "trace_id": "0ea5ea9d4368406bb8fd7be635175bed",
+  "created_at": "2026-05-28T08:45:53.975874+00:00",
+  "status": "success",
+  "query": "你如何处理上下文",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-28T08:45:58.480318+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "上下文由 **`backend/rag/prompt.py`** 中的 LCEL 链通过 `LCEL assign(context|retriever)` 组装：\n\n- 检索器返回的相关文档片段注入 `context` 变量\n- `ChatPromptTemplate` 将系统提示、上下文和对话历史拼接为最终 prompt\n- 记忆层 (`backend/memory/`) 提供长期/短期上下文，由 `context_builder` 在调用时合并\n\n当前对话为直接模式，未启用检索，所以仅使用系统指令和对话历史。",
+    "mode": "direct",
+    "latency_ms": 5572.409100015648,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-28T08:46:04.053731+00:00"
+  }
+}

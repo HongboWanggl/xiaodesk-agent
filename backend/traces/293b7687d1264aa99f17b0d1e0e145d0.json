@@ -1,0 +1,23 @@
+{
+  "trace_id": "293b7687d1264aa99f17b0d1e0e145d0",
+  "created_at": "2026-05-27T15:51:06.598039+00:00",
+  "status": "success",
+  "query": "确认",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "confirmation",
+    "timestamp": "2026-05-27T15:51:06.601037+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "[SUCCESS] 已删除：C:\\Users\\19367\\Desktop\\KRP2026-Assignment 2.tex",
+    "mode": "direct",
+    "latency_ms": 0.0,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {},
+    "timestamp": "2026-05-27T15:51:06.601037+00:00"
+  }
+}

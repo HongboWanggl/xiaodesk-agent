@@ -1,0 +1,27 @@
+{
+  "trace_id": "a0beab86cfc642799037b230e74caafe",
+  "created_at": "2026-05-27T09:05:09.956959+00:00",
+  "status": "success",
+  "query": "结合代码和资料评估一下这个重构方案",
+  "session_id": "default",
+  "route": {
+    "decision": "hybrid",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-27T09:05:14.996198+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "Knowledge base unavailable",
+    "mode": "direct",
+    "latency_ms": 7.310100016184151,
+    "rag_hit": false,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-27T09:05:15.004708+00:00"
+  }
+}

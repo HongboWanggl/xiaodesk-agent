@@ -1,0 +1,27 @@
+{
+  "trace_id": "af96c55c9c934a8b8f257678d2930ef7",
+  "created_at": "2026-05-28T07:52:35.165431+00:00",
+  "status": "success",
+  "query": "Hi, what can you help me with",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-28T07:52:40.882373+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "你好！我可以帮你：\n\n- 回答分布式系统、后端开发、Rust 等技术问题\n- 生成并保存代码文件到工作区\n- 搜索文件、查找信息\n- 提供清晰可执行的编程建议\n\n有什么需要直接说就好。",
+    "mode": "direct",
+    "latency_ms": 3468.6591000063345,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-28T07:52:44.351219+00:00"
+  }
+}

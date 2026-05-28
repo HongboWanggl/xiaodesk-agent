@@ -1,0 +1,48 @@
+{
+  "trace_id": "4d9c7385582d48bd8048b8977ffa24c6",
+  "created_at": "2026-05-27T02:22:38.501512+00:00",
+  "status": "success",
+  "query": "Delete the temp directory",
+  "session_id": "default",
+  "route": {
+    "decision": "agent",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-27T02:22:42.739789+00:00"
+  },
+  "tools": {
+    "calls": [
+      {
+        "tool_name": "filesystem__search_files",
+        "input": {
+          "pattern": "temp",
+          "path": "/"
+        },
+        "output": "Access denied - path outside allowed directories: C:\\ not in C:\\Users\\19367\\Desktop\\XiaoDesk\\workspace"
+      },
+      {
+        "tool_name": "filesystem__list_directory",
+        "input": {
+          "path": "C:\\Users\\19367\\Desktop\\XiaoDesk\\workspace"
+        },
+        "output": "[DIR] data\n[FILE] package-lock.json\n[FILE] testt.txt\n[FILE] test_hello.txt"
+      }
+    ],
+    "total_rounds": 0,
+    "started_at": "2026-05-27T02:22:44.064977+00:00",
+    "finished_at": "2026-05-27T02:22:49.896475+00:00"
+  },
+  "response": {
+    "answer": "workspace 根目录下没有 `temp` 目录。让我确认一下完整结构：",
+    "mode": "agent",
+    "latency_ms": 7156.396600010339,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 18548,
+      "completion_tokens": 353,
+      "total_tokens": 18901
+    },
+    "timestamp": "2026-05-27T02:22:49.896475+00:00"
+  }
+}

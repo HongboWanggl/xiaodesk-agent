@@ -85,6 +85,9 @@ def run_mcp_tool(
         llm_fast_with_tools = llm_fast.bind_tools(tools) if llm_fast else None
         messages = _build_messages(q, self_awareness=self_awareness, memory=mem)
 
+        _system_msg = messages[0]
+        _user_msg = messages[-1]
+
         tool_decider = llm_fast_with_tools or llm_with_tools
         _logger.warning(
             "[diag] mcp models: main=%s fast=%s (config_fast=%s) tool_decider=%s",
@@ -95,7 +98,11 @@ def run_mcp_tool(
         )
         ai_msg = invoke_llm(tool_decider, messages, tag="mcp_tool_runner")
         if not getattr(ai_msg, "tool_calls", None):
-            return ToolRunResult(answer=_content_to_str(ai_msg))
+            answer = _content_to_str(ai_msg)
+            if not answer or answer == "（抱歉，我暂时无法处理这个请求，请稍后重试。）":
+                _logger.info("[MCP] LLM returned empty content, fallback to direct")
+                return None
+            return ToolRunResult(answer=answer)
 
         tool_records: list[ToolCallRecord] = []
         messages.append(ai_msg)  # 原样保留 reasoning_content / additional_kwargs
@@ -111,7 +118,7 @@ def run_mcp_tool(
 
         # 最终回答使用主模型 + 干净上下文（不含 planner assistant 历史）
         synth_msgs = _build_mcp_synthesizer_context(
-            messages[0], messages[-1], tool_records
+            _system_msg, _user_msg, tool_records
         )
         final = invoke_llm(llm_with_tools, synth_msgs, tag="mcp_tool_runner_final")
         return ToolRunResult(answer=_content_to_str(final), tool_calls=tool_records)
@@ -120,6 +127,93 @@ def run_mcp_tool(
         return None
     except Exception as exc:
         _logger.warning("mcp_tool_runner failed: %s", exc)
+        return ToolRunResult(answer=f"MCP 工具执行遇到问题：{exc}")
+
+
+async def run_mcp_tool_async(
+    question: str,
+    *,
+    self_awareness: str = "",
+    memory: MemoryContext | None = None,
+    collector: TraceCollector | None = None,
+    max_rounds: int = 2,
+) -> ToolRunResult | None:
+    """异步版 run_mcp_tool，支持多轮重试。"""
+    from backend.chat.message_preservation import invoke_llm_async
+    from backend.skills.base import execute_tool_async
+
+    q = (question or "").strip()
+    if not q:
+        return ToolRunResult(answer="请输入有效问题。")
+
+    mgr = get_mcp_manager()
+    if not mgr.ready:
+        return None
+
+    mem = memory or MemoryContext()
+    try:
+        config = RAGConfig()
+        llm = LLMFactory().create(config)
+        fast_model = config.LLM_MODEL_FAST
+        llm_fast = LLMFactory().create(config, model=fast_model) if fast_model else None
+        tools = _tools_for_mcp_mode()
+        if not tools:
+            return None
+
+        llm_with_tools = llm.bind_tools(tools)
+        llm_fast_with_tools = llm_fast.bind_tools(tools) if llm_fast else None
+        messages = _build_messages(q, self_awareness=self_awareness, memory=mem)
+        _system_msg = messages[0]
+        _user_msg = messages[-1]
+
+        _rid = getattr(collector, "request_id", "") if collector else ""
+
+        def _cancelled() -> bool:
+            if not _rid:
+                return False
+            from backend.chat.cancellation import is_cancelled
+            return is_cancelled(_rid)
+
+        tool_decider = llm_fast_with_tools or llm_with_tools
+        tool_records: list[ToolCallRecord] = []
+        rounds = max(1, min(max_rounds, 3))
+
+        for _round in range(rounds):
+            if _cancelled():
+                return ToolRunResult(answer="已取消当前请求。")
+            ai_msg = await invoke_llm_async(tool_decider, messages, tag=f"mcp_tool_runner_r{_round + 1}")
+            if not getattr(ai_msg, "tool_calls", None):
+                answer = _content_to_str(ai_msg)
+                if answer and answer != "（抱歉，我暂时无法处理这个请求，请稍后重试。）" and tool_records:
+                    break  # LLM 给出文本回答，结束决策循环
+                if not answer or answer == "（抱歉，我暂时无法处理这个请求，请稍后重试。）":
+                    if not tool_records:
+                        _logger.info("[MCP] LLM returned empty content, fallback to direct")
+                        return None
+                    break
+                break
+
+            messages.append(ai_msg)
+            for tc in ai_msg.tool_calls:
+                name = str(tc.get("name", "")).strip()
+                args = tc.get("args") or {}
+                output = await execute_tool_async(name, args)
+                if collector is not None:
+                    collector.record_tool_call(tool_name=name, input=args, output=output)
+                rec = ToolCallRecord(tool_name=name, input=args, output=output)
+                tool_records.append(rec)
+                messages.append(ToolMessage(content=str(output), tool_call_id=str(tc.get("id", ""))))
+
+        if _cancelled():
+            return ToolRunResult(answer="已取消当前请求。")
+        synth_msgs = _build_mcp_synthesizer_context(_system_msg, _user_msg, tool_records)
+        final = await invoke_llm_async(llm_with_tools, synth_msgs, tag="mcp_tool_runner_final")
+        return ToolRunResult(answer=_content_to_str(final), tool_calls=tool_records)
+    except RAGInitializationError as exc:
+        _logger.warning("mcp_tool_runner async LLM unavailable: %s", exc)
+        return None
+    except Exception as exc:
+        _logger.warning("mcp_tool_runner async failed: %s", exc)
         return ToolRunResult(answer=f"MCP 工具执行遇到问题：{exc}")
 
 
@@ -139,7 +233,9 @@ def _build_messages(
     self_awareness: str,
     memory: MemoryContext,
 ) -> list[BaseMessage]:
-    warm_block = format_warm_memory_block(memory.warm_facts)
+    warm_block = format_warm_memory_block(
+        memory.warm_facts, memories=memory.retrieved_memories
+    )
     parts = [_MCP_SYSTEM_PREFIX.strip()]
     if self_awareness.strip():
         parts.append(self_awareness.strip())
@@ -175,7 +271,7 @@ def _run_single_tool_call(
 def _content_to_str(message: BaseMessage) -> str:
     content = getattr(message, "content", message)
     if isinstance(content, str):
-        return content.strip() or "（模型未返回文本）"
+        return content.strip() or "（抱歉，我暂时无法处理这个请求，请稍后重试。）"
     if isinstance(content, list):
         texts = []
         for block in content:
@@ -183,5 +279,5 @@ def _content_to_str(message: BaseMessage) -> str:
                 texts.append(str(block.get("text", "")))
             else:
                 texts.append(str(block))
-        return "\n".join(t for t in texts if t).strip() or "（模型未返回文本）"
+        return "\n".join(t for t in texts if t).strip() or "（抱歉，我暂时无法处理这个请求，请稍后重试。）"
     return str(content)

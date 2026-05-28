@@ -1,0 +1,27 @@
+{
+  "trace_id": "afb9d340435547bd88a4c1eef3828067",
+  "created_at": "2026-05-26T22:07:02.217126+00:00",
+  "status": "success",
+  "query": "Summarize the document I just uploaded",
+  "session_id": "default",
+  "route": {
+    "decision": "rag",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-26T22:07:05.975548+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "Knowledge base unavailable",
+    "mode": "direct",
+    "latency_ms": 1.6763000166974962,
+    "rag_hit": false,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-26T22:07:05.978551+00:00"
+  }
+}

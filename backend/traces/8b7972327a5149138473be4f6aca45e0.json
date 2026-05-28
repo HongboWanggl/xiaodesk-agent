@@ -1,0 +1,27 @@
+{
+  "trace_id": "8b7972327a5149138473be4f6aca45e0",
+  "created_at": "2026-05-28T07:14:55.505904+00:00",
+  "status": "success",
+  "query": "给我解释一下二叉树的遍历方式",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-28T07:15:01.054819+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "二叉树的遍历主要有两种策略：深度优先（DFS）和广度优先（BFS）。\n\n**深度优先（DFS）三种顺序**（以根节点位置命名）：\n- **前序遍历**：根 → 左 → 右（先访问根）。\n- **中序遍历**：左 → 根 → 右（对于二叉搜索树，得到有序序列）。\n- **后序遍历**：左 → 右 → 根（常用于计算目录大小、删除树等，先处理子树）。\n\n**广度优先（BFS）**：\n- **层序遍历**：从上到下，从左到右逐层访问，利用队列实现。\n\n例如树：\n```\n    A\n   / \\\n  B   C\n / \\\nD   E\n```\n- 前序：A B D E C\n- 中序：D B E A C\n- 后序：D E B C A\n- 层序：A B C D E\n\n**Rust 实现简要说明**：通常定义 `Option<Rc<RefCell<TreeNode>>>` 类型的节点，DFS 递归实现，BFS 使用 `VecDeque` 做队列。",
+    "mode": "direct",
+    "latency_ms": 7382.254299998749,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-28T07:15:08.437351+00:00"
+  }
+}

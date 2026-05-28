@@ -1,0 +1,27 @@
+{
+  "trace_id": "db00a4a72d954762ae65f9731f305307",
+  "created_at": "2026-05-28T08:07:27.720079+00:00",
+  "status": "success",
+  "query": "什么是 Python 列表",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-28T08:07:31.784059+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "Python 列表是一种**有序、可变**的数据容器，可以存放任意类型的元素。\n\n核心特点：\n- **有序**：按插入顺序存储\n- **可变**：可以增删改元素\n- **可重复**：允许重复值\n- **动态**：自动扩缩容\n\n简单的例子：\n```python\nfruits = [\"apple\", \"banana\", \"cherry\"]\nprint(fruits[0])   # \"apple\"\nfruits.append(\"date\")  # 追加\n```\n\n不过你的偏好是使用 Rust 做后端开发，Rust 里对应的是 `Vec`：\n```rust\nlet mut fruits = vec![\"apple\", \"banana\", \"cherry\"];\nprintln!(\"{}\", fruits[0]);  // \"apple\"\nfruits.push(\"date\");        // 追加\n```\n\n有需要深入了解的方面吗？",
+    "mode": "direct",
+    "latency_ms": 11735.992999980226,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-28T08:07:43.520072+00:00"
+  }
+}

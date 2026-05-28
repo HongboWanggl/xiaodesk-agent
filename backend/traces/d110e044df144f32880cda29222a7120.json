@@ -1,0 +1,40 @@
+{
+  "trace_id": "d110e044df144f32880cda29222a7120",
+  "created_at": "2026-05-26T07:48:03.794258+00:00",
+  "status": "success",
+  "query": "列出backend目录",
+  "session_id": "default",
+  "route": {
+    "decision": "mcp_tool",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-26T07:48:05.163787+00:00"
+  },
+  "tools": {
+    "calls": [
+      {
+        "tool_name": "filesystem__directory_tree",
+        "input": {
+          "path": "C:\\Users\\19367\\Desktop\\XiaoDesk\\workspace\\backend"
+        },
+        "output": "ENOENT: no such file or directory, scandir 'C:\\Users\\19367\\Desktop\\XiaoDesk\\workspace\\backend'"
+      }
+    ],
+    "total_rounds": 0,
+    "started_at": "2026-05-26T07:48:07.118311+00:00",
+    "finished_at": "2026-05-26T07:48:10.773539+00:00"
+  },
+  "response": {
+    "answer": "`backend` 目录在 workspace 下不存在，让我看看 workspace 根目录有什么：",
+    "mode": "mcp_tool",
+    "latency_ms": 5607.356900000013,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-26T07:48:10.773539+00:00"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "trace_id": "2a8ef3f99e3943c79ba762763016b2f5",
+  "created_at": "2026-05-28T08:37:28.159562+00:00",
+  "status": "success",
+  "query": "Describe the CAP theorem and its implications for distributed systems",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-28T08:37:32.641965+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "**CAP 定理**（Brewer 定理）指出：分布式系统无法同时完全满足以下三个属性，只能三选二。\n\n- **一致性 (Consistency)**：所有节点同一时刻看到的数据完全一致。任何读操作返回最新的写结果。\n- **可用性 (Availability)**：每个非故障节点都能对请求返回非错误响应（即使可能不是最新数据）。\n- **分区容错性 (Partition Tolerance)**：系统在网络分区（节点间消息丢失或延迟）时仍能继续运行。\n\n### 实际含义\n网络分区在分布式环境中是不可避免的（交换机故障、断网等），因此**真正可选的只有 C 或 A**。一个系统要么是 CP（分区时放弃可用性），要么是 AP（分区时放弃强一致性）。\n\n| 类型 | 行为 | 典型系统 |\n|------|------|---------|\n| **CP** | 分区时阻塞写入或拒绝读取以保证数据一致 | ZooKeeper, etcd, HBase |\n| **AP** | 分区时允许读写可能不一致的副本，优先保证服务可用 | Cassandra, CouchDB, DynamoDB |\n\n### 对系统设计的影响\n- **必须根据业务选型**：金融账务优先一致性（CP），社交媒体动态优先可用性（AP）。\n- **没有纯 CA 的分布式系统**：真正的分布式必然面临网络问题，因此 CA 仅存在于单机或无分区假设下（不符合现实）。\n- **权衡是动态的**：许多系统提供可调的一致性级别（如 Quorum 读写），让你在一致性和延迟/可用性之间折中。\n- **最终一致性**：AP 系统常用 Eventual Consistency 补偿，通过反熵、读时修复等手段最终聚合数据。\n\n理解 CAP 能帮助你在设计微服务、数据库选型或实现分布式事务时，清醒地评估故障场景下的预期行为。",
+    "mode": "direct",
+    "latency_ms": 17860.572200035676,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-28T08:37:50.503295+00:00"
+  }
+}

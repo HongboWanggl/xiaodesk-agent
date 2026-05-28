@@ -1,0 +1,27 @@
+{
+  "trace_id": "ce713987a8f0404fa95c046387d5af5a",
+  "created_at": "2026-05-26T07:38:26.928655+00:00",
+  "status": "success",
+  "query": "Explain the concept of recursion in programming",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-26T07:38:28.407076+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "递归是函数调用自身来分解问题的编程技巧，必须包含**基准条件**（停止递归）和**递归步骤**。\n\n```rust\nfn factorial(n: u64) -> u64 {\n    if n <= 1 { 1 }           // 基准条件\n    else { n * factorial(n - 1) } // 递归步骤\n}\n\nfn main() {\n    println!(\"5! = {}\", factorial(5)); // 120\n}\n```\n\n核心思想：大问题拆成同类的小问题，直到可直接求解。",
+    "mode": "direct",
+    "latency_ms": 6334.334799990756,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-26T07:38:34.742902+00:00"
+  }
+}

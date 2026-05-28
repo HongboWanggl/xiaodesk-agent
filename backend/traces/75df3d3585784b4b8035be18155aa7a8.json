@@ -1,0 +1,27 @@
+{
+  "trace_id": "75df3d3585784b4b8035be18155aa7a8",
+  "created_at": "2026-05-28T08:08:21.027408+00:00",
+  "status": "success",
+  "query": "What's the difference between TCP and UDP",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-28T08:08:25.006024+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "TCP 面向连接，提供可靠、有序的数据传输（三次握手、重传），适用于需要数据完整性的场景，如网页、文件传输。  \nUDP 无连接，尽力而为交付，延迟低但不可靠，适用于实时应用，如视频通话、DNS。\n\n（若需要 Rust 示例，`std::net::TcpStream` 提供面向字节流，`std::net::UdpSocket` 是数据报文发送。）",
+    "mode": "direct",
+    "latency_ms": 12553.682700032368,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-28T08:08:37.560238+00:00"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "trace_id": "419eeb1dd79547bcbf00d1a469b14080",
+  "created_at": "2026-05-26T06:46:39.677018+00:00",
+  "status": "success",
+  "query": "知识库里关于部署的内容是什么",
+  "session_id": "default",
+  "route": {
+    "decision": "rag",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-26T06:46:41.020445+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "知识库里暂无部署相关的内容（检索为空）。如需部署指引，可补充文档后我再回答，或直接参考项目的 README 和环境变量配置自行部署。",
+    "mode": "rag",
+    "latency_ms": 5515.428700004122,
+    "rag_hit": true,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-26T06:46:46.538318+00:00"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "trace_id": "1c7dbc8992fa4ce8aea8d8f4457fd8f6",
+  "created_at": "2026-05-27T09:06:42.815677+00:00",
+  "status": "success",
+  "query": "有什么最新的科技新闻吗",
+  "session_id": "default",
+  "route": {
+    "decision": "agent",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-27T09:06:47.367989+00:00"
+  },
+  "tools": {
+    "calls": [
+      {
+        "tool_name": "search_web",
+        "input": {
+          "query": "2026年5月 最新科技新闻"
+        },
+        "output": "共 5 条结果：\n\n[1] 标题: 2026年5月11日最新科技新聞：人工智能創新、環境危機與創業界動盪 - Coaio\nURL: https://coaio.com/yue/news/2026/05/breaking-tech-news-on-may-11-2026-ai-innovations-environmental-crises-2poc\n摘要: # 2026年5月11日最新科技新聞：人工智能創新、環境危機與創業界動盪. ## 今日科技景觀簡介. 科技持續以迅雷不及掩耳之勢演變，2026年5月11日帶來一連串突破性進展、環境警告以及行業挫折。從遺傳繼承的細微之處，到最新的人工智能發展以及企業私隱爭議，本文匯集了塑造我們世界的關鍵故事。這些發展突顯創新的雙刃劍——承諾帶來效率和連繫，同時引發道德和環境關注。以人工智能為首的頭條新聞清楚顯示，自動化不僅是一種趨勢，而是商業和日常生活中的轉型力量。. ## 人工智能的擴展領域：語音技術和教育資源. 人工智能在科技新聞中依然佔據主導地位，相關故事強調其增長和挑戰。其中一個值得注意的發展是Wispr Flow在印度推出的語音人工智能，儘管面對語言障礙的複雜性，其採用速度已加速。這項創新針對多樣語言環境的用戶，將英語和印地語（Hinglish）融合，使語音互動更易於接觸。由於語音人工智能產品面對如多種口音和文化背景的準確性挑戰，Wispr Flow的做法突顯人工智能在新興市場 bridging 溝通差距的潛力。. 在相關方面，TechCrunch 發佈了一份全面的人工智能術語 glossary，旨在解釋常讓新手感到困惑的行話。術語如「hallucinations」（指人工智能產生看似合理但不正確的資訊）以及「fine-tuning」均獲詳細解釋，有助用戶在人工智能生態中導航。這資源相當及時，因為人工智能快速融入日常工具，需要公眾有更深入的了解。例如，glossary 指出人工智能模型基於龐大數據集訓練，如果未妥善管理，會導致偏差，強調在自動化技術中進行道德發展的必要性。. Nvidia 的積極投資進一步推動人工智能的勢頭。公司今年已承諾400億美元用於人工智能股權交易，鞏固其在生態中的關鍵角色。這筆資金支持像 OpenAI 一類的初創企業，加速可能革新從醫療到金融等行業的創新。此\n\n[2] 标题: 「2026年5月9日」科技AI资讯日报｜HackerNews精选+ 全球热点速递\nURL: https://juejin.cn/post/7637433660883763242\n摘要: 🔖 分类：AI与大模型 | 创业与投资 | 企业动态 | 政策与监管 | 技术产品 | 行业趋势 | 国内动态. 从 GPT-5.5 Instant 到 Claude 4.7，从 DeepSeek V4 到国产通义千问，2026 年 4-5 月成为全球大模型\"超级更新月\"。与此同时，商业化压力倒逼各家加速变现：ChatGPT 广告主平台 6 周实现 1 亿美元年化收入，豆包月费 68 元，DeepSeek 两天两次降价，百万 Token 仅 2 分钱。. 谷歌宣布向 Anthropic 投入最高 400 亿美元（100 亿美元立即到账），以 3800 亿美元估值入股。Anthropic 年化收入 ARR 已达 300 亿美元，同比暴涨 30 倍。此举被解读为\"谷歌放弃 Gemini 正面对垒，转而让 Claude 成为 TPU 最大买家\"的战略调整。. DeepSeek 已启动首轮融资，估值 450 亿美元，国家集成电路产业投资基金领投。此前腾讯、阿里已联合投资 18 亿美元，DeepSeek 估值约 200 亿美元。大模型独角兽赛道持续升温。. Anthropic 宣布与马斯克达成战略合作，Claude 系列模型限制全面解除，ARR 增速达 80 倍。据透露，Claude 已获准接入 xAI 基础设施，双方在算力和模型层展开深度整合。. Kimi（月之暗面）融资 20 亿美元进入收尾阶段**. AI 基础设施公司 IREN 宣布获得英伟达至多 21 亿美元投资，同时签署 34 亿美元 AI 云服务合同用于获取 Blackwell 处理器，目标是部署高达 5 吉瓦的算力集群。. 2026 前三月中国 AI 融资 88 起超 200 亿**. 苹果在 WWDC 2026 预览中宣布，计划在 iOS 27 中让用户自由选择 AI 模型。首批支持的第三方模型包括 Claude、G\n\n[3] 标题: 2026年5月25日全球AI人工智能五大焦點頭條：從「天花板突破」到 ...\nURL: https://www.marketersgo.com/uncategorized/202605/2026%E5%B9%B45%E6%9C%8825%E6%97%A5%E5%85%A8%E7%90%83ai%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E4%BA%94%E5%A4%A7%E7%84%A6%E9%BB%9E%E9%A0%AD%E6%A2%9D%EF%BC%9A%E5%BE%9E%E3%80%8C%E5%A4%A9%E8%8A%B1%E6%9D%BF\n摘要: （圖說：Philips Evnia 27M2N8800 採用 4K QD-OLED 面板，結合高更新率與沉浸式燈效設計，主打電競與娛樂雙重應用情境。圖片來源／Philips原廠提供）. ### Philips Evnia 27M2N8800新款顯示器　採4K QD-OLED、支援240Hz. ### 中材國際以創新建材思維亮相2025台北建材展　以金屬美學開啟居家新時代. ### 徵信社價位怎麼算？一篇看懂合理行情與安心委託的關鍵. 寵物展年末開跑！2025上聯台北國際寵物用品博覽會展出創新產品，開啟「毛孩冬日經濟」新風潮. ### 全球市場挑戰重重如何突圍？AI Agent為企業實現智慧轉型. ### 南向投資新熱點！電子大廠佈局馬來西亞. 【專訪】從深夜食堂到冷凍宅配：東引小吃店如何把「兒時的味道」裝進真空包？. ### 東引小吃店三地飄香 堅持用心打造每一碗好味道. 正宗馬祖味回歸！東引小吃店內湖店 6 月 5 日盛大開幕. ### 吃掉最醜的那隻青蛙！你一定會拖延，但該選的是「創造性拖延」. ### AI+視覺辨識，人臉辨識系統助力精實管理. ### 科技業行銷 | 解析 B2B Marketing Communication，找對職缺，商管、文組也能在科技業燃燒你的行銷熱情！. ### AI時代，我的專業還重要嗎？. Uber Eats 公布「Uber Eats 平台經濟影響力報告」，調查顯示平台持續為台灣外送經濟塑造出強勁的動能，並與台灣餐飲業共創雙贏。（Uber Eats 提供）. ### Uber Eats 為台灣外送生態圈創造新台幣 860 億經濟產值. 後疫情時代，中小企業至大企業面臨數位化、數位轉型的挑戰，從轉型策略開始佈局，實現數位轉型力刻不容緩，轉型策略需要重新規劃。. 從台灣製造業等傳統產業文章，吸收數位轉型知識，幫助企業思索布局方針，適應數位時\n\n[4] 标题: 2026年科技行业前瞻：AI、自动驾驶、机器人、世界模型 - YouTube\nURL: https://www.youtube.com/watch?v=lAy9RKQSi2U\n摘要: [Video 1](https://www.youtube.com/watch?v=lAy9RKQSi2U). [2026年科技行业前瞻：AI、自动驾驶、机器人、世界模型、美股...](https://www.youtube.com/watch?v=lAy9RKQSi2U). ![Image 4](https://www.youtube.com/watch?v=lAy9RKQSi2U). ![Image 6](https://www.youtube.com/watch?v=lAy9RKQSi2U). [1:59:30 【20260524 文茜兩小時不間斷】 | TVBS文茜的世界周報 TVBS Sisy's World News TVBS 文茜的世界周報 TVBS Sisy's World News 46K views • Streamed 8 hours ago Live Playlist ()Mix (50+)](https://www.youtube.com/watch?v=1_bxa0aqBi0)[1:03:37 谷歌AI的14年、Gemini翻身之战，与视觉理解模型：专访DeepMind前核心科学家Andrew Dai｜Neolabs特辑 硅谷101 121K views • 5 days ago Live Playlist ()Mix (50+)](https://www.youtube.com/watch?v=cqW_VWYbIcU)[1:33:25 硅谷101首场直播：万亿基建市场还是AI投资泡沫？硅谷101 126K views • Streamed 6 months ago Live Playlist ()Mix (50+)](https://www.youtube.com/watch?v=_AdW48HjadE)[31:23 A new Iran de\n\n[5] 标题: 2026十大科技趨勢預測！Wedbush：美股科技股將漲逾2成輝達股價 ...\nURL: https://tw.stock.yahoo.com/news/2026%E5%8D%81%E5%A4%A7%E7%A7%91%E6%8A%80%E8%B6%A8%E5%8B%A2%E9%A0%90%E6%B8%AC-wedbush-%E7%BE%8E%E8%82%A1%E7%A7%91%E6%8A%80%E8%82%A1%E5%B0%87%E6%BC%B2%E9%80%BE2%E6%88%90-%E8%BC%9D%E9%81%94%E8%82%A1%E5%83%B9%E4%B8%8A%E7%9C%8B275%E7%BE%8E%E5%85%83-141500826.html\n摘要: 美國投資機構Wedbush發布「2026年十大科技投資預測」，並預估2026年科技股將上漲超過2成，推測蘋果（Apple）會和Alphabet旗下Google展開有關Gemini的合作。由"
+      },
+      {
+        "tool_name": "search_web",
+        "input": {
+          "query": "tech news today May 2026"
+        },
+        "output": "共 5 条结果：\n\n[1] 标题: Top Tech News Today, May 26, 2026 - Tech Startups\nURL: https://techstartups.com/2026/05/26/top-tech-news-today-may-26-2026\n摘要: It's Tuesday, May 26, 2026, and technology is no longer moving in neat lanes. AI is colliding with healthcare, chip design, cybersecurity,\n\n[2] 标题: Top 5 Tech News | May 16, 2026 (Deep Dive) - YouTube\nURL: https://www.youtube.com/watch?v=n8Ic4KXhQr4\n摘要: The 5 most important tech and programming stories from the past week with deep analysis. #1 — Anthropic's Mythos raises trust and security\n\n[3] 标题: TechCrunch | Startup and Technology News\nURL: https://techcrunch.com\n摘要: Upcoming Events ; StrictlyVC Athens 2026. Athens May 27, 2026 ; VivaTech Innovation of the Year 2026. Paris June 17 – 20, 2026 ; StrictlyVC Los Angeles 2026. El\n\n[4] 标题: High Growth Tech Stocks To Watch In The US May 2026\nURL: https://finance.yahoo.com/sectors/technology/articles/high-growth-tech-stocks-watch-113835757.html\n摘要: The market in the United States has been flat over the last week but is up 27% over the past year, with earnings forecast to grow by 17%\n\n[5] 标题: 2026 Trends in Tech | S&P Global\nURL: https://www.spglobal.com/market-intelligence/en/news-insights/research/2026-trends-in-tech\n摘要: Explore the 2026 technology trends that will shape your industry with exclusive insights from 451 Research analysts."
+      }
+    ],
+    "total_rounds": 0,
+    "started_at": "2026-05-27T09:06:51.668097+00:00",
+    "finished_at": "2026-05-27T09:07:19.516667+00:00"
+  },
+  "response": {
+    "answer": "### Summary\n\n2026年5月科技圈聚焦 AI 大爆发：Nvidia 砸 400 亿美元投 AI 生态、GPT-5.5 / Claude 4.7 / DeepSeek V4 密集迭代、语音 AI 进军新兴市场，同时 AI 安全与信任议题升温。\n\n---\n\n### Evidence\n\n- **Nvidia 400 亿美元押注 AI**[1]：2026 年已承诺 400 亿美元用于 AI 股权交易，重点支持 OpenAI 等初创，加速医疗到金融的 AI 渗透。\n- **大模型军备竞赛**[2]：GPT-5.5 Instant、Claude 4.7、DeepSeek V4、通义千问等密集发布，2026 年大模型竞争白热化。\n- **语音 AI 落地印度**[1]：Wispr Flow 在印度推出语音 AI，攻克英语-印地语混合（Hinglish）场景，多口音、多文化背景准确率是关键挑战。\n- **Anthropic Mythos 亮相**[2-搜索结果2]：聚焦 AI 信任与安全，提升模型可解释性和可靠性。\n- **AI 跨界融合加速**[1-搜索结果1]：AI 与医疗、芯片设计、网络安全深度交织，不再局限于单一赛道。\n- **TechCrunch 发布 AI 术语表**[1]：面向大众解释 hallucination（幻觉）、fine-tuning（微调）等概念，降低 AI 认知门槛。\n\n---\n\n### Final Answer\n\n2026 年 5 月的科技新闻几乎被 AI 霸榜，几个看点：\n\n**💰 资本层面** — Nvidia 今年已砸出 400 亿美元做 AI 股权投资，重点扶持 OpenAI 等公司，芯片巨头正在把自己变成 AI 生态的「中央银行」。\n\n**🤖 模型竞赛** — OpenAI 的 GPT-5.5 Instant、Anthropic 的 Claude 4.7、DeepSeek V4、阿里通义千问……各家都在抢发新模型，迭代速度前所未有。\n\n**🌍 落地信号** — Wispr Flow 在印度推语音 AI，专门解决「Hinglish」这种混合语言场景。语音交互在多语言、多口音市场的真正落地，意味着 AI 正在走出英语世界。\n\n**🛡️ 安全议题** — Anthropic 发布 Mythos 项目，业界对 AI 可信度、幻觉问题的关注持续升温。\n\n总的来说，2026 年 5 月的科技主旋律是：**钱、模型、落地、安全**，四条线齐头并进。想深入了解某一条可以告诉我。",
+    "mode": "agent",
+    "latency_ms": 32147.9392000183,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 18027,
+      "completion_tokens": 1567,
+      "total_tokens": 19594
+    },
+    "timestamp": "2026-05-27T09:07:19.516667+00:00"
+  }
+}

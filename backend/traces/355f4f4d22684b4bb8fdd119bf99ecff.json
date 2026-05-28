@@ -1,0 +1,27 @@
+{
+  "trace_id": "355f4f4d22684b4bb8fdd119bf99ecff",
+  "created_at": "2026-05-26T07:39:06.851165+00:00",
+  "status": "success",
+  "query": "Who are you and what can you do",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-26T07:39:08.378426+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "我是 **XiaoDesk**，你的桌面智能助手。我能做这些：\n\n- 💬 **问答对话**：技术问题、概念解释、代码编写（偏好 Rust）\n- 🔍 **网络搜索**：帮你查最新信息\n- 📂 **文件操作**：在 workspace 目录下读写、编辑文件\n- 💻 **执行命令**：运行 shell 命令\n- 📦 **Git 管理**：查看状态、日志\n- 🌐 **打开网页**：在浏览器中打开链接\n- 🧠 **知识库检索**：对上传的文档做语义搜索\n- 💾 **记忆管理**：记住偏好和对话事实，越用越贴心\n\n直接告诉我你需要什么，我会用最简洁的方式搞定。",
+    "mode": "direct",
+    "latency_ms": 9844.174900004873,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-26T07:39:18.225223+00:00"
+  }
+}

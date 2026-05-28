@@ -1,0 +1,27 @@
+{
+  "trace_id": "d99f51c1d48044bf8ebd3d8b15566488",
+  "created_at": "2026-05-26T07:38:53.477121+00:00",
+  "status": "success",
+  "query": "给我解释一下二叉树的遍历方式",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-26T07:38:54.638488+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "二叉树的遍历方式主要分**深度优先**（DFS）和**广度优先**（BFS）。\n\n### 深度优先遍历（前序、中序、后序）\n- **前序**：根 → 左 → 右\n- **中序**：左 → 根 → 右（对二叉搜索树得到有序序列）\n- **后序**：左 → 右 → 根（常用于删除树）\n\n### 广度优先遍历（层序）\n- **层序**：从上到下，每层从左到右（借助队列）\n\nRust 示例（递归实现前序，迭代实现层序）：\n```rust\nuse std::rc::Rc;\nuse std::cell::RefCell;\nuse std::collections::VecDeque;\n\ntype Node = Option<Rc<RefCell<TreeNode>>>;\n\n#[derive(Debug)]\nstruct TreeNode {\n    val: i32,\n    left: Node,\n    right: Node,\n}\n\n// 递归前序遍历\nfn preorder(root: &Node) -> Vec<i32> {\n    let mut res = vec![];\n    if let Some(node) = root {\n        let node = node.borrow();\n        res.push(node.val);\n        res.extend(preorder(&node.left));\n        res.extend(preorder(&node.right));\n    }\n    res\n}\n\n// 层序遍历（BFS）\nfn level_order(root: &Node) -> Vec<Vec<i32>> {\n    let mut res = vec![];\n    let mut queue = VecDeque::new();\n    if let Some(r) = root {\n        queue.push_back(r.clone());\n    }\n    while !queue.is_empty() {\n        let level_size = queue.len();\n        let mut level = vec![];\n        for _ in 0..level_size {\n            if let Some(node) = queue.pop_front() {\n                let node = node.borrow();\n                level.push(node.val);\n                if let Some(left) = &node.left {\n                    queue.push_back(left.clone());\n                }\n                if let Some(right) = &node.right {\n                    queue.push_back(right.clone());\n                }\n            }\n        }\n        res.push(level);\n    }\n    res\n}\n```\n\n中序、后序递归形式类似，只需调整 `res.push` 和递归子节点的顺序。",
+    "mode": "direct",
+    "latency_ms": 12184.21639999724,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-26T07:39:06.824507+00:00"
+  }
+}

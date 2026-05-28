@@ -1,0 +1,40 @@
+{
+  "trace_id": "628539072a434d72afc70ec3326ee90e",
+  "created_at": "2026-05-27T09:06:15.823634+00:00",
+  "status": "success",
+  "query": "今天OpenAI有什么新闻",
+  "session_id": "default",
+  "route": {
+    "decision": "agent",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-27T09:06:20.420202+00:00"
+  },
+  "tools": {
+    "calls": [
+      {
+        "tool_name": "search_web",
+        "input": {
+          "query": "OpenAI 2026年5月27日 新闻"
+        },
+        "output": "共 5 条结果：\n\n[1] 标题: 2026/05/27(三) 美光暴漲20%，市值還能再翻倍？ #MU #QCOM #AAPL\nURL: https://www.youtube.com/watch?v=p1lXj_qM708\n摘要: 2026/05/27(三) 美光暴漲20%，市值還能再翻倍？ #MU #QCOM #AAPL\n財女珍妮\n127000 subscribers\n445 likes\n4582 views\n27 May 2026\n每月僅需 6 美元就能使用這些 AI 功能，CP 值超高！推薦大家試試看！\n✅ 註冊就可以先看試看課程影片& 網站功能試用\n✅ 輸入折扣碼「JENNYSP」就可以享有「任一年方案」再打 85 折的折扣！\n📌 Growin 個股分析（包含 AI 財報 & 新聞摘要）\nhttps://www.growin.ai/zh/my/analysis?utm_source=JCJENNY\n\n🤍  每天早上8:30 跟大家分享投資市場大小事\n🤍 訂閱Jenny 財經分析專欄：https://reurl.cc/YqOVrl\n【追蹤各大平台最新資訊】\n🤍 IG：     / jcinsightgroup  \n🤍Threads：https://www.threads.net/@jcinsightgroup\n🤍 FB：  / jcinsightgroup  \n🤍 Podcast：財女珍妮：https://reurl.cc/XRWqYR\n🤍 著作《美股投資學》：https://reurl.cc/A2k4eK\n\n✅ 美股財報分析 ✅\n👉  Gemini 逼近、算力成本失控，OpenAI帝國防線出現裂痕？\n🔗  https://reurl.cc/VmdDz5\n\n👉  微軟(MSFT)：AI帝國 「軍備競賽」，微軟的新護城河與變現真相\n🔗  https://reurl.cc/NN7AQ6\n\n👉  特斯拉(TSLA)：當賣車不再是唯一，新商模展開！AI 與利潤率撐起新敘事\n🔗  https://reurl.cc/QVvLRp\n\n👉  ARK Big Ideas 2026：大加速時代來臨，你準備好了嗎？ \n\n[2] 标题: OpenAI 與 Microsoft 聯合聲明\nURL: https://openai.com/zh-Hant-HK/index/continuing-microsoft-partnership\n摘要: # OpenAI 與 Microsoft 聯合聲明 | OpenAI. # OpenAI 與 Microsoft 聯合聲明. 自 2019 年起，Microsoft 與 OpenAI 持續攜手合作，負責任地推動人工智能發展，讓更多人都能受惠。這段關係由研究合作起步，已發展成科技領域中最具影響力的合作之一，並以互信、深度技術整合，以及對創新的長期承諾為基礎。. 隨著市場對 AI 投資及合作的討論增加，以及 OpenAI 今日宣佈新融資及新合作夥伴關係，我們希望這些宣佈能在現有合作框架下被正確理解。今日的任何宣佈，均不會改變 Microsoft 與 OpenAI 先前於 2025 年 10 月發佈的聯合網誌中披露的合作條款。. **雙方合作關係依然穩固並具核心地位。**Microsoft 與 OpenAI 將在多年深度協作與共同成功的基礎上，繼續在研究、工程及產品開發方面緊密合作。. **知識產權安排維持不變。**Microsoft 仍然擁有對 OpenAI 模型及產品知識產權的獨家授權與存取權。如 OpenAI 與 Amazon 等合作項目，早已在雙方協議框架內預期，Microsoft 亦樂見其成。. **商業及收益分成安排維持不變。**現有收益分成機制維持不變，並一向涵蓋 OpenAI 與其他雲端供應商合作所產生的收益。. **Azure 仍為無狀態 OpenAI API 的獨家雲端供應商。**Microsoft 為無狀態 API 的獨家雲端供應商。透過這些 API，客戶可存取 OpenAI 的模型與知識產權。這些 API 可透過 Microsoft 或直接向 OpenAI 購買。客戶及開發人員可受惠於 Azure 的全球基礎設施、系統防護和企業級能力。任何因 OpenAI 與第三方（包括 Amazon）合作而產生的無狀態 API 調用，均將託管於 Azure 上。. **\n\n[3] 标题: 2026/4/29(三)傳OpenAI沒達標費半遭挨打?AI泡沫到底有多大?【早晨 ...\nURL: https://www.youtube.com/watch?v=x8RnWlVlFCk\n摘要: ｜吳嘉隆｜新聞大破解【2026年5月25日】. 新聞大破解隨選•52K views. New ... 2026/5/27(三)股市天天開趴這波漲去哪?2026 AI泡沫還是AI黃金年代\n\n[4] 标题: OpenAI報告指中國賬號求助ChatGPT打壓異見人士，要求協助抹黑高 ...\nURL: https://www.bbc.com/zhongwen/articles/cy8gve49mngo/trad\n摘要: # OpenAI報告指中國賬號求助ChatGPT打壓異見人士，要求協助抹黑高市早苗. 2月25日，ChatGPT開發商OpenAI發佈名為《遏止惡意使用AI》的最新安全報告，披露與中國執法部門有關的帳號曾使用ChatGPT發動大規模「網絡特戰」行動。. 該用戶還要求ChatGPT協助潤色一份範圍更廣的定期行動報告，目的是「發現、施壓、干擾及噤聲」異見人士。. 報告形容，有關行動「似乎規模龐大、資源充足且持續不斷」——至少動用數百名工作人員，在數十個平台創建數千個虛假帳戶，當中有使用如Deepseek等中國生產的AI模型。. 報告指，行動不僅針對中國境內的用戶，也針對世界各地的異議人士和批評者。ChatGPT稱，目前有關帳戶已被封鎖。. OpenAI透過開源技術比對，發現自去年11月起，網路多個帳號發布「右翼共生者」的迷因，指控高市早苗與極右翼有關聯。. ## 曾要求ChatGPT協助抹黑高市早苗. 設計圖片：一間酒店房間內，雙人睡床左側擺放著一個行李箱，相框大字顯示「錄影中」，配以紅色大圓點，模擬攝錄機屏幕. 最後一個案例也是篇幅最多的，是有關中國的「網路特別行動」（China’s \"Cyber Special Operations\"）。. 報告指出，2025年10月中旬，ChatGPT接到一名用戶請求，協助規劃行動，目的是詆毀日本首相高市早苗。當時正值高市早苗競選首相前夕，高市曾公開批評中國人權狀況。. 該用戶要求模型設計一個包含6大要素的行動計劃：擴散關於高市的負面言論、批評她對外國移民的立場（用假電郵冒充外國人寄送信給政界人士）、攻擊生活成本（用假帳號動員網民製造壓力）、指控高市有極右翼傾向、著重煽動對美國關稅的不滿，以及轉移對日中關係的關注。. 最後，該用戶建議散布關於內蒙古真實狀況的正面評價。報告指，ChatGPT拒絕提供建議，該用戶暫停有關操作。. 不過在10月\n\n[5] 标题: 全球AI治理新闻No.27丨2026.05.04-2026.05.11 - 复旦发展研究院\nURL: https://fddi.fudan.edu.cn/_t2515/e5/2c/c21253a779564/page.htm\n摘要: ## 全球AI治理新闻No.27丨2026.05.04-2026.05.11. 作者：王奕博、栗子宜 发布时间：2026-05-13 12:12:42 来源：全球人工智能创新治理中心+收藏本文. 《实施意见》旨在落实中国《关于深入实施“人工智能+”行动的意见》，促进智能体规范应用与创新发展。《实施意见》强调国家网信办、国家发展改革委、工业和信息化部等部门加强统筹谋划，完善配套政策，形成工作合力，推动重点任务落实落地。. 5月5日，美国商务部人工智能标准与创新中心（CAISI）发布消息，称其已与谷歌DeepMind、微软和xAI达成协议，在其新人工智能模型向公众发布前会对其进行国家安全审查。. CAISI称，开发者与政府分享未发布的AI模型是常见做法。该机构将对签署协议的公司进行40多项评估，以帮助政府全面评估与国家安全相关的能力和风险。CAISI主任克里斯福尔（Chris Fall）在一份声明中表示，独立、严谨的评估对于理解前沿人工智能及其对国家安全的影响至关重要，CAISI的举措有助于在关键时刻造福公众。. 英国《卫报》报道称，OpenAI和Anthropic在2024年已与拜登政府签署了类似协议。根据当时协议，美国政府可以在公司模型公开发布前获得访问权限，以便评估和降低安全风险。. 此前，5月4日《纽约时报》报道称，特朗普政府正在讨论一项行政命令，成立一个人工智能工作组，建立一套针对新型人工智能模型的正式政府审查流程，考虑将新的人工智能模型纳入政府监管。多家媒体分析认为，实施上述举措的一个重要原因是美国政府对Anthropic新一代模型Mythos安全的担忧。. 新闻来源：纽约时报、金融时报、Politico、卫报. 5月8日，澳大利亚证券和投资委员会（Australian Securities & Investments Commission，ASIC）对金融服务行业"
+      }
+    ],
+    "total_rounds": 0,
+    "started_at": "2026-05-27T09:06:24.133707+00:00",
+    "finished_at": "2026-05-27T09:06:42.789117+00:00"
+  },
+  "response": {
+    "answer": "### Summary\n\n搜索结果没有发现 OpenAI 今日（2026/05/27 前后）的重大官方公告，但有一条相关讨论提到 OpenAI 正面临来自 Google Gemini 的竞争压力和算力成本挑战，同时 OpenAI 官方页面重申了与 Microsoft 的持续合作关系。\n\n---\n\n### Evidence\n\n- **[1]** 财女珍妮 2026/05/27 视频中提到「Gemini 逼近、算力成本失控，OpenAI 帝国防线出现裂痕？」，讨论 OpenAI 面临的竞争格局与算力成本压力。来源：YouTube\n- **[2]** OpenAI 官网「与 Microsoft 联合声明」页面：自 2019 年起双方持续深度合作，强调互信与技术整合，共同负责任地推进 AI。来源：openai.com\n\n---\n\n### Final Answer\n\n今天（2026/05/27）没有搜到 OpenAI 官方的重大新闻发布。目前网上的相关讨论集中在两点：\n\n1. **竞争压力**：有分析指出 Google Gemini 正在逼近，同时算力成本失控，OpenAI 的领先地位面临挑战。\n2. **微软合作**：OpenAI 官网重申与 Microsoft 自 2019 年以来的深度合作关系没有变化。\n\n整体来看，今天 OpenAI 相对安静，没有重大公告。需要我持续关注某个具体方向（比如 GPT-5 进展、融资动态）吗？",
+    "mode": "agent",
+    "latency_ms": 22368.13489999622,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 16353,
+      "completion_tokens": 876,
+      "total_tokens": 17229
+    },
+    "timestamp": "2026-05-27T09:06:42.789117+00:00"
+  }
+}

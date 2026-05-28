@@ -1,0 +1,27 @@
+{
+  "trace_id": "9abd5ab9ac774c09a27343a8bac0bf2f",
+  "created_at": "2026-05-28T02:32:59.996802+00:00",
+  "status": "success",
+  "query": "What does my uploaded file say about the architecture",
+  "session_id": "default",
+  "route": {
+    "decision": "rag",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-28T02:33:05.590323+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "根据检索到的你上传的文件内容（近代史纲要复习笔记），**完全没有提到任何关于架构（architecture）的内容**。该笔记仅涵盖以下主题：\n\n- 名词解释答题范式（某年某月某人做某事 + 意义）\n- 论述题与“如何认识”类题目的答题框架\n- 近代史知识点，如《南京条约》、中体西用、京师同文馆、留美幼童、公车上书、《马关条约》、《天演论》等\n\n没有涉及软件架构、系统设计或任何技术性“架构”相关描述。如果你指的是 XiaoDesk 项目的架构，这部分信息不存在于当前上传的文件中。需要我为你分析项目目录中的架构设计吗？",
+    "mode": "rag",
+    "latency_ms": 6682.745900005102,
+    "rag_hit": true,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-28T02:33:12.273929+00:00"
+  }
+}

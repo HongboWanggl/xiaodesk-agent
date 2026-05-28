@@ -1,0 +1,27 @@
+{
+  "trace_id": "87df866c49f74a07a2e092ebd33a2ea7",
+  "created_at": "2026-05-27T09:03:04.062990+00:00",
+  "status": "success",
+  "query": "Explain the concept of recursion in programming",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-27T09:03:08.746834+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "递归是一种在函数内部调用自身的编程技巧。它通常用于解决可分解为更小同类问题的任务，核心是两点：\n\n- **基准情形（停止条件）**：防止无限递归。\n- **递归步骤**：把问题缩小后调用自身。\n\n以阶乘为例（Rust）：\n\n```rust\nfn factorial(n: u64) -> u64 {\n    if n <= 1 {\n        1   // 基准情形\n    } else {\n        n * factorial(n - 1)   // 递归步骤\n    }\n}\n```\n\n递归简洁地表达了分治思想，但需注意栈溢出风险，深层递归可改用循环或尾递归优化。有具体场景需要深入吗？",
+    "mode": "direct",
+    "latency_ms": 8317.660399974557,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-27T09:03:17.065356+00:00"
+  }
+}

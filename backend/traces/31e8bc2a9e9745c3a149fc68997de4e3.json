@@ -1,0 +1,27 @@
+{
+  "trace_id": "31e8bc2a9e9745c3a149fc68997de4e3",
+  "created_at": "2026-05-28T07:18:00.397634+00:00",
+  "status": "success",
+  "query": "Based on the knowledge base and my code, suggest optimizations",
+  "session_id": "default",
+  "route": {
+    "decision": "rag",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-28T07:18:05.670870+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "当前对话中没有提供任何代码，也没有指定要参考的知识库。无法给出具体优化建议。\n\n请把需要优化的代码贴出来，同时说明你希望参考的知识库（例如文档、设计规范、数据库 schema 等），我会结合 Rust 特性帮你分析性能瓶颈并给出改进方案。",
+    "mode": "rag",
+    "latency_ms": 5579.683999996632,
+    "rag_hit": true,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-28T07:18:11.250784+00:00"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "trace_id": "630bb71547c7424582bccbc1942d6b99",
+  "created_at": "2026-05-26T22:13:07.075495+00:00",
+  "status": "success",
+  "query": "执行命令 echo test",
+  "session_id": "default",
+  "route": {
+    "decision": "agent",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-26T22:13:11.129879+00:00"
+  },
+  "tools": {
+    "calls": [
+      {
+        "tool_name": "shell__run_shell_command",
+        "input": {
+          "command": "echo test"
+        },
+        "output": "test\n'DOSKEY' �����ڲ����ⲿ���Ҳ���ǿ����еĳ���\n���������ļ���"
+      }
+    ],
+    "total_rounds": 0,
+    "started_at": "2026-05-26T22:13:11.949808+00:00",
+    "finished_at": "2026-05-26T22:13:15.479258+00:00"
+  },
+  "response": {
+    "answer": "命令执行成功，输出为：\n\n```\ntest\n```\n\n后面的乱码是 Windows 终端自带的 DOSKEY 加载提示（编码问题），不影响结果。",
+    "mode": "agent",
+    "latency_ms": 4349.031699995976,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 14841,
+      "completion_tokens": 215,
+      "total_tokens": 15056
+    },
+    "timestamp": "2026-05-26T22:13:15.479258+00:00"
+  }
+}

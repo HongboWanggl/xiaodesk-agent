@@ -1,0 +1,27 @@
+{
+  "trace_id": "24c816b92641497ab8bfc844018e2eff",
+  "created_at": "2026-05-27T03:20:25.138096+00:00",
+  "status": "success",
+  "query": "Hi, what can you help me with",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-27T03:20:32.792993+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "你好！我可以帮你解答技术问题、提供 Rust 后端开发建议、讨论系统架构设计，或者处理与项目 XiaoDesk 相关的任务。有什么需要？",
+    "mode": "direct",
+    "latency_ms": 2983.257199986838,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-27T03:20:35.777354+00:00"
+  }
+}

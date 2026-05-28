@@ -1,0 +1,49 @@
+{
+  "trace_id": "34018a8459334169bbb060f1bc9b0f7b",
+  "created_at": "2026-05-27T03:26:05.368045+00:00",
+  "status": "success",
+  "query": "读取 workspace 目录中 README 文件的内容（若存在）",
+  "session_id": "default",
+  "route": {
+    "decision": "agent",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-27T03:26:09.722536+00:00"
+  },
+  "tools": {
+    "calls": [
+      {
+        "tool_name": "filesystem__search_files",
+        "input": {
+          "pattern": "README*",
+          "path": "."
+        },
+        "output": "Access denied - path outside allowed directories: C:\\Users\\19367\\Desktop\\XiaoDesk not in C:\\Users\\19367\\Desktop\\XiaoDesk\\workspace"
+      },
+      {
+        "tool_name": "filesystem__search_files",
+        "input": {
+          "pattern": "README*",
+          "path": "workspace"
+        },
+        "output": "No matches found"
+      }
+    ],
+    "total_rounds": 0,
+    "started_at": "2026-05-27T03:26:10.758168+00:00",
+    "finished_at": "2026-05-27T03:26:17.215555+00:00"
+  },
+  "response": {
+    "answer": "让我再确认一下 workspace 目录的实际内容：",
+    "mode": "agent",
+    "latency_ms": 7492.370899999514,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 18602,
+      "completion_tokens": 321,
+      "total_tokens": 18923
+    },
+    "timestamp": "2026-05-27T03:26:17.215555+00:00"
+  }
+}

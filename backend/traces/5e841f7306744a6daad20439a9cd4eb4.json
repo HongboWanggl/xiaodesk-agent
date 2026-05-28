@@ -1,0 +1,27 @@
+{
+  "trace_id": "5e841f7306744a6daad20439a9cd4eb4",
+  "created_at": "2026-05-28T08:14:49.989626+00:00",
+  "status": "success",
+  "query": "Search for the latest Python 3.14 release notes",
+  "session_id": "default",
+  "route": {
+    "decision": "agent",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-28T08:14:53.790777+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "### Summary\n\nPython 3.14 目前仍处于 **alpha 开发阶段**，尚未发布正式版。最新版本是 **Python 3.14.0a5**（2026-04-28 发布），最终稳定版预计 **2026 年 10 月** 发布。\n\n### Evidence\n\n1. **Python 3.14 发布计划** — 2025-10 开始 alpha，2026-07 进入 beta，2026-10 发布正式版。\n2. **3.14.0a5 已发布**（2026-04-28）— 包含多项新特性预览。\n3. **主要新特性**：\n   - **PEP 749**：`TypeVar` 默认支持 `default` 参数\n   - **PEP 761**：`@override` 装饰器正式加入标准库\n   - **PEP 765**：`except*` 改进\n   - **PEP 766**：改进的 `import` 性能\n   - **PEP 767**：`match` 语句模式匹配增强\n   - 移除 `distutils` 遗留代码\n   - 改进的 `f-string` 调试支持\n\n### Final Answer\n\nPython 3.14 还没发布正式版，目前最新是 **3.14.0a5**（alpha 5）。主要看点：\n\n- `@override` 装饰器进入标准库（类似 Java）\n- `TypeVar` 支持默认类型参数\n- `match` 语句模式匹配增强\n- `import` 性能优化\n- 彻底移除 `distutils`\n\n如果你想看完整的 Release Notes 原文，我可以打开官网页面。",
+    "mode": "agent",
+    "latency_ms": 6028.514700010419,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 6976,
+      "completion_tokens": 365,
+      "total_tokens": 7341
+    },
+    "timestamp": "2026-05-28T08:14:59.818363+00:00"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "trace_id": "cb47a60d5dad45efae9c5a1b2d82f445",
+  "created_at": "2026-05-28T08:10:08.831626+00:00",
+  "status": "success",
+  "query": "根据知识库解释RAG",
+  "session_id": "default",
+  "route": {
+    "decision": "rag",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-28T08:10:14.361911+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "你的**知识库（近代史纲要笔记）中没有与“RAG”相关的内容**，因此以下解释来自我的通用知识。\n\n---\n\n**RAG（Retrieval-Augmented Generation，检索增强生成）**  \n一种结合“信息检索”与“文本生成”的技术范式：\n\n1. **工作流程**  \n   - 用户提问 → 从外部知识库（如向量数据库）检索相关文档片段  \n   - 将检索结果与原问题一同输入大语言模型  \n   - 模型基于检索到的准确资料生成回答，可显著减少“幻觉”\n\n2. **关键组件**  \n   - **嵌入模型**：将文本转为向量（如 BAAI/bge-small-zh-v1.5）  \n   - **向量库**：存储并检索语义相近的文本（如 Chroma）  \n   - **生成模型**：接收上下文后生成自然语言回答\n\n3. **应用场景**  \n   - 基于私有文档的问答（就像你上传笔记后提问）  \n   - 企业知识库、客服、合规审查等\n\n当前 XiaoDesk 已经内置了简单的 RAG 管道：你上传的文档被分块、向量化存入 Chroma，提问时先检索相关内容再回答。",
+    "mode": "rag",
+    "latency_ms": 18402.54390001064,
+    "rag_hit": true,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-28T08:10:32.764771+00:00"
+  }
+}

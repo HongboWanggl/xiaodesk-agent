@@ -1,0 +1,27 @@
+{
+  "trace_id": "0a9a8d9570e1482582e270014bde610c",
+  "created_at": "2026-05-28T03:26:17.861796+00:00",
+  "status": "success",
+  "query": "How do you handle context and memory in conversations",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-28T03:26:22.817607+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "在对话中，我通过 **短期上下文窗口 + 长期记忆存储** 两层处理：\n\n1. **短期上下文**  \n   - `backend/memory/conversation.py` 管理当前会话的历史消息列表（保留最近 N 轮对话），直接拼入 LLM 的 prompt 中，确保回答能连续。  \n   - 上下文窗口由 `backend/rag/prompt.py` 中的 LCEL 链自动组装，无需显式检索。\n\n2. **长期记忆**  \n   - `backend/memory/sqlite_store.py` 持久化 hot（热记忆 2903 条）和 warm（温记忆 64 条）数据。  \n   - `backend/memory/vector_memory.py` 将重要事实向量化，通过相似度检索相关记忆。  \n   - `backend/memory/context_builder.py` 从 SQLite 和向量记忆中按需提取与当前话题相关的历史事实，注入 prompt。\n\n3. **自动提取**  \n   `backend/memory/async_extractor.py` 在后台异步扫描对话，自动将结构化事实存入记忆库，下次提问时即可召回。\n\n简言之：**当前会话靠消息列表循环；跨会话的记忆靠 SQLite + 向量检索按需补充**，既不消耗大量 token，又能记住你的偏好和重要信息。",
+    "mode": "direct",
+    "latency_ms": 9917.182500008494,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-28T03:26:32.735704+00:00"
+  }
+}

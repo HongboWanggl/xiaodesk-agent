@@ -73,7 +73,7 @@ def build_direct_response(
     latency_ms: float = 0.0,
     rag_hit: bool | None = None,
 ) -> AgentResponse:
-    text = (answer or "").strip() or "（模型未返回文本）"
+    text = (answer or "").strip() or "抱歉，我暂时无法处理这个请求，请稍后重试。"
     return AgentResponse(
         mode=mode,
         answer=text,
@@ -95,7 +95,7 @@ def build_rag_response(
     latency_ms: float = 0.0,
     rag_hit: bool | None = True,
 ) -> AgentResponse:
-    text = (answer or "").strip() or "（模型未返回文本）"
+    text = (answer or "").strip() or "抱歉，我暂时无法处理这个请求，请稍后重试。"
     sections: list[ResponseSection] = []
     if retrieved_chunks:
         sections.append(
@@ -132,7 +132,7 @@ def build_tool_response(
     Agent / MCP 路由出站：仅向客户端暴露最终自然语言 answer，不泄露 tool_calls。
     """
     raw = (answer or "").strip()
-    text = sanitize_agent_answer(raw) or raw or "（模型未返回文本）"
+    text = sanitize_agent_answer(raw) or raw or "抱歉，我暂时无法处理这个请求，请稍后重试。"
     return AgentResponse(
         mode=mode,
         answer=text,

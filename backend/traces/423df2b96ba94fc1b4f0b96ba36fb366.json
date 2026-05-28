@@ -1,0 +1,40 @@
+{
+  "trace_id": "423df2b96ba94fc1b4f0b96ba36fb366",
+  "created_at": "2026-05-28T07:36:23.567860+00:00",
+  "status": "success",
+  "query": "帮我看下 workspace 下面有什么文件",
+  "session_id": "default",
+  "route": {
+    "decision": "agent",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-28T07:36:28.653067+00:00"
+  },
+  "tools": {
+    "calls": [
+      {
+        "tool_name": "filesystem__list_directory",
+        "input": {
+          "path": "C:\\Users\\19367\\Desktop\\XiaoDesk\\workspace"
+        },
+        "output": "[DIR] data\n[FILE] package-lock.json\n[FILE] report.txt\n[FILE] sales.csv\n[DIR] skills\n[DIR] test\n[FILE] testt.txt\n[FILE] test_hello.txt"
+      }
+    ],
+    "total_rounds": 0,
+    "started_at": "2026-05-28T07:36:29.916086+00:00",
+    "finished_at": "2026-05-28T07:36:37.080808+00:00"
+  },
+  "response": {
+    "answer": "**已调用工具：** `filesystem__list_directory`（workspace 根目录）\n\nWorkspace 下共有 3 个目录和 5 个文件：\n\n### 📁 目录\n- `data/`\n- `skills/`\n- `test/`\n\n### 📄 文件\n- `package-lock.json`\n- `report.txt`\n- `sales.csv`\n- `testt.txt`\n- `test_hello.txt`\n\n需要我查看某个文件的内容，或者做什么操作？",
+    "mode": "agent",
+    "latency_ms": 8428.255099977832,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 19597,
+      "completion_tokens": 405,
+      "total_tokens": 20002
+    },
+    "timestamp": "2026-05-28T07:36:37.080808+00:00"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "trace_id": "aa4686ef8392467abedffae44f369c77",
+  "created_at": "2026-05-28T07:25:21.085602+00:00",
+  "status": "success",
+  "query": "今天股市行情怎么样",
+  "session_id": "default",
+  "route": {
+    "decision": "agent",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-28T07:25:26.749240+00:00"
+  },
+  "tools": {
+    "calls": [
+      {
+        "tool_name": "get_system_status",
+        "input": {},
+        "output": "本地时间: 2026-05-28 15:25:28 中国标准时间\n操作系统: Windows 10 (10.0.26200)\n机器类型: AMD64\nPython: 3.10.11\n主机名: Hambobo\nCPU 使用率: 0.5%\n内存: 87.3% 已用 (13GB / 15GB)\n磁盘: 57.0% 已用 (214GB 可用)"
+      },
+      {
+        "tool_name": "search_web",
+        "input": {
+          "query": "2026年5月28日 A股 股市行情"
+        },
+        "output": "共 5 条结果：\n\n[1] 标题: 上证指数 (000001)_股票行情_走势图—东方财富网\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Fquote.eastmoney.com%2FZS000001.html&amp;rut=8d6780c2ce95a4938199ca52f449913ad23138f1677bacf874309894acbca328\n摘要: 23:33:37 | 5月26日晚，长虹美菱（000521）发布公告，为答谢广大股东长期以来对公司的支持与陪伴，同时让股东体验到公司的新产品和服务，公司将举办&quot;长虹美菱股东感恩回馈活动&quot;。公告指出，2026年2月3日下午收市时，在中国证券登记结算有限责任公司深圳分公司登记在册的公司全体股东；凡于本 ...\n\n[2] 标题: 上证指数历史数据：指数历史行情，走势图_英为财情\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Fcn.investing.com%2Findices%2Fshanghai%2Dcomposite%2Dhistorical%2Ddata&amp;rut=5631ad3d917e84e78729eef28911c5ce94af63d20b6c7b74e86078da4db71c1c\n摘要: 上证指数历史数据包括近期和往年上证综合指数的历史行情，每日交易价格点数和指数涨跌走势图表。选择日期范围，可按每日、每周或每月周期查看上证指数的收盘价、开盘价、最高价、最低价、价格变动以及涨跌幅。 2026年 ...\n\n[3] 标题: 归档历史行情 - 深圳证券交易所\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Fwww.szse.cn%2Fmarket%2Ftrend%2Farchive%2Findex.html&amp;rut=5cafffda48ea3fb9efbdba0e18c13c266b2217e0cc3bb72bc4126942d188c33c\n摘要: 深交所官网 市场数据 市场总貌 深市指数 指数总览 指数与样本股 国证指数系列 中证指数系列 中华指数系列 股票数据 基本概况 成交概况 日度概况 周度概况 月度概况 年度概况 指标排名 行业统计 存托凭证成交 日度概况 周度概况 月度概况 年度概况 优先股成交 日度概况 周度概况 月度概况 年度 ...\n\n[4] 标题: A股市场_同花顺行情中心_同花顺财经网\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Fq.10jqka.com.cn%2F&amp;rut=53e52b3394b91fd2195b93e008aaf989a0d146a3a5ce04bb0f6192ac704f399a\n摘要: 核新同花顺网络信息股份有限公司（同花顺）成立于1995年，是一家专业的互联网金融数据服务商，为您全方位提供财经资讯及全球金融市场行情，覆盖股票、基金、期货、外汇、债券、银行、黄金等多种面向个人和企业的服务。\n\n[5] 标题: A股指数 (000002) - 历史行情 - 股票行情中心 - 搜狐证券\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Fq.stock.sohu.com%2Fzs%2F000002%2Flshq.shtml&amp;rut=77246c20dfdbe0ed83942ef866fb07b3d6031e5c6a06031c1c4152d76718062e\n摘要: (05-27 07:04) 股海导航_2026年5月27日_沪深股市公告与交易提示 (05-27 07:00) 四大证券报头版头条内容精华摘要_2026年5月27日_财经.."
+      },
+      {
+        "tool_name": "search_web",
+        "input": {
+          "query": "2026年5月28日 上证指数 收盘 涨跌"
+        },
+        "output": "共 5 条结果：\n\n[1] 标题: 上证指数历史数据：指数历史行情，走势图_英为财情\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Fcn.investing.com%2Findices%2Fshanghai%2Dcomposite%2Dhistorical%2Ddata&amp;rut=5631ad3d917e84e78729eef28911c5ce94af63d20b6c7b74e86078da4db71c1c\n摘要: 上证指数历史数据包括近期和往年上证综合指数的历史行情，每日交易价格点数和指数涨跌走势图表。选择日期范围，可按每日、每周或每月周期查看上证指数的收盘价、开盘价、最高价、最低价、价格变动以及涨跌幅。 2026年 ...\n\n[2] 标题: 上证指数 (000001)月度涨跌幅 (全部) - 理杏仁\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Fwww.lixinger.com%2Fequity%2Findex%2Fdetail%2Fsh%2F000001%2F1%2Fmonthly%2Dchange%3Fshow%2Dtype%3Dall&amp;rut=55b66370a60ea6637835cb052c8ef1f33463b893f8b4c0295aca9d7ef65efc0d\n摘要: 2026年5月28日A股下午收盘股评来了 5月28日，上证指数低开0.33%，创业板指跌0.09%。 半导体、算力硬件产业链回调，存储器、先进封装、PCB方向领跌；AI应用、短剧游戏、光伏题材走弱。 电力、算力租赁、消费电子概念股走强。 个股涨跌比是1620:3059。\n\n[3] 标题: 2026年5月28日A股下午收盘股评来了_财富号_东方财富网\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Fcaifuhao.eastmoney.com%2Fnews%2F20260528150335759732560&amp;rut=7a59cbc25fdbefb7cf3ce2a66352f27cfdb1cb0da8bbe72848dfaa466ed9fe42\n摘要: 中财网提供上证指数（1a0001）实时行情动态分析,全面报道上证指数（1a0001）基本资料及重大新闻、行业资讯,浏览上证指数（1a0001）财务数据、行情数据,公司公告,重大事件。\n\n[4] 标题: 上证指数 (000001) - 成交明细 - 股票行情中心 - 搜狐证券\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Fq.stock.sohu.com%2Fzs%2F000001%2Fcjmx.shtml&amp;rut=5c682ad59f159ad5fe157fbfe2d46ee71d3893800855c463b653ed41efbaaec3\n摘要: 截至收盘， 上证指数（1A0001） 收于3339.93点，下跌0.02%， 深证成指（399001） 收于10003.27点，下跌0.26%， 创业板指（399006） 收于1985.38点，下跌0.31%。 今日沪深两市成交1.03万亿元（沪市3893.41亿元，深市6206.09亿元），较昨日1.02万亿元（沪市3944.09亿元，深市6045.17亿元）小幅放量0.95%。沪深两市所有交易 ...\n\n[5] 标题: 上证指数 (1a0001)_股票行情_中财网\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Fquote.cfi.cn%2Fquote.aspx%3Fclient%3Dpc%26stockid%3D714&amp;rut=4a5fa2b8511a9569f62bef6afa9c99a2619f4e5ecc8226e1b5961e2fc300634a\n摘要: 基本信息 09:30 10:00 10:30 11:00 11:30/13:00 13:30 14:00 14:30 15:00"
+      }
+    ],
+    "total_rounds": 0,
+    "started_at": "2026-05-28T07:25:29.121754+00:00",
+    "finished_at": "2026-05-28T07:25:48.974427+00:00"
+  },
+  "response": {
+    "answer": "### Summary\n\n今天（2026年5月28日）A股整体偏弱，上证指数低开 0.33%，个股跌多涨少，涨跌比约 1620:3059。\n\n### Evidence\n\n- 上证指数低开 0.33%，创业板指跌 0.09%（来源 [2]）\n- 半导体、算力硬件（存储器、先进封装、PCB）领跌；AI应用、短剧游戏、光伏走弱（来源 [2]）\n- 电力、算力租赁、消费电子概念股逆势走强（来源 [2]）\n- 个股涨跌比 1620:3059，跌的接近涨的两倍（来源 [2]）\n\n### Final Answer\n\n今天 A 股整体表现不佳，**上证指数低开 0.33%**，创业板指微跌。盘面上：\n\n- 🔻 **领跌板块**：半导体、存储器、先进封装、PCB、AI应用、短剧游戏、光伏\n- 🔺 **逆势走强**：电力、算力租赁、消费电子\n\n个股涨跌比约 **1620:3059**，不到四成上涨，市场情绪偏谨慎。科技类题材普遍回调，传统电力和消费电子相对活跃。",
+    "mode": "agent",
+    "latency_ms": 22224.984000029508,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 34280,
+      "completion_tokens": 1009,
+      "total_tokens": 35289
+    },
+    "timestamp": "2026-05-28T07:25:48.974427+00:00"
+  }
+}

@@ -18,9 +18,31 @@ def _load_tools() -> list[BaseTool]:
     global _TOOLS
     if _TOOLS is not None:
         return _TOOLS
-    from backend.skills.desktop_skills import get_system_status, open_url_in_browser, search_web
+    from backend.skills.desktop_skills import (
+        confirm_action,
+        delete_file,
+        get_system_status,
+        list_directory,
+        open_url_in_browser,
+        read_file,
+        run_command,
+        search_files,
+        search_web,
+        write_file_anywhere,
+    )
 
-    _TOOLS = [open_url_in_browser, get_system_status, search_web]
+    _TOOLS = [
+        open_url_in_browser,
+        get_system_status,
+        search_web,
+        read_file,
+        list_directory,
+        search_files,
+        delete_file,
+        write_file_anywhere,
+        confirm_action,
+        run_command,
+    ]
     return _TOOLS
 
 
@@ -74,7 +96,7 @@ def _resolve_tool_name(name: str) -> str:
 
 
 def execute_tool(name: str, arguments: dict[str, Any]) -> str:
-    """执行单个工具（本地或 MCP）；异常时返回可读错误字符串。"""
+    """同步执行工具（本地或 MCP）；异常时返回可读错误字符串。"""
     resolved = _resolve_tool_name(name)
     tool = get_tool_by_name(resolved) or get_tool_by_name(name)
     if tool is not None:
@@ -94,6 +116,37 @@ def execute_tool(name: str, arguments: dict[str, Any]) -> str:
             return mcp_invoke_for_langchain(resolved, arguments or {})
     except Exception as exc:
         _logger.debug("MCP execute skip: %s", exc)
+
+    return f"错误：未知工具「{name}」。"
+
+
+async def execute_tool_async(name: str, arguments: dict[str, Any]) -> str:
+    """异步执行工具。本地工具同步调用（<10ms），MCP 工具 await。"""
+    from backend.mcp.registry import get_tool_registry
+
+    resolved = _resolve_tool_name(name)
+
+    # MCP 工具优先走 async 路径（避免触发 sync bridge）
+    try:
+        reg = get_tool_registry()
+        if reg.has(resolved):
+            from backend.mcp.manager import get_mcp_manager
+
+            mgr = get_mcp_manager()
+            result = await mgr.invoke_tool(resolved, arguments or {})
+            return result.content
+    except Exception as exc:
+        _logger.debug("MCP async execute skip: %s", exc)
+
+    # 本地工具同步调用
+    tool = get_tool_by_name(resolved) or get_tool_by_name(name)
+    if tool is not None:
+        try:
+            result = tool.invoke(arguments or {})
+            return str(result)
+        except Exception as exc:
+            _logger.warning("tool %s invoke failed: %s", name, exc)
+            return f"工具「{name}」执行失败：{exc}"
 
     return f"错误：未知工具「{name}」。"
 

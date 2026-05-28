@@ -1,0 +1,27 @@
+{
+  "trace_id": "206605ac59234e7d9b80f2033917b6a6",
+  "created_at": "2026-05-26T22:06:01.094692+00:00",
+  "status": "success",
+  "query": "如何在 FastAPI 中处理 CORS",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-26T22:06:04.897399+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "在 FastAPI 中通过 `CORSMiddleware` 添加跨域支持：\n\n```python\nfrom fastapi import FastAPI\nfrom fastapi.middleware.cors import CORSMiddleware\n\napp = FastAPI()\n\napp.add_middleware(\n    CORSMiddleware,\n    allow_origins=[\"https://your-frontend.com\"],  # 或 [\"*\"] 允许所有\n    allow_credentials=True,\n    allow_methods=[\"*\"],\n    allow_headers=[\"*\"],\n)\n```\n\n配置要点：\n- `allow_origins`：明确列出允许的前端域名，生产环境避免 `*`。\n- `allow_credentials=True` 时，`allow_origins` 不能为 `*`。\n- 可限定 `allow_methods` / `allow_headers` 提高安全性。\n\n如果你在构建 Rust 后端，对应可用 `actix-cors` 中间件类似处理。",
+    "mode": "direct",
+    "latency_ms": 7629.633800010197,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-26T22:06:12.527086+00:00"
+  }
+}

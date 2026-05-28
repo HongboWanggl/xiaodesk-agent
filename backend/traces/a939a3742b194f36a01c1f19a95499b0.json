@@ -1,0 +1,27 @@
+{
+  "trace_id": "a939a3742b194f36a01c1f19a95499b0",
+  "created_at": "2026-05-27T03:24:00.543710+00:00",
+  "status": "success",
+  "query": "你的记忆机制是怎么实现的",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-27T03:24:04.655222+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "记忆机制基于 **SQLiteMemoryStore**，分两层：\n\n- **Hot**（近期 2351 条）— 当前会话上下文快速访问  \n- **Warm**（历史 64 条）— 长期跨会话记忆  \n\n关键流程：\n1. 对话经 `async_extractor` **异步提取关键事实**（偏好、习惯、技术栈等）\n2. 提取结果存入 SQLite（关系型） + 向量索引（语义检索）\n3. 每次新对话时，`context_builder` 检索相关记忆并注入系统提示，实现个性化\n\n> 向量维度来自当前嵌入模型 `BAAI/bge-small-zh-v1.5`，检索用 Chroma 同款嵌入。",
+    "mode": "direct",
+    "latency_ms": 9102.432299987413,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-27T03:24:13.762672+00:00"
+  }
+}

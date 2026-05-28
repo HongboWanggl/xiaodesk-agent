@@ -81,6 +81,44 @@ class StatelessChatModel(BaseChatModel):
         )
         return ChatResult(generations=[ChatGeneration(message=ai)])
 
+    async def _agenerate(
+        self,
+        messages: list[BaseMessage],
+        stop: list[str] | None = None,
+        run_manager: CallbackManagerForLLMRun | None = None,
+        **kwargs: Any,
+    ) -> ChatResult:
+        """异步 LLM 调用（LangChain async 入口）。"""
+        del stop, run_manager, kwargs
+        api_messages = messages_to_api_dicts(messages)
+        openai_tools = (
+            [langchain_tool_to_openai_schema(t) for t in self.bound_tools]
+            if self.bound_tools
+            else None
+        )
+        result = await self.client.complete_async(api_messages, tools=openai_tools)
+
+        extra_kwargs: dict[str, Any] = {}
+        if result.reasoning_content:
+            extra_kwargs["reasoning_content"] = result.reasoning_content
+        ai = AIMessage(
+            content=result.content or "",
+            tool_calls=result.tool_calls or [],
+            additional_kwargs=extra_kwargs,
+        )
+        return ChatResult(generations=[ChatGeneration(message=ai)])
+
+    async def ainvoke(self, input: Any, config: Any = None, **kwargs: Any) -> AIMessage:
+        """异步 invoke（返回 AIMessage）。"""
+        from langchain_core.messages import BaseMessage as _BM
+
+        out = await super().ainvoke(input, config=config, **kwargs)
+        if isinstance(out, AIMessage):
+            return out
+        if isinstance(out, _BM):
+            return AIMessage(content=str(getattr(out, "content", out)))
+        return AIMessage(content=str(out))
+
     def invoke(self, input: Any, config: Any = None, **kwargs: Any) -> AIMessage:
         """显式返回 AIMessage（Agent / memory_extractor 依赖 .content / .tool_calls）。"""
         out = super().invoke(input, config=config, **kwargs)

@@ -1,0 +1,27 @@
+{
+  "trace_id": "7fc43e4c4d6743a2b8b6d4d2c53793f1",
+  "created_at": "2026-05-28T08:12:57.872003+00:00",
+  "status": "success",
+  "query": "Review this system design against best practices in the knowledge base",
+  "session_id": "default",
+  "route": {
+    "decision": "hybrid",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-28T08:13:01.974396+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "知识库内容全部是《中国近现代史纲要》复习资料（如鸦片战争、国共合作等），**没有任何系统设计最佳实践**。\n\n如果你愿意把系统架构描述、技术栈、组件图或代码贴出来，我可以从 Rust 后端开发的通用原则（错误处理、并发、资源管理、可观测性等）给出 review 建议。",
+    "mode": "hybrid",
+    "latency_ms": 4494.956900016405,
+    "rag_hit": true,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-28T08:13:06.470146+00:00"
+  }
+}

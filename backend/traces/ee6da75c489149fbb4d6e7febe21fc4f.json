@@ -1,0 +1,27 @@
+{
+  "trace_id": "ee6da75c489149fbb4d6e7febe21fc4f",
+  "created_at": "2026-05-28T07:17:14.538235+00:00",
+  "status": "success",
+  "query": "从知识库里检索关于用户认证的内容",
+  "session_id": "default",
+  "route": {
+    "decision": "rag",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-28T07:17:19.529750+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "根据检索到的上下文，**知识库中没有关于“用户认证”的内容**。  \n\n上下文仍然是《近代史纲要》的期末复习资料，包括：  \n- 《南京条约》  \n- 第一次国共合作  \n- 中共八大  \n- 改革开放的意义  \n\n这些与用户认证、登录等技术内容完全无关。如有需要，我可以结合通用知识为你讲解用户认证相关内容。",
+    "mode": "rag",
+    "latency_ms": 9596.67040000204,
+    "rag_hit": true,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-28T07:17:29.126949+00:00"
+  }
+}

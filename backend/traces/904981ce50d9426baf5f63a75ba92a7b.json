@@ -1,0 +1,40 @@
+{
+  "trace_id": "904981ce50d9426baf5f63a75ba92a7b",
+  "created_at": "2026-05-27T09:16:16.452217+00:00",
+  "status": "success",
+  "query": "查看 git status",
+  "session_id": "default",
+  "route": {
+    "decision": "agent",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-27T09:16:20.653992+00:00"
+  },
+  "tools": {
+    "calls": [
+      {
+        "tool_name": "git__git_status",
+        "input": {
+          "repo_path": "C:\\Users\\19367\\Desktop\\XiaoDesk\\workspace"
+        },
+        "output": "Command '['git', 'status', '-sb']' timed out after 30 seconds"
+      }
+    ],
+    "total_rounds": 0,
+    "started_at": "2026-05-27T09:17:23.263692+00:00",
+    "finished_at": "2026-05-27T09:17:29.864198+00:00"
+  },
+  "response": {
+    "answer": "`git status -sb` 超时了（30s），可能是仓库较大或有网络延迟。让我换个方式再试一下。",
+    "mode": "agent",
+    "latency_ms": 69209.86659999471,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 14323,
+      "completion_tokens": 333,
+      "total_tokens": 14656
+    },
+    "timestamp": "2026-05-27T09:17:29.864198+00:00"
+  }
+}

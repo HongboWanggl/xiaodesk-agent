@@ -1,0 +1,40 @@
+{
+  "trace_id": "7b982282f10248eb862e9111a4095bc1",
+  "created_at": "2026-05-27T03:21:02.090663+00:00",
+  "status": "success",
+  "query": "Open bilibili.com in browser",
+  "session_id": "default",
+  "route": {
+    "decision": "agent",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-27T03:21:06.490161+00:00"
+  },
+  "tools": {
+    "calls": [
+      {
+        "tool_name": "open_url_in_browser",
+        "input": {
+          "url": "https://www.bilibili.com"
+        },
+        "output": "已在默认浏览器中打开：https://www.bilibili.com"
+      }
+    ],
+    "total_rounds": 0,
+    "started_at": "2026-05-27T03:21:07.533581+00:00",
+    "finished_at": "2026-05-27T03:21:10.986623+00:00"
+  },
+  "response": {
+    "answer": "已在默认浏览器中打开 **Bilibili**：https://www.bilibili.com 👍",
+    "mode": "agent",
+    "latency_ms": 4496.047599997837,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 13331,
+      "completion_tokens": 113,
+      "total_tokens": 13444
+    },
+    "timestamp": "2026-05-27T03:21:10.986623+00:00"
+  }
+}

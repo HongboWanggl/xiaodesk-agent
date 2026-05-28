@@ -1,0 +1,27 @@
+{
+  "trace_id": "bdb6ec5e50314e77a06a081d5aab2e8b",
+  "created_at": "2026-05-28T08:37:55.560028+00:00",
+  "status": "success",
+  "query": "什么是 FastAPI",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-28T08:37:59.621540+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "FastAPI 是一个现代、高性能的 **Python Web 框架**，用于构建 RESTful API。  \n它的核心特点：\n\n- **基于 Python 类型提示**：利用类型注解自动完成**请求参数解析、数据校验、序列化/反序列化**，极大减少样板代码。\n- **自动生成交互式文档**：内置 Swagger UI 和 ReDoc，无需额外配置。\n- **异步支持**：原生支持 `async/await`，适合 IO 密集型场景。\n- **底层高标准**：构建于 Starlette（Web 部分）和 Pydantic（数据校验与序列化）之上，性能优秀。\n- **Pydantic v2 兼容**：完全支持 Pydantic v2，带来更快的校验和序列化速度。\n\n简单示例：\n```python\nfrom fastapi import FastAPI\nfrom pydantic import BaseModel\n\napp = FastAPI()\n\nclass Item(BaseModel):\n    name: str\n    price: float\n\n@app.post(\"/items\")\nasync def create_item(item: Item):\n    return {\"item_name\": item.name}\n```\n\n非常适合快速开发数据接口、微服务等场景。",
+    "mode": "direct",
+    "latency_ms": 8982.81760001555,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-28T08:38:08.604259+00:00"
+  }
+}

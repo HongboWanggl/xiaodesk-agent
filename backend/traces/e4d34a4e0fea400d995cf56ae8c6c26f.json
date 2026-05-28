@@ -1,0 +1,27 @@
+{
+  "trace_id": "e4d34a4e0fea400d995cf56ae8c6c26f",
+  "created_at": "2026-05-26T22:07:38.744780+00:00",
+  "status": "success",
+  "query": "这段代码如何改进性能",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-26T22:07:42.649288+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "你还没贴代码，我先帮你分析方向：\n\n如果涉及**知识库 / Chroma**，常见性能优化点：\n1. **批量写入** — 逐条 `add` 改为 `add_documents`，减少网络往返。\n2. **连接复用** — HttpClient 全局复用，不要每次请求都 new。\n3. **索引加载** — 持久化路径下，避免频繁 `get_collection`。\n4. **检索去重** — `n_results` 适度，避免返回过多向量。\n\n把代码贴出来，我针对具体实现给改进建议。",
+    "mode": "direct",
+    "latency_ms": 5288.937400007853,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-26T22:07:47.939835+00:00"
+  }
+}

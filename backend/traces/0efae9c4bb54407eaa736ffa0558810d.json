@@ -1,0 +1,27 @@
+{
+  "trace_id": "0efae9c4bb54407eaa736ffa0558810d",
+  "created_at": "2026-05-27T03:20:44.273940+00:00",
+  "status": "success",
+  "query": "结合文档分析架构",
+  "session_id": "default",
+  "route": {
+    "decision": "hybrid",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-27T03:20:48.852389+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "Knowledge base unavailable",
+    "mode": "direct",
+    "latency_ms": 1.8208000110462308,
+    "rag_hit": false,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-27T03:20:48.855392+00:00"
+  }
+}

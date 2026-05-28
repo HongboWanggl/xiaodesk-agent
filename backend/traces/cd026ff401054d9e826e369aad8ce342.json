@@ -1,0 +1,27 @@
+{
+  "trace_id": "cd026ff401054d9e826e369aad8ce342",
+  "created_at": "2026-05-27T09:53:02.153889+00:00",
+  "status": "success",
+  "query": "Review this system design against best practices in the knowledge base",
+  "session_id": "default",
+  "route": {
+    "decision": "hybrid",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-27T09:53:06.772605+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "您还没有贴出要审查的系统设计，我无法给出具体评估。\n\n如果您想评估的是**之前讨论的 XiaoDesk 检索模块架构**（支持题型重排、元数据过滤、知识点粒度分块），我可以先列出**知识库系统设计的最佳实践**，再指出该架构对齐了哪些点、还有哪些可优化。请确认是否针对该方案。\n\n---\n\n**知识库系统通用最佳实践**：\n- **数据模型清晰**：文档按语义单元分块，带丰富元数据（来源、类型、层级）\n- **索引与检索分离**：向量库负责召回，业务层做过滤/重排\n- **可观测性**：记录检索命中率、延迟、结果质量\n- **弹性扩展**：检索流程 Pipeline 化，支持替换嵌入模型或向量库\n- **用户意图感知**：通过 query 分类或对话上下文优化召回\n\n如果您有**具体的架构图、代码或接口定义**，请贴出，我会对照这些实践进行审查。",
+    "mode": "hybrid",
+    "latency_ms": 16609.77360000834,
+    "rag_hit": true,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-27T09:53:23.382312+00:00"
+  }
+}

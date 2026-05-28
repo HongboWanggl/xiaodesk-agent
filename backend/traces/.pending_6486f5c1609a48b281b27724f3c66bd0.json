@@ -1,0 +1,10 @@
+{
+  "trace_id": "6486f5c1609a48b281b27724f3c66bd0",
+  "created_at": "2026-05-28T03:23:02.365380+00:00",
+  "status": "pending",
+  "query": "查看当前项目的 git diff",
+  "session_id": "default",
+  "route": null,
+  "tools": null,
+  "response": null
+}

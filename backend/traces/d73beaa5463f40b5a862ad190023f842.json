@@ -1,0 +1,47 @@
+{
+  "trace_id": "d73beaa5463f40b5a862ad190023f842",
+  "created_at": "2026-05-28T08:18:07.550140+00:00",
+  "status": "success",
+  "query": "今天股市行情怎么样",
+  "session_id": "default",
+  "route": {
+    "decision": "agent",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-28T08:18:11.844594+00:00"
+  },
+  "tools": {
+    "calls": [
+      {
+        "tool_name": "search_web",
+        "input": {
+          "query": "2026年5月25日 A股 大盘行情"
+        },
+        "output": "共 5 条结果：\n\n[1] 标题: 复盘】2026年5月25日_2026年5月25日 a股收盘 复盘 半导体 科创50 板块 涨跌-CSDN博客\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Fblog.csdn.net%2Fweixin_45526015%2Farticle%2Fdetails%2F161399081&amp;rut=35e202c4fd19041c06e4c6422c27f6af348164135873df44ad499f2c2c96b7ac\n摘要: 【摘要】2026年5月25日A股市场呈现极端分化行情，科创50指数暴涨5.88%创历史新高，电子行业成交额突破万亿，占全市场32.6%。 科技板块强势领涨，中芯国际、兆易创新等芯片龙头表现突出，电子、计算机、通信三行业合计成交占比近45%。\n\n[2] 标题: A股市场复盘日报｜2026年5月25日 今天a股主要指数集体走强，科技成长方向成为指数弹性的核心来源。 科创50 大涨近6%， 创业板指 涨超 ...\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Fxueqiu.com%2F6533318880%2F390803942&amp;rut=eb26fa347613fbb2e77c3866abcf56c7a537bfc8c90d403f2ff02c0fab505d12\n摘要: 资金偏好科技成长方向，整体做多氛围浓厚，短线行情重心稳步上移。 2.行业板块5月25日交易日指数表现 表 1行业板块十类涨幅统计 ... 表 2 行业板块十类跌幅统计 ... 数据分析 ①数据概览 全市场共计 95 个行业板块，40 个板块上涨，55 个板块下跌，盘面呈现分化 ...\n\n[3] 标题: 2026年5月25日（星期一）大盘指数及行业板块盘面盘点-100万基金网--服务高净值投资者\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Fwww.100wjjw.com%2Fknowledgeinfo%2F3363.html&amp;rut=baa8c45739794fbc8a8804545ea31e0f783678245d10abc5e1a48c8966b38725\n摘要: 还是重点放在前面，供大家参考： （1）上证指数的走向不差，如果上涨趋势持续，4200点也是有希望冲一冲的。 事实证明大盘就是没跌下去，上周的恐慌属于特殊事件。 （2）结构上肯定还是科技，光通信、半导体、PCB、EDA、储能之类的，还是之前的主线，跟人工智能相关的，跟人工智能需要的芯片 ...\n\n[4] 标题: 5月25日a股市场回顾： • A股三大指数全线上涨，创业板指表现强势 • 半导体板块引领a股走强，成为市场焦点 • 量能回归到32000亿以上 ...\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Fx.com%2Fcnfinancewatch%2Fstatus%2F2059080022934306967&amp;rut=66a980806fae39ab5b27bdf3d40233638a916cac0cae6f5dd2ae4f5ad4610dd2\n摘要: 5月25日，市场全天高开高走，沪指尾盘涨近1%，创业板指涨超2%，科创50指数大涨近6%。 半导体芯片股全线爆发，华虹公司涨停，中芯国际、兆易创新触及涨停，寒武纪大涨近9%，股价均创历史新高。 煤炭板块集体走强，盘江股份、平煤股份等涨停。\n\n[5] 标题: 2026年5月25日a股市场深度复盘_时光漫步1688_ 淘股吧\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Fwww.tgb.cn%2Fa%2F2s5HUBdJebT%2D1&amp;rut=d930edac4b200a1741a8a1c1dd0fff0ad25bb33f1878dd04bfe5816022ac19e6\n摘要: 经济新闻精选： （乡村行·看振兴）山西寿阳：精细管护赋能彩椒产业 产品远销北上广 2026年05月26日 14:05:16 &quot;人工智能+&quot;走向规模化落地 2026年05月26日 11:27:46 哈尔滨机场2026年旅客吞吐量突破1000万人次"
+      },
+      {
+        "tool_name": "search_web",
+        "input": {
+          "query": "今日股市 上证指数 深证成指"
+        },
+        "output": "共 5 条结果：\n\n[1] 标题: 深证成指(SZI) 实时行情，今日最新指数，走势图 - 英为财情\nURL: https://cn.investing.com/indices/szse-component\n摘要: # 深证成份指数 (SZI). | Aaaa A Aaaaaa Aa Aa | 0.00% | 估值合理 | 估值合理 | 差 | 估值合理 | 买入 |. | Aaaaaa Aaaaaaaaa | 0.00% | 估值合理 | 良好 | 估值合理 | 估值合理 | 买入 |. | Aa Aaa Aaa | 0.00% | 估值合理 | 估值合理 | 估值合理 | 差 | - |. | Aaaaaa Aaa | 0.00% | 估值合理 | 估值合理 | 估值合理 | 非常好 | 强力买入 |. | A A Aa Aaaa | 0.00% | 良好 | 非常好 | 估值合理 | 良好 | 买入 |. | Aaaaaa A | 0.00% | 估值合理 | 估值合理 | 差 | 估值合理 | 买入 |. | Aaaaaaa Aaaaaaaaaaa | 0.00% | 估值合理 | 良好 | 估值合理 | 估值合理 | 中性 |. | Aaaaaaaa Aaa | 0.00% | 估值合理 | 估值合理 | 良好 | 估值合理 | 买入 |. | 002506  协鑫集成 | 4.35 | 4.67 | 4.60 | 4.29 | -6.85% | 642.01M | 4.35-6.85% | 18/05 |.\n\n[2] 标题: 深證成指 - 腾讯证券\nURL: https://gu.qq.com/sz399001\n摘要: # 深证成指. # 399001.SZ. # 交易时间:. 上午 09:30——11:30. | : | 比  价: | 昨  收: | 今  开: | 最  高: | 最  低: |. | |  | | --- | | 查看历史提醒消息 深证成指 ( 399001 ) 当前股价：   15736.47 | |. | 出现以下情况时，您会收到QQ消息提醒   |  |  |  |  |  | | --- | --- | --- | --- | --- | |  |  |  | % | (每日最多一次) |  |  |  |  |  |  | | --- | --- | --- | --- | --- | |  |  |  | 元 | (即比现价上涨超过 %） |  |  |  |  |  |  | | --- | --- | --- | --- | --- | |  |  |  | 元 | (即比现价下跌超过 %） | |. * 联系我们：zxg@tencent.com腾讯声明：频道所载文章、数据等内容纯属作者个人观点，仅供投资者参考，并不构成投资建议。投资者据此操作，风险自担。. * 关于腾讯 | About Tencent | 服务条款 | 腾讯招聘 | 腾讯公益 | 客服中心 | 网站导航. * Copyright © 1998 - 2026 Tencent Inc. All Rights Reserved.\n\n[3] 标题: 上证指数(sh000001)-实时行情-今日最新走势分析-手机新浪财经\nURL: https://quotes.sina.cn/hs/company/quotes/view/sh000001\n摘要: # 上证指数(sh000001)-实时行情-今日最新走势分析-手机新浪财经. [](https://finance.sina.cn/)[](https://gu.sina.cn/). [行情中心](https://gu.sina.cn/). 上证指数 4152.57 +0.96%SH000001. ![Image 1](https://quotes.sina.cn/hs/company/quotes/view/sh000001). 已收盘 05-25 15:30:39. *   今开 4126.34 最高 4153.88 量 6.16亿. *   昨收 4112.90 最低 4119.80 额 1.45万亿. *   涨 974 跌 1212 平 40. *   52周最高 4258.86 52周最低 3332.49 振幅 0.83%. ![Image 2](https://n.sinaimg.cn/finance/2023/common/icon/double-arrow.png)反向. ![Image 3](https://n.sinaimg.cn/finance/2023/common/icon/logo-small-2.png). VOL: 6088976.00 MA10: 2863585.20. 美诺华这股挺有意思，完美避开上升期，下降期的时候它反而止跌了。现在上升期又来了，它又开始跌了。那可以预见的是，下一次下降期开始的时候，它可能要来一波反弹了。 ​. [1 宝鼎科技 +9.99% 十天五板](https://quotes.sina.cn/hs/company/quotes/view/sz002552)[2 京能电力 +9.98% 九天六板](https://quotes.sina.cn/hs/company/quotes/view/sh600578)[3 华\n\n[4] 标题: 上证指数(SH000001)股票股价_行情_走势图_资讯- 雪球\nURL: https://xueqiu.com/S/SH000001\n摘要: # 上证指数(SH:000001). 已收盘 05-25 15:00:00 北京时间. | 最高：4153.88 | 今开：4126.34 | 成交量：6.16亿手 | 换手：1.34% |. | 最低：4119.80 | 昨收：4112.90 | 成交额：1.45万亿 | 量比：0.97 |. | 52周最高：4258.86 | 上涨：727 | 振幅：0.83% | 平盘：43 |. | 52周最低：3332.49 | 下跌：976 | 总市值：69.31万亿 |.\n\n[5] 标题: 深证成指(399001)_股票行情_走势图—东方财富网\nURL: https://quote.eastmoney.com/zs399001.html\n摘要: *   [焦点](http://finance.eastmoney.com/yaowen.html). *   [新股](http://stock.eastmoney.com/newstock.html). *   [期指](http://stock.eastmoney.com/gzqh.html). *   [行情](http://quote.eastmoney.com/flash/sz300059.html). *   [全球](http://stock.eastmoney.com/global.html). *   [美股](http://stock.eastmoney.com/america.html). [行情中心](http://quote.eastmoney.com/center/). *   [指数](http://quote.eastmoney.com/center/hszs.html). *   [期指](http://quote.eastmoney.com/center/gridlist.html#futures_cffex). *   [期权](http://quote.eastmoney.com/center/qqsc.html). *   [个股](http://quote.eastmoney.com/). *   [板块](http://quote.eastmoney.com/center/hsbk.html). *   [排行](http://quote.eastmoney.com/center/gridlist.html#hs_a_board). *   [新股](http://quote.eastmoney.com/center/gridlist.html#newshares). *   [基金](http://quote.eastmon"
+      }
+    ],
+    "total_rounds": 0,
+    "started_at": "2026-05-28T08:18:15.539503+00:00",
+    "finished_at": "2026-05-28T08:18:30.031125+00:00"
+  },
+  "response": {
+    "answer": "抱歉，我暂时无法处理这个请求，请稍后重试。",
+    "mode": "agent",
+    "latency_ms": 18185.72419998236,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 24601,
+      "completion_tokens": 823,
+      "total_tokens": 25424
+    },
+    "timestamp": "2026-05-28T08:18:30.031125+00:00"
+  }
+}

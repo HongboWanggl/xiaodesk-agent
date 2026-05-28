@@ -1,0 +1,27 @@
+{
+  "trace_id": "e1d25217421843e594ee9d04963ec97c",
+  "created_at": "2026-05-28T08:07:43.533154+00:00",
+  "status": "success",
+  "query": "Explain the concept of recursion in programming",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-28T08:07:48.539859+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "递归是函数**直接或间接调用自身**来解决问题的编程技巧。\n\n核心包含两部分：\n- **基准条件**：最简单的情况，直接返回结果，终止递归。\n- **递归步骤**：将问题分解为更小的同类问题，用自身解决子问题后合并结果。\n\nRust 示例（计算阶乘）：\n```rust\nfn factorial(n: u64) -> u64 {\n    if n <= 1 {\n        1                   // 基准\n    } else {\n        n * factorial(n - 1) // 递归\n    }\n}\n```\n⚠️ 注意：递归需要确保每次调用更接近基准，否则会无限递归导致**栈溢出**。",
+    "mode": "direct",
+    "latency_ms": 11826.235700049438,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-28T08:08:00.366372+00:00"
+  }
+}

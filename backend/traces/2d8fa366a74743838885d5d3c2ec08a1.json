@@ -1,0 +1,27 @@
+{
+  "trace_id": "2d8fa366a74743838885d5d3c2ec08a1",
+  "created_at": "2026-05-28T02:33:12.295439+00:00",
+  "status": "success",
+  "query": "从知识库里检索关于用户认证的内容",
+  "session_id": "default",
+  "route": {
+    "decision": "rag",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-28T02:33:17.250514+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "在已上传的近代史复习笔记中，**没有检索到任何关于“用户认证”的内容**。该知识库仅包含历史知识点和答题技巧，不涉及技术主题。如果你需要认证相关的信息，可以查看项目的代码或配置文件。",
+    "mode": "rag",
+    "latency_ms": 4421.716100012418,
+    "rag_hit": true,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-28T02:33:21.672409+00:00"
+  }
+}

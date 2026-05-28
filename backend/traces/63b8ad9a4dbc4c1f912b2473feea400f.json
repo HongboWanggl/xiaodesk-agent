@@ -1,0 +1,27 @@
+{
+  "trace_id": "63b8ad9a4dbc4c1f912b2473feea400f",
+  "created_at": "2026-05-26T22:05:10.407207+00:00",
+  "status": "success",
+  "query": "你好",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-26T22:05:15.379611+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "你好！需要我继续把 `testt.txt` 里的数字相加并覆盖吗？",
+    "mode": "direct",
+    "latency_ms": 11214.337700017495,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-26T22:05:26.596232+00:00"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "trace_id": "194ad0c2795647e59a0eae764c1f7910",
+  "created_at": "2026-05-27T09:46:00.955774+00:00",
+  "status": "success",
+  "query": "如何在 FastAPI 中处理 CORS",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-27T09:46:05.183047+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "在 FastAPI 中，使用 `CORSMiddleware` 添加允许的来源：\n\n```python\nfrom fastapi import FastAPI\nfrom fastapi.middleware.cors import CORSMiddleware\n\napp = FastAPI()\napp.add_middleware(\n    CORSMiddleware,\n    allow_origins=[\"*\"],  # 生产环境应限制具体域名\n    allow_methods=[\"*\"],\n    allow_headers=[\"*\"],\n)\n```\n\n如果你用 **Rust** 构建后端（如 Actix‑web），对应使用 `actix-cors` 中间件：\n\n```rust\nuse actix_cors::Cors;\nuse actix_web::{App, HttpServer};\n\n#[actix_web::main]\nasync fn main() -> std::io::Result<()> {\n    HttpServer::new(|| {\n        App::new()\n            .wrap(Cors::permissive()) // 简化版，与上面 Python 类似\n    })\n    .bind(\"127.0.0.1:8080\")?\n    .run()\n    .await\n}\n```\n\n生产环境建议明确定义 `allowed_origin`、`allowed_methods` 等，避免使用通配符。",
+    "mode": "direct",
+    "latency_ms": 23369.022400001995,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-27T09:46:28.552631+00:00"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "trace_id": "bb75a792001d434e928675cc709da2a1",
+  "created_at": "2026-05-26T22:06:44.744872+00:00",
+  "status": "success",
+  "query": "Who are you and what can you do",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-26T22:06:48.711893+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "你好！我是 **XiaoDesk**，你的桌面智能助手。\n\n我可以帮你：\n- 解答编程和技术问题（支持 Rust、FastAPI、Chroma 等）\n- 编写和调试代码\n- 查询知识库中的文档（当前为直接对话模式，无需强制检索）\n- 处理日常问题、提供简洁清晰的建议\n\n有什么需要，直接告诉我 😊",
+    "mode": "direct",
+    "latency_ms": 6461.537499999395,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-26T22:06:55.174048+00:00"
+  }
+}

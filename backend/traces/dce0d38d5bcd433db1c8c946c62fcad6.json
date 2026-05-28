@@ -1,0 +1,27 @@
+{
+  "trace_id": "dce0d38d5bcd433db1c8c946c62fcad6",
+  "created_at": "2026-05-27T03:25:46.811219+00:00",
+  "status": "success",
+  "query": "你的向量数据库用的是什么",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-27T03:25:51.056782+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "**Chroma**，持久化存储于 `chroma_db` 目录，集合名 `xiaodesk_kb`。\n\nRust 集成示意：\n\n```rust\nlet store = ChromaVectorStore::new()\n    .persist_path(\"chroma_db\")\n    .collection(\"xiaodesk_kb\")\n    .build();\n```",
+    "mode": "direct",
+    "latency_ms": 4063.668899994809,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-27T03:25:55.121456+00:00"
+  }
+}

@@ -180,9 +180,9 @@ def _route_match(expected: str, actual: str) -> bool:
         return True
     if expected == "hybrid" and actual in ("rag", "direct", "hybrid"):
         return True
-    if expected == "mcp_tool" and actual in ("mcp_tool", "direct"):
-        # MCP 降级到 direct 时仍记录为 mismatch（由 degraded 指标体现）
-        return actual == "mcp_tool"
+    if expected == "mcp_tool" and actual in ("mcp_tool", "agent", "direct"):
+        # mcp_tool 已合并到 agent 路径；direct 降级仍记录 mismatch
+        return actual in ("mcp_tool", "agent")
     return False
 
 

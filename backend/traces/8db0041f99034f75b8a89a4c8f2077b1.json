@@ -1,0 +1,40 @@
+{
+  "trace_id": "8db0041f99034f75b8a89a4c8f2077b1",
+  "created_at": "2026-05-26T07:48:25.195841+00:00",
+  "status": "success",
+  "query": "查看 git status",
+  "session_id": "default",
+  "route": {
+    "decision": "mcp_tool",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-26T07:48:26.316927+00:00"
+  },
+  "tools": {
+    "calls": [
+      {
+        "tool_name": "git__git_status",
+        "input": {
+          "repo_path": "C:\\Users\\19367\\Desktop\\XiaoDesk\\workspace"
+        },
+        "output": "Command '['git', 'status', '-sb']' timed out after 30 seconds"
+      }
+    ],
+    "total_rounds": 0,
+    "started_at": "2026-05-26T07:49:28.335879+00:00",
+    "finished_at": "2026-05-26T07:49:31.866358+00:00"
+  },
+  "response": {
+    "answer": "Git 状态查询超时了（30 秒限制）。\n\n可能原因：\n- 仓库文件太多，`git status` 计算变更耗时较长\n- 工作目录下有大量未追踪文件\n\n建议手动在终端运行 `git status -sb` 查看，或者可以让我用 shell 工具在指定路径下执行试试。需要我换种方式重试吗？",
+    "mode": "mcp_tool",
+    "latency_ms": 65546.63639998762,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-26T07:49:31.866358+00:00"
+  }
+}

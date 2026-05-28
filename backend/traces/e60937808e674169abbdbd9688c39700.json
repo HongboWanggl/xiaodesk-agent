@@ -1,0 +1,27 @@
+{
+  "trace_id": "e60937808e674169abbdbd9688c39700",
+  "created_at": "2026-05-27T03:25:20.340029+00:00",
+  "status": "success",
+  "query": "你的 chunk 分块策略是怎样的",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-27T03:25:25.214476+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "分块采用 **RuleBasedChunkRouter** 三层决策链，优先路由：\n\n1. **recursive** — 基于分隔符的递归拆分（`chunk_size=1000`, `overlap=200`）\n2. **hierarchical** — 保留文档结构层级（标题/段落）\n3. **semantic** — 嵌入语义边界后切分\n\n最终 Chunk 尺寸 1000 字符，重叠 200 字符，确保上下文连贯性。\n\n---\n\n补充 Rust 侧对应的束指定参数示意：\n```rust\n// 若在 Rust 后端实现，配置类似于：\nlet chunk_config = ChunkingConfig {\n    strategy: ChunkStrategy::RecursiveHierarchical,\n    chunk_size: 1000,\n    overlap: 200,\n    fallback: Some(Semantic::new(embed_model.clone())),\n};\n```",
+    "mode": "direct",
+    "latency_ms": 7460.714000015287,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-27T03:25:32.676548+00:00"
+  }
+}

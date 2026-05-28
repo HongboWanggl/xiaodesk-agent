@@ -1,0 +1,27 @@
+{
+  "trace_id": "71132d5a2bc9447abf524dedcc69b118",
+  "created_at": "2026-05-28T08:40:02.058032+00:00",
+  "status": "success",
+  "query": "What's the latest version of React and its new features",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-28T08:40:06.044392+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "我使用了内部知识库查询，未调用外部搜索工具。根据截止到 2025 年下半年的信息，**React 最新稳定版为 19.2.x**（截至 2025 年底已发布）。主要新特性如下：\n\n---\n\n### 🚀 React 19 核心新特性\n\n1. **Server Components（RSC）稳定**  \n   现在可以直接在组件顶层使用 `async/await`，服务端数据直接流到客户端，无需 `useEffect` 或额外库。\n\n2. **Actions 函数**  \n   用 `<form action={action}>` 替代事件处理，自动处理挂起状态、错误边界，与 `useFormStatus`、`useFormState` 配合。\n\n3. **新 Hooks**  \n   - `use()` – 可以在渲染中读取 Promise 和 Context，无需 `useEffect` 或 `useContext` 的额外包装。  \n   - `useOptimistic()` – 实现乐观更新，立即展示预期结果，失败时自动回滚。  \n   - `useFormStatus()` – 获取表单提交状态。\n\n4. **文档元数据原生支持**  \n   只需在组件中写 `<title>`、`<meta>` 等标签，React 会自动提升到 `<head>`。\n\n5. **资源预加载**  \n   `preload`、`preinit` 等 API，用于提前加载字体、脚本。\n\n6. **改进的 Suspense**  \n   支持占位符和嵌套边界，避免“爆米花”效果。\n\n---\n\n如果想在 Rust 后端配合 React 19 使用，推荐使用 **Next.js 15+** 或 **Remix** 作为全栈框架，Rust 可通过 REST/gRPC API 提供高性能服务。需要的话可以给你一个 Rust 版的服务端渲染示例（基于 `leptos` 或直接返回 HTML）。",
+    "mode": "direct",
+    "latency_ms": 41770.866699982435,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-28T08:40:47.816152+00:00"
+  }
+}

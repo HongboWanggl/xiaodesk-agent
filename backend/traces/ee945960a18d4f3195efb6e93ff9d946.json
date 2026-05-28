@@ -1,0 +1,41 @@
+{
+  "trace_id": "ee945960a18d4f3195efb6e93ff9d946",
+  "created_at": "2026-05-26T07:02:25.927524+00:00",
+  "status": "success",
+  "query": "查看当前项目的 git diff",
+  "session_id": "default",
+  "route": {
+    "decision": "mcp_tool",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-26T07:02:27.448399+00:00"
+  },
+  "tools": {
+    "calls": [
+      {
+        "tool_name": "shell__run_shell_command",
+        "input": {
+          "command": "cd /d C:\\Users\\19367\\Desktop\\XiaoDesk\\workspace && git diff --stat",
+          "cwd": "C:\\Users\\19367\\Desktop\\XiaoDesk\\workspace"
+        },
+        "output": "[MCP 降级] "
+      }
+    ],
+    "total_rounds": 0,
+    "started_at": "2026-05-26T07:03:59.336877+00:00",
+    "finished_at": "2026-05-26T07:04:02.922752+00:00"
+  },
+  "response": {
+    "answer": "让我先查看 git 状态和仓库情况。",
+    "mode": "mcp_tool",
+    "latency_ms": 95473.28220000782,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-26T07:04:02.923663+00:00"
+  }
+}

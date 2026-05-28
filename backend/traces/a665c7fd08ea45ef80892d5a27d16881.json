@@ -1,0 +1,40 @@
+{
+  "trace_id": "a665c7fd08ea45ef80892d5a27d16881",
+  "created_at": "2026-05-28T03:28:54.483080+00:00",
+  "status": "success",
+  "query": "Write a shell command to find all .log files larger than 10MB",
+  "session_id": "default",
+  "route": {
+    "decision": "agent",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-28T03:28:59.340162+00:00"
+  },
+  "tools": {
+    "calls": [
+      {
+        "tool_name": "run_command",
+        "input": {
+          "command": "find / -type f -name \"*.log\" -size +10M 2>/dev/null"
+        },
+        "output": "[MCP 降级] "
+      }
+    ],
+    "total_rounds": 0,
+    "started_at": "2026-05-28T07:10:38.520639+00:00",
+    "finished_at": "2026-05-28T07:12:15.926842+00:00"
+  },
+  "response": {
+    "answer": "```bash\n# Linux / macOS\nfind /path/to/search -name \"*.log\" -size +10M\n\n# 从当前目录搜索\nfind . -name \"*.log\" -size +10M\n```\n\n```powershell\n# Windows PowerShell\nGet-ChildItem -Path C:\\ -Recurse -Filter *.log | Where-Object { $_.Length -gt 10MB }\n```\n\n说明：`-size +10M` 表示大于 10 MiB（10485760 字节）。若需要精确 10 MB（10000000 字节），用 `-size +10000000c`。",
+    "mode": "agent",
+    "latency_ms": 13396587.029699992,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 21320,
+      "completion_tokens": 516,
+      "total_tokens": 21836
+    },
+    "timestamp": "2026-05-28T07:12:15.926842+00:00"
+  }
+}

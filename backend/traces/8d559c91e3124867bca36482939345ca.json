@@ -1,0 +1,27 @@
+{
+  "trace_id": "8d559c91e3124867bca36482939345ca",
+  "created_at": "2026-05-26T06:46:16.748882+00:00",
+  "status": "success",
+  "query": "Summarize the document I just uploaded",
+  "session_id": "default",
+  "route": {
+    "decision": "rag",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-26T06:46:18.041378+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "这段 R 脚本使用 **ggplot2** 绘制箱型图，分析分类变量 Y 与四个比例变量（X15、X23、X28、X36）的关系，并在各图上标出均值点。最后一张图代码不完整。",
+    "mode": "rag",
+    "latency_ms": 8750.708200008376,
+    "rag_hit": true,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-26T06:46:26.795636+00:00"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "trace_id": "83976bb5e10f4e879536596da0aa059d",
+  "created_at": "2026-05-26T22:06:18.331477+00:00",
+  "status": "success",
+  "query": "What's the difference between TCP and UDP",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-26T22:06:22.702251+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "TCP 与 UDP 的核心区别：\n\n| 特性 | TCP | UDP |\n|------|-----|-----|\n| 连接 | 面向连接（三次握手） | 无连接 |\n| 可靠性 | 可靠，有序，重传 | 不可靠，无序 |\n| 速度 | 较慢（流量控制） | 更快，无拥塞控制 |\n| 适用 | HTTP、文件传输、数据库 | 视频流、DNS、游戏 |\n\nRust 示例 —— TCP 需要先建立连接：\n\n```rust\nuse std::net::TcpListener;\nlet listener = TcpListener::bind(\"127.0.0.1:8080\")?;\nfor stream in listener.incoming() {\n    // handle stream\n}\n```\n\nUDP 直接收发数据：\n\n```rust\nuse std::net::UdpSocket;\nlet socket = UdpSocket::bind(\"127.0.0.1:34254\")?;\nlet mut buf = [0; 1024];\nlet (amt, src) = socket.recv_from(&mut buf)?;\n// socket.send_to(...)\n```",
+    "mode": "direct",
+    "latency_ms": 10877.687300002435,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-26T22:06:33.580700+00:00"
+  }
+}

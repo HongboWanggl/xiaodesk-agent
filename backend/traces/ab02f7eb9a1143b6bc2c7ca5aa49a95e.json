@@ -1,0 +1,40 @@
+{
+  "trace_id": "ab02f7eb9a1143b6bc2c7ca5aa49a95e",
+  "created_at": "2026-05-27T03:26:17.240069+00:00",
+  "status": "success",
+  "query": "执行 shell 命令：echo xiaodesk_mcp_test",
+  "session_id": "default",
+  "route": {
+    "decision": "agent",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-27T03:26:21.325813+00:00"
+  },
+  "tools": {
+    "calls": [
+      {
+        "tool_name": "shell__run_shell_command",
+        "input": {
+          "command": "echo xiaodesk_mcp_test"
+        },
+        "output": "xiaodesk_mcp_test\n'DOSKEY' �����ڲ����ⲿ���Ҳ���ǿ����еĳ���\n���������ļ���"
+      }
+    ],
+    "total_rounds": 0,
+    "started_at": "2026-05-27T03:26:23.210169+00:00",
+    "finished_at": "2026-05-27T03:26:29.689300+00:00"
+  },
+  "response": {
+    "answer": "命令执行成功，输出结果：\n\n```\nxiaodesk_mcp_test\n```\n\n后面那段 `'DOSKEY'` 的乱码是 Windows cmd 终端的初始化噪音（系统尝试加载 DOSKEY 别名但编码显示异常），不影响实际命令结果。",
+    "mode": "agent",
+    "latency_ms": 8362.888799980283,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 13688,
+      "completion_tokens": 240,
+      "total_tokens": 13928
+    },
+    "timestamp": "2026-05-27T03:26:29.689300+00:00"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "trace_id": "9658b80fcab547efad5724d468e03d8c",
+  "created_at": "2026-05-26T07:42:18.548616+00:00",
+  "status": "success",
+  "query": "Review this system design against best practices in the knowledge base",
+  "session_id": "default",
+  "route": {
+    "decision": "hybrid",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-26T07:42:19.992618+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "当前对话未提供任何系统设计文档，知识库检索结果也为空，无法进行评审。\n\n请提供待评审的系统设计文档（架构图、部署方案、接口设计等），我会结合以下常见最佳实践维度帮你分析：\n\n- **可扩展性** — 水平扩展、无状态设计、数据库分片策略\n- **可靠性** — 容错、重试、幂等性、熔断降级\n- **安全性** — 认证鉴权、最小权限、传输加密\n- **性能** — 缓存策略、数据库索引、异步处理\n- **可维护性** — 模块解耦、接口版本化、日志与监控\n- **数据一致性** — 事务边界、最终一致性权衡\n\n给出设计内容后，我会基于你的技术栈偏好（Rust、Go、FastAPI、React）提供具体改进建议。",
+    "mode": "hybrid",
+    "latency_ms": 6852.040900004795,
+    "rag_hit": true,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-26T07:42:26.845816+00:00"
+  }
+}

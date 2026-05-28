@@ -16,9 +16,18 @@ _ENV_LOADED = False
 
 def project_root() -> Path:
     """定位 XiaoDesk 仓库根（含 backend/main.py）。"""
+    # PyInstaller 打包后：从 exe 所在目录或 _MEIPASS 查找
+    import sys
+    if getattr(sys, 'frozen', False):
+        exe_dir = Path(sys.executable).parent
+        if (exe_dir / ".env").is_file():
+            return exe_dir
+        meipass = Path(getattr(sys, '_MEIPASS', exe_dir))
+        if (meipass / ".env").is_file():
+            return meipass
+        return exe_dir
     try:
         from backend.self_awareness.scanner import find_repo_root
-
         return find_repo_root()
     except Exception:
         return Path(__file__).resolve().parents[2]

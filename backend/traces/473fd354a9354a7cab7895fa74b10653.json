@@ -1,0 +1,27 @@
+{
+  "trace_id": "473fd354a9354a7cab7895fa74b10653",
+  "created_at": "2026-05-26T06:45:28.749836+00:00",
+  "status": "success",
+  "query": "给我解释一下二叉树的遍历方式",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-26T06:45:30.239139+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "二叉树的遍历分为两大类：**深度优先（DFS）** 和 **广度优先（BFS）**。\n\n---\n\n### 1. 深度优先（DFS）— 依赖根节点的访问顺序\n\n- **前序（Pre-order）**：根 → 左子树 → 右子树\n- **中序（In-order）**：左子树 → 根 → 右子树（对 BST 得到有序序列）\n- **后序（Post-order）**：左子树 → 右子树 → 根（常用于删除/释放树）\n\n### 2. 广度优先（BFS）— 按层遍历\n\n- **层序（Level-order）**：从上到下、从左到右逐层访问（队列实现）\n\n---\n\n### Rust 示例\n\n```rust\nuse std::rc::Rc;\nuse std::cell::RefCell;\nuse std::collections::VecDeque;\n\n#[derive(Debug)]\nstruct TreeNode {\n    val: i32,\n    left: Option<Rc<RefCell<TreeNode>>>,\n    right: Option<Rc<RefCell<TreeNode>>>,\n}\n\n// 前序遍历（递归）\nfn preorder(root: &Option<Rc<RefCell<TreeNode>>>, result: &mut Vec<i32>) {\n    if let Some(node) = root {\n        let n = node.borrow();\n        result.push(n.val);\n        preorder(&n.left, result);\n        preorder(&n.right, result);\n    }\n}\n\n// 中序遍历\nfn inorder(root: &Option<Rc<RefCell<TreeNode>>>, result: &mut Vec<i32>) {\n    if let Some(node) = root {\n        let n = node.borrow();\n        inorder(&n.left, result);\n        result.push(n.val);\n        inorder(&n.right, result);\n    }\n}\n\n// 后序遍历\nfn postorder(root: &Option<Rc<RefCell<TreeNode>>>, result: &mut Vec<i32>) {\n    if let Some(node) = root {\n        let n = node.borrow();\n        postorder(&n.left, result);\n        postorder(&n.right, result);\n        result.push(n.val);\n    }\n}\n\n// 层序遍历（BFS）\nfn level_order(root: &Option<Rc<RefCell<TreeNode>>>) -> Vec<i32> {\n    let mut res = vec![];\n    let mut queue = VecDeque::new();\n    if let Some(r) = root {\n        queue.push_back(r.clone());\n    }\n    while let Some(node) = queue.pop_front() {\n        let n = node.borrow();\n        res.push(n.val);\n        if let Some(left) = &n.left {\n            queue.push_back(left.clone());\n        }\n        if let Some(right) = &n.right {\n            queue.push_back(right.clone());\n        }\n    }\n    res\n}\n```\n\n> 你之前的回答偏好是英文，不过这次用中文提问，我就按中文回复了 🙂",
+    "mode": "direct",
+    "latency_ms": 16517.768100005924,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-26T06:45:46.759383+00:00"
+  }
+}

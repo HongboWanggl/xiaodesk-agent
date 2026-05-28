@@ -1,0 +1,27 @@
+{
+  "trace_id": "12508a6b57e54638ae57fb450b734e68",
+  "created_at": "2026-05-26T07:40:32.753359+00:00",
+  "status": "success",
+  "query": "从知识库里检索关于用户认证的内容",
+  "session_id": "default",
+  "route": {
+    "decision": "rag",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-26T07:40:34.096846+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "知识库当前内容仅包含 `.env` 配置示例和一段不完整的 R 语言绘图代码，**未找到与用户认证相关的内容**。  \n如需检索，建议先上传相关文档。",
+    "mode": "rag",
+    "latency_ms": 11069.392000004882,
+    "rag_hit": true,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-26T07:40:45.167226+00:00"
+  }
+}

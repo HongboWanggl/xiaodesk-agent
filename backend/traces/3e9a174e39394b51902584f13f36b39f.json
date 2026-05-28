@@ -1,0 +1,27 @@
+{
+  "trace_id": "3e9a174e39394b51902584f13f36b39f",
+  "created_at": "2026-05-27T03:24:55.179632+00:00",
+  "status": "success",
+  "query": "你支持的 MCP 工具有哪些",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-27T03:24:59.765859+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "当前 MCP 工具就绪 **17 个**（均已启用），分为三类：\n\n**文件系统（14 个）**\n- `filesystem__read_file` — 读取文件内容（自动识别文本/媒体）\n- `filesystem__read_text_file` — 仅读文本\n- `filesystem__read_media_file` — 读取媒体文件\n- `filesystem__read_multiple_files` — 批量读取多个文件\n- `filesystem__write_file` — 写入/创建文件\n- `filesystem__edit_file` — 编辑现有文件\n- `filesystem__create_directory` — 创建目录\n- `filesystem__list_directory` — 列出目录条目\n- `filesystem__list_directory_with_sizes` — 列出目录（含文件大小）\n- `filesystem__directory_tree` — 树形展示目录结构\n- `filesystem__move_file` — 移动文件\n- `filesystem__search_files` — 按名称搜索文件\n- `filesystem__get_file_info` — 获取文件元数据\n- `filesystem__list_allowed_directories` — 列出允许访问的根目录\n\n**Shell（1 个）**\n- `shell__run_shell_command` — 执行系统命令并返回输出\n\n**Git（2 个）**\n- `git__git_status` — 查看仓库状态\n- `git__git_log` — 查看提交日志",
+    "mode": "direct",
+    "latency_ms": 8603.897099994356,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-27T03:25:08.370581+00:00"
+  }
+}

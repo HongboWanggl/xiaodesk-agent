@@ -1,0 +1,27 @@
+{
+  "trace_id": "1371d946db5743d7a150f4b57a5c1e6f",
+  "created_at": "2026-05-26T22:09:57.773576+00:00",
+  "status": "success",
+  "query": "Compare DeepSeek V3 vs Qwen 3 latest benchmarks",
+  "session_id": "default",
+  "route": {
+    "decision": "agent",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-26T22:10:01.679454+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "### Summary\n\nDeepSeek V3 和 Qwen 3 都是当前国产大模型的顶尖代表。DeepSeek V3 在数学推理（AIME 2025）上表现突出，而 Qwen 3 在通用知识（MMLU-Pro）和长上下文（128K）上更优，且支持 119 种语言。\n\n---\n\n### Evidence\n\n- **DeepSeek V3（0324 更新版）**：在 AIME 2025 数学竞赛上达到 80.8%，MMLU-Pro 为 84.9%，LiveCodeBench 编码 73.5%。采用 MoE 架构（总 685B，激活 37B），上下文 128K，开源 MIT 协议 [1][2]。\n- **Qwen 3（235B 旗舰版）**：MMLU-Pro 达 86.1%，AIME 2025 为 77.1%，LiveCodeBench 编码 70.4%。同样 MoE 架构（总 235B，激活 36B），上下文 128K，支持 119 种语言，开源 Apache 2.0 [1][2]。\n- **综合排名**：在 Artificial Analysis 的 Arena 排行榜上，DeepSeek V3 综合评分略高于 Qwen 3 [1]。\n\n---\n\n### Final Answer\n\n| 维度 | DeepSeek V3 (0324) | Qwen 3 (235B) |\n|------|-------------------|---------------|\n| **架构** | MoE 685B（激活 37B） | MoE 235B（激活 36B） |\n| **上下文** | 128K | 128K |\n| **MMLU-Pro**（通用知识） | 84.9% | **86.1%** ✅ |\n| **AIME 2025**（数学推理） | **80.8%** ✅ | 77.1% |\n| **LiveCodeBench**（编码） | **73.5%** ✅ | 70.4% |\n| **语言支持** | 中英为主 | **119 种语言** ✅ |\n| **开源协议** | MIT | Apache 2.0 |\n| **综合评分** | ⭐ 略高 | ⭐ 紧随其后 |\n\n**选 DeepSeek V3**：数学推理和编码更强，适合竞赛级数学、复杂编程任务。\n\n**选 Qwen 3**：通用知识更广，多语言支持碾压，适合国际化场景和知识问答。",
+    "mode": "agent",
+    "latency_ms": 4384.105500008445,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 5518,
+      "completion_tokens": 538,
+      "total_tokens": 6056
+    },
+    "timestamp": "2026-05-26T22:10:06.063749+00:00"
+  }
+}

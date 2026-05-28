@@ -1,0 +1,27 @@
+{
+  "trace_id": "fff2a1031b6341bb98cf098f1b645e32",
+  "created_at": "2026-05-27T14:16:37.497082+00:00",
+  "status": "success",
+  "query": "213123",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-27T14:16:45.295291+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "看起来像是不小心打出的数字 🤔  \n需要我帮你做什么吗？",
+    "mode": "direct",
+    "latency_ms": 2572.5932999921497,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-27T14:16:47.868666+00:00"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "trace_id": "8b821dde8b674ff9934fe7803a5e8071",
+  "created_at": "2026-05-26T07:42:04.945926+00:00",
+  "status": "success",
+  "query": "结合代码和资料评估一下这个重构方案",
+  "session_id": "default",
+  "route": {
+    "decision": "hybrid",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-26T07:42:06.835144+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "当前对话未提供重构方案的具体内容，也没有可参考的代码或资料（上下文为空），无法进行评估。\n\n请补充以下任一内容：\n- 重构方案文字描述、架构图或改动清单\n- 要重构的模块/函数的代码片段\n- 重构的目标（性能、可维护性、扩展性等）\n\n给出这些信息后，我可以结合你的偏好（Rust 风格、pydantic v2、FastAPI）给出针对性评估。",
+    "mode": "hybrid",
+    "latency_ms": 5003.907299993443,
+    "rag_hit": true,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-26T07:42:11.840344+00:00"
+  }
+}

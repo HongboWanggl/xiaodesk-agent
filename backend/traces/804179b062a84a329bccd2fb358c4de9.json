@@ -1,0 +1,27 @@
+{
+  "trace_id": "804179b062a84a329bccd2fb358c4de9",
+  "created_at": "2026-05-27T02:28:39.108805+00:00",
+  "status": "success",
+  "query": "结合代码给优化建议",
+  "session_id": "default",
+  "route": {
+    "decision": "hybrid",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-27T02:28:44.054731+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "Knowledge base unavailable",
+    "mode": "direct",
+    "latency_ms": 1.7933000053744763,
+    "rag_hit": false,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-27T02:28:44.056731+00:00"
+  }
+}

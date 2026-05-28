@@ -1,0 +1,27 @@
+{
+  "trace_id": "aad56208532d4f229b102a06717aea2b",
+  "created_at": "2026-05-28T08:12:13.434512+00:00",
+  "status": "success",
+  "query": "这段代码如何改进性能",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-28T08:12:17.224629+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "请粘贴你要优化的 **Rust 代码**，我好结合具体场景分析性能瓶颈并给出改进建议（例如锁竞争、不必要的克隆、I/O 阻塞、数据结构选择等）。",
+    "mode": "direct",
+    "latency_ms": 2976.576399989426,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-28T08:12:20.201280+00:00"
+  }
+}

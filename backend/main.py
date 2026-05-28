@@ -1,3 +1,8 @@
+from __future__ import annotations
+
+import os
+os.environ.setdefault("HF_ENDPOINT", "https://hf-mirror.com")
+
 """
 模块职责：
     FastAPI 应用组装与 ASGI 入口 `app`。
@@ -5,17 +10,7 @@
 主要功能：
     - 注册中间件、挂载各 APIRouter；
     - 约定：聊天与上传走根路径（`/chat`、`/upload`），其余探测类接口走 `/api/*`。
-
-上下游依赖：
-    - 配置：`backend.core.config`、`backend.core.startup`；
-    - 路由：`backend.api.*`。
-
-启动::
-
-    uvicorn backend.main:app --reload
 """
-
-from __future__ import annotations
 
 # 任意 cwd 启动 uvicorn 时，先从仓库根加载 .env
 from backend.core.env_loader import ensure_project_env

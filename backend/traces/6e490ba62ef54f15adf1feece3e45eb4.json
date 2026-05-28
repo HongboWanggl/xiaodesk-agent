@@ -1,0 +1,38 @@
+{
+  "trace_id": "6e490ba62ef54f15adf1feece3e45eb4",
+  "created_at": "2026-05-26T20:12:39.415693+00:00",
+  "status": "success",
+  "query": "在workspace下创建testt.txt, 写入555333",
+  "session_id": "default",
+  "route": {
+    "decision": "mcp_tool",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-26T20:12:40.333205+00:00"
+  },
+  "tools": {
+    "calls": [
+      {
+        "tool_name": "filesystem__list_allowed_directories",
+        "input": {},
+        "output": "[MCP 降级] "
+      }
+    ],
+    "total_rounds": 0,
+    "started_at": "2026-05-26T20:14:11.162600+00:00",
+    "finished_at": "2026-05-26T20:14:13.649810+00:00"
+  },
+  "response": {
+    "answer": "（模型未返回文本）",
+    "mode": "mcp_tool",
+    "latency_ms": 93315.57710000197,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 8246,
+      "completion_tokens": 108,
+      "total_tokens": 8354
+    },
+    "timestamp": "2026-05-26T20:14:13.649810+00:00"
+  }
+}

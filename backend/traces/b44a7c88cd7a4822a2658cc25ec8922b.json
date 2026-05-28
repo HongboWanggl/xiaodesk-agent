@@ -1,0 +1,27 @@
+{
+  "trace_id": "b44a7c88cd7a4822a2658cc25ec8922b",
+  "created_at": "2026-05-28T02:28:49.281315+00:00",
+  "status": "success",
+  "query": "What's the difference between TCP and UDP",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-28T02:28:54.769684+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "**TCP**：面向连接，可靠传输，保证数据顺序和完整性（三次握手、重传机制）。适合 HTTP、文件传输。\n\n**UDP**：无连接，不可靠，不保证送达和顺序，但延迟低、开销小。适合视频流、DNS、在线游戏。\n\n简单说：TCP 可靠但慢，UDP 快但丢包不管。需要我举个 Rust 里用 `tokio::net::TcpStream` vs `UdpSocket` 的对比示例吗？",
+    "mode": "direct",
+    "latency_ms": 15671.36889998801,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-28T02:29:10.440838+00:00"
+  }
+}

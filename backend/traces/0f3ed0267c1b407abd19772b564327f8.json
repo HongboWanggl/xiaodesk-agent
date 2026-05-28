@@ -1,0 +1,40 @@
+{
+  "trace_id": "0f3ed0267c1b407abd19772b564327f8",
+  "created_at": "2026-05-28T02:41:24.193829+00:00",
+  "status": "success",
+  "query": "最近 Tesla 股价多少",
+  "session_id": "default",
+  "route": {
+    "decision": "agent",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-28T02:41:29.472943+00:00"
+  },
+  "tools": {
+    "calls": [
+      {
+        "tool_name": "search_web",
+        "input": {
+          "query": "Tesla TSLA stock price today"
+        },
+        "output": "共 5 条结果：\n\n[1] 标题: Tesla (TSLA) Stock price today - quote & chart - Kraken\nURL: https://www.kraken.com/stocks/tsla\n摘要: The Tesla, Inc. Common Stock (TSLA) stock pre-market price today is $440.94, reflecting a +1.71% pre-market move since the market last closed. The company's\n\n[2] 标题: Tesla: TSLA Stock Price Quote & News | Robinhood\nURL: https://robinhood.com/us/en/stocks/TSLA\n摘要: The current price stands at $439.10, placing the stock +0.8% above today's low and -1.5% off the high. Tesla(TSLA) shares are trading with a volume of 44.59M,\n\n[3] 标题: Tesla | TSLA - Stock Price | Live Quote | Historical Chart\nURL: https://tradingeconomics.com/tsla:us\n摘要: Tesla shares increased to 398.94 USD, the highest since March 2026. Over the past 4 weeks, Tesla lost 0.3%, and in the last 12 months, it increased 64.93%.\n\n[4] 标题: Buy Tesla Stock – TSLA Stock Quote Today & Investment Insights\nURL: https://public.com/stocks/tsla\n摘要: See the latest TSLA stock price, buy/sell Tesla shares with AI-powered fundamental data and custom analysis.\n\n[5] 标题: Tesla Inc. Stock Quote (U.S.: Nasdaq) - TSLA - MarketWatch\nURL: https://www.marketwatch.com/investing/stock/tsla\n摘要: Key Data. Open $442.89; Day Range 435.52 - 445.60; 52 Week Range 273.21 - 498.83; Market Cap $1.63T; Shares Outstanding 3.76B; Public Float 2.91B; Beta 2.00"
+      }
+    ],
+    "total_rounds": 0,
+    "started_at": "2026-05-28T02:41:33.071214+00:00",
+    "finished_at": "2026-05-28T02:41:47.318860+00:00"
+  },
+  "response": {
+    "answer": "### Summary\n\nTesla (TSLA) 近期股价约在 **$435–$443** 区间波动，盘前价约 $440.94，较前一交易日上涨约 1.7%。\n\n---\n\n### Evidence\n\n| 来源 | 关键数据 |\n|------|----------|\n| [1] Kraken | 盘前价格 **$440.94**，盘前涨幅 +1.71% |\n| [2] Robinhood | 当前价 **$439.10**，成交量 44.59M，高于日内低点 +0.8% |\n| [5] MarketWatch | 开盘价 $442.89，日内范围 **$435.52 –**（高值未显示完整） |\n| [3] TradingEconomics | 报 $398.94，标注为「2026 年 3 月以来最高」，与其他来源偏差较大，可能非实时口径 |\n\n主流券商平台（Kraken、Robinhood、MarketWatch）数据相互吻合，可信度较高。\n\n---\n\n### Final Answer\n\n目前 Tesla（TSLA）股价大约在 **$439 到 $443** 之间：\n\n- **盘前价**：约 $440.94，较前一交易日收盘涨约 1.71%\n- **盘中**：约 $439.10，日内低点约 $435.52，高点略高于 $443\n\n> ⚠️ 以上为搜索快照时点的数据，美股盘中实时波动，建议打开 Robinhood 或 MarketWatch 查看最新报价。需要我帮你在浏览器里打开吗？",
+    "mode": "agent",
+    "latency_ms": 17846.231500036083,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 20479,
+      "completion_tokens": 789,
+      "total_tokens": 21268
+    },
+    "timestamp": "2026-05-28T02:41:47.318860+00:00"
+  }
+}

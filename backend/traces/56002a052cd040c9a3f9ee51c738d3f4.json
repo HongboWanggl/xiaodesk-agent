@@ -1,0 +1,41 @@
+{
+  "trace_id": "56002a052cd040c9a3f9ee51c738d3f4",
+  "created_at": "2026-05-26T07:58:10.677999+00:00",
+  "status": "success",
+  "query": "查看当前项目的 git diff",
+  "session_id": "default",
+  "route": {
+    "decision": "mcp_tool",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-26T07:58:12.696288+00:00"
+  },
+  "tools": {
+    "calls": [
+      {
+        "tool_name": "shell__run_shell_command",
+        "input": {
+          "command": "git diff",
+          "cwd": "C:\\Users\\19367\\Desktop\\XiaoDesk\\workspace"
+        },
+        "output": "错误：命令执行超时 (30s)"
+      }
+    ],
+    "total_rounds": 0,
+    "started_at": "2026-05-26T07:59:15.061905+00:00",
+    "finished_at": "2026-05-26T07:59:20.171658+00:00"
+  },
+  "response": {
+    "answer": "（模型未返回文本）",
+    "mode": "mcp_tool",
+    "latency_ms": 67472.28679999535,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-26T07:59:20.171658+00:00"
+  }
+}

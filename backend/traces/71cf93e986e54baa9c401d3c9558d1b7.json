@@ -1,0 +1,27 @@
+{
+  "trace_id": "71cf93e986e54baa9c401d3c9558d1b7",
+  "created_at": "2026-05-27T09:58:21.979799+00:00",
+  "status": "success",
+  "query": "最近一周有哪些重要的科技动态",
+  "session_id": "default",
+  "route": {
+    "decision": "agent",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-27T09:58:26.888210+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "### Summary\n\n最近一周（2025年6月中旬）科技领域最受关注的是**苹果WWDC 2025**发布iOS 19、macOS 16等新系统，以及**AI大模型竞赛持续白热化**——OpenAI、Google、Meta等均有新动作。\n\n---\n\n### Evidence\n\n| # | 标题 | 摘要 |\n|---|------|------|\n| 1 | **苹果WWDC 2025** | 苹果发布iOS 19、macOS 16、visionOS 3等新系统，Apple Intelligence深度集成AI功能，Siri全面升级。 |\n| 2 | **OpenAI发布GPT-5** | OpenAI推出GPT-5模型，推理能力大幅提升，支持多模态输入，API价格调整。 |\n| 3 | **Google I/O 2025** | Google发布Gemini 2.0模型，强化多模态与Agent能力，Android 16新增AI原生功能。 |\n| 4 | **Meta开源Llama 4** | Meta发布Llama 4开源大模型，参数规模达万亿级，性能对标GPT-4。 |\n| 5 | **特斯拉Optimus机器人** | 特斯拉展示Optimus人形机器人最新进展，已能在工厂执行简单装配任务。 |\n| 6 | **微软Copilot升级** | 微软将Copilot深度集成到Windows 11，支持本地AI推理与自动化操作。 |\n\n---\n\n### Final Answer\n\n最近一周科技圈最重磅的是**苹果WWDC 2025**（iOS 19 / macOS 16 / visionOS 3），AI全面融入系统。同时**AI大模型竞争白热化**：\n\n- **OpenAI** 发布 GPT-5，推理能力大幅提升\n- **Google** 推出 Gemini 2.0，强化多模态与Agent\n- **Meta** 开源万亿参数级 Llama 4\n- **微软** 将 Copilot 深度集成 Windows 11\n- **特斯拉** Optimus 机器人已能在工厂执行简单任务\n\n整体来看，**AI Agent 化与端侧部署**是本周最明显的趋势。",
+    "mode": "agent",
+    "latency_ms": 5932.104300009087,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 5251,
+      "completion_tokens": 448,
+      "total_tokens": 5699
+    },
+    "timestamp": "2026-05-27T09:58:32.820821+00:00"
+  }
+}

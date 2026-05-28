@@ -1,0 +1,27 @@
+{
+  "trace_id": "0735ed00ebff440eba2523e800382201",
+  "created_at": "2026-05-28T08:47:09.641542+00:00",
+  "status": "success",
+  "query": "你有哪些路由模式，各自有什么区别",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-28T08:47:13.913883+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "当前路由模式共 5 种，由 `QueryRouter` 调度：\n\n- **direct**  \n  直接调用 LLM，不检索知识库、不调用工具。适合闲聊、简单问答或自省（如本次对话注入 Architect 文档）。\n\n- **rag**  \n  从 Chroma 向量库检索相关内容（top_k=4），注入 LLM 上下文后再生成回答。适合需要内部知识库的问题。\n\n- **hybrid**  \n  先执行检索，若相关性低于阈值（0.35）则回退到 direct 或使用 `selective_hybrid` 策略，避免强制检索低质量片段。平衡知识增强与回答质量。\n\n- **agent**  \n  调用本地 Skills 工具（如 `open_url_in_browser`, `search_web`, `read_file` 等），通过 `agent_runner.py` 执行工具调用循环。适合需要操作本地系统或搜索互联网的任务。\n\n- **mcp_tool**  \n  调用 MCP 工具（如 `filesystem`, `shell`, `git` 等 17 个工具），通过 `mcp_tool_runner.py` 执行。适合文件读写、命令执行、Git 操作等任务。MCP 工具与本地 Skills 路径独立，但用途相似。\n\n**区别总结**：`direct` 纯 LLM，`rag` 强制检索，`hybrid` 智能融合，`agent` 调用本地工具，`mcp_tool` 调用外部工具集。",
+    "mode": "direct",
+    "latency_ms": 14733.248999982607,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-28T08:47:28.647424+00:00"
+  }
+}

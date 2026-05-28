@@ -1,0 +1,27 @@
+{
+  "trace_id": "30797af3d4a84d8293d0181b6ea275a7",
+  "created_at": "2026-05-26T07:40:17.198154+00:00",
+  "status": "success",
+  "query": "What does my uploaded file say about the architecture",
+  "session_id": "default",
+  "route": {
+    "decision": "rag",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-26T07:40:18.779646+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "上传的文档是 **R 语言绘图代码**（`ggplot2` 箱型图），内容与**架构完全无关**。  \n若你指的是系统 RAG 嵌入切换为本地 HuggingFace 的那套变更说明——那是项目本身的配置记录，不属于你上传的文件。",
+    "mode": "rag",
+    "latency_ms": 13947.954499992193,
+    "rag_hit": true,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-26T07:40:32.728947+00:00"
+  }
+}

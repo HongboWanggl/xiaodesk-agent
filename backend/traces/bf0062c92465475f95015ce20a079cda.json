@@ -1,0 +1,27 @@
+{
+  "trace_id": "bf0062c92465475f95015ce20a079cda",
+  "created_at": "2026-05-26T07:42:45.228782+00:00",
+  "status": "success",
+  "query": "What time is it right now",
+  "session_id": "default",
+  "route": {
+    "decision": "agent",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-26T07:42:46.774015+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "It's **15:42 CST** on **May 26, 2026** (China Standard Time).",
+    "mode": "agent",
+    "latency_ms": 1852.897100005066,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-26T07:42:48.628503+00:00"
+  }
+}

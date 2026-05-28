@@ -1,0 +1,40 @@
+{
+  "trace_id": "fff9c7f3524849889364532fc6859b46",
+  "created_at": "2026-05-28T08:30:17.194386+00:00",
+  "status": "success",
+  "query": "Read the content of config.json file",
+  "session_id": "default",
+  "route": {
+    "decision": "agent",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-28T08:30:21.812321+00:00"
+  },
+  "tools": {
+    "calls": [
+      {
+        "tool_name": "search_files",
+        "input": {
+          "query": "config.json"
+        },
+        "output": "搜索 'config.json' 找到 10 项：\n  [FILE] C:\\Users\\19367\\.docker\\config.json\n  [FILE] C:\\Users\\19367\\.hyperframes\\config.json\n  [FILE] C:\\Users\\19367\\Code\\tsconfig.json\n  [FILE] C:\\Users\\19367\\Desktop\\miniprogram-3\\project.config.json\n  [FILE] C:\\Users\\19367\\Desktop\\miniprogram-3\\project.private.config.json\n  [FILE] C:\\Users\\19367\\WeChatProjects\\miniprogram-1\\project.config.json\n  [FILE] C:\\Users\\19367\\WeChatProjects\\miniprogram-1\\project.private.config.json\n  [FILE] C:\\Users\\19367\\WeChatProjects\\miniprogram-3\\project.config.json\n  [FILE] C:\\Users\\19367\\WeChatProjects\\miniprogram-3\\project.private.config.json\n  [FILE] C:\\Users\\19367\\Desktop\\XiaoDesk\\desktop\\tsconfig.json"
+      }
+    ],
+    "total_rounds": 0,
+    "started_at": "2026-05-28T08:30:56.315821+00:00",
+    "finished_at": "2026-05-28T08:31:08.933718+00:00"
+  },
+  "response": {
+    "answer": "搜索到多个 `config.json` 文件，我来帮你列出。先看看可能的两个精确匹配项以及 XiaoDesk 项目目录中是否有 config.json：",
+    "mode": "agent",
+    "latency_ms": 47120.954099984374,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 20135,
+      "completion_tokens": 568,
+      "total_tokens": 20703
+    },
+    "timestamp": "2026-05-28T08:31:08.933718+00:00"
+  }
+}

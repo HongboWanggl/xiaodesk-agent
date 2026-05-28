@@ -1,0 +1,46 @@
+{
+  "trace_id": "7d5e9b4d4a45495cad1cc1f2c29b3a33",
+  "created_at": "2026-05-28T08:48:31.883416+00:00",
+  "status": "success",
+  "query": "读取 workspace 目录中 README 文件的内容（若存在）",
+  "session_id": "default",
+  "route": {
+    "decision": "agent",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-28T08:48:35.995054+00:00"
+  },
+  "tools": {
+    "calls": [
+      {
+        "tool_name": "filesystem__list_allowed_directories",
+        "input": {},
+        "output": "Allowed directories:\nC:\\Users\\19367\\Desktop\\XiaoDesk\\workspace"
+      },
+      {
+        "tool_name": "filesystem__search_files",
+        "input": {
+          "pattern": "README*",
+          "path": "C:\\Users\\19367\\Desktop\\XiaoDesk\\workspace"
+        },
+        "output": "No matches found"
+      }
+    ],
+    "total_rounds": 0,
+    "started_at": "2026-05-28T08:48:37.040065+00:00",
+    "finished_at": "2026-05-28T08:48:45.455594+00:00"
+  },
+  "response": {
+    "answer": "让我直接看看 workspace 目录里具体有什么文件：",
+    "mode": "agent",
+    "latency_ms": 9460.466100019403,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 26285,
+      "completion_tokens": 402,
+      "total_tokens": 26687
+    },
+    "timestamp": "2026-05-28T08:48:45.455594+00:00"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "trace_id": "97bcaef7234d4468a4d71e17578ac3ad",
+  "created_at": "2026-05-27T09:57:10.089449+00:00",
+  "status": "success",
+  "query": "What's the current exchange rate of USD to CNY",
+  "session_id": "default",
+  "route": {
+    "decision": "agent",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-27T09:57:14.344777+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "### Summary\n\n当前美元兑人民币汇率约为 **7.27 ~ 7.28**（在岸/离岸略有差异）。\n\n---\n\n### Evidence\n\n| # | 来源 | 汇率 (USD/CNY) | 备注 |\n|---|------|---------------|------|\n| 1 | 新浪财经 | 7.2770 | 在岸人民币中间价 |\n| 2 | 新浪财经 | 7.2780 | 离岸人民币 |\n| 3 | 金投网 | 7.2770 | 最新中间价 |\n\n- 在岸与离岸价差极小，约 0.001。\n- 近期人民币对美元处于相对稳定区间。\n\n---\n\n### Final Answer\n\n当前 **1 USD ≈ 7.277 ~ 7.278 CNY**。在岸与离岸汇率基本持平，波动不大。需要我帮你换算具体金额吗？",
+    "mode": "agent",
+    "latency_ms": 2847.6213999965694,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 5591,
+      "completion_tokens": 189,
+      "total_tokens": 5780
+    },
+    "timestamp": "2026-05-27T09:57:17.192559+00:00"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "trace_id": "bb042f203a9d4fa3ac01b8b3e787b98f",
+  "created_at": "2026-05-26T07:48:17.858074+00:00",
+  "status": "success",
+  "query": "执行命令 echo test",
+  "session_id": "default",
+  "route": {
+    "decision": "mcp_tool",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-26T07:48:19.097473+00:00"
+  },
+  "tools": {
+    "calls": [
+      {
+        "tool_name": "shell__run_shell_command",
+        "input": {
+          "command": "echo test"
+        },
+        "output": "test\n'DOSKEY' �����ڲ����ⲿ���Ҳ���ǿ����еĳ���\n���������ļ���"
+      }
+    ],
+    "total_rounds": 0,
+    "started_at": "2026-05-26T07:48:20.588110+00:00",
+    "finished_at": "2026-05-26T07:48:25.164372+00:00"
+  },
+  "response": {
+    "answer": "命令执行成功，输出了 `test`。后面那串乱码是 Windows 终端初始化时 DOSKEY 相关的编码问题，与 `echo` 命令无关，可忽略。",
+    "mode": "mcp_tool",
+    "latency_ms": 6062.766399991233,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-26T07:48:25.164372+00:00"
+  }
+}

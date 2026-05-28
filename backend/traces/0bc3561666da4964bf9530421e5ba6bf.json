@@ -1,0 +1,61 @@
+{
+  "trace_id": "0bc3561666da4964bf9530421e5ba6bf",
+  "created_at": "2026-05-26T06:52:06.360710+00:00",
+  "status": "success",
+  "query": "今天发生的最大的新闻是什么",
+  "session_id": "default",
+  "route": {
+    "decision": "agent",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-26T06:52:07.534260+00:00"
+  },
+  "tools": {
+    "calls": [
+      {
+        "tool_name": "search_web",
+        "input": {
+          "query": "2026年5月26日 今日头条新闻"
+        },
+        "output": "共 5 条结果：\n\n[1] 标题: 带您快速浏览各报头条【2026.05.26 八度空间早晨新闻】 - YouTube\nURL: https://www.youtube.com/watch?v=6D1-cBHnKNc\n摘要: Comments · 2026.05.26 八度空间早晨新闻ǁ 9:30AM 网络直播 · 2026.05.25 八度空间华语新闻ǁ 8PM 网络直播【今日焦点】首相下令查石油钻井意外/ 蔬菜价格未\n\n[2] 标题: 四大证券报头版头条内容精华摘要_2026年5月26日 - 新浪财经\nURL: https://finance.sina.cn/stock/ywgg/2026-05-26/detail-inhzekpa1699768.d.html?vt=4\n摘要: ## 新浪财经 股票. # 四大证券报头版头条内容精华摘要\\_2026年5月26日\\_财经新闻. ## 股市直击. 5月25日，商务部消费促进司负责人介绍2026年4月我国消费市场情况时表示，1-4月，随着提振消费专项行动深入实施，消费品以旧换新、有奖发票、离境退税等政策效果持续显现，消费市场呈现平稳运行、向新向优发展态势。商品和服务零售合并计算同比（下同）增长3.2%。其中，社会消费品零售总额增长1.9%，扣除汽车、石油后增长3.7%；服务零售额增长5.6%。. 继东数西算工程构建全国一体化算力网络框架之后，算电协同成为2026年资本市场的重要产业主线。从首个大规模示范项目在宁夏中卫投运，到四部门联合印发人工智能与能源双向赋能行动方案，算电协同行业迎来政策与产业共振。Wind数据显示，5月以来，万得算力主题指数累计涨幅超19%，万得智能电网概念指数累计涨幅超6%。. 商业航天产业蓬勃发展，太空光伏赛道价值持续凸显。SpaceX近日向美国得州提交建筑许可申请，计划在奥斯汀附近建设一座总产能10GW的太阳能电池制造工厂，所产电池将专供星链卫星及未来太空AI数据中心供电。这是马斯克“太空能源闭环”战略的关键落子，此前其已宣布未来三年特斯拉与SpaceX将各建100GW光伏产能。. 5月25日，博云新材涨停，报29.24元/股。自今年3月10.09元/股的低点以来，该股涨幅超170%。5月25日晚，博云新材发布关于股票交易异常波动暨风险提示的公告，对多项传闻进行澄清。博云新材公告称，公司股票连续3个交易日收盘价格涨幅偏离值累计超20%，属于异常波动。自4月10日披露《2026年第一季度业绩预增公告》，至5月25日收盘，公司股票累计涨幅超过150%，期间多次涨停且触及股票交易异常波动情形。. **韬（τ）定律“横空出世”：定义了什么 定向了什么**. 5月25日，在电气电子工程师学\n\n[3] 标题: 24.5.2026 亚洲时报今日头条| Asia Times\nURL: https://www.facebook.com/asiatimes.my/videos/2452026-%E4%BA%9A%E6%B4%B2%E6%97%B6%E6%8A%A5%E4%BB%8A%E6%97%A5%E5%A4%B4%E6%9D%A1/2490745958066301\n摘要: 特朗普抵京韩正到机场迎接 中国新闻网2026-05-13... May 13, 2026 ... 二零二六年五月二十四日星期日, 亞洲時報今日頭條, 董教總對同考方案失望\n\n[4] 标题: 2026年5月26日（星期二）早報頭條 - Yahoo新聞\nURL: https://tw.news.yahoo.com/2026%E5%B9%B45%E6%9C%8826%E6%97%A5-%E6%98%9F%E6%9C%9F%E4%BA%8C-%E6%97%A9%E5%A0%B1%E9%A0%AD%E6%A2%9D-224505914.html\n摘要: # 2026年5月26日（星期二）早報頭條. 將 Yahoo 設為首選來源，在 Google 上查看更多我們的精彩報導. ### 延伸閱讀. 佛光山惠中寺「未來與希望」講座32位名師分享生命智慧 方文山、苗可麗首度登場. ## 其他人也在看. 幾家歡樂幾家愁！外資狠砍「這檔」5.1萬張　72萬股民遭冷血屠殺. 台股今（25）日在權值股全面點火帶動下，加權指數開盤即強勢噴出，終場大漲1,376.43點，收在43,644.40點，漲幅達3.26%，不僅刷新歷史收盤新高，也寫下台股史上單日第五大漲點紀錄，全天成交金額更放大至約1.3兆元天量。不過，幾家歡樂幾家愁，在指數強勢狂歡之際，金融股族群成為外資屠殺對象，擁有逾72萬股東的台新新光金控（2887）遭大幅賣超5萬1,063張，股價下跌0.50元、跌幅2.10%，收在23.30元。. ### 【投書】對北科大研究生跳樓事件的省思. 鄧鴻源／大學教授 國立台北科技大學一名研究生19日於校內墜樓，有學生在Threads社群平台爆料，該生曾在文字訊息透露論文題目1個月以來改了4次；照著教師指導方向做，最後仍被認為沒有貢獻；即便「被踢掉」，還是在連假期間熬夜20小時。校方則回應，已管制教師學生指導權、教學，非急迫的指導工作一律暫停。 這類事件通常不能只用「個人撐不住」或「單一師生衝突」來理解，... ### 0050拆分不到1年破百！達人驚問何時再分割？籲投資人做1操作. 台股25日創下史詩級漲勢，加權指數狂飆1376點至43644.4點新高，成交量破1.3兆。國民ETF 0050大漲3.8%，收盤重返百元大關達100.8元，引發投資達人清流君與網民熱議「All-in」。此外，00981A、00403A及00919等ETF也同步噴出，00981A受益人數更突破126萬。市場熱錢湧入權值股與各類ETF，展現強勁多頭氣勢，投資人對台股後市充\n\n[5] 标题: 頭條日報\nURL: https://paper.stheadline.com\n摘要: 今日2026年5月26日. 日期篩選 ×. 月. 日. <. > 1月. 2月. 3月. 4月. 5月. 6月. 7月. 8月. 9月. 10月. 11月. 12月. 日. 一. 二. 三. 四. 五. 六. 重置. 確認. 1 / 72."
+      },
+      {
+        "tool_name": "search_web",
+        "input": {
+          "query": "today biggest news 2026-05-26"
+        },
+        "output": "共 5 条结果：\n\n[1] 标题: Maharashtra TOP 9 News | Political Important | 26 May 2026\nURL: https://www.youtube.com/watch?v=SevjkMxNgN8\n摘要: Tv9 Marathi News Top Headline Today | 26 May 2026 | 9 AM | 4 Minute 24 Headline Maharashtra · Iran America War Update: 'सुपर पावर' अमेरिका का सरेंडर |\n\n[2] 标题: Oil Climbs as US Strikes Iran Targets | The Asia Trade 5/26 ...\nURL: https://www.bloomberg.com/news/videos/2026-05-26/the-asia-trade-5-26-2026-video\n摘要: Oil Climbs as US Strikes Iran Targets | The Asia Trade 5/26/2026 · Oil Falls, Stocks Rise as US, Iran Inch Toward Deal | The Asia Trade 5/25/2026.\n\n[3] 标题: The Edge Malaysia - Make Better Decisions\nURL: https://theedgemalaysia.com\n摘要: 26 May 2026, 12:21 pm. Rollout of new Malaysian passport postponed, says Immigration DG ; 26 May 2026, 09:46 am. Franklin Templeton finds 'paid to wait'\n\n[4] 标题: Corrections: May 26, 2026\nURL: https://www.nytimes.com/2026/05/26/pageoneplus/corrections-may-26-2026.html\n摘要: A news analysis article on May 15 about the relationship between President Trump and Xi Jinping described incorrectly Mr. Xi's proposal to\n\n[5] 标题: Raw: May 25, 2026\nURL: https://www.wwe.com/shows/raw/2026-05-26\n摘要: Raw results, May 25, 2026: Roman Reigns and Jacob Fatu engage in war of words en route to Clash in Italy · Raw Results : Quick Hits · Raw Results"
+      },
+      {
+        "tool_name": "search_web",
+        "input": {
+          "query": "美国打击伊朗 石油 2026年5月26日"
+        },
+        "output": "错误：联网搜索失败：DuckDuckGo：未返回任何结果；Tavily：未返回任何结果。请在项目根 `.env` 配置至少一项：`TAVILY_API_KEY`（推荐）或 `BRAVE_API_KEY`。"
+      },
+      {
+        "tool_name": "search_web",
+        "input": {
+          "query": "台股大涨1376点 2026年5月25日"
+        },
+        "output": "共 5 条结果：\n\n[1] 标题: 台股收涨超3%再创历史新高，年内累涨50.69%|台股_新浪财经_新浪网\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Ffinance.sina.com.cn%2Fstock%2Fbxjj%2F2026%2D05%2D25%2Fdoc%2Dinhzawmn3571045.shtml&amp;rut=f6062c6185612d597d681df01c5e58c1a5535ac08c27134dc1f1642798fc10b5\n摘要: 格隆汇5月25日｜台股收高，台湾加权指数收涨1376.43点，涨3.26%，报43644.4点，再创历史新高，年内累计涨幅达50.69%，位居全球第 ...\n\n[2] 标题: 〈台股盤後〉創史上第5大漲點1376點 三天狂漲3623點收43644點新高\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Ftw.stock.yahoo.com%2Fnews%2F%25E5%258F%25B0%25E8%2582%25A1%25E7%259B%25A4%25E5%25BE%258C%2D%25E5%2589%25B5%25E5%258F%25B2%25E4%25B8%258A%25E7%25AC%25AC5%25E5%25A4%25A7%25E6%25BC%25B2%25E9%25BB%259E1376%25E9%25BB%259E%2D%25E4%25B8%2589%25E5%25A4%25A9%25E7%258B%2582%25E6%25BC%25B23623%25E9%25BB%259E%25E6%2594%25B643644%25E9%25BB%259E%25E6%2596%25B0%25E9%25AB%2598%2D062856282.html&amp;rut=e3cbed410af078b43710ca7de776cccdb18cc660c23577d326993ca153439923\n摘要: 台股今（25）日再度上演驚人漲勢，收盤大漲1376點、創第5大漲點，指數站穩4萬3千點續創新高。其中，IC設計龍頭聯發科成為盤面最強焦點，股價一開盤即跳空漲停鎖死，勁揚385元至4245元，強勢突破4000元整數關卡，更同步刷新歷史新高紀錄。\n\n[3] 标题: 台股漲1376.43點 - 財經 - 財經 - 華視新聞網\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Fnews.cts.com.tw%2Fcna%2Fmoney%2F202605%2F202605253035651.html&amp;rut=1d1ecf5f85dacfb6cf214fa988387f4a8d6186f29d8bafb1b4e91e6ab94ba2a7\n摘要: 台股43644點寫收盤新高 飆漲1376點創第5大漲點 2026/05/25 00988A盤中漲逾1成溢價擴大 統一投信示警 2026/05/25 黃仁勳6/1演講全球矚目 華視「唯一無線台 ...\n\n[4] 标题: 台股5/25早盤大漲逾1200點 衝破4萬3000點創新高 | Taiwan News | May. 25, 2026 10:16\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Fwww.taiwannews.com.tw%2Fzh%2Fnews%2F6369085&amp;rut=a3cbc64ceadff852f2cd26501276ec07c8a4f24ee60d74f1ace64c3fc4970587\n摘要: 更新時間: 2026-05-25 14:44 (收盤指數) 首次發稿: 2026-05-25 10:16 輝達（NVIDIA）執行長黃仁勳來台掀起人工智慧（AI）旋風，台股今天 (5/25) 開高，早盤大漲超過1200點，截至上午10:18最高觸及43628.73、上揚1360.76點，續創歷史新高。電子、半導體、櫃買指數皆走揚超過2%。 電子權值股台積電早盤最高2310元 ...\n\n[5] 标题: 黃仁勳旋風帶動台股噴發1376點創史上第5大漲點 收盤價改寫新高 - 財經新聞 - PChome Online 新聞\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Fnews.pchome.com.tw%2Ffinance%2Fupmedia%2F20260525%2Findex%2D77968400041110236003.html&amp;rut=9d1790bd06a1f6a02f9c5fb587ee74a2539aebe0e5ad30d2b5cf4338707df903\n摘要: 受超微（AMD）執行長蘇姿丰與輝達（NVIDIA）執行長黃仁勳接連來台效應激勵，AI概念股全面噴出，帶動台股今（25日）盤中一度大漲1360點，且欣興股價首度突破千元，千金股增加2檔達51家也創新高；終場台股指數收在43644.40點寫收盤新高，大漲1376.43點則為收盤第5大收盤漲點，漲幅3.26%，成交值新台幣1 ..."
+      }
+    ],
+    "total_rounds": 0,
+    "started_at": "2026-05-26T06:52:12.318091+00:00",
+    "finished_at": "2026-05-26T06:52:45.601042+00:00"
+  },
+  "response": {
+    "answer": "### Summary\n\n今日（2026年5月26日）最大新闻是**美伊冲突升级**：美国对伊朗目标发动打击，国际油价应声上涨，同时美伊双方又在释放谈判信号，局势高度紧张。此外，**台股昨日暴涨1376点再创历史新高**，年内涨幅超50%，也是焦点。\n\n---\n\n### Evidence\n\n1. **美伊冲突** — Bloomberg报道\"Oil Climbs as US Strikes Iran Targets\"；另有报道提到\"Oil Falls, Stocks Rise as US, Iran Inch Toward Deal\"，显示冲突与谈判交替，局势极不稳定。[来源2 Bloomberg]\n\n2. **台股历史新高** — 台湾加权指数5月25日收涨1376.43点（+3.26%），报43644.4点，为史上第5大单日涨点，三天累计暴涨3623点。联发科跳空涨停至4245元，年内台股累计涨幅达50.69%，居全球前列。[来源1 新浪财经 / 来源2 Yahoo奇摩股市]\n\n3. **算电协同成主线** — 5月以来万得算力主题指数涨超19%，四部门联合印发AI与能源双向赋能行动方案，宁夏中卫首批大规模示范项目投运。[来源2 新浪财经]\n\n4. **SpaceX 10GW光伏工厂** — SpaceX计划在德州奥斯汀建设10GW太阳能电池工厂，专供星链卫星及太空AI数据中心。[来源2 新浪财经]\n\n5. **韬（τ）定律** — IEEE相关新概念被提出，被称为\"横空出世\"。[来源2 新浪财经]\n\n---\n\n### Final Answer\n\n今天（5月26日）最重大的新闻是**美伊冲突骤然升级**——美国对伊朗目标实施军事打击，国际油价随之攀升，但双方又在释放谈判信号，局势在「打」与「谈」之间快速摇摆，牵动全球市场神经。\n\n国内/亚太方面，**台股昨日暴涨1376点（+3.26%），站上43644点再创历史新高**，三天狂涨3623点，年内涨幅超50%，联发科涨停突破4000元大关。此外，算电协同、SpaceX太空光伏、IEEE「韬定律」等也是今日财经科技头条。",
+    "mode": "agent",
+    "latency_ms": 38065.13859999541,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-26T06:52:45.601042+00:00"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "trace_id": "fdafd714b1684e3dbbd09f5e21bc99c6",
+  "created_at": "2026-05-26T06:45:46.803212+00:00",
+  "status": "success",
+  "query": "Who are you and what can you do",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-26T06:45:48.199670+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "I'm XiaoDesk, your desktop smart assistant. I can:\n\n- Answer questions using my built-in knowledge or web search\n- Retrieve info from your uploaded documents (RAG)\n- Open websites and check system status\n- Operate files/directories, run shell commands, and view Git logs (within the workspace)\n- Remember preferences and past conversations to personalize responses\n\nShort and simple — what can I help with?",
+    "mode": "direct",
+    "latency_ms": 10520.262400008505,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-26T06:45:58.721833+00:00"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "trace_id": "ec0f0c43e19e4402ac02209fd5ab9bf4",
+  "created_at": "2026-05-27T09:04:17.625699+00:00",
+  "status": "success",
+  "query": "根据知识库解释RAG",
+  "session_id": "default",
+  "route": {
+    "decision": "rag",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-27T09:04:22.407422+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "Knowledge base unavailable",
+    "mode": "direct",
+    "latency_ms": 6.940999999642372,
+    "rag_hit": false,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-27T09:04:22.415427+00:00"
+  }
+}

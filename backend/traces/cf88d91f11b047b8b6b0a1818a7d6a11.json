@@ -1,0 +1,40 @@
+{
+  "trace_id": "cf88d91f11b047b8b6b0a1818a7d6a11",
+  "created_at": "2026-05-27T09:54:49.263794+00:00",
+  "status": "success",
+  "query": "今天OpenAI有什么新闻",
+  "session_id": "default",
+  "route": {
+    "decision": "agent",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-27T09:54:53.395140+00:00"
+  },
+  "tools": {
+    "calls": [
+      {
+        "tool_name": "search_web",
+        "input": {
+          "query": "OpenAI 最新新闻 2026年5月"
+        },
+        "output": "共 5 条结果：\n\n[1] 标题: 2026年5月25日AI重要新闻 - 稀土掘金\nURL: https://juejin.cn/post/7643720377052135462\n摘要: Anthropic 发布 31 个小企业技能包，首日下载量达 38.2 万次. **摘要**：Anthropic 正式发布 31 个面向小企业的 Claude 技能包，涵盖客服、营销、财务等多个业务场景。首日下载量即达 38.2 万次，已有开发者将其封装为 10 分钟可部署的自动化工作流。这标志着「AI 业务运营模板」新品类的兴起，且 .md 格式的技能包可被其他 AI Agent 直接复用，降低了中小企业采用 AI 的门槛。. **摘要**：OpenAI 宣布其 AI 系统成功攻克了一项流传 80 年的数学猜想，展示了 AI 在纯数学研究领域的突破能力。该成果表明大模型不仅能解决工程问题，还能在基础数学研究中发挥作用，可能引发学术界对 AI 辅助科研的更多探索。. **摘要**：OpenAI 推出 Codex 移动端版本，将 AI 编码能力扩展到手机平台。用户可以在移动设备上直接使用 AI 辅助编程功能，配合 ChatGPT Images 2.0 还可自动化生成营销素材。此举标志着 AI 开发工具正从桌面端向全平台覆盖，开发者可以随时随地进行编码工作。. **摘要**：部分 AI 用户对 Claude Monet 版本的表现变化表达不满，主要集中在代码生成质量和推理能力方面。这一事件反映出大模型版本迭代中用户体验管理的重要性，也说明 AI 社区对产品变化的反馈正在变得更加迅速和强烈。. **摘要**：TechCrunch 报道指出，包括 Google 在内的全球科技企业正处在 AI 安全治理的过渡期。随着 AI 能力快速提升，企业面临的攻击面也在扩大，如何在创新速度和安全防护之间找到平衡成为行业共同课题。目前尚无统一标准，各公司都在摸索适合自身的安全策略。. **摘要**：Xreal 创始人兼 CEO 徐驰表示，智能眼镜行业终于迎来了转折点。作为 Google 智能眼镜的\n\n[2] 标题: 人工智能日报每日AI新闻（2026年5月13日）\nURL: https://tianqi.csdn.net/6a03c8f70a2f6a37c5a9a33e.html\n摘要: # logo AtomGit AI 社区. ### AtomGit AI 社区. AtomGit AI 社区   人工智能日报 每日AI新闻（2026年5月13日）. # 人工智能日报 每日AI新闻（2026年5月13日）. 大家早上好，今天这期 AI 日报我挑了 4 条还比较新的动态，尽量覆盖模型平台、移动端产品、行业风险提示和社交平台体验几个方向。整体看下来，一个很明显的趋势是：AI 不再只是“模型更强了”这种抽象叙事，而是越来越多地进入具体业务流程、手机输入法和平台治理层面。 ## 今日要点速览 - OpenAI 披露 2026 年初 ChatGPT 使用进一步扩大，企业和. 3648人浏览 · 2026-05-13 08:04:13. 知识浅谈  ·  2026-05-13 08:04:13 发布. 大家早上好，今天这期 AI 日报我挑了 4 条还比较新的动态，尽量覆盖模型平台、移动端产品、行业风险提示和社交平台体验几个方向。整体看下来，一个很明显的趋势是：AI 不再只是“模型更强了”这种抽象叙事，而是越来越多地进入具体业务流程、手机输入法和平台治理层面。. * OpenAI 披露 2026 年初 ChatGPT 使用进一步扩大，企业和个人场景都在继续渗透. * Google 把 Gemini 能力加到 Gboard 听写里，AI 输入开始更直接地碰到手机日常使用场景. * Meta 在 Threads 上的 AI 账号限制屏蔽，引发用户对平台 AI 存在方式的新一轮讨论. OpenAI 新闻 RSS 在 5 月 11 日更新了一篇研究信号《How ChatGPT adoption broadened in early 2026》。虽然公开页面直接抓取有限，但从官方更新节奏和题目表述来看，重点已经不是“有没有人在用”，而是“使用范围还在继续变宽”。. 参考来源：Op\n\n[3] 标题: OpenAI 最新消息\nURL: https://openai.com/zh-Hant/news\n摘要: # OpenAI 最新消息 | OpenAI. ## All. Image 1: Futures 1 1. Introducing ChatGPT Futures: Class of 2026 公司 2026年5月6日. Image 2: What frontier enterprises do differently > Cover Image. Image 3: System Card 1x1. GPT-5.5 Instant System Card 2026年5月5日. Supercomputer networking to accelerate large scale AI training 2026年5月5日. GPT-5.5 Instant：更聰明、更清晰，也更個人化 2026年5月5日. Image 6: New ways to buy ChatGPT ads > Cover Image. New ways to buy ChatGPT ads 2026年5月5日. Image 7: How OpenAI delivers low-latency voice AI at scale > art card. How OpenAI delivers low-latency voice AI at scale 2026年5月4日. Image 8: Introducing Advanced Account Security. Introducing Advanced Account Security 2026年4月30日. Image 9: community safety > card image. Our commitment to community safety 2026年4月28日. (在新視窗中開啟)(在新視窗中開啟)(在新視窗中開啟)(在新視窗中開啟)\n\n[4] 标题: OpenAI 新聞室| 產品\nURL: https://openai.com/zh-Hant-HK/news/product-releases\n摘要: # OpenAI 新聞室 | 產品 | OpenAI. ## 產品發佈. Image 1: OAI GPT-Realtime-2 Art Card 1x1. Advancing voice intelligence with new models in the API 產品 2026年5月7日. Image 2: OAI AdsTest Blog ArtCard 1x1. 測試 ChatGPT 廣告 公司 2026年5月7日. GPT-5.5 Instant：更智能、更清晰、更個人化 產品 2026年5月5日. Image 4: New ways to buy ChatGPT ads > Cover Image. New ways to buy ChatGPT ads 產品 2026年5月5日. Image 5: Introducing Advanced Account Security. Image 6: Amazon Bedrock > card image. OpenAI 模型、Codex 及 Managed Agents 登陸 AWS 產品 2026年4月28日. Image 7: Hero Art Card SEO 1x1. GPT-5.5 隆重登場 產品 2026年4月23日. Image 8: Making ChatGPT free for clinicians. 讓 ChatGPT 更切合臨床醫生所需 產品 2026年4月22日. Image 9: OAI Blog Agents Hero 1x1. （在新視窗中開啟）（在新視窗中開啟）（在新視窗中開啟）（在新視窗中開啟）（在新視窗中開啟）（在新視窗中開啟）（在新視窗中開啟）.\n\n[5] 标题: OpenAI 新聞中心｜研究\nURL: https://openai.com/zh-Hant/news/research\n摘要: 2026年5月5日. System Card 1x1. GPT-5.5 Instant System Card. 安全 2026年5月5日 ... 最新消息 · 應用實例 · Academy · 直播 · Podcast · RSS. 條款與政策. 使用條款"
+      }
+    ],
+    "total_rounds": 0,
+    "started_at": "2026-05-27T09:54:56.702608+00:00",
+    "finished_at": "2026-05-27T09:55:05.785344+00:00"
+  },
+  "response": {
+    "answer": "抱歉，我暂时无法处理这个请求，请稍后重试。",
+    "mode": "agent",
+    "latency_ms": 12390.000500017777,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 15804,
+      "completion_tokens": 588,
+      "total_tokens": 16392
+    },
+    "timestamp": "2026-05-27T09:55:05.785344+00:00"
+  }
+}

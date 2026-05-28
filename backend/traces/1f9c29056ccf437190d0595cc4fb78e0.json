@@ -1,0 +1,27 @@
+{
+  "trace_id": "1f9c29056ccf437190d0595cc4fb78e0",
+  "created_at": "2026-05-28T07:56:26.109434+00:00",
+  "status": "success",
+  "query": "What's the latest version of React and its new features",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-28T07:56:31.200484+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "截至我的知识截止时间（2025年初），**React 的最新稳定版是 React 19**（2024 年 12 月发布）。  \n以下是 React 19 引入的核心新特性：\n\n---\n\n### 🚀 主要新功能\n\n| 特性 | 说明 |\n|------|------|\n| **React Server Components（RSC）** | 稳定支持，组件在服务端运行，零客户端 JS 体积，直接访问数据库等资源。 |\n| **Actions（Server Actions）** | 通过 `action` 属性直接在 `<form>` 等元素上调用服务端函数，配合 `useActionState` / `useFormStatus` 管理状态。 |\n| **`use()` Hook** | 可在渲染期间读取 Promise 或 Context，简化异步数据获取，与 Suspense 无缝结合。 |\n| **`useOptimistic` Hook** | 乐观更新 UI，无需手动管理加载状态，适合即时响应的表单。 |\n| **文档元数据支持** | 直接在组件中编写 `<title>`、`<meta>` 等标签，React 会自动提升到 `<head>`。 |\n| **改进的 Ref 处理** | `ref` 可作为普通 prop 传递，不再需要 `forwardRef`；清理函数可选。 |\n| **预加载 API** | `prefetchDNS`、`preconnect`、`preload`、`preinit` 等，用于优化资源加载。 |\n\n---\n\n### 🧪 编译优化\n\nReact 19 同时带来了新的 **React Compiler**（原 React Forget），自动记忆化组件，减少不必要的重渲染，提升性能而无需手动 `useMemo`/`useCallback`。\n\n---\n\n> ⚠️ 如果你关注的是 2025–2026 年的最新版本（可能已更新到 React 20 或更高），请联网查询或参阅 [React 官方博客](https://react.dev/blog)。  \n> 我可以帮你搜索实时信息（需要启用联网功能），或者继续深入 React 19 的某个具体特性。",
+    "mode": "direct",
+    "latency_ms": 15111.190099967644,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-28T07:56:46.311884+00:00"
+  }
+}

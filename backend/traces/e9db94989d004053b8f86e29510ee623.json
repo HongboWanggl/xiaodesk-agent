@@ -1,0 +1,27 @@
+{
+  "trace_id": "e9db94989d004053b8f86e29510ee623",
+  "created_at": "2026-05-28T08:08:37.588469+00:00",
+  "status": "success",
+  "query": "给我解释一下二叉树的遍历方式",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-28T08:08:41.371864+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "二叉树的四种基本遍历：\n\n- **前序（Pre-order）**：根 → 左 → 右，用于复制树、输出前缀表达式。\n- **中序（In-order）**：左 → 根 → 右，BST 中序得到有序序列。\n- **后序（Post-order）**：左 → 右 → 根，用于删除树、计算目录大小。\n- **层次（Level-order）**：自上而下逐层，BFS，用队列实现。\n\n---\n\n### Rust 示例（递归 + 迭代）\n\n```rust\nuse std::rc::Rc;\nuse std::cell::RefCell;\nuse std::collections::VecDeque;\n\n#[derive(Debug, PartialEq, Eq)]\npub struct TreeNode {\n    pub val: i32,\n    pub left: Option<Rc<RefCell<TreeNode>>>,\n    pub right: Option<Rc<RefCell<TreeNode>>>,\n}\n\nimpl TreeNode {\n    pub fn new(val: i32) -> Rc<RefCell<Self>> {\n        Rc::new(RefCell::new(TreeNode { val, left: None, right: None }))\n    }\n}\n\n// ---------- 递归遍历 ----------\nfn preorder(root: Option<&Rc<RefCell<TreeNode>>>) {\n    if let Some(node) = root {\n        let n = node.borrow();\n        print!(\"{} \", n.val);\n        preorder(n.left.as_ref());\n        preorder(n.right.as_ref());\n    }\n}\n\nfn inorder(root: Option<&Rc<RefCell<TreeNode>>>) {\n    if let Some(node) = root {\n        let n = node.borrow();\n        inorder(n.left.as_ref());\n        print!(\"{} \", n.val);\n        inorder(n.right.as_ref());\n    }\n}\n\nfn postorder(root: Option<&Rc<RefCell<TreeNode>>>) {\n    if let Some(node) = root {\n        let n = node.borrow();\n        postorder(n.left.as_ref());\n        postorder(n.right.as_ref());\n        print!(\"{} \", n.val);\n    }\n}\n\n// ---------- 迭代遍历（栈/队列） ----------\nfn preorder_iter(root: Option<Rc<RefCell<TreeNode>>>) {\n    let mut stack = vec![root];\n    while let Some(node) = stack.pop() {\n        if let Some(n) = node {\n            let n = n.borrow();\n            print!(\"{} \", n.val);\n            stack.push(n.right.clone());\n            stack.push(n.left.clone());\n        }\n    }\n}\n\nfn inorder_iter(root: Option<Rc<RefCell<TreeNode>>>) {\n    let mut stack = vec![];\n    let mut cur = root;\n    while cur.is_some() || !stack.is_empty() {\n        while let Some(node) = cur {\n            cur = node.borrow().left.clone();\n            stack.push(node);\n        }\n        if let Some(node) = stack.pop() {\n            print!(\"{} \", node.borrow().val);\n            cur = node.borrow().right.clone();\n        }\n    }\n}\n\nfn level_order(root: Option<Rc<RefCell<TreeNode>>>) {\n    let mut queue = VecDeque::new();\n    if let Some(r) = root {\n        queue.push_back(r);\n    }\n    while let Some(node) = queue.pop_front() {\n        let n = node.borrow();\n        print!(\"{} \", n.val);\n        if let Some(l) = n.left.clone() { queue.push_back(l); }\n        if let Some(r) = n.right.clone() { queue.push_back(r); }\n    }\n}\n```\n\n递归最直观；迭代版本避免爆栈，适合深层树。层次遍历必须用队列。",
+    "mode": "direct",
+    "latency_ms": 20519.51170002576,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-28T08:09:01.892070+00:00"
+  }
+}

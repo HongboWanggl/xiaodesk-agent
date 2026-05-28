@@ -1,0 +1,47 @@
+{
+  "trace_id": "f35d68fc29fa44158961d22f4e9ae47a",
+  "created_at": "2026-05-28T08:48:15.535566+00:00",
+  "status": "success",
+  "query": "请列出 workspace 目录下的文件",
+  "session_id": "default",
+  "route": {
+    "decision": "agent",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-28T08:48:20.406686+00:00"
+  },
+  "tools": {
+    "calls": [
+      {
+        "tool_name": "filesystem__list_directory",
+        "input": {
+          "path": "C:\\Users\\19367\\Desktop\\XiaoDesk"
+        },
+        "output": "Access denied - path outside allowed directories: C:\\Users\\19367\\Desktop\\XiaoDesk not in C:\\Users\\19367\\Desktop\\XiaoDesk\\workspace"
+      },
+      {
+        "tool_name": "filesystem__list_directory",
+        "input": {
+          "path": "C:\\Users\\19367\\Desktop\\XiaoDesk\\workspace"
+        },
+        "output": "[DIR] data\n[FILE] package-lock.json\n[FILE] report.txt\n[FILE] sales.csv\n[DIR] skills\n[DIR] test\n[FILE] testt.txt\n[FILE] test_hello.txt"
+      }
+    ],
+    "total_rounds": 0,
+    "started_at": "2026-05-28T08:48:21.919152+00:00",
+    "finished_at": "2026-05-28T08:48:31.865386+00:00"
+  },
+  "response": {
+    "answer": "Workspace 目录内容如下：\n\n**📁 目录：**\n- `data/`\n- `skills/`\n- `test/`\n\n**📄 文件：**\n- `package-lock.json`\n- `report.txt`\n- `sales.csv`\n- `testt.txt`\n- `test_hello.txt`\n\n> 使用的工具：`filesystem__list_directory`，参数 `path` 为 workspace 路径。",
+    "mode": "agent",
+    "latency_ms": 11457.986099994741,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 26022,
+      "completion_tokens": 511,
+      "total_tokens": 26533
+    },
+    "timestamp": "2026-05-28T08:48:31.865386+00:00"
+  }
+}

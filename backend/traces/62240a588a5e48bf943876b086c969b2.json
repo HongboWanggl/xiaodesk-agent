@@ -1,0 +1,27 @@
+{
+  "trace_id": "62240a588a5e48bf943876b086c969b2",
+  "created_at": "2026-05-28T03:25:25.513239+00:00",
+  "status": "success",
+  "query": "Explain what a REST API is and give an example",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-28T03:25:30.494058+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "A REST API (Representational State Transfer) is an architectural style for building web services that use HTTP methods (GET, POST, PUT, DELETE) to perform CRUD operations on resources, typically exchanging data in JSON.\n\n**Example in Rust (Axum)**\n\n```rust\nuse axum::{Router, routing::get, Json};\nuse serde::Serialize;\n\n#[derive(Serialize)]\nstruct Message {\n    content: String,\n}\n\nasync fn hello() -> Json<Message> {\n    Json(Message { content: \"Hello, World!\".into() })\n}\n\n#[tokio::main]\nasync fn main() {\n    let app = Router::new().route(\"/hello\", get(hello));\n    axum::Server::bind(&\"0.0.0.0:3000\".parse().unwrap())\n        .serve(app.into_make_service())\n        .await\n        .unwrap();\n}\n```\n\nThis tiny service exposes a `GET /hello` endpoint returning `{\"content\":\"Hello, World!\"}`. RESTful services often also include `POST`, `PUT`, and `DELETE` to manage resources like users or tasks. Let me know if you’d like me to save this example to your workspace.",
+    "mode": "direct",
+    "latency_ms": 10308.178200037219,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-28T03:25:40.802571+00:00"
+  }
+}

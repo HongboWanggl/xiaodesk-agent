@@ -1,0 +1,47 @@
+{
+  "trace_id": "97511f681b4b45129d5c8dd91d03c771",
+  "created_at": "2026-05-28T02:44:02.645770+00:00",
+  "status": "success",
+  "query": "执行命令 echo test",
+  "session_id": "default",
+  "route": {
+    "decision": "agent",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-28T02:44:07.653180+00:00"
+  },
+  "tools": {
+    "calls": [
+      {
+        "tool_name": "run_command",
+        "input": {
+          "command": "echo test"
+        },
+        "output": "[MCP 降级] "
+      },
+      {
+        "tool_name": "shell__run_shell_command",
+        "input": {
+          "command": "echo test"
+        },
+        "output": "test"
+      }
+    ],
+    "total_rounds": 0,
+    "started_at": "2026-05-28T02:45:39.041492+00:00",
+    "finished_at": "2026-05-28T02:45:47.690448+00:00"
+  },
+  "response": {
+    "answer": "命令执行成功。`echo test` 的输出为：\n\n```\ntest\n```\n\n工具调用说明：`run_command` 返回了 `[MCP 降级]`，但 `shell__run_shell_command` 正常执行并返回了预期结果。",
+    "mode": "agent",
+    "latency_ms": 100036.6720999591,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 34732,
+      "completion_tokens": 351,
+      "total_tokens": 35083
+    },
+    "timestamp": "2026-05-28T02:45:47.690448+00:00"
+  }
+}

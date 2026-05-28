@@ -1,0 +1,27 @@
+{
+  "trace_id": "51077fd3c19748338d5d8a7b556cb091",
+  "created_at": "2026-05-27T02:29:46.826208+00:00",
+  "status": "success",
+  "query": "解释一下什么是向量数据库，它和传统数据库有什么不同",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-27T02:29:51.270694+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "向量数据库专门存储和检索高维向量（嵌入），通过近似最近邻（ANN）算法快速查找相似向量。与传统数据库的关键区别：\n\n- **数据形式**：传统存结构化数据（文本、数字），向量库存向量（浮点数组）。\n- **查询方式**：传统用精确匹配或条件过滤，向量库用相似度计算（余弦、欧氏距离）。\n- **索引结构**：传统用 B-Tree、哈希，向量库用 HNSW、IVF 等 ANN 索引。\n- **典型用途**：传统事务、报表；向量库语义搜索、推荐、RAG。",
+    "mode": "direct",
+    "latency_ms": 4599.688099988271,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-27T02:29:55.871068+00:00"
+  }
+}

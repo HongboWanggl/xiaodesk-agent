@@ -1,0 +1,27 @@
+{
+  "trace_id": "26a0fdf85ec34d889ca7099df9f7a84a",
+  "created_at": "2026-05-28T08:36:39.839132+00:00",
+  "status": "success",
+  "query": "How would you debug a 500 internal server error in FastAPI",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-28T08:36:44.393508+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "FastAPI 出现 500 错误通常表示未捕获的服务端异常，按以下步骤排查：\n\n1. **查看控制台输出**  \n   FastAPI 默认会把 traceback 打印到终端，先看具体异常。\n\n2. **启用详细错误信息**  \n   开发环境建议开启 debug 模式：\n   ```python\n   uvicorn.run(\"main:app\", reload=True, log_level=\"debug\")\n   ```\n\n3. **添加全局异常处理器捕获详情**  \n   ```python\n   from fastapi import FastAPI, Request\n   from fastapi.responses import JSONResponse\n   import traceback\n\n   app = FastAPI()\n\n   @app.exception_handler(Exception)\n   async def global_exc_handler(request: Request, exc: Exception):\n       return JSONResponse(\n           status_code=500,\n           content={\"detail\": str(exc), \"traceback\": traceback.format_exc()}\n       )\n   ```\n\n4. **审查请求与依赖**  \n   - 检查路径参数、查询参数类型是否正确（Pydantic 校验）。\n   - 确认数据库连接、文件读取、外部 API 调用等是否抛出异常。\n   - 使用 `asyncpg` 等异步库时注意 `await` 遗漏。\n\n5. **结构化日志**  \n   用 `loguru` 或 `logging` 在关键位置记录请求体和响应：\n   ```python\n   @app.middleware(\"http\")\n   async def log_middleware(request: Request, call_next):\n       body = await request.body()\n       print(f\"Request: {request.url} {body.decode()}\")\n       response = await call_next(request)\n       return response\n   ```\n\n6. **单元测试边界条件**  \n   用 `TestClient` 构造可能触发异常的请求，缩小范围。\n\n若以上仍无法快速定位，可以临时 catch 根异常并打印 `traceback.print_exc()`，再逐步细化。",
+    "mode": "direct",
+    "latency_ms": 12163.84479997214,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-28T08:36:56.557342+00:00"
+  }
+}

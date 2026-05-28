@@ -1,0 +1,27 @@
+{
+  "trace_id": "904f77caca6647919b1df834a774cbc1",
+  "created_at": "2026-05-28T02:27:38.092399+00:00",
+  "status": "success",
+  "query": "嗨，在吗",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-28T02:27:43.570159+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "在的！有什么需要帮忙的？",
+    "mode": "direct",
+    "latency_ms": 6269.583999994211,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-28T02:27:49.841218+00:00"
+  }
+}

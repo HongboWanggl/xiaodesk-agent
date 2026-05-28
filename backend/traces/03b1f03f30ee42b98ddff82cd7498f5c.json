@@ -1,0 +1,40 @@
+{
+  "trace_id": "03b1f03f30ee42b98ddff82cd7498f5c",
+  "created_at": "2026-05-26T07:45:15.455642+00:00",
+  "status": "success",
+  "query": "现在的比特币价格",
+  "session_id": "default",
+  "route": {
+    "decision": "agent",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-26T07:45:16.579997+00:00"
+  },
+  "tools": {
+    "calls": [
+      {
+        "tool_name": "search_web",
+        "input": {
+          "query": "比特币价格 今日"
+        },
+        "output": "共 5 条结果：\n\n[1] 标题: Bitcoin 实时价格、图表与新闻- 今日BTC\nURL: https://www.etoro.com/zh/markets/btc\n摘要: Bitcoin今日价格为‎$‎77,411.47美元，过去24小时内价格变动‎1.06‎% ，周内变动‎0‎% 。 Bitcoin的24小时交易成交量为21.24B，目前市值‎$‎1.55T。 Bitcoin 过去一年价格变动‎0‎%\n\n[2] 标题: 比特币价格| BTC 价格指数、实时图表和市值| 欧易 - OKX\nURL: https://www.okx.com/zh-hans/price/bitcoin-btc\n摘要: # 比特币 价格 | BTC 价格指数、实时图表和市值 | 欧易. 比特币 今日价格为 $76,700.1，过去 24 小时涨跌幅为 +0.53%。根据欧易数据，今日 比特币 的交易量达 284,140，价值超过 $217.94亿。. 比特币 在 2025年10月6日 UTC 达到了历史最高价 $126,200。以今日价格 $76,700.1 计算，比特币 价格目前比历史最高点低 -39.23%。. 当前 比特币 兑换美元的汇率为：1 比特币 = $76,700.1。. ## 什么是 比特币 (BTC). ## 什么是 比特币？. Image 12 BTC/USDT 76,674.40Image 13 BTC/USDC 76,633.30Image 14 ETH/BTC 0.027250Image 15 OKB/BTC 0.0010796Image 16 SOL/BTC 0.0010959. Image 24 以太坊 ETH $2,091.82 -0.56%Image 25 Hyperliquid HYPE $59.7 -2.74%Image 26 Zcash ZEC $630.31 -3.61%Image 27 索拉纳 SOL $84.16 -1.34%Image 28 狗狗币 DOGE $0.10085 -1.27%Image 29 Toncoin TON $1.895 +6.88%Image 30 Gensyn AI $0.03073 -6.20%Image 31 Pi Network PI $0.1464 -1.61%. Image 37 Pharos PROS $0.6099 -1.55%Image 38 EDGE EDGE $1.343 +1.80%Image 39 MegaETH MEGA $0.07212 -8.01%Image 40 Ripple USD \n\n[3] 标题: 比特币今日价格| BTC 兑换USD 的实时价格、市值和图表 - Binance\nURL: https://www.binance.com/zh-CN/price/bitcoin\n摘要: # 美国市场 比特币 今日价格｜BTC 兑 USD 实时价格和图表. # 比特币 价格 (BTC). US$77,612.72-0.37% 过去 24 小时内. 图表 分析 资讯 常见问题 热门加密货币 交易对. ## 比特币 市场数据. 2,003.3万•95.39%. Image 5: bitcoin to USD. 1 BTC ≈ USD 77,612.72. 今日比特币的实时价格为US$77,612.72（BTC/USD），当前市值为$1.6兆 USD。24小时的成交量为$254.7亿 USD。BTC兑换USD的价格实时更新。比特币过去24小时内涨跌幅为-0.37%，流通量为2,003.3万。. 反映 比特币 (BTC) 在过去 24 小时内的交易活动. ## 比特币 价格历史. ### 24H 最高价. 过去 24 小时内，币安客户购买了 **1万** BTC，价值 **$7.8亿**. ## 为什么 比特币 (BTC) 今天下跌？由 AI 提供. 追踪 比特币 价格走势，探索市场趋势和加密货币资讯，及时掌握最新动态。在 US 下载币安 App，随时随地交易并追踪行情。. Image 82: 在 App Store 下载. ## 比特币 (BTC) 如何使用？. ## 为什么使用币安追踪 比特币 价格？. 追踪 BTC 的实时价格走势、市值、交易量及其他关键指标，随时掌握 比特币 的市场动态。. ## 为什么 KYC 身份认证对买卖 比特币 很重要. ### 如何快速购买 BTC？. 您可以使用信用卡或借记卡直接在币安上购买 BTC，也可以在币安交易平台使用其他加密货币兑换 BTC。欲了解详情，敬请参阅我们的 BTC 购买指南。. 截至目前，比特币的流通量约为 1,995 万枚，而其最大供应量上限为 2,100 万枚。. ## 什么是比特币 (BTC)？. 比特币\n\n[4] 标题: 比特币价格：BTC/USD价格图表、市值与今日新闻 - CoinGecko\nURL: https://www.coingecko.com/zh/%E6%95%B0%E5%AD%97%E8%B4%A7%E5%B8%81/%E6%AF%94%E7%89%B9%E5%B8%81\n摘要: # 比特币价格：BTC/USD价格图表、市值与今日新闻 | CoinGecko. 总市值: US$2.652万亿0.1%. BTC 58.0%ETH 9.64%. Image 3: app QR code 下载 CoinGecko App. Image 4: CoinGeckoImage 5: CoinGecko使用APP. Image 15 Hyperliquid HYPE 2.60% 选择. Image 16 Pudgy Penguins PENGU 1.10% 选择. Image 20 Lighter LIT 7.44% 选择. Image 25 Bitcoin Shrooms 1.60% 选择. Image 26 Azuki 1.49% 选择. Image 27 Lil Pudgys 0.28% 选择. Proof of Work (PoW) 0.52% 选择. # 比特币. Image 73 狗狗币 US$0.1054 1.2% Image 74Image 75 大零币 US$631.53 3.7% Image 76Image 77 比特现金 US$380.31 0.9% Image 78Image 79 门罗币 US$380.44 3.6% Image 80Image 81 莱特币 US$53.74 0.1% Image 82. Image 83 NEAR Protocol US$2.23 26.6% Image 84Image 85 Hyperliquid US$59.28 3.6% Image 86Image 87 Ondo US$0.4553 13.8% Image 88Image 89 Venice Token US$19.16 8.4% Image 90Image 91 比特币 US$76,720.49 0.3% Image 92Image 93 Pu\n\n[5] 标题: Bitcoin 当日价格- BTC 价格图表和实时趋势 - Kraken\nURL: https://www.kraken.com/zh-cn/prices/bitcoin\n摘要: # Bitcoin 当日价格 - BTC 价格图表和实时趋势. Image 1: Kraken Pro Kraken Pro Kraken Pro 您的一站式全功能交易中枢 您的一站式全功能交易中枢交易加密货币 交易加密货币期货交易 期货交易交易保证金 交易保证金交易股票 交易股票交易 xStocks 交易 xStocks加密货币借贷 加密货币借贷查看您的 VIP 资格 查看您的 VIP 资格体验低交易费用 体验低交易费用. Image 2: Kraken Kraken Kraken 简化智能投资 简化智能投资购买加密货币 购买加密货币买入股票 买入股票买入 xStocks 买入 xStocks买入永续期货 买入永续期货买入组合包 买入组合包转换加密货币 转换加密货币增长您的加密货币 增长您的加密货币自动投资加密货币 自动投资加密货币获取 Kraken+ 订阅 获取 Kraken+ 订阅. Image 4: Kraken Desktop Kraken Desktop Kraken Desktop 超级增强版交易 超级增强版交易Kraken API Kraken API 通过 API 交易现货和期货 通过 API 交易现货和期货Image 5: Kraken CLI Kraken CLI Kraken CLI 您的代理现在可以进行交易了 您的代理现在可以进行交易了. ## Bitcoin 当日价格. 在过去 24 小时中，Bitcoin 的价格波动了+1.79%。BTC 到 USD 的当前转换率为每 BTC $76,742.00。Bitcoin 的流通供应量为 20,030,344 BTC，Bitcoin 的当前市值为 **$1,537,168,650,427**。. Image 15: Download Kraken Pro app on the App Store. ##"
+      }
+    ],
+    "total_rounds": 0,
+    "started_at": "2026-05-26T07:45:21.589659+00:00",
+    "finished_at": "2026-05-26T07:45:35.021028+00:00"
+  },
+  "response": {
+    "answer": "### Summary\n\n比特币当前价格约 **$76,700 – $77,400 USD**，24h 涨幅约 0.5%–1%。\n\n### Evidence\n\n- eToro 报价 **$77,411.47**，24h 变动 +1.06%，市值 $1.55T [1]\n- OKX 报价 **$76,700.1**，24h 变动 +0.53% [2]\n- OKX 数据显示 BTC 历史最高价为 $126,200（2025-10-06），当前距高点约 -39% [2]\n\n### Final Answer\n\n目前比特币价格大约 **$77,000 左右**（不同交易所有细微差异，OKX 报 $76,700，eToro 报 $77,411）。24 小时内小幅上涨约 0.5%–1%。相比 2025 年 10 月的历史高点 $126,200，当前价格仍低近 40%。",
+    "mode": "agent",
+    "latency_ms": 18437.68469999486,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-26T07:45:35.021028+00:00"
+  }
+}

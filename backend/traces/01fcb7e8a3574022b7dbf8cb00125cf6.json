@@ -1,0 +1,40 @@
+{
+  "trace_id": "01fcb7e8a3574022b7dbf8cb00125cf6",
+  "created_at": "2026-05-27T09:59:23.591296+00:00",
+  "status": "success",
+  "query": "最近 Tesla 股价多少",
+  "session_id": "default",
+  "route": {
+    "decision": "agent",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-27T09:59:28.116055+00:00"
+  },
+  "tools": {
+    "calls": [
+      {
+        "tool_name": "search_web",
+        "input": {
+          "query": "Tesla TSLA stock price today"
+        },
+        "output": "共 5 条结果：\n\n[1] 标题: Tesla (TSLA) Stock price today - quote & chart - Kraken\nURL: https://www.kraken.com/stocks/tsla\n摘要: Common Stock (TSLA) stock price today is $432.17, reflecting a +1.45% move since the market opened. The company's market capitalization stands at $1.62T, with a\n\n[2] 标题: Tesla: TSLA Stock Price Quote & News | Robinhood\nURL: https://robinhood.com/us/en/stocks/TSLA\n摘要: The current price stands at $435.36, placing the stock +2.2% above today's low and -0.6% off the high. Tesla(TSLA) shares are trading with a volume of 45.66\n\n[3] 标题: TSLA Stock Quote Price and Forecast - CNN\nURL: https://www.cnn.com/markets/stocks/TSLA\n摘要: View Tesla, Inc. TSLA stock quote prices, financial information, real ... Tesla, Inc. TSLA. Facts Insights Learn. 430.70. + 4.69. 1.10%. Today. Current\n\n[4] 标题: Buy Tesla Stock – TSLA Stock Quote Today & Investment Insights\nURL: https://public.com/stocks/tsla\n摘要: Buy Tesla (TSLA) Stock. See the latest TSLA stock price, buy/sell Tesla ... The target price for Tesla stock is $406.65 based on the average of what a\n\n[5] 标题: TSLA: Tesla Inc - Stock Price, Quote and News - CNBC\nURL: https://www.cnbc.com/quotes/TSLA\n摘要: Tesla Inc TSLA:NASDAQ · Open430.26 · Day High435.20 · Day Low426.12 · Prev Close426.01 · 52 Week High498.83 · 52 Week High Date12/22/25 · 52 Week Low273.21 · 52"
+      }
+    ],
+    "total_rounds": 0,
+    "started_at": "2026-05-27T09:59:32.136961+00:00",
+    "finished_at": "2026-05-27T09:59:44.860692+00:00"
+  },
+  "response": {
+    "answer": "### Summary\n\nTesla (TSLA) 股价目前在 **$430–$435** 区间，当日涨幅约 **+1% ~ +1.5%**，市值约 **$1.62 万亿**。\n\n### Evidence\n\n- [1] Kraken：$432.17，涨幅 +1.45%，市值 $1.62T\n- [2] Robinhood：$435.36，成交量 4566 万\n- [3] CNN：$430.70，+$4.69 (+1.10%)\n- [5] CNBC：开盘价 $430.26\n- [4] Public.com：分析师平均目标价 $406.65\n\n### Final Answer\n\nTesla (TSLA) 当前股价大约在 **$430–$435**，较开盘小幅上涨约 1%，市值约 1.62 万亿美元。分析师平均目标价 $406.65，当前市价略高于此。",
+    "mode": "agent",
+    "latency_ms": 16744.843699998455,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 14951,
+      "completion_tokens": 615,
+      "total_tokens": 15566
+    },
+    "timestamp": "2026-05-27T09:59:44.860692+00:00"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "trace_id": "11723ce0d49e43e7b7c8d5691a711c54",
+  "created_at": "2026-05-28T08:36:29.433487+00:00",
+  "status": "success",
+  "query": "解释一下什么是向量数据库，它和传统数据库有什么不同",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-28T08:36:33.975595+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "向量数据库专门存储和检索高维向量（嵌入），核心能力是**相似性搜索**——通过距离度量（余弦相似度、欧氏距离等）找出最相近的结果，而不是精确匹配。\n\n与传统数据库主要区别：\n\n| | 传统数据库 | 向量数据库 |\n|---|---|---|\n| 数据形式 | 结构化数据、文本、数值 | 高维浮点向量 |\n| 查询方式 | 精确匹配（SQL条件） | 近似最近邻搜索（ANN） |\n| 索引机制 | B‑tree、Hash | HNSW、IVF、PQ 等向量索引 |\n| 典型应用 | 事务处理、报表 | 语义搜索、推荐、多模态检索 |\n| 结果 | 精确 | 近似（以相似度排序） |\n\n简言之：传统数据库回答“等于什么”，向量数据库回答“像什么”。",
+    "mode": "direct",
+    "latency_ms": 5848.711099999491,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-28T08:36:39.824124+00:00"
+  }
+}

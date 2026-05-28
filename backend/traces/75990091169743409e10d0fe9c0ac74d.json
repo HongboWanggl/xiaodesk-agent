@@ -1,0 +1,27 @@
+{
+  "trace_id": "75990091169743409e10d0fe9c0ac74d",
+  "created_at": "2026-05-28T07:51:19.916296+00:00",
+  "status": "success",
+  "query": "帮我设计一个简单的用户认证系统架构",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-28T07:51:25.707612+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "用 Rust 搭建轻量级 JWT 认证系统，核心组件：\n\n- **Web 框架**：Axum\n- **密码哈希**：Argon2（`argon2` crate）\n- **令牌**：JWT（`jsonwebtoken`） + 刷新令牌（存数据库）\n- **数据库**：PostgreSQL + `sqlx`\n\n## 1. 数据库模型\n```sql\nCREATE TABLE users (\n    id UUID PRIMARY KEY,\n    email TEXT UNIQUE NOT NULL,\n    password_hash TEXT NOT NULL,\n    created_at TIMESTAMPTZ DEFAULT now()\n);\nCREATE TABLE refresh_tokens (\n    id UUID PRIMARY KEY,\n    user_id UUID REFERENCES users(id),\n    token TEXT UNIQUE NOT NULL,\n    expires_at TIMESTAMPTZ NOT NULL\n);\n```\n\n## 2. 整体流程\n```\n注册 → hash密码 → 存库 → 返回JWT+刷新令牌\n登录 → 验密 → 生成JWT+刷新令牌\n访问受保护路由 → 验证JWT → 放行\nJWT过期 → 提交刷新令牌 → 换发新JWT+新刷新令牌 → 旧刷新令牌失效\n登出 → 删除对应刷新令牌\n```\n\n## 3. Rust 核心代码示例\n\n```rust\nuse axum::{extract::State, Json};\nuse argon2::{Argon2, PasswordHasher, PasswordVerifier};\nuse jsonwebtoken::{encode, decode, Header, Validation, EncodingKey, DecodingKey};\nuse serde::{Deserialize, Serialize};\nuse uuid::Uuid;\nuse sqlx::PgPool;\nuse chrono::{Utc, Duration};\n\n// ---------- Claims ----------\n#[derive(Debug, Serialize, Deserialize)]\nstruct Claims {\n    sub: String,  // user id\n    exp: usize,\n}\n\n// ---------- 注册 handler ----------\n#[derive(Deserialize)]\nstruct RegisterRequest {\n    email: String,\n    password: String,\n}\n\nasync fn register(\n    State(pool): State<PgPool>,\n    Json(payload): Json<RegisterRequest>,\n) -> Result<Json<AuthResponse>, (Status, String)> {\n    let password_hash = hash_password(&payload.password)?;\n    let user_id = Uuid::new_v4();\n    sqlx::query(\"INSERT INTO users (id, email, password_hash) VALUES ($1, $2, $3)\")\n        .bind(user_id)\n        .bind(&payload.email)\n        .bind(&password_hash)\n        .execute(&pool)\n        .await\n        .map_err(|e| (StatusCode::INTERNAL_SERVER_ERROR, e.to_string()))?;\n\n    let access_token = create_jwt(&user_id.to_string())?;\n    let refresh_token = create_refresh_token(&pool, user_id).await?;\n    Ok(Json(AuthResponse { access_token, refresh_token }))\n}\n\n// ---------- 登录 handler ----------\nasync fn login(\n    State(pool): State<PgPool>,\n    Json(payload): Json<LoginRequest>,\n) -> Result<Json<AuthResponse>, (StatusCode, String)> {\n    let user = sqlx::query_as::<(Uuid, String, String)>(\"SELECT id, email, password_hash FROM users WHERE email = $1\")\n        .bind(&payload.email)\n        .fetch_optional(&pool)\n        .await\n        .map_err(/* ... */)?\n        .ok_or((StatusCode::UNAUTHORIZED, \"Invalid credentials\".into()))?;\n\n    verify_password(&payload.password, &user.2)?;\n    let access_token = create_jwt(&user.0.to_string())?;\n    let refresh_token = create_refresh_token(&pool, user.0).await?;\n    Ok(Json(AuthResponse { access_token, refresh_token }))\n}\n\n// ---------- 辅助函数 ----------\nfn hash_password(pwd: &str) -> Result<String, String> {\n    let salt = argon2::password_hash::SaltString::generate(&mut rand::thread_rng());\n    Argon2::default()\n        .hash_password(pwd.as_bytes(), &salt)\n        .map(|h| h.to_string())\n        .map_err(|e| e.to_string())\n}\n\nfn verify_password(pwd: &str, hash: &str) -> Result<(), String> {\n    let parsed_hash = argon2::PasswordHash::new(hash).map_err(|e| e.to_string())?;\n    Argon2::default()\n        .verify_password(pwd.as_bytes(), &parsed_hash)\n        .map_err(|e| e.to_string())\n}\n\nfn create_jwt(user_id: &str) -> Result<String, String> {\n    let expiration = Utc::now() + Duration::minutes(15);\n    let claims = Claims {\n        sub: user_id.to_owned(),\n        exp: expiration.timestamp() as usize,\n    };\n    encode(&Header::default(), &claims, &EncodingKey::from_secret(b\"YOUR_SECRET\"))\n        .map_err(|e| e.to_string())\n}\n\nasync fn create_refresh_token(pool: &PgPool, user_id: Uuid) -> Result<String, String> {\n    let token = Uuid::new_v4().to_string();\n    sqlx::query(\"INSERT INTO refresh_tokens (id, user_id, token, expires_at) VALUES ($1, $2, $3, $4)\")\n        .bind(Uuid::new_v4())\n        .bind(user_id)\n        .bind(&token)\n        .bind(Utc::now() + Duration::days(7))\n        .execute(pool)\n        .await\n        .map_err(|e| e.to_string())?;\n    Ok(token)\n}\n```\n\n## 4. 安全清单\n- 密码使用 Argon2（防暴力）\n- JWT 有效期短（15分钟），刷新令牌较长但可撤销\n- 刷新令牌存数据库时加索引，登出直接删除\n- 所有端点使用 HTTPS\n- JWT secret 通过环境变量注入，不硬编码\n\n这样架构足够简单，适合中小型项目快速启动。若需要完整可运行项目模板，我可生成保存到工作区。",
+    "mode": "direct",
+    "latency_ms": 29835.373100009747,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-28T07:51:55.543588+00:00"
+  }
+}

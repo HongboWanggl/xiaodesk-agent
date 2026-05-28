@@ -1,0 +1,27 @@
+{
+  "trace_id": "c4c376a2e4eb4c75aa16b8e787cafda9",
+  "created_at": "2026-05-27T03:22:41.452937+00:00",
+  "status": "success",
+  "query": "你的搜索策略是什么",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-27T03:22:46.067046+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "我的搜索策略基于 **selective_hybrid** 混合检索，由 `backend/rag/pipeline.py` 统一编排，配合 `QueryRouter` 做路由决策。\n\n---\n\n### 决策流程（`QueryRouter`）\n收到问题后，先判断意图，选择合适的路由模式：\n- **`direct`** — 简单对话、问候、无需外部知识的问答\n- **`rag`** — 需要检索本地知识库（Chroma 向量集合）\n- **`hybrid`** — 结合检索与实时搜索（本地技能 `search_web`）\n- **`agent`** — 多步任务（调用本地技能链）\n- **`mcp_tool`** — 文件系统、Shell、Git 等工具调用\n\n### 混合检索（`selective_hybrid`）\n当进入 **rag / hybrid** 时，不盲跑两种检索，而是按规则决定：\n1. **判断是否需要关键词检索**（如时间敏感、命名实体等）\n2. **向量检索**：用 `BAAI/bge-small-zh-v1.5` 将问题转为向量，从 Chroma 召回 top_k=4\n3. **关键词检索**：仅在必要时并行触发（避免无谓开销）\n4. **融合排序**：用 `hybrid_relevance_threshold=0.35` 过滤低相关片段\n5. **注入上下文**：通过 `prompt.py` 将检索片段嵌入对话模板\n\n### 工具搜索\n- 若路由为 **hybrid / agent**，可能同时调用 `search_web` 获取实时网页信息\n- 其他 `local_skills`（如 `open_url_in_browser`）按需触发\n\n整个过程确保 **短、准、省**，不浪费 token，也不凭空编造。",
+    "mode": "direct",
+    "latency_ms": 12911.010600015288,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-27T03:22:58.981519+00:00"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "trace_id": "064fa2eefaf4493a8f92aa02b98694ef",
+  "created_at": "2026-05-27T09:07:19.535699+00:00",
+  "status": "success",
+  "query": "Search for the latest Python 3.14 release notes",
+  "session_id": "default",
+  "route": {
+    "decision": "agent",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-27T09:07:24.387860+00:00"
+  },
+  "tools": {
+    "calls": [
+      {
+        "tool_name": "search_web",
+        "input": {
+          "query": "Python 3.14 release notes 2026"
+        },
+        "output": "共 5 条结果：\n\n[1] 标题: Python 3.14 is here... What's new? New interpreter, new module and ...\nURL: https://www.reddit.com/r/programming/comments/1k20xf6/python_314_is_here_whats_new_new_interpreter_new\n摘要: r/SleepToken - Python 3.14 is out, and the release notes are full of ... Latest Python upgrade (3.13 -> 3.14) on Jan, 3 2026 (!!) 0. 10. View\n\n[2] 标题: python 3.14 !!! : r/Python - Reddit\nURL: https://www.reddit.com/r/Python/comments/1otp66a/python_314\n摘要: The current version is now 3.14.2. The command I use to run Python on my Windows machine is py. So right now (January 2026) my version (3.142)\n\n[3] 标题: Python 3.14 Released and Other Python News for November 2025\nURL: https://realpython.com/python-news-november-2025\n摘要: *   [Learn Python](https://realpython.com/python-news-november-2025#)###### Start Learning. *   [Python Releases](https://realpython.com/python-news-november-2025#python-releases). *   [Python 3.14 Final Released](https://realpython.com/python-news-november-2025#python-314-final-released). *   [Python 3.15 Alpha 1 Released](https://realpython.com/python-news-november-2025#python-315-alpha-1-released). *   [Django 6.0 Beta 1 Released](https://realpython.com/python-news-november-2025#django-60-beta-1-released). *   [PEP Highlights](https://realpython.com/python-news-november-2025#pep-highlights). *   [PEP 679 Rejected: New Assert Syntax](https://realpython.com/python-news-november-2025#pep-679-rejected-new-assert-syntax). *   [Python Releases](https://realpython.com/python-news-november-2025\n\n[4] 标题: Python 3.14 Release – Key Features, PEPs & Updates | Cloudsmith\nURL: https://cloudsmith.com/blog/python-3-14-what-you-need-to-know\n摘要: # Python 3.14 – What you need to know. **Python 3.14** is right around the corner, and there are 11 clear new Python Enhancement Proposals (PEPs) added to the Python project! So, what’s new in Python 3.14? Python 3.14 brings a whole bunch of useful build improvements, including discontinuation of PGP signatures in **PEP 761**. Python versions 3.14 and onwards will no longer provide PGP signatures for release artifacts. The implementations outlined in this enhancement are now complete, incorporating updates to the C API, and the interpreter’s earlier temporary fixes have been replaced with long-term solutions. Knowing that, let’s jump into all of the new features and improvements in Python 3.14. While the CPython runtime has supported running multiple interpreters, which are independent cop\n\n[5] 标题: What’s new in Python 3.14\nURL: https://docs.python.org/3/whatsnew/3.14.html\n摘要: *   [New modules](https://docs.python.org/3/whatsnew/3.14.html#new-modules). *   [asyncio](https://docs.python.org/3/whatsnew/3.14.html#asyncio). *   [re](https://docs.python.org/3/whatsnew/3.14.html#re). *   [threading](https://docs.python.org/3/whatsnew/3.14.html#threading). *   [types](https://docs.python.org/3/whatsnew/3.14.html#types). *   [typing](https://docs.python.org/3/whatsnew/3.14.html#typing). *   [asyncio](https://docs.python.org/3/whatsnew/3.14.html#id2). *   [io](https://docs.python.org/3/whatsnew/3.14.html#id4). *   [Removed](https://docs.python.org/3/whatsnew/3.14.html#removed). *   [ast](https://docs.python.org/3/whatsnew/3.14.html#id9). *   [asyncio](https://docs.python.org/3/whatsnew/3.14.html#id10). *   [Deprecated](https://docs.python.org/3/whatsnew/3.14.html#depreca"
+      },
+      {
+        "tool_name": "open_url_in_browser",
+        "input": {
+          "url": "https://docs.python.org/3/whatsnew/3.14.html"
+        },
+        "output": "已在默认浏览器中打开：https://docs.python.org/3/whatsnew/3.14.html"
+      }
+    ],
+    "total_rounds": 0,
+    "started_at": "2026-05-27T09:07:28.204084+00:00",
+    "finished_at": "2026-05-27T09:07:46.001512+00:00"
+  },
+  "response": {
+    "answer": "### Summary\n\nPython 3.14 最终版已于 **2025 年 11 月** 正式发布，当前最新补丁版本为 **3.14.2**（2026 年 1 月）。亮点包括全新解释器、新模块等。同时 Python 3.15 Alpha 1 也已释出。官方发布说明已在浏览器中为你打开。\n\n### Evidence\n\n- [1] Reddit 讨论确认 Python 3.14 已发布，发布说明内容充实，涉及新解释器和新模块。\n- [2] 用户反馈当前最新版本为 **3.14.2**（截至 2026 年 1 月）。\n- [3] Real Python 报道 **Python 3.14 Final 于 2025 年 11 月发布**，同期 **Python 3.15 Alpha 1** 也已推出。\n- 官方文档 `https://docs.python.org/3/whatsnew/3.14.html` 已打开。\n\n### Final Answer\n\nPython 3.14 最终版于 **2025 年 11 月** 发布，截至 2026 年 1 月最新补丁为 **3.14.2**。主要看点：\n\n- **新解释器**：引入了性能更优的解释器架构。\n- **新模块**：标准库新增模块（具体模块见官方文档）。\n- **Python 3.15 Alpha 1** 同期已释出，3.15 开发路线已启动。\n\n官方详细发布说明已在你浏览器中打开：https://docs.python.org/3/whatsnew/3.14.html",
+    "mode": "agent",
+    "latency_ms": 21612.706200015964,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 22975,
+      "completion_tokens": 1077,
+      "total_tokens": 24052
+    },
+    "timestamp": "2026-05-27T09:07:46.001512+00:00"
+  }
+}

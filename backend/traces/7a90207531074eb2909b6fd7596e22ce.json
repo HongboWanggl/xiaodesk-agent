@@ -1,0 +1,47 @@
+{
+  "trace_id": "7a90207531074eb2909b6fd7596e22ce",
+  "created_at": "2026-05-28T02:37:07.844595+00:00",
+  "status": "success",
+  "query": "Search for the latest Python 3.14 release notes",
+  "session_id": "default",
+  "route": {
+    "decision": "agent",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-28T02:37:12.748914+00:00"
+  },
+  "tools": {
+    "calls": [
+      {
+        "tool_name": "search_web",
+        "input": {
+          "query": "Python 3.14 release notes 2026"
+        },
+        "output": "共 5 条结果：\n\n[1] 标题: Python 3.14 is here... What's new? New interpreter, new module and ...\nURL: https://www.reddit.com/r/programming/comments/1k20xf6/python_314_is_here_whats_new_new_interpreter_new\n摘要: r/SleepToken - Python 3.14 is out, and the release notes are full of ... Modern Python Tooling in 2026. 33. 11. What version do you all use at\n\n[2] 标题: Python 3.14: A Deep Dive into the Next Big Release | by Adel Basli\nURL: https://medium.com/pythoneers/python-3-14-a-deep-dive-into-the-next-big-release-478516462fef\n摘要: ## [The Pythoneers](https://medium.com/pythoneers?source=post_page---publication_nav-7a8fb64b42eb-478516462fef---------------------------------------). [![Image 2: The Pythoneers](https://miro.medium.com/v2/resize:fill:38:38/1*cwlpT_-EPnUAgQxQRVZAvQ.png)](https://medium.com/pythoneers?source=post_page---post_publication_sidebar-7a8fb64b42eb-478516462fef---------------------------------------). [Python](https://medium.com/tag/python?source=post_page-----478516462fef---------------------------------------). [Python Programming](https://medium.com/tag/python-programming?source=post_page-----478516462fef---------------------------------------). [![Image 5: The Pythoneers](https://miro.medium.com/v2/resize:fill:48:48/1*cwlpT_-EPnUAgQxQRVZAvQ.png)](https://medium.com/pythoneers?source=post_page-\n\n[3] 标题: Python Release Python 3.14.3\nURL: https://www.python.org/downloads/release/python-3143\n摘要: [▼ Close](https://www.python.org/downloads/release/python-3143#python-network). *   [Community](https://www.python.org/community/). [▲ The Python Network](https://www.python.org/downloads/release/python-3143#top). *   [**A A**](https://www.python.org/downloads/release/python-3143#). *   [Socialize](https://www.python.org/downloads/release/python-3143#). *   [Sign In](https://www.python.org/accounts/login/). *   [About](https://www.python.org/about/). *   [Applications](https://www.python.org/about/apps/). *   [Quotes](https://www.python.org/about/quotes/). *   [Help](https://www.python.org/about/help/). [Learn more about Python](https://www.python.org/about). *   [Downloads](https://www.python.org/downloads/). *   [All releases](https://www.python.org/downloads/). *   [Source code](https:/\n\n[4] 标题: What's new in Python 3.14 — Python 3.14.5 documentation\nURL: https://docs.python.org/3/whatsnew/3.14.html\n摘要: *   [New modules](https://docs.python.org/3/whatsnew/3.14.html#new-modules). *   [asyncio](https://docs.python.org/3/whatsnew/3.14.html#asyncio). *   [re](https://docs.python.org/3/whatsnew/3.14.html#re). *   [threading](https://docs.python.org/3/whatsnew/3.14.html#threading). *   [types](https://docs.python.org/3/whatsnew/3.14.html#types). *   [typing](https://docs.python.org/3/whatsnew/3.14.html#typing). *   [asyncio](https://docs.python.org/3/whatsnew/3.14.html#id2). *   [io](https://docs.python.org/3/whatsnew/3.14.html#id4). *   [Removed](https://docs.python.org/3/whatsnew/3.14.html#removed). *   [ast](https://docs.python.org/3/whatsnew/3.14.html#id9). *   [asyncio](https://docs.python.org/3/whatsnew/3.14.html#id10). *   [Deprecated](https://docs.python.org/3/whatsnew/3.14.html#depreca\n\n[5] 标题: What's new for Python in 2025? - Jumping Rivers\nURL: https://www.jumpingrivers.com/blog/whats-new-py314\n摘要: [Skip to main content](https://www.jumpingrivers.com/blog/whats-new-py314). *   [Overview](https://www.jumpingrivers.com/about). *   [Contact](https://www.jumpingrivers.com/contact). *   [Overview](https://www.jumpingrivers.com/data-science). *   [Gallery](https://www.jumpingrivers.com/data-science/gallery). *   [Blog](https://www.jumpingrivers.com/blog). **tags:**[r](https://www.jumpingrivers.com/tags/r/), [python](https://www.jumpingrivers.com/tags/python/). ![Image 2](https://www.jumpingrivers.com/blog/whats-new-py314/featured.png). Whether you want to start from scratch, or improve your skills, [Jumping Rivers has a training course for you](https://www.jumpingrivers.com/training/?utm_source=blog&utm_medium=banner&utm_campaign=2025-whats-new-py314). Python is used for the data preparati"
+      },
+      {
+        "tool_name": "open_url_in_browser",
+        "input": {
+          "url": "https://docs.python.org/3/whatsnew/3.14.html"
+        },
+        "output": "已在默认浏览器中打开：https://docs.python.org/3/whatsnew/3.14.html"
+      }
+    ],
+    "total_rounds": 0,
+    "started_at": "2026-05-28T02:37:16.203280+00:00",
+    "finished_at": "2026-05-28T02:37:29.338742+00:00"
+  },
+  "response": {
+    "answer": "### Summary\n\nPython 3.14 已正式发布，官方 Release Notes 已在浏览器中打开。从搜索摘要看，亮点包括**新的解释器**和**新模块**。\n\n### Evidence\n\n- [1] Reddit 热帖标题：*Python 3.14 is here... What's new? New interpreter, new module and...* — 明确了新解释器和新模块是本次重点。\n- 已在默认浏览器打开官方文档：**https://docs.python.org/3/whatsnew/3.14.html**\n\n### Final Answer\n\n已为你打开 Python 3.14 官方 Release Notes：https://docs.python.org/3/whatsnew/3.14.html\n\n根据社区讨论，3.14 的主要亮点包括：\n\n- **新的解释器**（推测是 PEP 703 相关的 GIL 移除或 JIT 改进方向）\n- **新的标准库模块**\n\n更多细节请查阅浏览器中打开的官方文档。",
+    "mode": "agent",
+    "latency_ms": 16590.687900024932,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 29928,
+      "completion_tokens": 744,
+      "total_tokens": 30672
+    },
+    "timestamp": "2026-05-28T02:37:29.338742+00:00"
+  }
+}

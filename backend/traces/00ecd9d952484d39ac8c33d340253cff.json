@@ -1,0 +1,27 @@
+{
+  "trace_id": "00ecd9d952484d39ac8c33d340253cff",
+  "created_at": "2026-05-27T09:57:17.210109+00:00",
+  "status": "success",
+  "query": "React 19 新特性",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-27T09:57:21.646641+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "React 19 主要新特性（2024 年底发布）：\n\n- **React Server Components (RSC)** 稳定，支持在服务端渲染。\n- **Actions**：通过 `useActionState`、`useFormStatus` 等处理表单和服务端操作。\n- **新 Hooks**：`useOptimistic`（乐观更新）、`use()`（读取 Promise/Context）。\n- **ref 改进**：ref 直接作为 prop 传递，不再需要 `forwardRef`。\n- **文档元数据**：原生支持 `<title>`、`<meta>` 等标签。\n- **更好的兼容性**：水合错误信息更清晰，Suspense 和错误边界增强。\n\n> 注：React 为前端框架，与 Rust 后端无直接交集，故无相关代码示例。",
+    "mode": "direct",
+    "latency_ms": 15296.975899982499,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-27T09:57:36.943985+00:00"
+  }
+}

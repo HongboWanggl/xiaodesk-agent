@@ -1,0 +1,27 @@
+{
+  "trace_id": "359c403d3d2344beb7b1e6db4044e181",
+  "created_at": "2026-05-28T03:26:32.746707+00:00",
+  "status": "success",
+  "query": "请用 Markdown 表格列出常见的排序算法及其时间复杂度",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-28T03:26:37.268640+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "以下为常见排序算法的时间复杂度与空间复杂度对比：\n\n| 排序算法 | 最好时间复杂度 | 平均时间复杂度 | 最坏时间复杂度 | 空间复杂度 | 稳定性 |\n|----------|----------------|----------------|----------------|------------|--------|\n| 冒泡排序 | O(n)           | O(n²)          | O(n²)          | O(1)       | 稳定   |\n| 选择排序 | O(n²)          | O(n²)          | O(n²)          | O(1)       | 不稳定 |\n| 插入排序 | O(n)           | O(n²)          | O(n²)          | O(1)       | 稳定   |\n| 希尔排序 | O(n log n)     | 依赖增量序列   | O(n log² n)⁽¹⁾ | O(1)       | 不稳定 |\n| 归并排序 | O(n log n)     | O(n log n)     | O(n log n)     | O(n)       | 稳定   |\n| 快速排序 | O(n log n)     | O(n log n)     | O(n²)          | O(log n)   | 不稳定 |\n| 堆排序   | O(n log n)     | O(n log n)     | O(n log n)     | O(1)       | 不稳定 |\n| 计数排序 | O(n + k)       | O(n + k)       | O(n + k)       | O(k)       | 稳定   |\n| 桶排序   | O(n + k)       | O(n + k)       | O(n²)          | O(n + k)   | 稳定   |\n| 基数排序 | O(nk)          | O(nk)          | O(nk)          | O(n + k)   | 稳定   |\n\n**注释：**\n- ⁽¹⁾ 希尔排序的最坏时间复杂度取决于增量序列，常见如 Hibbard 增量可达到 O(n^(3/2)) 等。\n- k 表示数据的取值范围大小（计数排序、桶排序、基数排序）。\n- 稳定性指相等元素的相对顺序是否在排序后保持不变。\n\n如果需要 Rust 实现示例或深入分析，可以告诉我。",
+    "mode": "direct",
+    "latency_ms": 9954.901400022209,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-28T03:26:47.223688+00:00"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "trace_id": "bc487de7deec4e348d348dd2b521b0fd",
+  "created_at": "2026-05-26T06:49:04.622162+00:00",
+  "status": "success",
+  "query": "帮我分析下这段逻辑有什么改进空间，最好参考一下知识库",
+  "session_id": "default",
+  "route": {
+    "decision": "hybrid",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-26T06:49:06.604060+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "你需要提供具体的逻辑代码或描述，我才能进行分析。请把代码贴出来（Rust 示例最好），我再结合知识库和最佳实践给出改进建议。",
+    "mode": "hybrid",
+    "latency_ms": 4362.028699993971,
+    "rag_hit": true,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-26T06:49:10.967926+00:00"
+  }
+}

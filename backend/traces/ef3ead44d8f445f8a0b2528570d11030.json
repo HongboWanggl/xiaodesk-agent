@@ -1,0 +1,27 @@
+{
+  "trace_id": "ef3ead44d8f445f8a0b2528570d11030",
+  "created_at": "2026-05-27T15:15:12.012739+00:00",
+  "status": "success",
+  "query": "确认",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-27T15:15:17.368153+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "我无法直接操作桌面上的文件（超出工作区范围）。请你手动删除：\n\n1. `C:\\Users\\19367\\Desktop\\KRP第二次作业.pdf`\n2. `C:\\Users\\19367\\Desktop\\作业集合\\KRP第二次作业.pdf`\n\n温馨提示：删除前确认不再需要，操作不可逆。",
+    "mode": "direct",
+    "latency_ms": 3614.535100001376,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-27T15:15:20.982932+00:00"
+  }
+}

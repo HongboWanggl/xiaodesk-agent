@@ -1,0 +1,47 @@
+{
+  "trace_id": "f5427ff9c40d4ab0954ae5853b28221a",
+  "created_at": "2026-05-28T07:22:28.090482+00:00",
+  "status": "success",
+  "query": "What's the current exchange rate of USD to CNY",
+  "session_id": "default",
+  "route": {
+    "decision": "agent",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-28T07:22:33.697584+00:00"
+  },
+  "tools": {
+    "calls": [
+      {
+        "tool_name": "search_web",
+        "input": {
+          "query": "USD CNY exchange rate today 2025"
+        },
+        "output": "共 5 条结果：\n\n[1] 标题: US Dollar to Chinese Yuan History: 2025 - Exchange Rates UK\nURL: https://www.exchangerates.org.uk/USD-CNY-spot-exchange-rates-history-2025.html\n摘要: Average exchange rate in 2025: 7.1873 CNY. Worst exchange rate: 6.9957 CNY on 30 Dec 2025. Looking to make an USD to CNY money transfer?\n\n[2] 标题: USD to CNY Exchange Rate History for 2025\nURL: https://www.exchange-rates.org/exchange-rate-history/usd-cny-2025\n摘要: The average US Dollar to Chinese Yuan Renminbi exchange rate in 2025 was 1 US Dollar = 7.1874 Chinese Yuan Renminbi. What was the highest US Dollar to Chinese\n\n[3] 标题: Convert USD to CNY - US Dollar to Chinese Yuan - MTFX\nURL: https://www.mtfxgroup.com/convert-currency/convert-usd-to-cny-exchange-rate\n摘要: 1 US Dollar to Chinese Yuan exchange rate today. On May 26, 2026, the USD to CNY exchange rate stands at 6.7844, marking a modest 0.01% move on the day. With\n\n[4] 标题: USD to CNY Exchange Rate - Bloomberg.com\nURL: https://www.bloomberg.com/quote/USDCNY:CUR\n摘要: Current exchange rate US DOLLAR (USD) to CHINA RENMINBI (CNY) including ... 2022 2023 2024 2025 2026 6.0000 6.5000 7.0000 7.5000 8.0000. Popular\n\n[5] 标题: US dollar to Chinese yuan rmb Exchange Rate History - Wise\nURL: https://wise.com/us/currency-converter/usd-to-cny-rate/history\n摘要: The exchange rate for US dollar to Chinese yuan rmb is currently 6.7793 today, reflecting a -0.102% change since yesterday. Over the past week, the value of US"
+      },
+      {
+        "tool_name": "search_web",
+        "input": {
+          "query": "USD to CNY exchange rate today"
+        },
+        "output": "共 5 条结果：\n\n[1] 标题: US dollars to Chinese yuan rmb Exchange Rate. Convert USD/CNY\nURL: https://wise.com/us/currency-converter/usd-to-cny-rate\n摘要: USD to CNY exchange rates today ; 1 USD, 6.78 CNY ; 5 USD, 33.90 CNY ; 10 USD, 67.79 CNY ; 20 USD, 135.59 CNY.\n\n[2] 标题: 1 USD to CNY - Convert US Dollars to Chinese Yuan Renminbi\nURL: https://www.xe.com/en-us/currencyconverter/convert?Amount=1&From=USD&To=CNY\n摘要: 1 USD equals 6.77 CNY using the current mid-market exchange rate of ¥6.7792. If you're looking to send 1 USD to CNY, check if Xe could save you money on your\n\n[3] 标题: USD/CNY Currency Exchange Rate & News - Google Finance\nURL: https://www.google.com/finance/beta/quote/USD-CNY\n摘要: PBOC sets USD/ CNY mid-point today at 6.8291 (vs. estimate at 6.7883). Profile. The United States dollar is the official currency of the United States and\n\n[4] 标题: USD to CNY Exchange Rates - Convert US dollars to CNY - Remitly\nURL: https://www.remitly.com/us/en/currency-converter/usd-to-cny-rate\n摘要: Remitly offers dependable exchange rates for USD to CNY with no hidden fees. Join today and get a promotional rate of 6.7786 CNY to 1 USD on your first money\n\n[5] 标题: USD to CNY Exchange Rate - Bloomberg.com\nURL: https://www.bloomberg.com/quote/USDCNY:CUR\n摘要: USD-CNY X-RATE. Following Follow Follow. USDCNY:CUR. Following Follow Follow. (CNY). 6.7829. 0.00+0.05%. As of 11:06 PM EDT 05/27/26 ."
+      }
+    ],
+    "total_rounds": 0,
+    "started_at": "2026-05-28T07:22:37.570729+00:00",
+    "finished_at": "2026-05-28T07:22:54.010909+00:00"
+  },
+  "response": {
+    "answer": "### Summary\n\n当前（截至搜索数据）美元兑人民币中间市场汇率约在 **6.77–6.83** 区间，主流平台报价集中在 **¥6.78 左右**。\n\n---\n\n### Evidence\n\n| 来源 | 最新报价 (1 USD → CNY) | 备注 |\n|------|------------------------|------|\n| Wise [1] | 6.78 | 实时中间市场汇率 |\n| XE [2] | 6.7792 | 中间市场汇率 |\n| MTFX [3] | 6.7844 | 2026-05-26 数据 |\n| Remitly [4] | 6.7786 | 首笔汇款促销价 |\n| PBOC (Google Finance) [3] | 6.8291 | 央行中间价 |\n| 2025 年均值 [1][2] | 7.1873–7.1874 | 历史参考 |\n\n---\n\n### Final Answer\n\n当前 **1 美元 ≈ 6.78 人民币**（中间市场汇率，来自 Wise / XE 等平台）。中国人民银行当日中间价设在 6.8291，略高于市场即期汇率。相比 2025 年全年均值约 7.19，人民币有明显升值。\n\n> ⚠️ 汇率实时波动，实际换汇价格取决于银行/平台加点，仅供参考。",
+    "mode": "agent",
+    "latency_ms": 20313.46889998531,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 30521,
+      "completion_tokens": 784,
+      "total_tokens": 31305
+    },
+    "timestamp": "2026-05-28T07:22:54.010909+00:00"
+  }
+}

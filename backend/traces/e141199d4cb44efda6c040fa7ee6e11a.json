@@ -1,0 +1,54 @@
+{
+  "trace_id": "e141199d4cb44efda6c040fa7ee6e11a",
+  "created_at": "2026-05-28T08:18:30.056669+00:00",
+  "status": "success",
+  "query": "Tell me the latest news about AI regulation",
+  "session_id": "default",
+  "route": {
+    "decision": "agent",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-28T08:18:34.053600+00:00"
+  },
+  "tools": {
+    "calls": [
+      {
+        "tool_name": "search_web",
+        "input": {
+          "query": "AI regulation latest news 2026"
+        },
+        "output": "共 5 条结果：\n\n[1] 标题: Global AI regulatory update - April 2026 - Eversheds Sutherland\nURL: https://www.eversheds-sutherland.com/en/global/insights/gloabl-ai-bulletin-april-2026\n摘要: On January 1, 2026, Texas' Responsible AI Governance Act took effect. It includes disclosure duties, use‑case limits and several safety measures\n\n[2] 标题: U.S. Tech Legislative & Regulatory Update – First Quarter 2026\nURL: https://www.insideglobaltech.com/2026/04/06/u-s-tech-legislative-regulatory-update-first-quarter-2026\n摘要: State lawmakers have introduced over 600 AI bills with requirements for private entities in the 2026 legislative sessions so far. Enacted and/or\n\n[3] 标题: 2026 Year in Preview: AI Regulatory Developments for Companies ...\nURL: https://www.wsgr.com/en/insights/2026-year-in-preview-ai-regulatory-developments-for-companies-to-watch-out-for.html\n摘要: By August 2, 2026, companies will need to comply with specific transparency requirements and rules for certain types of high-risk AI systems (\n\n[4] 标题: Latest AI Regulations Update: What Enterprises Need to Know in 2026\nURL: https://www.credo.ai/blog/latest-ai-regulations-update-what-enterprises-need-to-know\n摘要: Stay ready for new AI rules coming in 2026. Learn what's changing, why it matters, and how to keep your AI safe, fair, and compliant.\n\n[5] 标题: The AI Regulation Landscape for 2026: What Legal and Compliance ...\nURL: https://www.cimplifi.com/resources/the-ai-regulation-landscape-for-2026-what-legal-and-compliance-leaders-need-to-know\n摘要: AI regulation in 2026 will not be defined by a single law or jurisdiction. Instead, it will be shaped by a dynamic and sometimes conflicting set"
+      },
+      {
+        "tool_name": "search_web",
+        "input": {
+          "query": "EU AI Act 2026 latest"
+        },
+        "output": "共 5 条结果：\n\n[1] 标题: EU AI Act 2026 Updates: Compliance Requirements and Business Risks\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Fwww.legalnodes.com%2Farticle%2Feu%2Dai%2Dact%2D2026%2Dupdates%2Dcompliance%2Drequirements%2Dand%2Dbusiness%2Drisks&amp;rut=f79ea7643dab03a8328300117bf74ca0ac17ccdf7853446652fa146c9f875f98\n摘要: EU AI Act 2026 Updates: Compliance Requirements and Business Risks\n\n[2] 标题: AI Act - Shaping Europe&#x27;s digital future\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Fdigital%2Dstrategy.ec.europa.eu%2Fen%2Fpolicies%2Fregulatory%2Dframework%2Dai&amp;rut=85b91c8de73728f99ad4c503effa4b3259a1e69800d9aae17e62decac4f058e6\n摘要: AI Act - Shaping Europe&#x27;s digital future\n\n[3] 标题: EU AI Act News: Latest Updates, Risk Categories &amp; Business Impact (2026)\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Fwww.nadcab.com%2Fblog%2Feu%2Dai%2Dact%2Dregulation%2Dguide&amp;rut=524273c4bea2a99e83102ae57016b63142e27122aa904ecd986178402c26101f\n摘要: EU AI Act News: Latest Updates, Risk Categories &amp; Business Impact (2026)\n\n[4] 标题: AI Act Update: EU Resolves to Change Rules and Extend Deadlines\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Fwww.lw.com%2Fen%2Finsights%2Fai%2Dact%2Dupdate%2Deu%2Dresolves%2Dto%2Dchange%2Drules%2Dand%2Dextend%2Ddeadlines&amp;rut=614f798a07599414a40083aa34e6248802bbd7cf8b924c85953929655c723ae9\n摘要: AI Act Update: EU Resolves to Change Rules and Extend Deadlines\n\n[5] 标题: EU AI Act Update: Timeline Relief, Targeted Simplification, and New ...\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Fwww.insideprivacy.com%2Fartificial%2Dintelligence%2Feu%2Dai%2Dact%2Dupdate%2Dtimeline%2Drelief%2Dtargeted%2Dsimplification%2Dand%2Dnew%2Dprohibitions%2F&amp;rut=ae1997fd21a2da51314a5f3e85bf6d4c9e5f6dcd38c35670ce5fa53353ca1f1c\n摘要: EU AI Act Update: Timeline Relief, Targeted Simplification, and New ..."
+      },
+      {
+        "tool_name": "search_web",
+        "input": {
+          "query": "China AI regulation 2026 latest"
+        },
+        "output": "共 5 条结果：\n\n[1] 标题: AI Trends For 2026 - China's “Local-First” AI Ecosystem - MoFo Tech\nURL: https://mofotech.mofo.com/topics/ai-trends-for-2026---china-s-local-first-ai-ecosystem-emerging-compliance-standards-and-market-implications\n摘要: China's AI regulatory approach remains fragmented, but increasingly detailed and prescriptive in practice. Regulators have been building a\n\n[2] 标题: AI Regulation 2026: Turning Regulatory Complexity into Competitive ...\nURL: https://www.linkedin.com/pulse/ai-regulation-2026-turning-regulatory-complexity-how-marshall-fx1qe\n摘要: China's regime is top‑down, values‑driven, and tightly integrated with broader cybersecurity and data‑sovereignty laws. Key characteristics:.\n\n[3] 标题: China Issues Draft Rules on Interactive AI Services - Mayer Brown\nURL: https://www.mayerbrown.com/en/insights/publications/2026/04/china-issues-draft-rules-on-interactive-ai-services\n摘要: The Draft Measures signal a clear regulatory expectation that these interactive AI services must be designed to support users' autonomy and\n\n[4] 标题: Global AI Regulation 2026: US, China, India, EU Policies ... - YouTube\nURL: https://www.youtube.com/watch?v=ceg4iHBWsok\n摘要: racing to regulate AI to make it safer, fairer, and beneficial for humanity. Stay informed on the latest AI policies, executive orders, and\n\n[5] 标题: AI Regulations around the World - 2026 - Mind Foundry\nURL: https://www.mindfoundry.ai/blog/ai-regulations-around-the-world\n摘要: According to recent reports, Beijing has adopted a dual approach, allowing companies and research labs to push the boundaries of AI development while"
+      }
+    ],
+    "total_rounds": 0,
+    "started_at": "2026-05-28T08:18:37.160680+00:00",
+    "finished_at": "2026-05-28T08:18:51.733733+00:00"
+  },
+  "response": {
+    "answer": "### Summary\n\n2026年全球AI监管进入密集立法期，**美国各州已提出超600项AI法案，欧盟AI法案部分条款即将生效，中国则采取\"本地优先\"的碎片化监管路径**，三大主要经济体正形成不同的监管范式。\n\n### Evidence\n\n**🇺🇸 美国**\n- 2026年1月1日，**德州《负责任AI治理法案》**正式生效，包含披露义务、用例限制及多项安全措施（来源[1]）。\n- 2026年立法季，各州议员已提出**超过600项AI相关法案**，涉及私营企业的合规要求（来源[2]）。\n- 到**2026年8月2日**，企业需遵守特定透明度要求及高风险AI系统的规则（来源[3]）。\n\n**🇪🇺 欧盟**\n- EU AI Act 正在调整规则并**延长部分截止日期**，同时新增禁止条款（来源[4][5]）。\n- 高风险AI系统的合规时间线有所放宽，但监管力度不减（来源[5]）。\n\n**🇨🇳 中国**\n- 监管路径呈**\"碎片化但日趋精细化\"**，与网络安全、数据主权法律深度绑定（来源[1][2]）。\n- 2026年4月，中国发布**《交互式人工智能服务管理规定（草案）》**，要求AI服务设计需支持用户自主权（来源[3]）。\n- 采取**\"双轨制\"**：一方面鼓励企业前沿探索，另一方面加强安全合规约束（来源[5]）。\n\n### Final Answer\n\n2026年全球AI监管格局呈现三大趋势：\n\n1. **美国：州级立法爆发**。德州率先落地《负责任AI治理法案》，全国各州累计超600项AI法案在推进，企业面临碎片化的合规地图。8月2日前需完成透明度与高风险系统合规。\n\n2. **欧盟：AI法案调整中**。EU AI Act 部分条款延期，同时新增禁止性规定。高风险AI系统的合规时间线有所放宽，但整体监管框架仍在收紧。\n\n3. **中国：碎片化但趋严**。监管与网络安全、数据主权法律深度绑定。4月新发布的《交互式AI服务管理规定（草案）》强调用户自主权。北京采取\"鼓励创新+加强监管\"的双轨策略。\n\n**对企业而言**，2026年没有单一的统一AI法规，而是多法域并行、要求各异的复杂局面，合规成本与战略调整压力同步上升。",
+    "mode": "agent",
+    "latency_ms": 17680.396799987648,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 31674,
+      "completion_tokens": 686,
+      "total_tokens": 32360
+    },
+    "timestamp": "2026-05-28T08:18:51.733733+00:00"
+  }
+}

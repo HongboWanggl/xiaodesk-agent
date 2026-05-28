@@ -1,0 +1,27 @@
+{
+  "trace_id": "e60d0739b5c3459ab48d0ca785064b15",
+  "created_at": "2026-05-26T22:05:26.613592+00:00",
+  "status": "success",
+  "query": "Hello, how are you",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-26T22:05:30.657961+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "你好！我很好，谢谢关心。\n\n回到之前说的任务：需要我把 `workspace/testt.txt` 里的数字 `555333` 每一位相加，然后把结果写回文件吗？",
+    "mode": "direct",
+    "latency_ms": 3236.1250999965705,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-26T22:05:33.894644+00:00"
+  }
+}

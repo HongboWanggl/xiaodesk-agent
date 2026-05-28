@@ -1,0 +1,27 @@
+{
+  "trace_id": "05c0171884f444d49c4a37e7e85bc20a",
+  "created_at": "2026-05-27T03:23:51.699934+00:00",
+  "status": "success",
+  "query": "What LLM are you running on right now",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-27T03:23:56.432677+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "**DeepSeek-V4-Pro**，通过 `https://api.deepseek.com/v1` 的 OpenAI 兼容接口调用。",
+    "mode": "direct",
+    "latency_ms": 4084.0284999867436,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-27T03:24:00.517187+00:00"
+  }
+}

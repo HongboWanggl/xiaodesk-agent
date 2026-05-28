@@ -1,0 +1,27 @@
+{
+  "trace_id": "0a2208be7631457fb7eb1ac5dd5d5022",
+  "created_at": "2026-05-28T08:38:30.807967+00:00",
+  "status": "success",
+  "query": "Summarize my uploaded documents",
+  "session_id": "default",
+  "route": {
+    "decision": "rag",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-28T08:38:34.826199+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "Your uploaded document is a **review guide** for the *Outline of Modern Chinese History* final exam. It contains:\n\n- **Answer formats**: how to structure answers for definition, essay, and “how to understand” questions.\n- **Key topics**:  \n  - Treaty of Nanjing (1842) – end of the First Opium War  \n  - Self-Strengthening Movement ideas (中体西用, Tongwen Guan, Chinese Educational Mission)  \n  - Hundred Days’ Reform events (Gongche Shangshu, Treaty of Shimonoseki, *Evolution and Ethics*)  \n  - First CPC–KMT United Front (causes, process, goals)  \n  - 8th National Congress of the CPC (main contradiction shift, tasks)  \n  - Reform and Opening‑up (background, significance)\n\nThese were extracted from the uploaded review notes (retrieved via RAG).",
+    "mode": "rag",
+    "latency_ms": 17103.182299993932,
+    "rag_hit": true,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-28T08:38:51.929289+00:00"
+  }
+}

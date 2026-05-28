@@ -1,0 +1,27 @@
+{
+  "trace_id": "adca051a1ad14c3bb654ddce697997ba",
+  "created_at": "2026-05-27T09:53:23.407315+00:00",
+  "status": "success",
+  "query": "帮我分析下这段逻辑有什么改进空间，最好参考一下知识库",
+  "session_id": "default",
+  "route": {
+    "decision": "rag",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-27T09:53:27.711278+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "我猜您指的是上一轮讨论中给出的 Rust 检索伪代码（`search` 函数）。如果不是，请贴出具体逻辑。下面基于这段逻辑与《近代史纲要》知识库特点分析改进空间。\n\n## 当前逻辑回顾\n```rust\nasync fn search(req: QueryRequest) -> Vec<SearchResult> {\n    let embedding = embed(&req.query).await;\n    let mut results = chroma.query(\n        query_vector=embedding,\n        n_results=req.limit * 2,\n        where_metadata=req.filters.map(|f| json!({\"chapter\": f.chapter})),\n    ).await?;\n    if let Some(pref) = req.type_preference {\n        rerank_by_type(&mut results, pref);\n    } else {\n        let inferred = infer_type(&req.query);\n        rerank_by_type(&mut results, inferred);\n    }\n    results.truncate(req.limit);\n    results\n}\n```\n\n## 问题与改进（对照知识库最佳实践）\n\n### 1. 题型重排序时机不合理\n当前在向量检索后直接重排，但 `n_results` 固定为 `limit * 2` 可能遗漏低相似度但题型匹配的高价值结果。  \n**改进**：扩大召回量（如 `limit * 5`），先用题型过滤（硬性保留），再用向量相似度+题型权重混合排序。\n\n### 2. 题型推断无缓存且可能与查询词不匹配\n`infer_type` 每次调用，且如果用户问“第一次国共合作”，可能推断为“名词解释”，但实际期望是“前因后果（论述题）”。  \n**改进**：在 query 分类时，对知识库中已知标题进行缓存匹配，若无明确指标则同时返回两种类型的 chunk，最终由 LLM 按需选取。\n\n### 3. 缺少结果完整性检查\n重排后取 `limit` 条，可能截断同一个知识点的多个 chunk（如果没按知识点分块），导致上下文不完整。  \n**改进**：若采用知识点粒度分块，每个结果已包含完整文本，无需合并；否则需引入“按文档 id 去重并拼接”的后处理。\n\n### 4. 元数据过滤过于简单\n只支持 `chapter` 过滤，未利用 `title`、`type` 等字段。  \n**改进**：支持组合过滤，例如 `where_metadata: {\"chapter\": \"1.1\", \"type\": \"论述题\"}`。\n\n### 5. 缺少 fallback 机制\n若向量检索无结果，直接返回空，没有关键词 fallback。  \n**改进**：添加关键词后备检索（如基于 bm25 或直接标题匹配），确保至少返回相关知识点。\n\n## 优化后的代码（核心部分）\n```rust\nasync fn search(req: QueryRequest) -> Vec<SearchResult> {\n    let embedding = embed(&req.query).await;\n    let metadata_filter = build_metadata_filter(&req.filters, &req.type_preference);\n    \n    // 1. 扩大召回，同时尝试精确过滤或放宽条件\n    let mut candidates = chroma.query(\n        embedding,\n        n_results=req.limit * 5,\n        where_metadata=metadata_filter.clone(),\n    ).await?;\n    \n    if candidates.is_empty() {\n        // fallback: 只用向量检索，不加过滤\n        candidates = chroma.query(embedding, n_results=req.limit * 5, None).await?;\n    }\n    \n    if candidates.is_empty() {\n        // 最终 fallback: 关键词检索\n        candidates = keyword_search(&req.query, req.limit).await?;\n    }\n    \n    // 2. 混合打分：题型权重 + 向量相似度\n    let type_pref = req.type_preference.unwrap_or_else(|| infer_type(&req.query));\n    let mut scored: Vec<(SearchResult, f32)> = candidates.into_iter()\n        .map(|r| {\n            let type_score = if r.chunk.chunk_type == type_pref { 1.2 } else { 0.8 };\n            (r.clone(), r.score * type_score)\n        })\n        .collect();\n    \n    scored.sort_by(|a, b| b.1.partial_cmp(&a.1).unwrap());\n    let top = scored.into_iter().take(req.limit).map(|(r, _)| r).collect();\n    \n    // 3. 后处理：按知识点去重（若同一 title 出现多次，只保留最高分）\n    dedup_by_title(top)\n}\n```\n\n## 额外建议\n- **数据模型**：确保每个 chunk 是完整知识点，避免截断，这样检索结果可直接使用。\n- **可观测性**：记录两步检索命中数、fallback 触发情况，用于持续调优。\n- **离线评估**：用《近代史纲要》中的典型题（如“鸦片战争为什么是起点”）建立测试集，迭代评分函数。\n\n如果需要针对特定模块（如分块策略、题型分类器）的优化，请提供具体代码。",
+    "mode": "rag",
+    "latency_ms": 36319.090600009076,
+    "rag_hit": true,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-27T09:54:04.030164+00:00"
+  }
+}

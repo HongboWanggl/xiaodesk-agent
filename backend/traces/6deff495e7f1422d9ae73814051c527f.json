@@ -1,0 +1,27 @@
+{
+  "trace_id": "6deff495e7f1422d9ae73814051c527f",
+  "created_at": "2026-05-28T07:54:24.557840+00:00",
+  "status": "success",
+  "query": "What's the latest version of React and its new features",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-28T07:56:16.820766+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "截至我的知识截止日期（2025年初），最新的大版本是 **React 19**，于2024年底发布。核心新特性：\n\n- **React Server Components (RSC)** 稳定集成，支持在服务端异步渲染组件\n- **Server Actions**：通过 `\"use server\"` 指令直接在组件中处理表单提交等服务器逻辑\n- **新 Hooks**：\n  - `use()` — 在渲染期间读取 Promise 或 Context，实现 Suspense 级数据获取\n  - `useOptimistic()` — 实现乐观更新\n  - `useFormStatus()` — 读取表单提交状态\n- **Document Metadata 支持**：直接写 `<title>`、`<meta>` 等标签，React 自动注入 `<head>`\n- **改进的水合错误报告**，以及 Ref 清理函数、Resource Preloading API 等\n\n若需 **2026年5月** 的最新版本信息，请用实时搜索获取。需要我帮你搜一下吗？",
+    "mode": "direct",
+    "latency_ms": 12997.17889999738,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-28T07:56:29.818067+00:00"
+  }
+}

@@ -77,12 +77,22 @@ def run_tool_loop(
     _system_msg = messages[0]
     _user_msg = messages[-1]
 
+    _rid = getattr(collector, "request_id", "") if collector else ""
+
+    def _cancelled() -> bool:
+        if not _rid:
+            return False
+        from backend.chat.cancellation import is_cancelled
+        return is_cancelled(_rid)
+
     tool_record_maker = llm_fast or llm_with_tools  # 工具决策用快模型
     tool_records: list[ToolCallRecord] = []
     known = known_tool_names_from_tools(tools)
     rounds = max(1, max_rounds)
 
     for round_idx in range(rounds):
+        if _cancelled():
+            return "已取消当前请求。", tool_records
         ai_msg = invoke_llm(tool_record_maker, messages, tag=f"agent_tool_loop_r{round_idx + 1}")
         native_calls = list(getattr(ai_msg, "tool_calls", None) or [])
         parsed_calls = (
@@ -119,18 +129,22 @@ def run_tool_loop(
         if clean:
             # 执行过工具 + 快模型参与了决策 → 用主模型 + 干净上下文生成最终回答
             if tool_records and llm_fast is not None:
+                if _cancelled():
+                    return _fallback_from_tool_outputs(tool_records), tool_records
                 synth_msgs = _build_synthesizer_context(_system_msg, _user_msg, tool_records)
                 final_msg = invoke_llm(llm_with_tools, synth_msgs, tag="agent_tool_loop_main_final")
                 final_clean = sanitize_agent_answer(_content_to_str(final_msg))
-                return (final_clean or clean), tool_records
+                return (final_clean or clean or _fallback_from_tool_outputs(tool_records)), tool_records
             return clean, tool_records
 
         if tool_records:
             messages.append(HumanMessage(content=final_nudge))
             continue
 
-        return raw_answer or "（模型未返回文本）", tool_records
+        return raw_answer or "抱歉，我暂时无法处理这个请求，请稍后重试。", tool_records
 
+    if _cancelled():
+        return _fallback_from_tool_outputs(tool_records) if tool_records else "已取消当前请求。", tool_records
     messages.append(HumanMessage(content=final_nudge))
     final_msg = invoke_llm(tool_record_maker, messages, tag="agent_tool_loop_final")
     native_final = list(getattr(final_msg, "tool_calls", None) or [])
@@ -145,6 +159,8 @@ def run_tool_loop(
         else:
             _append_tool_results_from_parsed(messages, parsed_final, tool_records, collector)
         # 最终回答使用主模型 + 干净上下文
+        if _cancelled():
+            return _fallback_from_tool_outputs(tool_records), tool_records
         synth_msgs = _build_synthesizer_context(_system_msg, _user_msg, tool_records)
         final_msg = invoke_llm(llm_with_tools, synth_msgs, tag="agent_tool_loop_final_after_tools")
 
@@ -154,6 +170,152 @@ def run_tool_loop(
     if tool_records:
         return _fallback_from_tool_outputs(tool_records), tool_records
     return "未能根据检索结果生成回答，请稍后重试。", tool_records
+
+
+# ---------------------------------------------------------------------------
+# Async 版本：用于全异步调用链
+# ---------------------------------------------------------------------------
+
+async def run_tool_loop_async(
+    llm_with_tools: BaseChatModel,
+    messages: list[BaseMessage],
+    tools: list[Any],
+    *,
+    max_rounds: int = 3,
+    final_nudge: str = _FINAL_NUDGE,
+    collector: TraceCollector | None = None,
+    llm_fast: BaseChatModel | None = None,
+) -> tuple[str, list[ToolCallRecord]]:
+    """异步版 run_tool_loop。"""
+    from backend.chat.message_preservation import invoke_llm_async
+    from backend.skills.base import execute_tool_async
+
+    _system_msg = messages[0]
+    _user_msg = messages[-1]
+    _rid = getattr(collector, "request_id", "") if collector else ""
+
+    def _cancelled_async() -> bool:
+        if not _rid:
+            return False
+        from backend.chat.cancellation import is_cancelled
+        return is_cancelled(_rid)
+
+    tool_record_maker = llm_fast or llm_with_tools
+    tool_records: list[ToolCallRecord] = []
+    known = known_tool_names_from_tools(tools)
+    rounds = max(1, max_rounds)
+
+    for round_idx in range(rounds):
+        if _cancelled_async():
+            return "已取消当前请求。", tool_records
+        ai_msg = await invoke_llm_async(tool_record_maker, messages, tag=f"agent_tool_loop_r{round_idx + 1}")
+        native_calls = list(getattr(ai_msg, "tool_calls", None) or [])
+        parsed_calls = (
+            extract_tool_calls(ai_msg, known_tool_names=known) if not native_calls else []
+        )
+
+        if native_calls or parsed_calls:
+            append_assistant_as_is(messages, ai_msg)
+            if native_calls:
+                for tc in native_calls:
+                    rec = await _run_tool_call_dict_async(tc, collector)
+                    tool_records.append(rec)
+                    call_id = str(tc.get("id", "")).strip()
+                    messages.append(ToolMessage(content=str(rec.output), tool_call_id=call_id))
+            else:
+                for p in parsed_calls:
+                    rec = await _execute_parsed_async(p, collector)
+                    tool_records.append(rec)
+                    messages.append(ToolMessage(content=str(rec.output), tool_call_id=p.id))
+            continue
+
+        raw_answer = _content_to_str(ai_msg)
+        if content_implies_tool_use(raw_answer):
+            parsed_calls = extract_tool_calls(ai_msg, known_tool_names=known)
+            if parsed_calls:
+                append_assistant_as_is(messages, ai_msg)
+                for p in parsed_calls:
+                    rec = await _execute_parsed_async(p, collector)
+                    tool_records.append(rec)
+                    messages.append(ToolMessage(content=str(rec.output), tool_call_id=p.id))
+                continue
+
+        clean = sanitize_agent_answer(raw_answer)
+        if clean:
+            if tool_records and llm_fast is not None:
+                if _cancelled_async():
+                    return _fallback_from_tool_outputs(tool_records), tool_records
+                synth_msgs = _build_synthesizer_context(_system_msg, _user_msg, tool_records)
+                final_msg = await invoke_llm_async(llm_with_tools, synth_msgs, tag="agent_tool_loop_main_final")
+                final_clean = sanitize_agent_answer(_content_to_str(final_msg))
+                return (final_clean or clean or _fallback_from_tool_outputs(tool_records)), tool_records
+            return clean, tool_records
+
+        if tool_records:
+            messages.append(HumanMessage(content=final_nudge))
+            continue
+        return raw_answer or "抱歉，我暂时无法处理这个请求，请稍后重试。", tool_records
+
+    if _cancelled_async():
+        return _fallback_from_tool_outputs(tool_records) if tool_records else "已取消当前请求。", tool_records
+    messages.append(HumanMessage(content=final_nudge))
+    final_msg = await invoke_llm_async(tool_record_maker, messages, tag="agent_tool_loop_final")
+    native_final = list(getattr(final_msg, "tool_calls", None) or [])
+    parsed_final = (
+        extract_tool_calls(final_msg, known_tool_names=known) if not native_final else []
+    )
+
+    if native_final or parsed_final:
+        append_assistant_as_is(messages, final_msg)
+        if native_final:
+            for tc in native_final:
+                rec = await _run_tool_call_dict_async(tc, collector)
+                tool_records.append(rec)
+        else:
+            for p in parsed_final:
+                rec = await _execute_parsed_async(p, collector)
+                tool_records.append(rec)
+        if _cancelled_async():
+            return _fallback_from_tool_outputs(tool_records), tool_records
+        synth_msgs = _build_synthesizer_context(_system_msg, _user_msg, tool_records)
+        final_msg = await invoke_llm_async(llm_with_tools, synth_msgs, tag="agent_tool_loop_final_after_tools")
+
+    clean = sanitize_agent_answer(_content_to_str(final_msg))
+    if clean:
+        return clean, tool_records
+    if tool_records:
+        return _fallback_from_tool_outputs(tool_records), tool_records
+    return "未能根据检索结果生成回答，请稍后重试。", tool_records
+
+
+async def _run_tool_call_dict_async(tc: dict[str, Any], collector: TraceCollector | None = None) -> ToolCallRecord:
+    from backend.skills.base import execute_tool_async
+
+    name = str(tc.get("name", "")).strip()
+    args = tc.get("args") or {}
+    try:
+        output = await execute_tool_async(name, args)
+    except Exception:
+        if collector is not None:
+            collector.record_tool_call(tool_name=name, input=args, output="<error>")
+        raise
+    if collector is not None:
+        collector.record_tool_call(tool_name=name, input=args, output=output)
+    return ToolCallRecord(tool_name=name, input=args, output=output)
+
+
+async def _execute_parsed_async(call: ParsedToolCall, collector: TraceCollector | None = None) -> ToolCallRecord:
+    from backend.skills.base import execute_tool_async
+
+    try:
+        output = await execute_tool_async(call.name, call.args if isinstance(call.args, dict) else {})
+    except Exception:
+        if collector is not None:
+            collector.record_tool_call(tool_name=call.name, input=call.args, output="<error>")
+        raise
+    if collector is not None:
+        collector.record_tool_call(tool_name=call.name, input=call.args, output=output)
+    return ToolCallRecord(tool_name=call.name, input=call.args, output=output)
 
 
 def _append_tool_results_from_native(
@@ -169,8 +331,9 @@ def _append_tool_results_from_native(
         tool_records.append(rec)
         call_id = str(tc.get("id", "")).strip()
         if not call_id:
+            from backend.chat.tool_parser import new_tool_call_id
             _logger.warning("[agent] native tool_call missing id name=%s", tc.get("name"))
-            call_id = str(getattr(ai_msg, "id", "") or "")
+            call_id = new_tool_call_id()
         messages.append(
             ToolMessage(
                 content=str(rec.output),

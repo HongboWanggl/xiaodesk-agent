@@ -1,0 +1,27 @@
+{
+  "trace_id": "43ab7cf78d934bd8aa97a1f0b4edf45d",
+  "created_at": "2026-05-28T07:42:26.410726+00:00",
+  "status": "success",
+  "query": "你好，请用一句话介绍你自己",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-28T07:42:32.204462+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "我是 XiaoDesk 桌面智能助手，用 Rust 驱动后端，提供简洁高效的知识库检索与智能对话服务。",
+    "mode": "direct",
+    "latency_ms": 2664.5168000250123,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-28T07:42:34.868467+00:00"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "trace_id": "e24227bb908143e1a683bd202eda3d06",
+  "created_at": "2026-05-26T06:45:16.354765+00:00",
+  "status": "success",
+  "query": "What's the difference between TCP and UDP",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-26T06:45:17.694608+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "**TCP (Transmission Control Protocol)**\n- Connection-oriented: handshake (3-way) before sending data.\n- Reliable: guarantees delivery, order, no duplicates.\n- Error checking + retransmission.\n- Flow control & congestion control.\n- Higher overhead, used for web (HTTP), files, emails.\n\n**UDP (User Datagram Protocol)**\n- Connectionless: no handshake, just send.\n- Unreliable: no delivery guarantee, no ordering.\n- No retransmission, no flow control.\n- Lower latency, used for streaming, gaming, DNS.\n\n```rust\n// High-level overview (Rust uses std::net)\nuse std::net::{TcpListener, UdpSocket};\n\n// TCP: listening for connections\nlet listener = TcpListener::bind(\"127.0.0.1:8080\")?;\n// ... accept(), read(), write() ...\n\n// UDP: just send/receive datagrams\nlet socket = UdpSocket::bind(\"127.0.0.1:8081\")?;\nsocket.send_to(b\"data\", \"127.0.0.1:9090\")?;\nlet mut buf = [0; 1024];\nlet (amt, src) = socket.recv_from(&mut buf)?;\n```",
+    "mode": "direct",
+    "latency_ms": 11010.628099989844,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-26T06:45:28.707587+00:00"
+  }
+}

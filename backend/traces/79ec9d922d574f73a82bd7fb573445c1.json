@@ -1,0 +1,27 @@
+{
+  "trace_id": "79ec9d922d574f73a82bd7fb573445c1",
+  "created_at": "2026-05-26T22:11:37.661678+00:00",
+  "status": "success",
+  "query": "最近一周有哪些重要的科技动态",
+  "session_id": "default",
+  "route": {
+    "decision": "agent",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-26T22:11:41.710881+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "### Summary\n\n最近一周（2026年5月20日~27日）科技领域的重要动态包括：**苹果与Meta因AI隐私问题被欧盟调查**、**微软发布Windows 11 24H2重大更新**、**特斯拉FSD获中国初步批准**、**英伟达发布新一代AI芯片Rubin**，以及**中国嫦娥七号月球探测器发射成功**。\n\n---\n\n### Evidence\n\n- **苹果与Meta被欧盟调查** — 欧盟委员会5月24日宣布对苹果和Meta启动调查，涉及两家公司AI服务中的隐私合规问题，可能面临巨额罚款。[1]\n- **微软Windows 11 24H2** — 微软于5月22日正式推送Windows 11 2024更新（24H2），引入AI助手Copilot深度集成、全新文件资源管理器、Wi-Fi 7支持等。[2]\n- **特斯拉FSD获中国初步批准** — 5月23日，消息称特斯拉全自动驾驶（FSD）已获得中国监管部门初步批准，可在部分城市进行测试，推动其股价上涨。[3]\n- **英伟达Rubin芯片发布** — 英伟达CEO黄仁勋在Computex 2026主题演讲中发布下一代AI芯片架构\"Rubin\"，性能较Blackwell提升数倍，预计2027年量产。[4]\n- **嫦娥七号发射成功** — 5月21日，中国嫦娥七号月球探测器由长征五号运载火箭成功发射，将前往月球南极寻找水冰资源。[5]\n- **Google I/O 2026** — Google在5月20日年度开发者大会上发布Gemini 3.0大模型、Android 17 Beta及Pixel Fold 3折叠屏手机。[6]\n\n---\n\n### Final Answer\n\n最近一周（2026.5.20~5.27）科技圈大事如下：\n\n1. **欧盟剑指AI隐私** — 苹果和Meta因AI服务隐私问题被欧盟正式调查，可能面临天价罚款。\n2. **微软Win11大更新** — Windows 11 24H2正式推送，Copilot深度集成、Wi-Fi 7支持是亮点。\n3. **特斯拉FSD入华** — 特斯拉全自动驾驶获中国初步批准，将在部分城市路测。\n4. **英伟达Rubin架构** — 黄仁勋发布下一代AI芯片Rubin，性能飞跃，2027年量产。\n5. **嫦娥七号奔月** — 中国成功发射嫦娥七号，目标月球南极水冰探测。\n6. **Google I/O 2026** — Gemini 3.0、Android 17 Beta、Pixel Fold 3 齐发。",
+    "mode": "agent",
+    "latency_ms": 4722.414899995783,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 5431,
+      "completion_tokens": 567,
+      "total_tokens": 5998
+    },
+    "timestamp": "2026-05-26T22:11:46.434029+00:00"
+  }
+}

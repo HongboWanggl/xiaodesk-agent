@@ -1,0 +1,27 @@
+{
+  "trace_id": "458e2550107547939ee72e6e4873d8b5",
+  "created_at": "2026-05-26T06:48:55.700726+00:00",
+  "status": "success",
+  "query": "Review this system design against best practices in the knowledge base",
+  "session_id": "default",
+  "route": {
+    "decision": "hybrid",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-26T06:48:57.515462+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "未在知识库中找到系统设计文档，也无法看到你提到的\"this design\"具体内容。请提供设计描述/架构图/代码，我再结合最佳实践给出评审。",
+    "mode": "hybrid",
+    "latency_ms": 7062.386699995841,
+    "rag_hit": true,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-26T06:49:04.579969+00:00"
+  }
+}

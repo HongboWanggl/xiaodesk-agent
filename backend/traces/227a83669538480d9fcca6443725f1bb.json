@@ -1,0 +1,27 @@
+{
+  "trace_id": "227a83669538480d9fcca6443725f1bb",
+  "created_at": "2026-05-26T06:44:54.347599+00:00",
+  "status": "success",
+  "query": "Explain the concept of recursion in programming",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-26T06:44:55.741831+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "递归是一种编程技巧，函数直接或间接调用自身，将一个大问题分解为规模更小的同类子问题，直到遇到基线条件（不再递归的终止条件）为止。\n\n例如，计算阶乘的递归思路：`factorial(n) = n * factorial(n-1)`，当 `n == 0` 时返回 `1`（基线条件）。\n\nRust 示例：\n```rust\nfn factorial(n: u64) -> u64 {\n    if n == 0 {\n        1 // 基线条件\n    } else {\n        n * factorial(n - 1) // 递归调用\n    }\n}\n\nfn main() {\n    println!(\"{}\", factorial(5)); // 输出 120\n}\n```\n\n递归的关键是：明确基线条件防止无限循环，确保每次递归向基线靠近。",
+    "mode": "direct",
+    "latency_ms": 11843.261600006372,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-26T06:45:07.587088+00:00"
+  }
+}

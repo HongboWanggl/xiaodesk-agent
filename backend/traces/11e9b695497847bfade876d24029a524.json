@@ -1,0 +1,27 @@
+{
+  "trace_id": "11e9b695497847bfade876d24029a524",
+  "created_at": "2026-05-26T22:06:33.601446+00:00",
+  "status": "success",
+  "query": "给我解释一下二叉树的遍历方式",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-26T22:06:37.520670+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "二叉树的遍历分为 **深度优先（DFS）** 和 **广度优先（BFS）** 两大类：\n\n## 深度优先（DFS）\n\n按访问根节点的顺序分三种：\n\n- **前序**：根 → 左 → 右\n- **中序**：左 → 根 → 右（二叉搜索树可得到有序序列）\n- **后序**：左 → 右 → 根\n\nRust 递归示例：\n\n```rust\n#[derive(Debug)]\nstruct Node {\n    val: i32,\n    left: Option<Box<Node>>,\n    right: Option<Box<Node>>,\n}\n\nfn preorder(node: &Option<Box<Node>>) {\n    if let Some(n) = node {\n        println!(\"{}\", n.val);        // 根\n        preorder(&n.left);            // 左\n        preorder(&n.right);           // 右\n    }\n}\n// inorder: 调换 println 到中间; postorder: 放到最后\n```\n\n## 广度优先（BFS）\n\n按层逐层访问，用队列实现：\n\n```rust\nuse std::collections::VecDeque;\n\nfn bfs(root: &Option<Box<Node>>) {\n    let mut queue = VecDeque::new();\n    if let Some(r) = root {\n        queue.push_back(r);\n    }\n    while let Some(node) = queue.pop_front() {\n        println!(\"{}\", node.val);\n        if let Some(left) = &node.left {\n            queue.push_back(left);\n        }\n        if let Some(right) = &node.right {\n            queue.push_back(right);\n        }\n    }\n}\n```",
+    "mode": "direct",
+    "latency_ms": 7202.169199998025,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-26T22:06:44.724065+00:00"
+  }
+}

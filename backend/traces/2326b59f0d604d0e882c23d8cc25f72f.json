@@ -1,0 +1,40 @@
+{
+  "trace_id": "2326b59f0d604d0e882c23d8cc25f72f",
+  "created_at": "2026-05-28T07:53:58.695840+00:00",
+  "status": "success",
+  "query": "搜一下今天的科技新闻",
+  "session_id": "default",
+  "route": {
+    "decision": "agent",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-28T07:54:03.830931+00:00"
+  },
+  "tools": {
+    "calls": [
+      {
+        "tool_name": "search_web",
+        "input": {
+          "query": "今日科技新闻 2026年5月28日"
+        },
+        "output": "共 5 条结果：\n\n[1] 标题: 今日ai新闻早报（2026-05-28）：速览科技圈最热动态 | 吾爱分享网\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Fwww.wuaishare.cn%2F9621.html&amp;rut=b1816bc933783e164845a80c0dc93c6ae85fdae1e8972463814add990feae7ce\n摘要: 今日AI新闻早报（2026-05-28）：速览科技圈最热动态 今天的科技圈热闹非凡：大模型价格战持续升级，华为何庭波提出半导体&quot;韬定律&quot;引发全球关注，同时Meta、阿里等巨头在AI商业化道路上加速布局。 让我们一起来看今日最热门的AI和科技动态。 1.\n\n[2] 标题: 新浪人工智能热点小时报丨2026年05月28日08时_今日实时人工智能热点速递|AI|环保|广东省|深圳市|能源_新浪新闻\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Fk.sina.cn%2Farticle_7857201856_1d45362c00190617wc.html&amp;rut=6c0a56d015c971cb45e250b6a6649903017276895c0a7560ad7402d82f3c9ac6\n摘要: 当地时间5月27日，人工智能数据云公司Snowflake宣布，已与亚马逊网络服务（AWS）签署了一项为期多年的战略合作协议（SCA），旨在加速企业对代理式人工智能的采用，帮助全球共同客户更快、更安全地构建和部署人工智能。\n\n[3] 标题: 2026年05月28日 AI资讯盘点 - AI产品库官网 - AIProductHub\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Faiproducthub.cn%2Fnewsflash%2F2026%2D05%2D28%2F&amp;rut=0c94489157a3d4e480cc98939d6374501ebcd85f472054426a1ae42892932eef\n摘要: 阿里云于2026年5月28日推出全托管AI Agent平台Cloud Agents，提供从底座到运行环境的全栈能力，企业通过API即可调用。该平台将Agent开发周期从1个月缩短至1天，加速AI原生应用渗透。当前通用Agent工具虽提升个人效率，但底层基础设施如推理引擎、运行沙箱等仍需完善。\n\n[4] 标题: AI最新资讯_人工智能新闻头条_AI行业动态 | AIBase\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Fnews.aibase.com%2Fzh%2Fnews&amp;rut=8e86919c2bcbd3d436783dc5eff49a6c60d19c4d6eb7a384459c27934ad2035a\n摘要: IT之家的观众老爷们好，小泵来给大家做汇报了。下面是 2026 年 5 月科技事件的预告汇总，请查收! 小泵友情提示，很多活动可能在开始前几天才能 ...\n\n[5] 标题: 2026 年 5 月科技事件日历一览表_新浪科技_新浪网\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Ffinance.sina.com.cn%2Ftech%2Fdigi%2F2026%2D04%2D30%2Fdoc%2Dinhwftwk7242870.shtml&amp;rut=eb554c0cbea2be553c4a25ac30fc3b9df8355066bdbff75e114c0491de1a3e2b\n摘要: 截至2026年5月10日，科技界充斥着创新、争议和动荡。从AI驱动的儿童玩具引发监管辩论，到量子计算突破以及不断升级的网络安全威胁，当今的头条新闻突显了技术的快速演变。本文将深入探讨最紧迫的故事，引用可靠来源如Ars Technica和TechCrunch，提供全面概述。我们将探讨这些发展如何重塑产业 ..."
+      }
+    ],
+    "total_rounds": 0,
+    "started_at": "2026-05-28T07:54:07.051285+00:00",
+    "finished_at": "2026-05-28T07:54:24.543686+00:00"
+  },
+  "response": {
+    "answer": "### Summary\n\n2026年5月28日科技圈聚焦AI：阿里云发布全托管Agent平台、Snowflake与AWS达成战略合作、华为何庭波提出半导体「韬定律」，大模型价格战也在持续升温。\n\n---\n\n### Evidence\n\n- **阿里云 Cloud Agents 平台**：阿里云推出全托管AI Agent平台，将Agent开发周期从1个月缩短至1天，企业通过API即可调用全栈能力。[3]\n- **Snowflake × AWS 战略合作**：双方签署多年协议，旨在加速企业级代理式人工智能（Agentic AI）的采用与部署。[2]\n- **华为何庭波「韬定律」**：提出半导体领域新定律，引发全球关注。[1]\n- **大模型价格战持续**：各大厂商在大模型定价上继续角力，Meta、阿里等巨头加速AI商业化布局。[1]\n\n---\n\n### Final Answer\n\n今天（2026年5月28日）的科技新闻核心围绕 **AI基础设施与商业化**：\n\n1. **阿里云 Cloud Agents** — 最重磅的消息，阿里云发布了全托管AI Agent平台，宣称能把Agent开发从一个月压缩到一天，企业只需调API即可获得从推理引擎到运行沙箱的全栈能力。\n\n2. **Snowflake × AWS** — 数据云巨头Snowflake与AWS签署多年战略合作协议，目标直指「代理式AI」（Agentic AI）的企业级落地，这意味着AI正从聊天走向真正执行任务的阶段。\n\n3. **华为何庭波「韬定律」** — 在半导体领域提出了类似摩尔定律的新经验公式，引发业界讨论。\n\n4. **大模型价格战** — Meta、阿里等巨头仍在激烈争夺市场份额，AI商业化加速推进。\n\n总体来看，今天的主题是「Agent化」——从阿里云到Snowflake，行业正把AI的重心从「对话」转向「让AI替你干活」。",
+    "mode": "agent",
+    "latency_ms": 20712.151199986693,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 20798,
+      "completion_tokens": 899,
+      "total_tokens": 21697
+    },
+    "timestamp": "2026-05-28T07:54:24.543686+00:00"
+  }
+}

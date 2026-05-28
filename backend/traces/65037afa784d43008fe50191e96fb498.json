@@ -1,0 +1,27 @@
+{
+  "trace_id": "65037afa784d43008fe50191e96fb498",
+  "created_at": "2026-05-27T09:47:33.717875+00:00",
+  "status": "success",
+  "query": "Summarize the document I just uploaded",
+  "session_id": "default",
+  "route": {
+    "decision": "rag",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-27T09:47:38.014741+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "Your uploaded document is a **Modern Chinese History exam review guide**. It covers key events and concepts from the Opium War to the 1898 Reform Movement, including:\n\n- **Treaty of Nanjing (1842)**: Ended the First Opium War; ceded Hong Kong, opened five treaty ports, imposed indemnities.\n- **Self-Strengthening Movement**: \"Chinese learning as essence, Western learning for utility\" (中体西用); established the first new-style school (京师同文馆) and sent young children to study in the U.S. (留美幼童).\n- **Hundred Days' Reform (戊戌变法)**: Triggered by the Treaty of Shimonoseki (马关条约); scholars' petition (公车上书) led by Kang Youwei; Yan Fu's translation of *Evolution and Ethics* (天演论) introduced \"survival of the fittest\" thinking.\n- **Exam tips**: defines answer formats for terminology (date + event + significance) and essay questions.\n\nThe document is a compact revision sheet for end-of-term exams.",
+    "mode": "rag",
+    "latency_ms": 29898.09089998016,
+    "rag_hit": true,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-27T09:48:07.912813+00:00"
+  }
+}

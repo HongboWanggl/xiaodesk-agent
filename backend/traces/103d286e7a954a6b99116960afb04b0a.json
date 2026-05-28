@@ -1,0 +1,27 @@
+{
+  "trace_id": "103d286e7a954a6b99116960afb04b0a",
+  "created_at": "2026-05-28T07:16:22.603045+00:00",
+  "status": "success",
+  "query": "根据知识库解释RAG",
+  "session_id": "default",
+  "route": {
+    "decision": "rag",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-28T07:16:27.682242+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "**根据你上传的文档（知识库），其中没有关于 RAG 的解释。**\n\n文档内容是近代史纲要和政治理论的复习提纲，不涉及技术概念。\n\n如果你需要，我可以基于通用知识为你解释 RAG（检索增强生成）——需要我展开吗？",
+    "mode": "rag",
+    "latency_ms": 9509.004299994558,
+    "rag_hit": true,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-28T07:16:37.191196+00:00"
+  }
+}

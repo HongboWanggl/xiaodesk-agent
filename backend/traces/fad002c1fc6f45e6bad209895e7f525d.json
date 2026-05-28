@@ -1,0 +1,27 @@
+{
+  "trace_id": "fad002c1fc6f45e6bad209895e7f525d",
+  "created_at": "2026-05-27T02:29:55.887283+00:00",
+  "status": "success",
+  "query": "How would you debug a 500 internal server error in FastAPI",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-27T02:29:59.889518+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "遇到 FastAPI 的 500 Internal Server Error，按以下步骤排查：\n\n1. **开启详细错误**  \n   开发环境运行时添加 `debug=True`，返回完整 traceback。  \n   ```python\n   uvicorn.run(app, host=\"0.0.0.0\", port=8000, log_level=\"debug\")\n   ```\n\n2. **添加全局异常处理器**  \n   捕获未处理异常并打印到日志。\n   ```python\n   from fastapi import Request\n   from fastapi.responses import JSONResponse\n\n   @app.exception_handler(Exception)\n   async def global_exception_handler(request: Request, exc: Exception):\n       import traceback\n       traceback.print_exc()\n       return JSONResponse(status_code=500, content={\"detail\": str(exc)})\n   ```\n\n3. **检查路由函数**  \n   常见原因：未捕获的数据库查询异常、空值解引用、类型校验失败。在可疑函数内临时加 `print()` 或 `logger.error()`。\n\n4. **查看中间件**  \n   如果使用了自定义中间件，确保异常被正确传递，不要静默吞掉错误。\n\n5. **用 Postman / curl 复现**  \n   拿到原始响应体，可能是字段验证失败返回 500（如 `response_model` 与实际不符）。\n\n6. **检查依赖注入**  \n   依赖中的连接池耗尽、外部服务超时会引发 500，给依赖加上超时和重试。",
+    "mode": "direct",
+    "latency_ms": 8249.206600012258,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-27T02:30:08.139374+00:00"
+  }
+}

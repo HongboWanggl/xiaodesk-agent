@@ -20,17 +20,28 @@ export type UploadResponse = {
   status: "indexed";
 };
 
-export async function sendMessage(message: string): Promise<ChatApiResponse> {
+export async function sendMessage(
+  message: string,
+  requestId: string,
+  signal?: AbortSignal,
+): Promise<ChatApiResponse> {
   const res = await fetch(`${API_BASE}/chat`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ message }),
+    body: JSON.stringify({ message, request_id: requestId }),
+    signal,
   });
   if (!res.ok) {
     const t = await res.text();
     throw new Error(`chat failed: ${res.status} ${t}`);
   }
   return (await res.json()) as ChatApiResponse;
+}
+
+export async function cancelRequest(requestId: string): Promise<void> {
+  await fetch(`${API_BASE}/chat/cancel?request_id=${encodeURIComponent(requestId)}`, {
+    method: "POST",
+  });
 }
 
 export async function uploadFile(file: File): Promise<UploadResponse> {

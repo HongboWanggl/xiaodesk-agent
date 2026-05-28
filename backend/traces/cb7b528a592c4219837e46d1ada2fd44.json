@@ -1,0 +1,27 @@
+{
+  "trace_id": "cb7b528a592c4219837e46d1ada2fd44",
+  "created_at": "2026-05-28T07:17:29.142532+00:00",
+  "status": "success",
+  "query": "帮我把索引里的内容总结一下",
+  "session_id": "default",
+  "route": {
+    "decision": "rag",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-28T07:17:34.865866+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "根据当前检索到的上下文，并没有“索引”相关的内容。之前提供的资料都是近代史纲要的章节知识点（如条约、国共合作、八大、改革开放等）。\n\n如果你指的是某个知识库中的索引，可能需要重新检索或提供更具体的名称（比如“向量索引”、“倒排索引”或某个技术索引），我可以再次查找或结合通用知识解释。",
+    "mode": "rag",
+    "latency_ms": 5226.168299966957,
+    "rag_hit": true,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-28T07:17:40.092133+00:00"
+  }
+}

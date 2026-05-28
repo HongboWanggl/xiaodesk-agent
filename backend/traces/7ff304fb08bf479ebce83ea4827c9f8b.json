@@ -1,0 +1,23 @@
+{
+  "trace_id": "7ff304fb08bf479ebce83ea4827c9f8b",
+  "created_at": "2026-05-27T16:13:33.724900+00:00",
+  "status": "success",
+  "query": "确认",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "confirmation",
+    "timestamp": "2026-05-27T16:13:33.725910+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "[FAILURE] 权限不足，无法删除：C:\\Users\\19367\\Desktop\\作业集合\\第1页.docx — [WinError 32] 另一个程序正在使用此文件，进程无法访问。: 'C:\\\\Users\\\\19367\\\\Desktop\\\\作业集合\\\\第1页.docx'",
+    "mode": "direct",
+    "latency_ms": 0.0,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {},
+    "timestamp": "2026-05-27T16:13:33.725910+00:00"
+  }
+}

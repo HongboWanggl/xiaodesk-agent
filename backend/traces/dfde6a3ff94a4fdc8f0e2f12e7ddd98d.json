@@ -1,0 +1,41 @@
+{
+  "trace_id": "dfde6a3ff94a4fdc8f0e2f12e7ddd98d",
+  "created_at": "2026-05-26T07:57:01.876072+00:00",
+  "status": "success",
+  "query": "帮我执行 shell 命令：ls -la",
+  "session_id": "default",
+  "route": {
+    "decision": "mcp_tool",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-26T07:57:03.054135+00:00"
+  },
+  "tools": {
+    "calls": [
+      {
+        "tool_name": "shell__run_shell_command",
+        "input": {
+          "command": "ls -la",
+          "cwd": "C:\\Users\\19367\\Desktop\\XiaoDesk\\workspace"
+        },
+        "output": "'DOSKEY' �����ڲ����ⲿ���Ҳ���ǿ����еĳ���\n���������ļ���\n'ls' �����ڲ����ⲿ���Ҳ���ǿ����еĳ���\n���������ļ���"
+      }
+    ],
+    "total_rounds": 0,
+    "started_at": "2026-05-26T07:57:04.529793+00:00",
+    "finished_at": "2026-05-26T07:57:10.107437+00:00"
+  },
+  "response": {
+    "answer": "`ls` 在 Windows 上不可用。让我用 `dir` 替代：",
+    "mode": "mcp_tool",
+    "latency_ms": 7051.818199994159,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-26T07:57:10.107437+00:00"
+  }
+}

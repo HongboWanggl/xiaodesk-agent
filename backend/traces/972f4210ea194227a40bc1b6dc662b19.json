@@ -1,0 +1,27 @@
+{
+  "trace_id": "972f4210ea194227a40bc1b6dc662b19",
+  "created_at": "2026-05-28T08:47:28.666880+00:00",
+  "status": "success",
+  "query": "你支持的 MCP 工具有哪些",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-28T08:47:33.206492+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "当前就绪的 MCP 工具共 **17** 个，分组如下：\n\n**文件系统**（14个）  \n`filesystem__read_file`、`read_text_file`、`read_media_file`、`read_multiple_files`、`write_file`、`edit_file`、`create_directory`、`list_directory`、`list_directory_with_sizes`、`directory_tree`、`move_file`、`search_files`、`get_file_info`、`list_allowed_directories`\n\n**Shell**（1个）  \n`shell__run_shell_command`\n\n**Git**（2个）  \n`git__git_status`、`git__git_log`",
+    "mode": "direct",
+    "latency_ms": 6454.100799979642,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-28T08:47:39.661532+00:00"
+  }
+}

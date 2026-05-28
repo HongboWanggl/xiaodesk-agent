@@ -1,0 +1,27 @@
+{
+  "trace_id": "843f413d91f149adbb30a3f6d6ff507d",
+  "created_at": "2026-05-28T08:09:01.913078+00:00",
+  "status": "success",
+  "query": "Who are you and what can you do",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-28T08:09:05.810494+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "我是 **XiaoDesk 桌面智能助手**，友好、简洁、专业。\n\n我能做什么：\n- 回答技术问题（Rust、系统设计、算法等）\n- 生成可执行代码并自动保存到工作区文件夹\n- 支持搜索文件、管理长期记忆\n- 后续迭代将加入流式输出与中断检测能力\n\n有需要直接告诉我。",
+    "mode": "direct",
+    "latency_ms": 4507.2639000136405,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-28T08:09:10.318171+00:00"
+  }
+}

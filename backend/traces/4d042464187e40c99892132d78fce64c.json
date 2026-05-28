@@ -1,0 +1,40 @@
+{
+  "trace_id": "4d042464187e40c99892132d78fce64c",
+  "created_at": "2026-05-26T07:00:03.630538+00:00",
+  "status": "success",
+  "query": "帮我看下 workspace 下面有什么文件",
+  "session_id": "default",
+  "route": {
+    "decision": "mcp_tool",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-26T07:00:05.666543+00:00"
+  },
+  "tools": {
+    "calls": [
+      {
+        "tool_name": "filesystem__list_directory",
+        "input": {
+          "path": "C:\\Users\\19367\\Desktop\\XiaoDesk\\workspace"
+        },
+        "output": "[DIR] data\n[FILE] package-lock.json\n[FILE] test_hello.txt"
+      }
+    ],
+    "total_rounds": 0,
+    "started_at": "2026-05-26T07:00:07.331430+00:00",
+    "finished_at": "2026-05-26T07:00:10.253458+00:00"
+  },
+  "response": {
+    "answer": "`workspace` 目录下有以下内容：\n\n| 类型 | 名称 |\n|------|------|\n| 📁 目录 | `data` |\n| 📄 文件 | `package-lock.json` |\n| 📄 文件 | `test_hello.txt` |\n\n一共 1 个文件夹、2 个文件。需要进一步查看哪个吗？",
+    "mode": "mcp_tool",
+    "latency_ms": 4582.659300009254,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-26T07:00:10.253458+00:00"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "trace_id": "688d85e21b9b4f5ba87c918d4b5db224",
+  "created_at": "2026-05-27T03:23:15.950751+00:00",
+  "status": "success",
+  "query": "你有哪些工具",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-27T03:23:20.262570+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "### 当前可用工具清单\n\n根据我的运行时自省文档，支持以下几类工具，不同路由模式下按需调用：\n\n---\n\n#### 🔍 搜索与信息获取\n- **`search_web`** — 实时网页搜索（在 hybrid / agent 模式下触发，可获取最新信息）\n- **`open_url_in_browser`** — 在用户默认浏览器打开指定网址\n\n#### 🗂 文件系统操作（MCP 工具集）\n- **`mcp__filesystem__read_file`** / **`write_file`** — 读写文件\n- **`mcp__filesystem__create_directory`** — 创建目录\n- **`mcp__filesystem__list_directory`** — 列出目录内容\n- **`mcp__filesystem__move_file`** — 移动/重命名文件\n- **`mcp__filesystem__search_files`** — 按模式搜索文件\n- **`mcp__filesystem__get_file_info`** — 获取文件元信息\n\n#### ⚙️ Shell 命令执行\n- **`mcp__shell__shell_execute`** — 执行任意 Shell 命令（受沙箱限制，仅限 `workspace` 目录内操作）\n\n#### 🧰 Git 版本控制\n- **`mcp__git__git_status`** — 查看工作区状态\n- **`mcp__git__git_diff_unstaged`** / **`git_diff_staged`** — 查看差异\n- **`mcp__git__git_commit`** — 提交更改\n- **`mcp__git__git_log`** — 查看提交历史\n- **`mcp__git__git_branch`** / **`git_create_branch`** / **`git_checkout`** — 分支操作\n\n#### 🧠 知识库与记忆\n- **向量检索**（Chroma + bge-small-zh-v1.5）— 搜索本地知识库，rag / hybrid 模式下生效\n- **`SQLiteMemoryStore`** — 长期记忆存取（自动注入对话上下文）\n\n---\n\n### 使用方式\n- **当前为 `DIRECT` 路由**，我不主动调用工具，仅基于自省文档和长期记忆回答。\n- 若你需要我**实际执行动作**（如创建文件、搜索网页），请直接说明，我会切换到相应路由模式并调用工具。",
+    "mode": "direct",
+    "latency_ms": 16579.652300017187,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-27T03:23:36.843984+00:00"
+  }
+}

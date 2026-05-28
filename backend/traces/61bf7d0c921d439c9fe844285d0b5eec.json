@@ -1,0 +1,27 @@
+{
+  "trace_id": "61bf7d0c921d439c9fe844285d0b5eec",
+  "created_at": "2026-05-28T08:34:25.791809+00:00",
+  "status": "success",
+  "query": "Explain what a REST API is and give an example",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-28T08:34:30.149462+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "A REST API is a web service that follows REST principles: resources are identified by URLs, and operations use standard HTTP methods (GET, POST, PUT, DELETE). It’s stateless, cacheable, and typically returns JSON.\n\n**Example with Rust (Axum)**\n\n```rust\nuse axum::{\n    extract::State,\n    routing::{get, post},\n    Json, Router,\n};\nuse serde::{Deserialize, Serialize};\nuse std::sync::{Arc, Mutex};\nuse std::collections::HashMap;\n\n#[derive(Clone, Serialize, Deserialize)]\nstruct Task {\n    id: u64,\n    title: String,\n}\n\ntype TaskDb = Arc<Mutex<HashMap<u64, Task>>>;\n\n#[tokio::main]\nasync fn main() {\n    let db: TaskDb = Arc::new(Mutex::new(HashMap::new()));\n\n    let app = Router::new()\n        .route(\"/tasks\", get(list_tasks).post(create_task))\n        .with_state(db);\n\n    axum::Server::bind(&\"0.0.0.0:3000\".parse().unwrap())\n        .serve(app.into_make_service())\n        .await\n        .unwrap();\n}\n\nasync fn list_tasks(State(db): State<TaskDb>) -> Json<Vec<Task>> {\n    let tasks = db.lock().unwrap().values().cloned().collect();\n    Json(tasks)\n}\n\nasync fn create_task(\n    State(db): State<TaskDb>,\n    Json(payload): Json<Task>,\n) -> Json<Task> {\n    let mut db = db.lock().unwrap();\n    db.insert(payload.id, payload.clone());\n    Json(payload)\n}\n```\n\n**Testing the API**\n\n```bash\n# Add a task\ncurl -X POST http://localhost:3000/tasks \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"id\":1,\"title\":\"Learn REST\"}'\n\n# List tasks\ncurl http://localhost:3000/tasks\n```\n\nThe first request creates a task; the second returns `[{\"id\":1,\"title\":\"Learn REST\"}]`. This is a minimal REST API in Rust.",
+    "mode": "direct",
+    "latency_ms": 17889.524700003676,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-28T08:34:48.039038+00:00"
+  }
+}

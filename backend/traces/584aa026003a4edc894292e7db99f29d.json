@@ -1,0 +1,27 @@
+{
+  "trace_id": "584aa026003a4edc894292e7db99f29d",
+  "created_at": "2026-05-28T07:22:54.024386+00:00",
+  "status": "success",
+  "query": "React 19 新特性",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-28T07:22:59.005718+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "### React 19 核心新特性\n\n1. **Actions 与 `useActionState`**\n   - 原生支持异步数据变更（表单提交），自动处理 pending / error / optimistic 状态。\n   - 引入 `useActionState` Hook 和 `<form>` 的 `action` 属性，无手写 `useEffect`。\n\n2. **Directives（`\"use client\"` / `\"use server\"`）**\n   - 明确组件执行环境，Server Components 与 Client Components 边界清晰。\n\n3. **`useOptimistic`**\n   - 内置乐观更新 Hook，适合即时 UI 反馈（如点赞、评论）。\n\n4. **新 `use()` API**\n   - 在渲染中读取 Promise 或 Context，可配合 Suspense 消费异步数据，简化加载骨架。\n\n5. **原生 Metadata / Document 管理**\n   - 组件内直接渲染 `<title>`、`<meta>`、`<link>` 等，无需第三方库如 `react-helmet`。\n\n6. **`useFormStatus`**\n   - 获取表单提交状态（如其父表单 `<form>` 正提交中），无需层层传 props。\n\n7. **Ref 作为普通 prop**\n   - 不再需 `forwardRef`，可直接传递 `ref` 给组件。\n\n8. **`Suspense` 的兄弟级数据加载**\n   - 更好的并行化与 `use` 配合，减少请求瀑布。\n\n9. **新 JSX Transform 默认启用**\n   - 不再需要 `import React from 'react'`，与 React 17+ 一致。\n\n10. **资源预加载 API**\n    - `preload`、`preconnect`、`prefetchDNS` 等，支持更精细的性能控制。\n\n**迁移要点：** 完全向后兼容，新特性可逐步采用。重点在 Server Components 和 Actions 的组合，大幅简化全栈 React 开发。",
+    "mode": "direct",
+    "latency_ms": 12402.36000000732,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-28T07:23:11.408716+00:00"
+  }
+}

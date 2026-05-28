@@ -28,6 +28,23 @@ from backend.rag.exceptions import VectorStoreError
 
 _logger = logging.getLogger(__name__)
 
+# ---------------------------------------------------------------------------
+# 全局单例 Chroma 客户端（进程生命周期内唯一实例）
+# ---------------------------------------------------------------------------
+_chroma_client: chromadb.PersistentClient | None = None
+
+
+def get_chroma_client(persist_dir: str | None = None) -> chromadb.PersistentClient:
+    """返回全局唯一的 Chroma PersistentClient。"""
+    global _chroma_client
+    if _chroma_client is not None:
+        return _chroma_client
+    from backend.rag.config import RAGConfig
+
+    path = persist_dir or str(RAGConfig().chroma_persist_path())
+    _chroma_client = chromadb.PersistentClient(path=path)
+    return _chroma_client
+
 
 class VectorStoreService:
     """
@@ -69,10 +86,11 @@ class VectorStoreService:
         persist_path = self._config.chroma_persist_path()
         persist_path.mkdir(parents=True, exist_ok=True)
         try:
+            client = get_chroma_client(persist)
             self._store = Chroma(
+                client=client,
                 collection_name=self._config.CHROMA_COLLECTION_NAME,
                 embedding_function=self._embeddings,
-                persist_directory=persist,
             )
             _logger.info(
                 "Chroma 已就绪: persist=%s collection=%s",
@@ -110,10 +128,9 @@ class VectorStoreService:
           在「已删除集合」与「缓存客户端」之间出现不一致；
         - 删除后下次 `create_or_load` 会创建空集合。
         """
-        persist = str(self._config.chroma_persist_path())
         name = self._config.CHROMA_COLLECTION_NAME
         try:
-            client = chromadb.PersistentClient(path=persist)
+            client = get_chroma_client()
             try:
                 client.delete_collection(name)
             except Exception:

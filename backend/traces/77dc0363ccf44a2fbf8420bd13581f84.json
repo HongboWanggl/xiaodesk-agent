@@ -1,0 +1,27 @@
+{
+  "trace_id": "77dc0363ccf44a2fbf8420bd13581f84",
+  "created_at": "2026-05-26T06:47:12.519874+00:00",
+  "status": "success",
+  "query": "帮我把索引里的内容总结一下",
+  "session_id": "default",
+  "route": {
+    "decision": "rag",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-26T06:47:13.963116+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "根据记忆，当前索引中仅包含你上传的一份文档，内容是一段 **R 代码**（用 ggplot2 绘制 Y 变量与 X15 占比、X23 占比、X28 占比、X36 占比四个变量的箱型图，并标记均值）。  \n由于上下文为空，以上是基于之前对话记录的总结；若你上传过其他文档或索引已更新，请告知。",
+    "mode": "rag",
+    "latency_ms": 6747.23520000407,
+    "rag_hit": true,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-26T06:47:20.712406+00:00"
+  }
+}

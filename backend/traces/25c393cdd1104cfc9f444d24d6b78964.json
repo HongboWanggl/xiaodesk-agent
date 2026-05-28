@@ -1,0 +1,40 @@
+{
+  "trace_id": "25c393cdd1104cfc9f444d24d6b78964",
+  "created_at": "2026-05-28T08:39:30.808866+00:00",
+  "status": "success",
+  "query": "Open bilibili.com in browser",
+  "session_id": "default",
+  "route": {
+    "decision": "agent",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-28T08:39:34.977058+00:00"
+  },
+  "tools": {
+    "calls": [
+      {
+        "tool_name": "open_url_in_browser",
+        "input": {
+          "url": "https://www.bilibili.com"
+        },
+        "output": "已在默认浏览器中打开：https://www.bilibili.com"
+      }
+    ],
+    "total_rounds": 0,
+    "started_at": "2026-05-28T08:39:36.156119+00:00",
+    "finished_at": "2026-05-28T08:39:41.790163+00:00"
+  },
+  "response": {
+    "answer": "已在默认浏览器中打开了 B站（https://www.bilibili.com），去刷视频吧~",
+    "mode": "agent",
+    "latency_ms": 6812.835899996571,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 19737,
+      "completion_tokens": 126,
+      "total_tokens": 19863
+    },
+    "timestamp": "2026-05-28T08:39:41.790163+00:00"
+  }
+}

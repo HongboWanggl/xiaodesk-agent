@@ -1,0 +1,40 @@
+{
+  "trace_id": "8495dda39d534ae586abcfecb773d9a9",
+  "created_at": "2026-05-27T09:06:05.285162+00:00",
+  "status": "success",
+  "query": "Open GitHub trending page in my browser",
+  "session_id": "default",
+  "route": {
+    "decision": "agent",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-27T09:06:10.076039+00:00"
+  },
+  "tools": {
+    "calls": [
+      {
+        "tool_name": "open_url_in_browser",
+        "input": {
+          "url": "https://github.com/trending"
+        },
+        "output": "已在默认浏览器中打开：https://github.com/trending"
+      }
+    ],
+    "total_rounds": 0,
+    "started_at": "2026-05-27T09:06:11.510541+00:00",
+    "finished_at": "2026-05-27T09:06:15.794065+00:00"
+  },
+  "response": {
+    "answer": "已在默认浏览器中打开 **GitHub Trending** 页面：https://github.com/trending，可以查看今日热门项目了。",
+    "mode": "agent",
+    "latency_ms": 5717.079099995317,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 13668,
+      "completion_tokens": 119,
+      "total_tokens": 13787
+    },
+    "timestamp": "2026-05-27T09:06:15.794065+00:00"
+  }
+}

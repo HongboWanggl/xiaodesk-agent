@@ -1,0 +1,27 @@
+{
+  "trace_id": "b434835b5f714894b6139bd1ef3b7a01",
+  "created_at": "2026-05-26T07:39:45.118343+00:00",
+  "status": "success",
+  "query": "根据知识库解释RAG",
+  "session_id": "default",
+  "route": {
+    "decision": "rag",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-26T07:39:46.337679+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "检索到的知识库上下文未包含 RAG 相关内容，以下解释基于 **一般知识** 并结合 XiaoDesk 实际实现。\n\n**RAG**（Retrieval-Augmented Generation）即**检索增强生成**，核心思路是：在语言模型生成回答前，先从外部知识库中检索相关文档片段，将检索结果作为上下文注入提示词，让模型基于这些“临时外挂知识”作答，从而缓解幻觉，提供可追溯的来源。\n\n在 XiaoDesk 中，RAG 的具体流程如下（来自系统配置与记忆）：\n- **文档预处理**：上传的文档经分块（`chunk_size=1000`，`chunk_overlap=200`），由本地嵌入模型 `sentence-transformers/all-MiniLM-L6-v2` 向量化后存入 Chroma 向量库。\n- **检索**：采用**混合检索**（语义 + 关键词），默认返回 `top_k=4` 个文档块，相关性阈值设为 `0.35`。分数低于阈值时自动降级为直接回答模式。\n- **注入与生成**：检索到的文档块会携带来源文件名和 `chunk_id` 注入提示词，最终由大模型（DeepSeek-V4-Flash）整合生成带依据的回答。",
+    "mode": "rag",
+    "latency_ms": 17964.02160001162,
+    "rag_hit": true,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-26T07:40:04.303769+00:00"
+  }
+}

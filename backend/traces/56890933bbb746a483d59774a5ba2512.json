@@ -1,0 +1,27 @@
+{
+  "trace_id": "56890933bbb746a483d59774a5ba2512",
+  "created_at": "2026-05-28T07:50:37.122485+00:00",
+  "status": "success",
+  "query": "How would you debug a 500 internal server error in FastAPI",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-28T07:51:06.141615+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "500 错误意味着服务端发生了未捕获的异常。在 FastAPI 中排查通常按以下步骤：\n\n1. **查看完整 traceback**\n   开发时用 `uvicorn app:app --reload` 启动，终端直接打印错误堆栈。生产环境确保证日志输出到文件。\n\n2. **添加自定义异常处理，返回详细错误**\n   ```python\n   from fastapi import Request\n   from fastapi.responses import JSONResponse\n   import traceback\n\n   @app.exception_handler(Exception)\n   async def global_exception_handler(request: Request, exc: Exception):\n       traceback.print_exc()\n       return JSONResponse(status_code=500, content={\"detail\": str(exc)})\n   ```\n\n3. **使用结构化日志记录请求上下文**\n   ```python\n   import logging\n   logging.basicConfig(level=logging.INFO)\n   \n   @app.middleware(\"http\")\n   async def log_requests(request: Request, call_next):\n       response = await call_next(request)\n       if response.status_code >= 500:\n           logging.error(f\"Request {request.method} {request.url} failed with {response.status_code}\")\n       return response\n   ```\n\n4. **用调试工具定位**\n   - `pdb` 或 IDE 断点，配合 `uvicorn app:app --reload` 手动逐步调试。\n   - 使用 `print()` / `logging` 在可疑路径打印变量。\n\n5. **常见原因**\n   - 数据库连接失败或查询错误\n   - Pydantic 验证未捕获（检查 `@app.post(\"/\", response_model=...)` 中模型定义）\n   - 依赖注入中的异常（如 Depends 内部报错）\n   - 异步任务未正确处理（忘记 `await` 或 `async`）\n   - 第三方库内部错误（检查库版本兼容性）\n\n快速定位后，根据 traceback 修复代码，并确保未来用更细粒度的 HTTPException 替代裸 Exception。",
+    "mode": "direct",
+    "latency_ms": 13756.278999964707,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-28T07:51:19.898284+00:00"
+  }
+}

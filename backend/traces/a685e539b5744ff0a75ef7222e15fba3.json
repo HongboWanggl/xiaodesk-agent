@@ -1,0 +1,40 @@
+{
+  "trace_id": "a685e539b5744ff0a75ef7222e15fba3",
+  "created_at": "2026-05-26T07:56:35.999844+00:00",
+  "status": "success",
+  "query": "运行 npm install 安装依赖",
+  "session_id": "default",
+  "route": {
+    "decision": "mcp_tool",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-26T07:56:37.973557+00:00"
+  },
+  "tools": {
+    "calls": [
+      {
+        "tool_name": "filesystem__list_directory",
+        "input": {
+          "path": "C:\\Users\\19367\\Desktop\\XiaoDesk\\workspace"
+        },
+        "output": "[DIR] data\n[FILE] package-lock.json\n[FILE] test_hello.txt"
+      }
+    ],
+    "total_rounds": 0,
+    "started_at": "2026-05-26T07:56:39.206273+00:00",
+    "finished_at": "2026-05-26T07:56:43.495171+00:00"
+  },
+  "response": {
+    "answer": "让我先检查 workspace 目录下是否有 `package.json`：",
+    "mode": "mcp_tool",
+    "latency_ms": 5519.910399991204,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-26T07:56:43.495171+00:00"
+  }
+}

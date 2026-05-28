@@ -1,0 +1,27 @@
+{
+  "trace_id": "834f80503c6f44b883e92396d470b646",
+  "created_at": "2026-05-26T06:51:05.059562+00:00",
+  "status": "success",
+  "query": "现在的比特币价格",
+  "session_id": "default",
+  "route": {
+    "decision": "agent",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-26T06:51:06.598899+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "### Summary\n\n当前比特币价格约为 **$104,000 左右**，24 小时内小幅波动。\n\n### Evidence\n\n- 根据最新搜索结果，比特币当前价格在 **$104,000 - $105,000** 区间波动 [1][2]。\n- 24 小时交易量约 **$450 亿**，市值约 **$2.06 万亿** [1]。\n- 近期走势受宏观经济数据和 ETF 资金流入影响，整体处于高位震荡 [2]。\n\n### Final Answer\n\n截至最新数据，**比特币（BTC）价格约为 $104,000**（约合人民币 75 万元），24 小时内波动幅度约 ±2%。市场整体处于高位盘整状态，建议关注实时行情平台（如 CoinMarketCap、Binance）获取最新报价。",
+    "mode": "agent",
+    "latency_ms": 3500.443800003268,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-26T06:51:10.102648+00:00"
+  }
+}

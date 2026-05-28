@@ -1,0 +1,40 @@
+{
+  "trace_id": "f326dd7686024a108653c3bad3169504",
+  "created_at": "2026-05-26T22:08:50.024822+00:00",
+  "status": "success",
+  "query": "今天OpenAI有什么新闻",
+  "session_id": "default",
+  "route": {
+    "decision": "agent",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-26T22:08:53.815731+00:00"
+  },
+  "tools": {
+    "calls": [
+      {
+        "tool_name": "search_web",
+        "input": {
+          "query": "OpenAI 最新新闻 2026年5月"
+        },
+        "output": "共 5 条结果：\n\n[1] 标题: OpenAI 新聞中心｜研究\nURL: https://openai.com/zh-Hant/news/research\n摘要: 2026年5月5日. System Card 1x1. GPT-5.5 Instant System Card. 安全 2026年5月5日 ... 最新消息 · 應用實例 · Academy · 直播 · Podcast · RSS. 條款與政策. 使用條款\n\n[2] 标题: OpenAI 新聞室| 產品\nURL: https://openai.com/zh-Hant-HK/news/product-releases\n摘要: # OpenAI 新聞室 | 產品 | OpenAI. ## 產品發佈. Image 1: OAI GPT-Realtime-2 Art Card 1x1. Advancing voice intelligence with new models in the API 產品 2026年5月7日. Image 2: OAI AdsTest Blog ArtCard 1x1. 測試 ChatGPT 廣告 公司 2026年5月7日. GPT-5.5 Instant：更智能、更清晰、更個人化 產品 2026年5月5日. Image 4: New ways to buy ChatGPT ads > Cover Image. New ways to buy ChatGPT ads 產品 2026年5月5日. Image 5: Introducing Advanced Account Security. Image 6: Amazon Bedrock > card image. OpenAI 模型、Codex 及 Managed Agents 登陸 AWS 產品 2026年4月28日. Image 7: Hero Art Card SEO 1x1. GPT-5.5 隆重登場 產品 2026年4月23日. Image 8: Making ChatGPT free for clinicians. 讓 ChatGPT 更切合臨床醫生所需 產品 2026年4月22日. Image 9: OAI Blog Agents Hero 1x1. （在新視窗中開啟）（在新視窗中開啟）（在新視窗中開啟）（在新視窗中開啟）（在新視窗中開啟）（在新視窗中開啟）（在新視窗中開啟）.\n\n[3] 标题: OpenAI 新闻动态\nURL: https://openai.com/zh-Hans-CN/news\n摘要: # OpenAI 新闻动态 | OpenAI. ## All. Image 1: Launching Sora responsibly art card 1 x 1. Image 2: OAI Monitoring internal deployments for loss of control risks Art Card 1x1. Image 3: OAI Astral 1x1 Art Card. OpenAI to acquire Astral 公司 2026年3月19日. Image 4: 5.4 Mini Nano Art Card. GPT-5.4 mini 与 nano 正式发布 公司 2026年3月17日. Image 5: Japan teen safety blueprint > art card. OpenAI Japan announces Japan Teen Safety Blueprint to put teen safety first 安全 2026年3月17日. Image 6: Codex doesn't include SAST > art card. 为什么 Codex Security 不依赖 SAST 报告 产品 2026年3月16日. Image 7: Designing AI agents to resist prompt injection > Cover Image. 优化 AI 智能体设计：提升对“提示注入”的免疫力 安全防护 2026年3月11日. Image 8: Equip responses API > card image. 从模型到智能体：为 Responses API 配备计算机环境 工程 2026年3月11日. Image 9: Safety research the challenge > Cover\n\n[4] 标题: 2026年5月19號AI人工智能中國大陸熱門新聞\nURL: https://www.contentplatform.info/articles/468201/2026%E5%B9%B45%E6%9C%8819%E8%99%9Fai%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E4%B8%AD%E5%9C%8B%E5%A4%A7%E9%99%B8%E7%86%B1%E9%96%80%E6%96%B0%E8%81%9E\n摘要: # 2026年5月19號AI人工智能中國大陸熱門新聞. 1. 英偉達Vera CPU正式交付：英偉達專為AI設計的Vera CPU於5月19日面向OpenAI等四大AI實驗室交付，採用異構架構，內存帶寬較上一代提升30%，標誌著英偉達從GPU供應商向全棧AI計算解決方案轉型。. 2. 谷歌與黑石擬成立AI雲公司：5月19日，據《華爾街日報》報道，谷歌與黑石集團計劃成立一家新的美國AI雲公司，黑石將出資50億美元並持多數股權，新公司將基於谷歌專用芯片運行，以滿足激增的AI基礎設施需求。. 3. 谷歌I/O 2026大會開幕：5月19日，谷歌年度開發者大會I/O 2026在加州山景城開幕，預計將發佈Gemini 4.0、統一生成文本、圖像與視頻的Gemini Omni模型，以及Android XR智能眼鏡等系列產品。. 4. 騰訊微信AI獲國際大獎：5月19日，在ICASSP國際會議上，騰訊微信AI團隊憑借多模態視覺研究斬獲“最佳工業論文獎”，這是該獎項設立十年來首次由中國企業獲得，研究聚焦視障人士出行助手技術。. 5. 李強強調AI與製造業融合：5月19日，國務院總理李強在北京調研時指出，人工智能正加速與先進製造業深度融合，要深入實施“人工智能+”行動，加快發展新一代智能製造，培育經濟發展新動能。. ### 資深音樂人張恭銘跟你... ### 蘋果App Stor... ### 韓酒類銷量十年暴跌 ... ### 打破純文字流血戰！2... 聯絡我們： support-cp@megasmarter.com.\n\n[5] 标题: 人工智能日报每日AI新闻（2026年5月13日）\nURL: https://tianqi.csdn.net/6a03c8f70a2f6a37c5a9a33e.html\n摘要: # logo AtomGit AI 社区. ### AtomGit AI 社区. AtomGit AI 社区   人工智能日报 每日AI新闻（2026年5月13日）. # 人工智能日报 每日AI新闻（2026年5月13日）. 大家早上好，今天这期 AI 日报我挑了 4 条还比较新的动态，尽量覆盖模型平台、移动端产品、行业风险提示和社交平台体验几个方向。整体看下来，一个很明显的趋势是：AI 不再只是“模型更强了”这种抽象叙事，而是越来越多地进入具体业务流程、手机输入法和平台治理层面。 ## 今日要点速览 - OpenAI 披露 2026 年初 ChatGPT 使用进一步扩大，企业和. 3648人浏览 · 2026-05-13 08:04:13. 知识浅谈  ·  2026-05-13 08:04:13 发布. 大家早上好，今天这期 AI 日报我挑了 4 条还比较新的动态，尽量覆盖模型平台、移动端产品、行业风险提示和社交平台体验几个方向。整体看下来，一个很明显的趋势是：AI 不再只是“模型更强了”这种抽象叙事，而是越来越多地进入具体业务流程、手机输入法和平台治理层面。. * OpenAI 披露 2026 年初 ChatGPT 使用进一步扩大，企业和个人场景都在继续渗透. * Google 把 Gemini 能力加到 Gboard 听写里，AI 输入开始更直接地碰到手机日常使用场景. * Meta 在 Threads 上的 AI 账号限制屏蔽，引发用户对平台 AI 存在方式的新一轮讨论. OpenAI 新闻 RSS 在 5 月 11 日更新了一篇研究信号《How ChatGPT adoption broadened in early 2026》。虽然公开页面直接抓取有限，但从官方更新节奏和题目表述来看，重点已经不是“有没有人在用”，而是“使用范围还在继续变宽”。. 参考来源：Op"
+      }
+    ],
+    "total_rounds": 0,
+    "started_at": "2026-05-26T22:08:57.056770+00:00",
+    "finished_at": "2026-05-26T22:09:06.063697+00:00"
+  },
+  "response": {
+    "answer": "抱歉，我暂时无法处理这个请求，请稍后重试。",
+    "mode": "agent",
+    "latency_ms": 12247.580499999458,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 15610,
+      "completion_tokens": 790,
+      "total_tokens": 16400
+    },
+    "timestamp": "2026-05-26T22:09:06.063697+00:00"
+  }
+}

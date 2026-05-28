@@ -1,0 +1,27 @@
+{
+  "trace_id": "4f029ebf57b34ef2951e573f73c91209",
+  "created_at": "2026-05-26T06:46:46.571304+00:00",
+  "status": "success",
+  "query": "我上传的资料里提到的那个方案是什么",
+  "session_id": "default",
+  "route": {
+    "decision": "rag",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-26T06:46:48.114857+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "你上传的文档是一段 R 代码，绘制箱型图分析 Y 与几个比例变量的关系，代码里**没有提到任何具体方案**。  \n如果是指分析思路（用箱型图看分布差异），那可能算是一个\"可视化探索方案\"。需要更明确的指向吗？",
+    "mode": "rag",
+    "latency_ms": 8164.968700002646,
+    "rag_hit": true,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-26T06:46:56.282748+00:00"
+  }
+}

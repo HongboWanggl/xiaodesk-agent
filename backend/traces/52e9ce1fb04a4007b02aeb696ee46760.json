@@ -1,0 +1,27 @@
+{
+  "trace_id": "52e9ce1fb04a4007b02aeb696ee46760",
+  "created_at": "2026-05-26T06:44:43.803107+00:00",
+  "status": "success",
+  "query": "什么是 Python 列表",
+  "session_id": "default",
+  "route": {
+    "decision": "direct",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-26T06:44:44.909240+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "Python 列表（list）是 Python 的内置数据类型，用于有序地存储一组元素，元素可以重复且类型可以不同，支持索引、切片、添加、删除等操作。列表是可变的，即可以在创建后修改内容。",
+    "mode": "direct",
+    "latency_ms": 9408.398399988073,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-26T06:44:54.319531+00:00"
+  }
+}

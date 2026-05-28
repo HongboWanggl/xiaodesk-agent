@@ -1,0 +1,40 @@
+{
+  "trace_id": "45fc01fb7b92472292e38c8df14e0c66",
+  "created_at": "2026-05-26T07:51:26.781700+00:00",
+  "status": "success",
+  "query": "Show me the git log of this repo",
+  "session_id": "default",
+  "route": {
+    "decision": "mcp_tool",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-26T07:51:28.359431+00:00"
+  },
+  "tools": {
+    "calls": [
+      {
+        "tool_name": "git__git_log",
+        "input": {
+          "limit": 10
+        },
+        "output": "Command '['git', 'log', '-10', '--oneline', '--decorate']' timed out after 30 seconds"
+      }
+    ],
+    "total_rounds": 0,
+    "started_at": "2026-05-26T07:52:30.360900+00:00",
+    "finished_at": "2026-05-26T07:52:34.264314+00:00"
+  },
+  "response": {
+    "answer": "Git 日志查询超时了（30 秒），`git log` 命令未能返回结果。\n\n可能的原因：仓库较大或当前系统负载高导致 `git` 响应慢。你可以手动在终端运行以下命令查看：\n\n```bash\ngit log --oneline -10\n```\n\n需要我试试不带 `--decorate` 或其他参数再跑一次吗？",
+    "mode": "mcp_tool",
+    "latency_ms": 65902.50959999685,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-26T07:52:34.264314+00:00"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "trace_id": "974765712f1c4bd48dfe211974fa0391",
+  "created_at": "2026-05-27T09:55:05.803159+00:00",
+  "status": "success",
+  "query": "有什么最新的科技新闻吗",
+  "session_id": "default",
+  "route": {
+    "decision": "agent",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-27T09:55:09.931099+00:00"
+  },
+  "tools": {
+    "calls": [
+      {
+        "tool_name": "search_web",
+        "input": {
+          "query": "2025年5月 科技新闻 最新"
+        },
+        "output": "共 5 条结果：\n\n[1] 标题: 科技资讯ai速递：昨夜今晨科技热点一览 丨2025年5月23日|Ai文章_早报_2025年5月23日_科技_新浪新闻\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Fnews.sina.com.cn%2Fzx%2Fds%2F2025%2D05%2D23%2Fdoc%2Dinexnynn9020222.shtml&amp;rut=b257fe409fc124b4bf97c70c0a118d3c643092cc7e9e02782fd9ef8ff559537e\n摘要: 科技日新月异，全球创新不断刷新边界。我们为您汇总昨夜今晨的科技领域最新动向，带您快速了解前沿技术、突破性研究及行业趋势。 玄戒O1 ...\n\n[2] 标题: 科技新闻_央视网 (cctv.com)\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Fnews.cctv.com%2Ftech%2F&amp;rut=ab30dd883214d25000f6592ad7bd8cc3433d2581bad429fd5d71d59236af0f83\n摘要: 央视网(cctv.com)科技频道以全球视角，第一时间呈现最新科技资讯、独到的观点和前沿的科技产品信息，覆盖通信、互联网、IT产业、IT产品和科普探索等领域。洞察业界趋势，引领科技潮流。\n\n[3] 标题: 2025年年终科技成果盘点----中国科学院\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Fwww.cas.cn%2Fzt%2Fkjzt%2F2025kjpd%2F&amp;rut=2fa53fec4354da772ed4a2c21ae99f932b86bd5318a24d9ffe6ad5bc3bbe5b54\n摘要: 2025年年终科技成果盘点 近期，相关科技期刊、学术机构和新闻媒体陆续评选发布2025年度科技进展、科技新闻榜单。中性原子量子计算成果、二维金属&quot;纸&quot;、证实哈尔滨古人类是丹尼索瓦人、发现地球已知最深动物生态系统、首次揭开月球背面演化历史、进一步揭开中微子神秘面纱、开展我国首例 ...\n\n[4] 标题: 2025年5月24日全球重要科技新闻_哔哩哔哩_bilibili\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Fwww.bilibili.com%2Fvideo%2FBV1LKjhzBEav%2F&amp;rut=7439a1faf22eab9a712861eb88baa39ccebc8a15815098a1e06277b1af993d2c\n摘要: 以下是2025年5月24日的全球重要科技新闻摘要，综合多个领域的前沿动态：一、半导体与芯片技术突破1u0000 小米发布首款3nm自研芯片小米推出自主研发的3nm工艺玄戒O1芯片，采用台积电N3E工艺，性能对标苹果A18 Pro和高通骁龙8E，综合跑分突破300万。该芯片填补了 ...\n\n[5] 标题: 近期科技新闻大盘点：AI、芯片、互联网巨头最新动态\nURL: https://duckduckgo.com/l/?uddg=https%3A%2F%2Fcloud.tencent.com%2Fdeveloper%2Farticle%2F2621070&amp;rut=92bba8783d04d3c42c1b565d2c960c0119e705b80687cd56413f14e16b87da3c\n摘要: OpenAI发布Sora视频生成AI，英伟达市值突破2万亿美元，TikTok面临欧美监管压力，特斯拉FSD技术快速推进，华为推出昇腾910B AI计算平台。最新科技动态涵盖AI、芯片、互联网等领域，展现全球科技竞争新格局。"
+      }
+    ],
+    "total_rounds": 0,
+    "started_at": "2026-05-27T09:55:13.625363+00:00",
+    "finished_at": "2026-05-27T09:55:24.444881+00:00"
+  },
+  "response": {
+    "answer": "抱歉，我暂时无法处理这个请求，请稍后重试。",
+    "mode": "agent",
+    "latency_ms": 14513.286600005813,
+    "rag_hit": null,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 15074,
+      "completion_tokens": 667,
+      "total_tokens": 15741
+    },
+    "timestamp": "2026-05-27T09:55:24.444881+00:00"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "trace_id": "970bc31be1564bd99e931f923442b274",
+  "created_at": "2026-05-28T08:11:24.227888+00:00",
+  "status": "success",
+  "query": "从知识库里检索关于用户认证的内容",
+  "session_id": "default",
+  "route": {
+    "decision": "rag",
+    "confidence": 1.0,
+    "reason": "",
+    "timestamp": "2026-05-28T08:11:28.206892+00:00"
+  },
+  "tools": null,
+  "response": {
+    "answer": "根据检索到的参考上下文，你的《近代史纲要期末复习》笔记中**没有关于“用户认证”的内容**。这份资料覆盖的是中国近代史知识点（鸦片战争、洋务运动、国共合作等），不涉及任何技术类或系统设计类话题。\n\n如果你需要用户认证（authentication）相关的通用知识或实现方案，我可以从常规技术角度帮你梳理，需要的话告知具体需求即可。",
+    "mode": "rag",
+    "latency_ms": 4570.549199997913,
+    "rag_hit": true,
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "timestamp": "2026-05-28T08:11:32.777144+00:00"
+  }
+}
