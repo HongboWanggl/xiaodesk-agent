@@ -6,6 +6,8 @@ __pycache__/
 .venv/
 venv/
 .env
+MVPImprove.md
+Improve.md
 
 # ========== Node / Frontend ==========
 node_modules/
@@ -30,6 +32,11 @@ Thumbs.db
 chroma_db/
 *.sqlite
 *.db
+
+# ========== Eval / Trace Data ==========
+backend/eval/results/
+backend/traces/
+*.pending_*.json
 
 # ========== Temp ==========
 tmp/
